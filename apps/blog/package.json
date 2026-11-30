@@ -52,7 +52,7 @@
     "@duyet/interfaces": "*",
     "@duyet/tailwind-config": "*",
     "@duyet/tsconfig": "*",
-    "@happy-dom/global-registrator": "^20.8.4",
+    "@happy-dom/global-registrator": "^21.0.0",
     "@tailwindcss/vite": "^4.0.0",
     "@tanstack/router-core": "1.171.39",
     "@tanstack/start-plugin-core": "1.173.0",

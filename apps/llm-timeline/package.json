@@ -44,7 +44,7 @@
   "devDependencies": {
     "@duyet/tailwind-config": "*",
     "@duyet/tsconfig": "*",
-    "@happy-dom/global-registrator": "^20.8.4",
+    "@happy-dom/global-registrator": "^21.0.0",
     "@tailwindcss/vite": "^4.0.0",
     "@types/react": "^19.2.14",
     "happy-dom": "^21.0.0",
