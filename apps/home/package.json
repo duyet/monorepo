@@ -32,9 +32,9 @@
     "class-variance-authority": "^0.7.1",
     "motion": "^12.36.0",
     "lucide-react": "^1.0.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "three": "^0.186.0"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@duyet/tailwind-config": "*",
