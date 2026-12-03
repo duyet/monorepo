@@ -20,13 +20,16 @@ export function groupKey(item: AppItem): string {
 }
 
 export function listingPath(item: AppItem): string {
-  if (item.domain) return `/${item.domain.split(".")[0]}`;
-  const source = item.repo ?? item.href;
+  const source = item.domain
+    ? `https://${item.domain}`
+    : (item.repo ?? item.href);
   try {
     const url = new URL(source);
-    if (url.hostname.includes("github")) {
-      return url.pathname.replace(/\/$/, "") || `/${slugify(item.name)}`;
-    }
+    const last = url.pathname.split("/").filter(Boolean).pop();
+    const github =
+      url.hostname === "github.com" || url.hostname.endsWith(".github.io");
+    if (github && last) return `/${last}`;
+    if (item.domain) return `/${url.hostname.split(".")[0]}`;
   } catch {
     /* keep slug fallback */
   }
@@ -71,5 +74,8 @@ export function groupProjects(items: AppItem[]): Map<string, AppItem[]> {
 }
 
 function slugify(name: string): string {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }

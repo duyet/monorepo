@@ -1,7 +1,6 @@
 import { CategoryHeader } from "../components/urls/CategoryHeader";
 import type { AppItem } from "../data/projects";
 import { ProjectListRow } from "./ProjectListRow";
-import { ProjectSearchHit } from "./ProjectSearchHit";
 
 export function ProjectsListView({
   items,
@@ -14,9 +13,9 @@ export function ProjectsListView({
 }) {
   if (searchQuery) {
     return (
-      <div className="border-y">
+      <div>
         {items.map((item) => (
-          <ProjectSearchHit key={item.name} item={item} />
+          <ProjectListRow key={item.name} item={item} />
         ))}
       </div>
     );
@@ -25,14 +24,21 @@ export function ProjectsListView({
   return (
     <div>
       {Array.from(grouped.entries()).map(([category, entries]) => (
-        <div key={category} className="mb-8">
-          <CategoryHeader category={category} count={entries.length} />
-          <div className="border-y">
-            {entries.map((item, i) => (
-              <ProjectListRow key={item.name} item={item} first={i === 0} />
+        <section
+          key={category}
+          className="mt-5 grid gap-x-8 first:mt-0 lg:grid-cols-[7rem_minmax(0,1fr)]"
+        >
+          <CategoryHeader
+            category={category}
+            count={entries.length}
+            className="lg:sticky lg:top-[calc(var(--rd-nav-h)+1rem)] lg:self-start lg:pt-3"
+          />
+          <div>
+            {entries.map((item) => (
+              <ProjectListRow key={item.name} item={item} />
             ))}
           </div>
-        </div>
+        </section>
       ))}
     </div>
   );

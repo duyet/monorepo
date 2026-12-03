@@ -1,16 +1,7 @@
 import type { Post } from "@duyet/interfaces";
 import { render, waitFor } from "@testing-library/react";
-import type { ReactNode } from "react";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { PostList } from "./PostList";
-
-// The `@duyet/components` barrel re-exports `@duyet/libs`, whose `string.ts`
-// dynamically imports the built `@duyet/wasm` output, and the unit-test job
-// does not build WASM. PostList only wants `Eyebrow` from the barrel and
-// nothing below asserts on its markup, so stub just that.
-vi.mock("@duyet/components", () => ({
-  Eyebrow: ({ children }: { children: ReactNode }) => <div>{children}</div>,
-}));
 
 function post(
   slug: string,
@@ -59,7 +50,7 @@ afterEach(() => {
 
 /**
  * The count is a progressive enhancement: the row ships without it and the
- * number only joins the category and token pills once the thread answers.
+ * number only joins the category and token labels once the thread answers.
  */
 describe("comment counts in the post rows", () => {
   test("adds the total next to the token count, after hydration", async () => {
@@ -79,7 +70,7 @@ describe("comment counts in the post rows", () => {
     });
     const pill = container.querySelector("[title='28 comments']");
     expect(pill?.textContent).toBe("28");
-    // Sits after the category pill and the token pill, inside the right cell.
+    // Sits after the category and the token label, inside the right cell.
     const cell = pill?.parentElement;
     expect(cell?.lastElementChild).toBe(pill);
     expect(cell?.textContent).toContain("Engineering");

@@ -7,8 +7,8 @@
 
 @layer base {
   :root {
-    --font-display: "Libertinus Serif", "Noto Serif", Georgia, "Times New Roman",
-      serif;
+    --font-display:
+      "Libertinus Serif", "Noto Serif", Georgia, "Times New Roman", serif;
     --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
     --font-serif: var(--font-display);
     --font-mono: "Geist Mono", ui-monospace, monospace;
@@ -46,6 +46,8 @@
     --rd-label-slate: #e8eaf0;
     --rd-label-slate-fg: #3d4458;
     --rd-label-lavender: #7c83c3;
+    --rd-dot: rgba(12, 12, 12, 0.55);
+    --rd-dot-accent: #c45a2d;
 
     --background: var(--rd-bg);
     --foreground: var(--rd-text);
@@ -97,6 +99,8 @@
     --rd-label-slate: #252836;
     --rd-label-slate-fg: #b8bcc8;
     --rd-label-lavender: #8b92c9;
+    --rd-dot: rgba(245, 245, 244, 0.42);
+    --rd-dot-accent: #e8a07a;
 
     --background: var(--rd-bg);
     --foreground: var(--rd-text);

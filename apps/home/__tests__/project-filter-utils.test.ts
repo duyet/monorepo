@@ -30,8 +30,26 @@ describe("project listing helpers", () => {
   it("lists a short path from the domain", () => {
     expect(listingPath(sample())).toBe("/anyrouter");
     expect(listingPath(sample({ domain: undefined, name: "Share HTML" }))).toBe(
-      "/share-html",
+      "/share-html"
     );
+  });
+
+  it("uses the repo name for GitHub-hosted projects", () => {
+    expect(listingPath(sample({ domain: "github.com/duyet/ccr" }))).toBe(
+      "/ccr"
+    );
+    expect(
+      listingPath(sample({ domain: "duyet.github.io/llm-over-dns" }))
+    ).toBe("/llm-over-dns");
+    expect(
+      listingPath(
+        sample({
+          domain: undefined,
+          href: "https://github.com/duyet/rust-tieng-viet",
+          repo: "https://github.com/duyet/rust-tieng-viet",
+        })
+      )
+    ).toBe("/rust-tieng-viet");
   });
 
   it("groups the catalog in a stable category order", () => {

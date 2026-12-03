@@ -6,9 +6,9 @@ export const tw = {
     "font-[family-name:var(--font-display)] font-normal tracking-[-0.035em] leading-[0.95] text-[clamp(2.35rem,6.4vw,4.15rem)] text-[var(--rd-text)] text-balance",
   title:
     "font-sans text-[clamp(1.08rem,1.7vw,1.28rem)] font-medium tracking-[-0.02em] leading-[1.35] text-[var(--rd-text-2)] text-pretty",
-  lead: "mt-[clamp(1.1rem,2vw,1.5rem)] max-w-[58ch] text-[clamp(0.98rem,1.25vw,1.0625rem)] leading-[1.65] text-[var(--rd-text-2)]",
+  lead: "mt-[clamp(1.1rem,2vw,1.5rem)] max-w-[58ch] text-[clamp(0.98rem,1.25vw,1.0625rem)] leading-[1.65] text-[var(--rd-text-2)] text-pretty",
   story:
-    "mt-[clamp(1.1rem,2vw,1.5rem)] grid max-w-[62ch] gap-[0.85rem] text-[clamp(0.98rem,1.25vw,1.0625rem)] leading-[1.65] text-[var(--rd-text-2)]",
+    "mt-[clamp(1.1rem,2vw,1.5rem)] grid max-w-[46rem] gap-[0.85rem] text-[clamp(0.98rem,1.25vw,1.0625rem)] leading-[1.65] text-[var(--rd-text-2)]",
   link: "inline-flex items-center gap-1 text-[0.875rem] text-[var(--rd-text-2)] no-underline hover:text-[var(--rd-text)]",
   btn: "inline-flex items-center justify-center rounded-full px-4 py-2 text-[0.8125rem] font-medium tracking-[-0.01em] no-underline",
   btnPrimary:
@@ -41,4 +41,19 @@ export const tw = {
   pageTitle:
     "m-0 font-[family-name:var(--font-display)] text-[clamp(2.1rem,4.5vw,3.4rem)] font-normal tracking-[-0.03em] leading-[1.08] text-[var(--rd-text)] text-balance",
   mono: "font-[family-name:var(--font-mono)] text-[0.8125rem] text-[var(--rd-text-3)]",
+  tickRule:
+    "relative h-px bg-[var(--rd-line)] before:absolute before:top-0 before:left-0 before:h-px before:w-3 before:bg-[var(--rd-accent)] before:content-['']",
+  artStrip: "h-[clamp(72px,9vw,112px)]",
+  artBand: "h-[clamp(112px,9vw,132px)]",
+  heroMeta:
+    "mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-1 font-[family-name:var(--font-mono)] text-[0.8125rem] text-[var(--rd-text-3)]",
+  section: "mt-[clamp(2.5rem,5vw,3.5rem)]",
+  row: "group grid items-baseline gap-x-4 -mx-3 rounded-[var(--rd-r-sm)] px-3 py-2.5 text-inherit no-underline transition-colors hover:bg-[var(--rd-surface-2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rd-ring)]",
+  rowLead:
+    "font-[family-name:var(--font-mono)] text-[0.72rem] tabular-nums text-[var(--rd-text-3)]",
+  rowTitle:
+    "text-[0.9375rem] font-medium tracking-[-0.015em] text-[var(--rd-text)] group-hover:text-[var(--rd-accent-ink)]",
+  rowDesc: "text-[0.8125rem] text-[var(--rd-text-2)]",
+  rowMeta:
+    "whitespace-nowrap font-[family-name:var(--font-mono)] text-[0.72rem] text-[var(--rd-text-3)]",
 } as const;

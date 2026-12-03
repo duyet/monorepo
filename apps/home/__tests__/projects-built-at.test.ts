@@ -3,7 +3,6 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
-import { ProjectsPageHeader } from "../src/components.projects/ProjectsPageHeader";
 import { Route } from "../src/routes/projects";
 import { formatBuiltTime } from "../src/lib/utils";
 
@@ -55,17 +54,6 @@ describe("formatBuiltTime", () => {
 });
 
 describe("projects page built-at line", () => {
-  it("renders the built time on the page header", () => {
-    // One text node — `Built <formatted> UTC` — so a dropped line cannot pass
-    // on the strength of otherwise-present copy ("Built for Human and AI
-    // Agent" appears in a project description).
-    const html = renderToStaticMarkup(
-      createElement(ProjectsPageHeader, { count: 3 })
-    );
-
-    expect(html).toContain(`Built ${FORMATTED_FIXTURE}`);
-  });
-
   it("renders the built time in the route's own output", () => {
     const html = renderToStaticMarkup(createElement(Page));
 

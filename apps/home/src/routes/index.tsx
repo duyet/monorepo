@@ -7,14 +7,11 @@ import rawBlogPosts from "../../../blog/public/posts-data.json";
 import { BlogTeaser } from "../components/BlogTeaser";
 import { HomeHero } from "../components/HomeHero";
 import { KeyboardFeatures } from "../components/KeyboardFeatures";
-import { SectionHead } from "../components/SectionHead";
+import { SectionHead } from "@duyet/components/editorial/SectionHead";
 import { SelectedWorkShowcase } from "../components/SelectedWorkShowcase";
+import { tw } from "../lib/tw";
 import { type AppItem, apps } from "../data/projects";
-import {
-  organizationJsonLd,
-  personJsonLd,
-  websiteJsonLd,
-} from "../lib/jsonld";
+import { organizationJsonLd, personJsonLd, websiteJsonLd } from "../lib/jsonld";
 import {
   SITE_OG_IMAGE,
   SITE_OG_IMAGE_ALT,
@@ -133,7 +130,7 @@ function HomePage() {
       <div className="bg-[var(--rd-bg)] text-[var(--rd-text)]">
         <HomeHero />
 
-        <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-[clamp(1rem,3vw,2rem)] pb-[clamp(48px,6vw,80px)]">
+        <section className={`${tw.wrap} pt-[clamp(1.5rem,3vw,2rem)]`}>
           <Reveal>
             <SelectedWorkShowcase
               featured={featuredProjects}
@@ -142,9 +139,12 @@ function HomePage() {
           </Reveal>
         </section>
 
-        <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(48px,6vw,80px)]">
+        <section
+          className={`${tw.wrap} ${tw.section} pb-[clamp(2.5rem,5vw,4rem)]`}
+        >
           <Reveal>
             <SectionHead
+              rule
               title="From the blog"
               links={[
                 {

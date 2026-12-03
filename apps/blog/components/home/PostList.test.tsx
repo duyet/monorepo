@@ -1,7 +1,7 @@
 import type { Post } from "@duyet/interfaces";
 import { render } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
-import { PostList } from "./PostList";
+import { PostList, RECENT_LIMIT } from "./PostList";
 
 function post(tokenCount: number): Post {
   return {
@@ -17,15 +17,18 @@ function post(tokenCount: number): Post {
   } as Post;
 }
 
-function renderList(posts: Post[]) {
+function renderList(
+  posts: Post[],
+  extra: { childrenByParent?: Record<string, Post[]>; totalPosts?: number } = {}
+) {
   return render(
     <PostList
       filteredPosts={posts}
-      childrenByParent={{}}
+      childrenByParent={extra.childrenByParent ?? {}}
       activeCategory="All"
       categories={[{ name: "All", count: posts.length }]}
       setActiveCategory={() => {}}
-      totalPosts={posts.length}
+      totalPosts={extra.totalPosts ?? posts.length}
     />
   );
 }
@@ -58,5 +61,43 @@ describe("PostList token formatting", () => {
     // 6 reading minutes * 200 = 1200 -> "1.2k tok"
     const { container } = renderList([withoutTokens]);
     expect(container.textContent).toContain("1.2k tok");
+  });
+});
+
+describe("PostList recent window", () => {
+  const many = Array.from({ length: RECENT_LIMIT + 5 }, (_, i) => ({
+    ...post(1000),
+    slug: `/2026/01/post-${i}`,
+    title: `Post number ${i}`,
+  })) as Post[];
+
+  test("renders at most RECENT_LIMIT rows", () => {
+    const { container } = renderList(many);
+    const rows = Array.from(container.querySelectorAll("a")).filter((a) =>
+      a.textContent?.includes("Post number")
+    );
+    expect(rows).toHaveLength(RECENT_LIMIT);
+  });
+
+  test("the archive link carries the total, not the window size", () => {
+    const { getByText } = renderList(many, { totalPosts: 309 });
+    expect(getByText(/All 309 posts/)).toBeTruthy();
+  });
+
+  test("series children sit inside a closed details", () => {
+    const parent = { ...post(1000), slug: "/2026/01/series-parent" } as Post;
+    const child = {
+      ...post(1000),
+      slug: "/2026/01/series-parent/part-one",
+      title: "Part one",
+    } as Post;
+    const { container } = renderList([parent], {
+      childrenByParent: { [parent.slug]: [child] },
+    });
+    const details = container.querySelector("details");
+    expect(details).not.toBeNull();
+    expect(details?.open).toBe(false);
+    expect(details?.textContent).toContain("Part one");
+    expect(details?.textContent).toContain("1 parts");
   });
 });

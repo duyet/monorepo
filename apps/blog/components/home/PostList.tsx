@@ -1,13 +1,18 @@
 import type { Post } from "@duyet/interfaces";
+import { Row } from "@duyet/components/editorial/Row";
+import { SectionHead } from "@duyet/components/editorial/SectionHead";
 import { formatNumber } from "@duyet/libs";
-import { ArrowRight } from "lucide-react";
+import { dateFormat } from "@duyet/libs/date";
+import { getSlug } from "@duyet/libs/getSlug";
 import { Link } from "@tanstack/react-router";
-import { yearColor } from "@/lib/colors";
+import type { ReactNode } from "react";
 import { useCommentCounts } from "@/lib/hooks/use-comment-counts";
-import { CatChip } from "./CatChip";
 import { postParams } from "@/lib/post-params";
+import { tw } from "@/lib/tw";
+import { CatChip } from "./CatChip";
 import { CommentCount } from "./CommentCount";
-import { Eyebrow } from "@duyet/components";
+
+export const RECENT_LIMIT = 10;
 
 interface ChildParamsResult {
   year: string;
@@ -37,6 +42,7 @@ interface PostListProps {
   categories: { name: string; count: number }[];
   setActiveCategory: (cat: string) => void;
   totalPosts: number;
+  rail?: ReactNode;
 }
 
 function PostList({
@@ -46,31 +52,24 @@ function PostList({
   categories,
   setActiveCategory,
   totalPosts,
+  rail,
 }: PostListProps) {
+  const recent = filteredPosts.slice(0, RECENT_LIMIT);
   // Discussion totals land after hydration; rows render without them first.
-  const commentCounts = useCommentCounts(filteredPosts);
+  const commentCounts = useCommentCounts(recent);
+  const allCategory = activeCategory === "All";
+  const activeCount =
+    categories.find((cat) => cat.name === activeCategory)?.count ??
+    filteredPosts.length;
 
   return (
-    <section
-      id="latest"
-      className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(28px,3.5vw,44px)] pb-[clamp(44px,6vw,72px)]"
-    >
-      <div className="rd-sechead">
-        <div>
-          <Eyebrow>Latest</Eyebrow>
-          <h2 className="rd-h-sec mt-3">
-            Recent posts
-          </h2>
-        </div>
-      </div>
+    <section id="latest" className={`${tw.wrap} ${tw.section}`}>
+      <SectionHead title="Latest" rule />
 
-      {/* Category filter — single-line, horizontal scroll, no scrollbar */}
-      <div
-        className="flex gap-5 mb-[14px] overflow-x-auto whitespace-nowrap [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
+      <div className="mb-3 flex gap-4 overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] whitespace-nowrap [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <CatChip
           name="All"
-          active={activeCategory === "All"}
+          active={allCategory}
           onClick={() => setActiveCategory("All")}
         />
         {categories.map((cat) => (
@@ -84,91 +83,95 @@ function PostList({
         ))}
       </div>
 
-      {/* Post rows (with nested children tree) */}
-      <div className="rd-rows">
-        {filteredPosts.map((post) => {
-          const tokens =
-            post.tokenCount || Math.round((post.readingTime ?? 1) * 200);
-          const tokenLabel = formatNumber(tokens);
-          const children = childrenByParent[post.slug];
-          return (
-            <div key={post.slug} className="contents">
-              <Link
-                to="/$year/$month/$slug/"
-                params={postParams(post)}
-                className="rd-row cursor-pointer no-underline text-inherit"
-                style={{ gridTemplateColumns: "auto 1fr auto" }}
-              >
-                <span
-                  className="font-[var(--font-mono)] text-base font-bold leading-none shrink-0"
-                  style={{ color: yearColor(new Date(post.date).getFullYear()) }}
-                >
-                  {new Date(post.date).getFullYear()}
-                </span>
-                <span className="truncate">
-                  <span className="font-[550] text-[clamp(14px,1.4vw,16px)] tracking-tight">
-                    {post.title}
-                  </span>
-                  {post.excerpt && (
-                    <>
-                      <span className="text-[var(--rd-text-3)] mx-1.5">—</span>
-                      <span className="text-[var(--rd-text-2)] text-[13px]">{post.excerpt}</span>
-                    </>
-                  )}
-                </span>
-                <span className="flex items-center gap-2 shrink-0 ml-2">
-                  <span className="rd-tag-pill text-[10.5px] !py-[1px] !px-1.5">
-                    {post.category}
-                  </span>
-                  <span className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[11px] w-[52px] text-right">
-                    {tokenLabel} tok
-                  </span>
-                  <CommentCount count={commentCounts[post.slug]} />
-                </span>
-              </Link>
-
-              {/* Nested children tree */}
-              {children && children.length > 0 && (
-                <div className="pl-4 sm:pl-6 ml-2 sm:ml-3 border-l border-[var(--rd-border)] flex flex-col">
-                  {children.map((child) => (
-                    <Link
-                      key={child.slug}
-                      to="/$year/$month/$slug/$child/"
-                      params={childParams(child)}
-                      className="group flex items-baseline gap-2 py-1 no-underline text-inherit cursor-pointer"
+      <div className="grid items-start gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        <div className="min-w-0">
+          <div>
+            {recent.map((post, index) => {
+              const date = new Date(post.date);
+              const year = date.getFullYear();
+              const newYear =
+                index === 0 ||
+                new Date(recent[index - 1].date).getFullYear() !== year;
+              const tokens =
+                post.tokenCount || Math.round((post.readingTime ?? 1) * 200);
+              const children = childrenByParent[post.slug];
+              return (
+                <div key={post.slug}>
+                  {newYear ? (
+                    <div
+                      className={`${index === 0 ? "mt-0" : "mt-4"} mb-1 font-[family-name:var(--font-mono)] text-[0.7rem] text-[var(--rd-text-4)]`}
                     >
-                      <span className="font-[var(--font-mono)] text-[11px] text-[var(--rd-text-4)] tabular-nums w-[22px] shrink-0">
-                        ↳
-                      </span>
-                      <span className="truncate">
-                        <span className="font-[520] text-[13.5px] tracking-tight text-[var(--rd-text)] group-hover:text-[var(--rd-accent)] transition-colors">
-                          {child.title}
+                      {year}
+                    </div>
+                  ) : null}
+                  <Link
+                    to="/$year/$month/$slug/"
+                    params={postParams(post)}
+                    className={`${tw.row} grid-cols-[3.5rem_minmax(0,1fr)] sm:grid-cols-[3.5rem_minmax(0,1fr)_auto]`}
+                  >
+                    <Row
+                      lead={dateFormat(date, "MMM d")}
+                      title={post.title}
+                      desc={post.excerpt}
+                      meta={
+                        <span className="inline-flex items-center gap-3">
+                          <span className="uppercase">{post.category}</span>
+                          <span className="max-xl:hidden">
+                            {formatNumber(tokens)} tok
+                          </span>
+                          <CommentCount count={commentCounts[post.slug]} />
                         </span>
-                        {child.excerpt && (
-                          <>
-                            <span className="text-[var(--rd-text-4)] mx-1.5">—</span>
-                            <span className="text-[var(--rd-text-3)] text-[12px]">
-                              {child.excerpt}
-                            </span>
-                          </>
-                        )}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+                      }
+                    />
+                  </Link>
 
-      {/* Archive link */}
-      <Link
-        to="/archives/"
-        className="rd-btn rd-btn-ghost mt-[26px]"
-      >
-        See all {totalPosts} posts <ArrowRight size={16} />
-      </Link>
+                  {children && children.length > 0 ? (
+                    <details className="ml-[4.5rem]">
+                      <summary className="cursor-pointer py-1 font-[family-name:var(--font-mono)] text-[0.72rem] text-[var(--rd-text-3)] hover:text-[var(--rd-accent-ink)]">
+                        {children.length} parts
+                      </summary>
+                      <div className="flex flex-col pb-1">
+                        {children.map((child) => (
+                          <Link
+                            key={child.slug}
+                            to="/$year/$month/$slug/$child/"
+                            params={childParams(child)}
+                            className="group flex items-baseline gap-2 py-1 text-inherit no-underline"
+                          >
+                            <span className="font-[family-name:var(--font-mono)] text-[0.72rem] text-[var(--rd-text-4)]">
+                              ↳
+                            </span>
+                            <span className="truncate text-[0.8125rem] text-[var(--rd-text)] transition-colors group-hover:text-[var(--rd-accent-ink)]">
+                              {child.title}
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    </details>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+
+          {allCategory ? (
+            <Link to="/archives/" className={`${tw.link} mt-5`}>
+              All {totalPosts} posts <span aria-hidden="true">→</span>
+            </Link>
+          ) : (
+            <Link
+              to="/category/$category/"
+              params={{ category: getSlug(activeCategory) }}
+              className={`${tw.link} mt-5`}
+            >
+              All {activeCount} in {activeCategory}{" "}
+              <span aria-hidden="true">→</span>
+            </Link>
+          )}
+        </div>
+
+        {rail}
+      </div>
     </section>
   );
 }

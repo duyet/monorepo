@@ -1,3 +1,4 @@
+import { PageHero } from "@duyet/components/editorial/PageHero";
 import type { Series } from "@duyet/interfaces";
 import {
   createFileRoute,
@@ -7,7 +8,9 @@ import {
 } from "@tanstack/react-router";
 import type { CSSProperties, ReactElement } from "react";
 import { buildListHead } from "@/lib/head";
+import { buildTree } from "@/lib/post-tree";
 import { getAllSeries } from "@/lib/posts";
+import { tw } from "@/lib/tw";
 
 // `head({ matches })` narrows each `routeId` to this route's own id, so the
 // comparison is widened to `string` — the same match list the component reads
@@ -38,56 +41,128 @@ export const Route = createFileRoute("/series")({
   component: SeriesPage,
 });
 
+interface SeriesCard {
+  series: Series;
+  count: number;
+  firstYear: number;
+  lastYear: number;
+  latest: Series["posts"][number] | undefined;
+  cover: string | undefined;
+  firstTitles: string[];
+}
+
+function toCard(series: Series): SeriesCard {
+  const byDate = [...series.posts].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+  const latest = byDate[0];
+  const oldest = byDate[byDate.length - 1];
+  const tree = buildTree(series.posts);
+  return {
+    series,
+    count: tree.length,
+    firstYear: oldest ? new Date(oldest.date).getFullYear() : 0,
+    lastYear: latest ? new Date(latest.date).getFullYear() : 0,
+    latest,
+    cover: byDate.find((post) => post.thumbnail?.trim())?.thumbnail?.trim(),
+    firstTitles: tree.slice(0, 7).map((node) => node.post.title),
+  };
+}
+
 function SeriesPage(): ReactElement {
   const hasChild = hasSeriesChild(useMatches());
   const { seriesList } = Route.useLoaderData() as { seriesList: Series[] };
   if (hasChild) return <Outlet />;
 
+  const cards = seriesList
+    .map(toCard)
+    .sort(
+      (a, b) =>
+        new Date(b.latest?.date ?? 0).getTime() -
+        new Date(a.latest?.date ?? 0).getTime()
+    );
+  const postCount = cards.reduce((sum, card) => sum + card.count, 0);
+
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-      <header className="pt-24 md:pt-28 pb-10 mx-auto">
-        <h1 className="text-[clamp(2.25rem,4.5vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.018em] text-foreground m-0">
-          Series
-        </h1>
-        <p className="mt-4 text-base leading-[1.6] text-muted-foreground max-w-xl">
-          Posts grouped by subject.
-        </p>
-      </header>
+    <div className="pb-[clamp(2.5rem,5vw,4rem)]">
+      <PageHero
+        eyebrow="Series"
+        title="One subject, start to finish"
+        lead={`${cards.length} series and ${postCount} posts. Pick one and read it in order.`}
+      />
 
       <div
-        className="mb-16 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2"
+        className={`${tw.wrap} grid gap-x-14 gap-y-7 pt-[clamp(1.5rem,3vw,2rem)] md:grid-cols-2`}
         aria-label="All series"
       >
-        {seriesList.map((series, i) => {
-          const latest = series.posts[0];
-          const count = series.posts.length;
-          const style: CSSProperties = {
-            animationDelay: `${Math.min(i, 12) * 40}ms`,
-          };
-          return (
-            <Link
-              key={series.slug}
-              to="/series/$slug/"
-              params={{ slug: series.slug }}
-              className="editorial-enter group block bg-background px-5 py-5 no-underline text-inherit transition-colors hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none"
-              style={style}
-            >
-              <div className="flex items-baseline justify-between gap-3">
-                <h2 className="m-0 min-w-0 text-base font-semibold leading-tight tracking-[-0.01em] text-foreground">
-                  {series.name}
-                </h2>
-                <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-                  {count} {count === 1 ? "post" : "posts"}
+        {cards.map(
+          (
+            { series, count, firstYear, lastYear, latest, cover, firstTitles },
+            i
+          ) => {
+            const style: CSSProperties = {
+              animationDelay: `${Math.min(i, 12) * 40}ms`,
+            };
+            const titles = i === 0 ? firstTitles : firstTitles.slice(0, 3);
+            const span =
+              firstYear === lastYear
+                ? `${lastYear}`
+                : `${firstYear} to ${lastYear}`;
+            return (
+              <article
+                key={series.slug}
+                className={`editorial-enter group relative grid grid-cols-[2.5rem_minmax(0,1fr)_auto] gap-x-4${i === 0 ? " md:col-span-2" : ""}`}
+                style={style}
+              >
+                <span className="font-[family-name:var(--font-display)] text-[1.5rem] leading-none text-[var(--rd-text-4)]">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-              </div>
-              {latest && (
-                <p className="mt-2 truncate text-sm leading-[1.55] text-muted-foreground">
-                  {latest.title}
-                </p>
-              )}
-            </Link>
-          );
-        })}
+                <div className="min-w-0">
+                  <p className={`${tw.rowLead} m-0`}>
+                    {count} {count === 1 ? "post" : "posts"} · {span}
+                  </p>
+                  <h2 className={`${tw.secTitle} mt-1 mb-0`}>
+                    <Link
+                      to="/series/$slug/"
+                      params={{ slug: series.slug }}
+                      className="text-inherit no-underline transition-colors after:absolute after:inset-0 group-hover:text-[var(--rd-accent-ink)] focus-visible:outline-2 focus-visible:outline-[var(--rd-ring)]"
+                    >
+                      {series.name}
+                    </Link>
+                  </h2>
+                  {titles.length > 0 ? (
+                    <ol
+                      className={`m-0 mt-2 list-none p-0 text-[0.8125rem] leading-[1.7] text-[var(--rd-text-2)]${i === 0 ? " md:columns-2 md:gap-x-28" : ""}`}
+                    >
+                      {titles.map((title) => (
+                        <li key={title} className="truncate">
+                          {title}
+                        </li>
+                      ))}
+                      {count > titles.length ? (
+                        <li className="text-[var(--rd-text-3)]">
+                          + {count - titles.length} more
+                        </li>
+                      ) : null}
+                    </ol>
+                  ) : latest ? (
+                    <p className="m-0 mt-2 text-[0.8125rem] text-[var(--rd-text-2)]">
+                      {latest.title}
+                    </p>
+                  ) : null}
+                </div>
+                {cover ? (
+                  <img
+                    src={cover}
+                    alt=""
+                    loading="lazy"
+                    className="h-[72px] w-[72px] rounded-[var(--rd-r-sm)] object-cover"
+                  />
+                ) : null}
+              </article>
+            );
+          }
+        )}
       </div>
     </div>
   );

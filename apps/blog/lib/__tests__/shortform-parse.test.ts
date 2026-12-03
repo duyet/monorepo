@@ -4,7 +4,15 @@ import {
   parseShortform,
   resolveEmbeds,
   shortformId,
+  toExcerpt,
 } from "../shortform-parse";
+
+describe("toExcerpt", () => {
+  test("drops markdown table rows and keeps prose", () => {
+    const body = "| Benchmark | Score |\n| --- | --- |\n| A | 1 |\n\nThe model wins.";
+    expect(toExcerpt(body)).toBe("The model wins.");
+  });
+});
 
 describe("shortformId", () => {
   test("prefers explicit slug", () => {

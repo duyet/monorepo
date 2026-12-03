@@ -1,10 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { apps } from "../data/projects";
-import {
-  groupProjects,
-  matchesQuery,
-  type ViewMode,
-} from "./filter-utils";
+import { groupProjects, matchesQuery, type ViewMode } from "./filter-utils";
 import { ProjectsEmpty } from "./ProjectsEmpty";
 import { ProjectsGridView } from "./ProjectsGridView";
 import { ProjectsListView } from "./ProjectsListView";
@@ -28,7 +24,7 @@ export function ProjectsCatalog() {
 
   const filtered = useMemo(
     () => apps.filter((item) => matchesQuery(item, query)),
-    [query],
+    [query]
   );
   const grouped = useMemo(() => groupProjects(filtered), [filtered]);
 

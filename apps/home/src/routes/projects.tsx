@@ -1,8 +1,10 @@
+import { PageHero } from "@duyet/components/editorial/PageHero";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute } from "@tanstack/react-router";
 import { ProjectsCatalog } from "../components.projects/ProjectsCatalog";
-import { ProjectsPageHeader } from "../components.projects/ProjectsPageHeader";
 import { apps } from "../data/projects";
+import { tw } from "../lib/tw";
+import { BUILT_AT, formatBuiltTime } from "../lib/utils";
 import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
 
 const PROJECTS_TITLE = "Projects | Duyet Le";
@@ -29,12 +31,23 @@ export const Route = createFileRoute("/projects")({
 
 function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <main className="mx-auto max-w-[1200px] px-6 pt-24 pb-20 md:px-8 md:pt-32 md:pb-32">
-        <ProjectsPageHeader count={apps.length} />
-        <div className="mt-16">
-          <ProjectsCatalog />
-        </div>
+    <div className="min-h-screen bg-[var(--rd-bg)] text-[var(--rd-text)]">
+      <PageHero
+        title={
+          <>
+            Projects
+            <span className="ml-3 align-top font-[family-name:var(--font-mono)] text-sm text-[var(--rd-text-3)]">
+              {apps.length}
+            </span>
+          </>
+        }
+        lead="Products, tools, and open source — most of it live on a subdomain or a GitHub repo."
+        meta={`Built ${formatBuiltTime(BUILT_AT)}`}
+      />
+      <main
+        className={`${tw.wrap} pt-[clamp(1.5rem,3vw,2rem)] pb-[clamp(2.5rem,5vw,4rem)]`}
+      >
+        <ProjectsCatalog />
       </main>
     </div>
   );

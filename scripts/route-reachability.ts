@@ -317,11 +317,11 @@ export const POSITIVE_CONTROLS: Record<string, string[]> = {
   blog: [
     "src/routes/index.tsx",
     "lib/head.ts",
-    // Reachable only because `NoteCard.tsx` imports it with **single quotes**.
-    // This control exists specifically so the single-quoted-import case cannot
-    // regress: without it, `CornerDecoration.tsx` reported as dead and looked
+    // Reachable only because `lib/shortforms.ts` imports it with **single
+    // quotes**. This control exists specifically so the single-quoted-import
+    // case cannot regress: without it, such a module reports as dead and looks
     // like a real finding.
-    "components/blog/CornerDecoration.tsx",
+    "lib/shortform-parse.ts",
   ],
   "llm-timeline": ["src/routes/index.tsx", "components/StaticView.tsx"],
   photos: ["src/routes/index.tsx", "components/PhotoGrid.tsx"],

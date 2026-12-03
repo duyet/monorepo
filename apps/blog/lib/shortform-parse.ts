@@ -86,6 +86,7 @@ export function toExcerpt(body: string): string {
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/^[>#\-*\s]+/gm, '')
     .replace(/[`*_]/g, '')
+    .replace(/^\s*\|.*$/gm, '')
     .replace(/\s+/g, ' ')
     .trim()
 }

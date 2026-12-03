@@ -18,12 +18,12 @@ function FeaturedPost({ post }: { post: Post }) {
       params={postParams(post)}
       className={
         thumbnail
-          ? "group grid overflow-hidden rounded-[var(--rd-r-lg)] bg-[var(--rd-surface)] text-inherit no-underline shadow-[var(--rd-shadow)] max-md:grid-cols-1 md:grid-cols-[1.15fr_minmax(0,1fr)]"
-          : "group grid overflow-hidden rounded-[var(--rd-r-lg)] border border-[var(--rd-border)] bg-[var(--rd-surface)] text-inherit no-underline"
+          ? "group grid overflow-hidden rounded-[var(--rd-r-lg)] bg-[var(--rd-surface)] text-inherit no-underline max-md:grid-cols-1 md:grid-cols-[1.15fr_minmax(0,1fr)]"
+          : "group grid overflow-hidden rounded-[var(--rd-r-lg)] bg-[var(--rd-surface)] text-inherit no-underline"
       }
     >
       {thumbnail ? (
-        <div className="relative min-h-[220px] overflow-hidden bg-[var(--rd-surface-2)] md:min-h-[320px]">
+        <div className="relative min-h-[220px] overflow-hidden bg-[var(--rd-surface-2)] md:min-h-[260px]">
           <img
             src={thumbnail}
             alt=""
@@ -35,7 +35,7 @@ function FeaturedPost({ post }: { post: Post }) {
 
       <div className="flex flex-col justify-center px-[clamp(1.5rem,3vw,2.5rem)] py-[clamp(1.6rem,3vw,2.4rem)]">
         <div className="mb-4 flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center rounded-full border border-[var(--rd-border)] bg-[var(--rd-bg)] px-2.5 py-1 font-[family-name:var(--font-mono)] text-[10.5px] font-medium tracking-[0.04em] text-[var(--rd-text-2)] uppercase">
+          <span className="font-[family-name:var(--font-mono)] text-[0.72rem] font-medium tracking-[0.06em] text-[var(--rd-text-2)] uppercase">
             {post.category}
           </span>
           <span className="font-[family-name:var(--font-mono)] text-xs text-[var(--rd-text-3)]">
@@ -51,7 +51,7 @@ function FeaturedPost({ post }: { post: Post }) {
             {post.excerpt}
           </p>
         ) : null}
-        <div className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[var(--rd-accent-ink)]">
+        <div className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[var(--rd-text)] group-hover:text-[var(--rd-accent-ink)]">
           Read the post <ArrowRight size={16} aria-hidden />
         </div>
       </div>

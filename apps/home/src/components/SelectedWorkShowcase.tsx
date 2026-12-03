@@ -2,13 +2,7 @@
 
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import {
-  type CSSProperties,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { addUtmParams } from "../../app/lib/utm";
 import { tw } from "../lib/tw";
 import { ProjectBlogLinks } from "./ProjectBlogLinks";
@@ -17,14 +11,6 @@ import { artFor, SHOWCASE_LANDSCAPE } from "../data/ascii-art";
 import type { AppItem } from "../data/projects";
 
 const STEP_MS = 5200;
-
-function workTone(item: AppItem): string {
-  return (
-    item.workTone ??
-    item.tone?.match(/#[0-9a-fA-F]{3,8}/)?.[0] ??
-    "#6b7280"
-  );
-}
 
 function outboundLinks(
   item: AppItem,
@@ -84,9 +70,7 @@ export function SelectedWorkShowcase({
       : current.item.screenshot || artFor(current.item.name, active)
     : "";
   const logo = current
-    ? (current.item.showcaseLogo ??
-      current.item.logoDark ??
-      current.item.logo)
+    ? (current.item.showcaseLogo ?? current.item.logoDark ?? current.item.logo)
     : undefined;
 
   useLayoutEffect(() => {
@@ -96,9 +80,7 @@ export function SelectedWorkShowcase({
 
     const measure = () => {
       const stacked = window.matchMedia("(max-width: 899px)").matches;
-      setCapBelow(
-        stacked || frame.offsetHeight + 48 < copy.offsetHeight
-      );
+      setCapBelow(stacked || frame.offsetHeight + 48 < copy.offsetHeight);
     };
 
     measure();
@@ -136,9 +118,7 @@ export function SelectedWorkShowcase({
       >
         <div className="flex min-w-0 flex-col" ref={copyRef}>
           <div className="mb-[0.55rem] flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h2 className="m-0 font-[family-name:var(--font-display)] text-[clamp(1.45rem,2.4vw,1.75rem)] font-normal tracking-[-0.03em] leading-[1.1]">
-              Selected work
-            </h2>
+            <h2 className={tw.secTitle}>Selected work</h2>
             <Link to="/projects" className={tw.link}>
               All projects
               <ArrowUpRight size={13} />
@@ -156,12 +136,7 @@ export function SelectedWorkShowcase({
               return (
                 <li key={item.name}>
                   <div
-                    className="grid w-full cursor-pointer grid-cols-[1.15rem_minmax(0,1fr)] gap-x-[0.55rem] gap-y-[0.2rem] border-0 bg-transparent py-[0.42rem] text-left text-inherit"
-                    style={
-                      {
-                        "--work-tone": workTone(item),
-                      } as CSSProperties
-                    }
+                    className="group grid w-full cursor-pointer grid-cols-[1.15rem_minmax(0,1fr)] gap-x-[0.55rem] gap-y-[0.2rem] border-0 bg-transparent py-[0.34rem] text-left text-inherit max-md:py-[0.6rem]"
                     onClick={() => {
                       setActive(i);
                       setTick((t) => t + 1);
@@ -178,16 +153,14 @@ export function SelectedWorkShowcase({
                     aria-pressed={isActive}
                   >
                     <span
-                      className="pt-[0.28rem] font-[family-name:var(--font-mono)] text-[0.68rem] tracking-[0.04em] text-[var(--work-tone,var(--rd-text-3))]"
+                      className="pt-[0.28rem] font-[family-name:var(--font-mono)] text-[0.68rem] tracking-[0.04em] text-[var(--rd-text-4)]"
                       aria-hidden="true"
                     >
                       {i + 1}
                     </span>
                     <span className="min-w-0">
                       <span className="flex min-w-0 items-center justify-between gap-3">
-                        <span
-                          className="inline-flex min-w-0 items-center gap-[0.4rem] overflow-hidden text-ellipsis whitespace-nowrap font-sans text-[0.9375rem] font-medium tracking-[-0.02em] text-[var(--rd-text)] max-[640px]:text-[0.875rem]"
-                        >
+                        <span className="inline-flex min-w-0 items-center gap-[0.4rem] overflow-hidden text-ellipsis whitespace-nowrap font-sans text-[0.9375rem] font-medium tracking-[-0.02em] text-[var(--rd-text)] max-[640px]:text-[0.875rem]">
                           <ProjectMark
                             item={item}
                             size={16}
@@ -196,14 +169,14 @@ export function SelectedWorkShowcase({
                           {label}
                         </span>
                         <span className="inline-flex shrink-0 items-center gap-[0.45rem]">
-                          <span className="text-[0.7rem] font-medium tracking-[0.06em] text-[var(--work-tone,var(--rd-text-3))] uppercase opacity-70 max-[640px]:hidden">
+                          <span className="text-[0.7rem] font-medium tracking-[0.06em] text-[var(--rd-text-3)] uppercase max-[640px]:hidden">
                             {tag}
                           </span>
                           <a
                             href={itemHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex h-6 w-6 items-center justify-center rounded text-[var(--work-tone,var(--rd-text))] no-underline hover:bg-[color-mix(in_srgb,var(--work-tone,var(--rd-text))_14%,transparent)]"
+                            className="inline-flex h-6 w-6 items-center justify-center rounded text-[var(--rd-text-3)] no-underline opacity-0 hover:bg-[var(--rd-surface-2)] focus-visible:opacity-100 group-hover:opacity-100 max-md:opacity-100"
                             aria-label={`Open ${label}`}
                             onClick={(e) => e.stopPropagation()}
                           >
@@ -227,17 +200,17 @@ export function SelectedWorkShowcase({
                               slugs={item.blogPosts}
                               limit={1}
                               className="mt-[0.28rem]"
-                              linkClassName="inline-flex max-w-full items-center gap-[0.2rem] text-[0.75rem] text-[var(--work-tone,var(--rd-accent-ink))] no-underline hover:underline"
+                              linkClassName="inline-flex max-w-full items-center gap-[0.2rem] text-[0.75rem] text-[var(--rd-accent-ink)] no-underline hover:underline"
                               iconSize={11}
                             />
                           </span>
                           <span
-                            className="mt-[0.4rem] block h-px overflow-hidden bg-[var(--rd-border)]"
+                            className="mt-[0.4rem] block h-px overflow-hidden bg-[var(--rd-line)]"
                             aria-hidden="true"
                           >
                             <span
                               key={`fill-${tick}-${i}`}
-                              className="block h-full origin-left bg-[var(--work-tone,var(--rd-text))] animate-[work-rail_linear_forwards]"
+                              className="block h-full origin-left bg-[var(--rd-accent)] animate-[work-rail_linear_forwards]"
                               style={{
                                 animationDuration: `${STEP_MS}ms`,
                                 animationPlayState: paused
@@ -257,7 +230,7 @@ export function SelectedWorkShowcase({
         </div>
 
         <div
-          className={`relative block h-auto w-full max-[899px]:order-[-1] min-[900px]:sticky min-[900px]:top-[calc(var(--rd-nav-h)+1rem)] ${capBelow ? "" : ""}`}
+          className={`relative block h-auto w-full min-[900px]:sticky min-[900px]:top-[calc(var(--rd-nav-h)+1rem)] ${capBelow ? "" : ""}`}
         >
           <div
             className="relative overflow-hidden rounded-[var(--rd-r-lg)] bg-[var(--rd-surface)]"
@@ -267,7 +240,7 @@ export function SelectedWorkShowcase({
               key={`${current.item.name}-${art}`}
               src={art}
               alt=""
-              className="block h-auto w-full object-contain align-top"
+              className="block aspect-[16/11] h-auto w-full object-cover align-top"
             />
             {capBelow ? null : (
               <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgb(10_10_10/0.45),transparent_55%)]" />
@@ -329,14 +302,14 @@ export function SelectedWorkShowcase({
       </div>
 
       {more.length > 0 ? (
-        <div className="mt-8">
+        <div className="mt-6">
           <p className="mb-2 flex items-center justify-between text-[0.7rem] font-medium tracking-[0.08em] text-[var(--rd-text-3)] uppercase">
             Also shipping
             <Link to="/projects" className={tw.link}>
               More →
             </Link>
           </p>
-          <ul className="m-0 flex list-none flex-wrap items-center gap-x-1 gap-y-2 p-0">
+          <ul className="m-0 flex list-none flex-wrap items-center gap-x-4 gap-y-2 p-0">
             {more.map((item) => {
               const itemHref = addUtmParams(
                 item.href,
@@ -350,13 +323,13 @@ export function SelectedWorkShowcase({
                     href={itemHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-[0.32rem] text-[0.8125rem] font-medium tracking-[-0.01em] text-[var(--rd-text-2)] no-underline hover:text-[var(--rd-text)]"
+                    className="group inline-flex items-center gap-[0.32rem] text-[0.8125rem] font-medium tracking-[-0.01em] text-[var(--rd-text-2)] no-underline hover:text-[var(--rd-text)]"
                   >
                     <ProjectMark
                       item={item}
                       size={16}
                       generated
-                      className="inline-block h-4 w-4 shrink-0 overflow-hidden rounded [&>svg]:h-4 [&>svg]:w-4"
+                      className="inline-block h-4 w-4 shrink-0 overflow-hidden rounded opacity-80 grayscale group-hover:grayscale-0 [&>svg]:h-4 [&>svg]:w-4"
                     />
                     {item.name}
                   </a>

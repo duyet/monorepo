@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { SectionHead } from "../SectionHead";
+import { SectionHead } from "@duyet/components/editorial/SectionHead";
 
 interface ElsewhereLink {
   title: string;

@@ -1,15 +1,14 @@
-import { SecHead } from "@duyet/components";
+import { PageHero } from "@duyet/components/editorial/PageHero";
+import { Row } from "@duyet/components/editorial/Row";
+import { distanceToNow } from "@duyet/libs/date";
 import { useMemo, useState, type ReactElement } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  getPostsByAllYear,
-} from "@/lib/posts";
+import { getPostsByAllYear } from "@/lib/posts";
 import { getShortforms } from "@/lib/shortforms";
 import type { Shortform } from "@/lib/shortforms";
 import { buildListHead } from "@/lib/head";
 import { FeaturedPost } from "@/components/home/FeaturedPost";
 import { PostList } from "@/components/home/PostList";
-import { NoteCard } from "@/components/blog/NoteCard";
 import { tw } from "@/lib/tw";
 import {
   PROJECT_BACKLINKS,
@@ -62,17 +61,17 @@ function HomePage(): ReactElement {
       Object.keys(postsByYear)
         .map((y) => Number.parseInt(y, 10))
         .sort((a, b) => b - a),
-    [postsByYear],
+    [postsByYear]
   );
 
   const allPosts = useMemo(
     () =>
       years.flatMap((y) =>
         [...postsByYear[y]].sort(
-          (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-        ),
+          (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+        )
       ),
-    [years, postsByYear],
+    [years, postsByYear]
   );
 
   // Chaptered posts: top-level drives the flat listing; children nest under
@@ -107,8 +106,7 @@ function HomePage(): ReactElement {
         });
       } else {
         list.sort(
-          (a, b) =>
-            new Date(a.date).getTime() - new Date(b.date).getTime(),
+          (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
         );
       }
     }
@@ -132,8 +130,6 @@ function HomePage(): ReactElement {
       .map(([name, count]) => ({ name, count }));
   }, [topLevel]);
 
-
-
   // Stats
   const totalPosts = topLevel.length;
   const totalYears = years.length;
@@ -149,50 +145,95 @@ function HomePage(): ReactElement {
       : topLevel.filter((p) => p.category === activeCategory);
   }, [topLevel, activeCategory]);
 
-  return (
-    <div>
-      {/* ── Blog header ─────────────────────────────────────────────── */}
-      <section
-        className={`${tw.wrap} pt-[clamp(3.5rem,8vw,6.5rem)] pb-[clamp(1.4rem,3vw,2.25rem)]`}
-      >
-        <h1 className={tw.display}>
-          Notes, mostly on{" "}
-          <span className="text-[var(--rd-accent)]">data &amp; agents</span>.
-        </h1>
-        <p className={tw.lead}>{BLOG_INTRO}</p>
-        <div
-          className="mt-4 flex flex-wrap gap-5 font-[family-name:var(--font-mono)] text-[13px] text-[var(--rd-text-3)]"
-        >
-          <span>
-            <strong className="font-medium text-[var(--rd-accent)]">
-              {totalPosts}
-            </strong>{" "}
-            posts
-          </span>
-          <span>
-            <strong className="font-medium text-[var(--rd-accent)]">
-              {totalYears}
-            </strong>{" "}
-            years
-          </span>
-          <span>since {sinceYear}</span>
-          <Link to="/archives/" className={tw.ulink}>
-            archive
-          </Link>
-          <Link to="/series/" className={tw.ulink}>
-            series
-          </Link>
-          <Link to="/tags/" className={tw.ulink}>
-            tags
+  const notesRail =
+    shortforms && shortforms.length > 0 ? (
+      <aside aria-label="Quick notes" className="min-w-0">
+        <div className="mb-2 flex items-baseline justify-between gap-3">
+          <p className={tw.eyebrow}>Quick notes</p>
+          <Link to="/notes/" className={tw.link}>
+            All notes <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <nav
-          aria-label="Projects"
-          className="mt-8 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-[var(--rd-text-3)]"
-        >
-          <span className="font-[family-name:var(--font-mono)] text-[0.7rem] tracking-[0.08em] uppercase">
-            Also shipping
-          </span>
+        <div>
+          {shortforms.map((note) => (
+            <Link
+              key={note.id}
+              to="/note/$id/"
+              params={{ id: note.id }}
+              className={`${tw.row} grid-cols-1`}
+            >
+              <Row
+                layout="stacked"
+                title={note.title || note.excerpt}
+                desc={
+                  note.title && note.excerpt !== note.title
+                    ? note.excerpt
+                    : undefined
+                }
+                meta={distanceToNow(note.date)}
+              />
+            </Link>
+          ))}
+        </div>
+      </aside>
+    ) : null;
+
+  return (
+    <div className="pb-[clamp(2.5rem,5vw,4rem)]">
+      <PageHero
+        size="display"
+        title={
+          <>
+            Notes, mostly on{" "}
+            <span className="text-[var(--rd-accent)]">data &amp; agents</span>.
+          </>
+        }
+        lead={BLOG_INTRO}
+        meta={
+          <>
+            <span className="flex gap-x-5">
+              <span>{totalPosts} posts</span>
+              <span>{totalYears} years</span>
+              <span>since {sinceYear}</span>
+            </span>
+            <span className="flex gap-x-5">
+              <Link to="/archives/" className="text-[var(--rd-text-2)] underline decoration-[var(--rd-text-4)] underline-offset-2 hover:text-[var(--rd-accent-ink)]">
+                archive
+              </Link>
+              <Link to="/series/" className="text-[var(--rd-text-2)] underline decoration-[var(--rd-text-4)] underline-offset-2 hover:text-[var(--rd-accent-ink)]">
+                series
+              </Link>
+              <Link to="/tags/" className="text-[var(--rd-text-2)] underline decoration-[var(--rd-text-4)] underline-offset-2 hover:text-[var(--rd-accent-ink)]">
+                tags
+              </Link>
+            </span>
+          </>
+        }
+      />
+
+      {featured && (
+        <section className={`${tw.wrap} mt-[clamp(1.5rem,3vw,2rem)]`}>
+          <FeaturedPost post={featured} />
+        </section>
+      )}
+
+      <PostList
+        filteredPosts={filteredPosts}
+        childrenByParent={childrenByParent}
+        activeCategory={activeCategory}
+        categories={categories}
+        setActiveCategory={setActiveCategory}
+        totalPosts={totalPosts}
+        rail={notesRail}
+      />
+
+      <nav
+        aria-label="Projects"
+        className={`${tw.wrap} ${tw.section}`}
+      >
+        <div aria-hidden="true" className={`${tw.tickRule} mb-5`} />
+        <p className={tw.eyebrow}>Also shipping</p>
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
           {PROJECT_BACKLINKS.map((project) => {
             const href = withReferral(project.href, {
               source: "blog.duyet.net",
@@ -204,62 +245,14 @@ function HomePage(): ReactElement {
                 key={project.href}
                 href={href}
                 rel={referralRel(href)}
-                className="text-[var(--rd-text-2)] no-underline hover:text-[var(--rd-text)] hover:underline"
+                className="text-[0.8125rem] text-[var(--rd-text-3)] no-underline hover:text-[var(--rd-text)]"
               >
                 {project.label}
               </a>
             );
           })}
-        </nav>
-      </section>
-
-      {/* ── Featured post ────────────────────────────────────────────── */}
-      {featured && (
-        <section className={`${tw.wrap} py-[clamp(40px,5vw,64px)] pt-0`}>
-          <FeaturedPost post={featured} />
-        </section>
-      )}
-
-      {/* ── Quick Notes ────────────────────────────────────────────── */}
-      {shortforms && shortforms.length > 0 && (
-        <section
-          className={`${tw.wrap} border-t border-[var(--rd-line)] py-[clamp(32px,4vw,52px)]`}
-        >
-          <div className="flex justify-between items-baseline mb-5 ml-0">
-            <SecHead eyebrow="Notes" title="Quick Thoughts" />
-            <Link
-              to="/notes/"
-              className="text-xs font-mono uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
-            >
-              View all notes →
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 gap-px overflow-visible border border-[var(--rd-border)] bg-[var(--rd-border)] md:grid-cols-3">
-            {shortforms.map((note, index) => (
-              <NoteCard
-                key={note.id}
-                note={note}
-                featured={index === 0}
-                Link={Link}
-                padding="normal"
-                headingLevel="h3"
-                variant="homepage"
-                showExcerpt
-              />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* ── Recent posts ─────────────────────────────────────────────── */}
-      <PostList
-        filteredPosts={filteredPosts}
-        childrenByParent={childrenByParent}
-        activeCategory={activeCategory}
-        categories={categories}
-        setActiveCategory={setActiveCategory}
-        totalPosts={totalPosts}
-      />
+        </div>
+      </nav>
     </div>
   );
 }

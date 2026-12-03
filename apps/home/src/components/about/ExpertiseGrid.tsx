@@ -1,6 +1,6 @@
 import { Reveal } from "@duyet/components";
 import { SoftLabel, toneFrom } from "../SoftLabel";
-import { SectionHead } from "../SectionHead";
+import { SectionHead } from "@duyet/components/editorial/SectionHead";
 
 interface ExpertiseItem {
   area: string;

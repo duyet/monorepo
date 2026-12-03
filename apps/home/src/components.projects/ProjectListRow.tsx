@@ -1,16 +1,10 @@
-import { cn } from "@duyet/libs/utils";
-import { ChevronIcon, ExternalIcon } from "../components/urls/icons";
+import { tw } from "../lib/tw";
+import { ExternalIcon } from "../components/urls/icons";
 import type { AppItem } from "../data/projects";
-import { listingPath, listingTarget } from "./filter-utils";
+import { listingPath } from "./filter-utils";
 import { isExternalHref, projectHref } from "./project-href";
 
-export function ProjectListRow({
-  item,
-  first,
-}: {
-  item: AppItem;
-  first?: boolean;
-}) {
+export function ProjectListRow({ item }: { item: AppItem }) {
   const href = projectHref(item);
   const external = isExternalHref(href);
   return (
@@ -18,25 +12,22 @@ export function ProjectListRow({
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      className={cn(
-        "flex items-center gap-4 px-5 py-3 text-foreground no-underline transition-colors duration-150 hover:bg-muted",
-        first ? "" : "border-t",
-      )}
+      className={`${tw.row} grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[11rem_minmax(0,1fr)_auto]`}
     >
-      <code className="w-[140px] shrink-0 font-mono text-[13px] font-semibold">
+      <span className="truncate font-[family-name:var(--font-mono)] text-[0.8125rem] font-semibold text-[var(--rd-text)] group-hover:text-[var(--rd-accent-ink)]">
         {listingPath(item)}
-      </code>
-      <p className="m-0 hidden flex-1 truncate text-[13px] text-muted-foreground sm:block">
-        {item.description}
-      </p>
-      <span className="hidden max-w-[200px] truncate font-mono text-[11px] text-muted-foreground sm:block">
-        {listingTarget(item)}
       </span>
-      {external ? (
-        <ExternalIcon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-      ) : (
-        <ChevronIcon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-      )}
+      <span
+        className={`${tw.rowDesc} order-last col-span-2 line-clamp-1 sm:order-none sm:col-span-1 sm:truncate`}
+      >
+        {item.description}
+      </span>
+      <span className={`${tw.rowMeta} relative`}>
+        {item.domain?.split("/")[0] ?? item.host}
+        {external ? (
+          <ExternalIcon className="absolute top-1/2 -right-3.5 h-3 w-3 -translate-y-1/2 opacity-0 group-hover:opacity-100 max-sm:hidden" />
+        ) : null}
+      </span>
     </a>
   );
 }
