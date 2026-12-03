@@ -92,44 +92,48 @@ function NotePage(): ReactElement {
         >
           ← Quick Notes
         </Link>
-        <div className="mt-8 flex items-center gap-3">
-          <div className="shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-muted text-xs font-semibold">
-            DL
+        <div className="mt-8 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-muted text-xs font-semibold">
+              DL
+            </div>
+            <div>
+              <p className="text-sm font-medium">Duyet Le</p>
+              <p className="text-xs text-muted-foreground tabular-nums">
+                {dateFormat(note.date, "MMM d, yyyy")}
+              </p>
+            </div>
           </div>
-          <div>
-            <p className="text-sm font-medium">Duyet Le</p>
-            <p className="text-xs text-muted-foreground tabular-nums">
-              {dateFormat(note.date, "MMM d, yyyy")}
-            </p>
-          </div>
-        </div>
-        <div className="mt-4 flex items-center gap-4 flex-wrap">
-          {note.hackerNews ? (
-            <a
-              href={note.hackerNews}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-border)] hover:text-[var(--rd-text-1)] transition-colors"
-            >
-              Comment on HN ↗
-            </a>
-          ) : null}
-          {note.x ? (
-            <a
-              href={note.x}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-border)] hover:text-[var(--rd-text-1)] transition-colors"
-            >
-              Comment on X ↗
-            </a>
-          ) : null}
           <MarkdownMenuWrapper
             markdownUrl={`/note/${note.id}.md`}
             markdownContent={note.body}
             dropUp={false}
           />
         </div>
+        {note.hackerNews || note.x ? (
+          <div className="mt-4 flex items-center gap-4 flex-wrap">
+            {note.hackerNews ? (
+              <a
+                href={note.hackerNews}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-border)] hover:text-[var(--rd-text-1)] transition-colors"
+              >
+                Comment on HN ↗
+              </a>
+            ) : null}
+            {note.x ? (
+              <a
+                href={note.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-border)] hover:text-[var(--rd-text-1)] transition-colors"
+              >
+                Comment on X ↗
+              </a>
+            ) : null}
+          </div>
+        ) : null}
         {note.title ? (
           <h1 className="mt-8 text-2xl font-bold tracking-tight">
             {note.title}

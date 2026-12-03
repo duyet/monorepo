@@ -12,6 +12,8 @@ For Rust/WASM workflows, use the documented root commands (`pnpm run rust:build`
 
 Put durable repository knowledge in `docs/ai/internal-knowledge.md` instead of expanding this file.
 
+Do not start dev servers (`vite dev`, `pnpm dev`, `next dev`) on this host. It is shared, has 15 GB RAM, and a left-running dev server starves the other agents (owner, 2026-12-04). Verify with builds, tests or the deployed preview instead; if a dev server is unavoidable, stop it before your turn ends.
+
 ## Herdr isolated worktrees (when `HERDR_ENV=1`)
 
 `herdr worktree create` only opens a **shell** pane. Always follow with
