@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { type DotFieldSize, DotField, type DotFieldVariant } from "./DotField";
 import { tw } from "./tw";
 
-/** Shared page header: eyebrow, serif title, lead, mono meta, then the dot-field art and a tick rule. */
+/** Shared page header: eyebrow, serif title, lead, mono meta, then the dot-field art. */
 export function PageHero({
   eyebrow,
   title,
@@ -46,9 +46,6 @@ export function PageHero({
       ) : (
         <div className="h-[clamp(1.5rem,3vw,2.5rem)]" />
       )}
-      <div className={tw.wrap}>
-        <div aria-hidden="true" className={tw.tickRule} />
-      </div>
     </header>
   );
 }

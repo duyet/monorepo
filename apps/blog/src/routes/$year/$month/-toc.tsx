@@ -162,7 +162,7 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
           style={tocBgStyle}
           className="toc-aside hidden xl:block fixed right-6 top-24 w-[220px] rounded-xl border border-[var(--rd-border)] p-4 shadow-sm transition-all duration-200"
         >
-          <div className="flex items-center justify-between mb-3 border-b border-[var(--rd-border)] pb-2">
+          <div className="flex items-center justify-between mb-3">
             <p className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[11px] uppercase tracking-[0.06em] flex items-center gap-1.5">
               <List className="h-3.5 w-3.5" />
               On this page
@@ -176,7 +176,7 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
-          <nav className="flex flex-col gap-1.5 border-l border-[var(--rd-border)]">
+          <nav className="flex flex-col gap-1.5">
             {headings.map((h) => (
               <a
                 key={h.id}
@@ -206,7 +206,7 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
               style={tocBgStyle}
               className="mb-2 w-72 max-h-[70vh] overflow-y-auto rounded-xl border border-[var(--rd-border)] p-4 shadow-xl animate-in fade-in slide-in-from-bottom-5 duration-200"
             >
-              <div className="flex items-center justify-between mb-4 border-b border-[var(--rd-border)] pb-2">
+              <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[var(--rd-text-3)]">
                   <List className="h-3.5 w-3.5" />
                   On this page
@@ -219,7 +219,7 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <nav className="flex flex-col gap-1.5 border-l border-[var(--rd-border)]">
+              <nav className="flex flex-col gap-1.5">
                 {headings.map((h) => (
                   <a
                     key={h.id}

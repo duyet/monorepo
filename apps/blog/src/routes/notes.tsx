@@ -52,11 +52,7 @@ function NotesPage(): ReactElement {
                 <Fragment key={note.id}>
                   {newYear ? (
                     <li className="md:col-span-2">
-                      <div
-                        aria-hidden="true"
-                        className={`${tw.tickRule} mb-3 mt-4`}
-                      />
-                      <p className={tw.eyebrow}>{year}</p>
+                      <p className={`${tw.eyebrow} mt-6`}>{year}</p>
                     </li>
                   ) : null}
                   <li>

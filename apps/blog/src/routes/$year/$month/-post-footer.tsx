@@ -59,11 +59,11 @@ export function PostFooter({
             <p className="font-[var(--font-mono)] text-xl font-semibold tracking-tight text-[var(--rd-text)] mb-4">
               Changelog
             </p>
-            <div className="border-t border-[var(--rd-border)]">
+            <div>
               {post.changelog.map((entry) => (
                 <div
                   key={entry.date}
-                  className="py-3 border-b border-[var(--rd-border)]"
+                  className="py-2"
                 >
                   <span className="font-[var(--font-mono)] text-[12px] text-[var(--rd-text-3)] tabular-nums">
                     {entry.date}
@@ -166,12 +166,11 @@ export function PostFooter({
                       </div>
 
                       {hasChildren && isExpanded && (
-                        <ul className="ml-[14px] mt-0 flex flex-col gap-0 border-l border-[var(--rd-border)] pl-4">
+                        <ul className="ml-[14px] mt-0 flex flex-col gap-0 pl-4">
                           {node.children.map((child) => {
                             const isCurrent = child.slug === post.slug;
                             return (
                               <li key={child.slug} className="relative">
-                                <span className="absolute left-[-16px] top-[9px] w-2 h-[1px] bg-[var(--rd-border)]" />
                                 <Link
                                   to="/$year/$month/$slug/$child/"
                                   params={childParams(child)}

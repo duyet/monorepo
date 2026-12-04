@@ -177,7 +177,7 @@ export function Discussion({
   if (!hackerNews && !x) return null;
 
   return (
-    <section id="discussion" className="mt-16 border-t border-[var(--rd-border)] pt-6">
+    <section id="discussion" className="mt-16">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

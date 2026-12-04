@@ -687,9 +687,7 @@
 .post-reader .typeset section.footnotes {
   font-size: 0.875em;
   color: var(--reader-muted);
-  border-top: 1px solid var(--reader-hairline);
   margin-top: 3em;
-  padding-top: 1.5em;
 }
 
 /* ----------- Code blocks ------------------------------------------ */

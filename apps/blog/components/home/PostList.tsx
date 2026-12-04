@@ -64,7 +64,7 @@ function PostList({
 
   return (
     <section id="latest" className={`${tw.wrap} ${tw.section}`}>
-      <SectionHead title="Latest" rule />
+      <SectionHead title="Latest" />
 
       <div className="mb-3 flex gap-4 overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] whitespace-nowrap [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <CatChip

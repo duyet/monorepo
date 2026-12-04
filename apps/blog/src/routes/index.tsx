@@ -231,7 +231,6 @@ function HomePage(): ReactElement {
         aria-label="Projects"
         className={`${tw.wrap} ${tw.section}`}
       >
-        <div aria-hidden="true" className={`${tw.tickRule} mb-5`} />
         <p className={tw.eyebrow}>Also shipping</p>
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
           {PROJECT_BACKLINKS.map((project) => {
