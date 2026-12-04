@@ -1718,6 +1718,18 @@ Run tests before and after each fix to confirm no regression. Commit each logica
 
 ---
 
+# 000-subagent-orchestration
+URL: https://kb.duyet.net/m/000-subagent-orchestration
+Type: reference
+
+## Subagent orchestration convention
+- Main thread (Hermes) stays in control and orchestrates tasks.
+- Split independent work into parallel subagents that run **asynchronously**.
+- Each subagent reports **verified progress/results** back to the main thread; no long narration in the turn.
+- Long-running work runs in background/subagents/cron; reply with a one-line status, then deliver the result when done.
+
+---
+
 # Cheap models for sub-agents
 URL: https://kb.duyet.net/m/feedback-cheap-models-subagents
 Type: feedback
@@ -3520,6 +3532,26 @@ Decline history: [[project-anyrouter-codexbar-declined]].
 
 ---
 
+# gh pr merge --squash titles the commit from the head commit, not the PR title
+URL: https://kb.duyet.net/m/tech-gh-squash-uses-head-commit-title
+Type: tech
+Description: Editing the PR title does not change the squash commit message unless --subject is passed; release-please then reads the wrong type
+
+`gh pr merge --squash` without `--subject` takes the squash commit's subject
+from the **head commit's title**, not from the (edited) PR title. Editing the PR
+title to fix a bad conventional-commit prefix therefore has no effect on the
+commit that lands, and release-please — which reads the squash commit — parses
+the typo (`feat(here)` stays `feat(here)`).
+
+**Why:** the kb rule "squash PR title is the release commit" assumes the title
+and the commit agree; when the head commit carries a typo, only `--subject`
+fixes what lands.
+**How to apply:** pass `--subject 'feat(scope): …'` explicitly when merging, or
+fix the head commit on the branch before merging. Fixing it afterwards means
+rewriting `main`.
+
+---
+
 # Vendor Helm deps; bare `charts/` in .gitignore hides them
 URL: https://kb.duyet.net/m/tech-helm-vendored-deps-gitignore
 Type: tech
@@ -4092,6 +4124,22 @@ Related: [[tech-hermes-custom-provider]], [[tech-ai-agent-stack]].
 
 ---
 
+# Hermes VPS backup & restore (restic → R2)
+URL: https://kb.duyet.net/m/tech-hermes-vps-backup-restore
+Type: tech
+Description: Daily encrypted restic backup of ~/.hermes, ~/kb, SQLite DBs and host config to Cloudflare R2; one-command restore
+
+- Tool: restic (encrypted, deduplicated) to the R2 repo `s3:https://<acct>.r2.cloudflarestorage.com/<bucket>/hermes`.
+- Config (root-only, secrets): `/etc/hermes-backup/env`. Excludes: `/etc/hermes-backup/excludes`.
+- Schedule: `hermes-backup.timer` daily at 03:30. Retention: 7 daily, 4 weekly, 6 monthly. Weekly 5% data check.
+- Covers: `~/.hermes` (minus caches/tools), `~/kb`, consistent `sqlite3 .backup` copies of every `*.db`, systemd units, earlyoom/sysctl/sshd/ufw config, helper scripts, tailscale serve config, Hermes commit.
+- Commands: `hermes-backup [run|init|snapshots|check|list]`, `hermes-restore [id|latest] [--files-only]`.
+- Restore keeps the old state as `~/.hermes.before-restore-*`; DBs are copied from `var/backups/hermes-stage/db`.
+- New machine: install restic + Hermes, copy `/etc/hermes-backup/env` (password from the password manager), run `hermes-restore latest`.
+- Losing RESTIC_PASSWORD = backups unrecoverable.
+
+---
+
 # BYOK sibling before disabling backend
 URL: https://kb.duyet.net/m/tech-llm-gateway-byok-sibling
 Type: tech
@@ -4637,6 +4685,41 @@ Unattended daily issue pass: a user-session terminal multiplexer (Herdr) is alre
 
 ---
 
+# Herdr cannot put plugin items in the sidebar right-click menu
+URL: https://kb.duyet.net/m/tech-herdr-no-plugin-context-menu
+Type: tech
+Description: Herdr 0.9.3 builds the workspace context menu from hardcoded variants; contexts=["workspace"] is parsed and never acted on
+
+Verified against stable 0.9.3 source. A plugin cannot add an item to the
+workspace / tab / pane right-click menu, and no manifest field is waiting to be
+filled in:
+
+- `src/client/shell/context_menu.rs` builds the menu as a `match` over the
+  target kind returning hardcoded `ClientContextMenuAction` variants. There is
+  no plugin branch.
+- `PluginActionContext` — the enum behind `contexts = ["workspace"]` — is
+  deserialized by the manifest loader, stored in `PluginActionInfo`, and has no
+  consumer anywhere in `src/`. Declaring it is honest intent that Herdr parses
+  and never acts on.
+- The manifest accepts only `build`, `startup`, `actions`, `events`, `panes`
+  and `link_handlers` entries. No menu or grouping key exists, and the plugins doc
+  states native non-terminal plugin UI and runtime action registration are not
+  part of plugin v1.
+
+What a plugin *can* do for a workspace: an action with
+`contexts = ["workspace"]` (listed under plugin actions, invoked by keybinding
+or `herdr plugin action invoke`), a `panes` popup, and workspace display
+tokens via `herdr workspace report-metadata --source <plugin> --token k=v`,
+which Herdr renders beside the Space label. The invocation context arrives in
+`HERDR_PLUGIN_CONTEXT_JSON` with `HERDR_WORKSPACE_ID` as fallback.
+
+**Why:** "add this to the right-click menu" is not implementable, and time
+spent looking for the manifest key is wasted.
+**How to apply:** ship the workspace-scoped action plus a popup, and say plainly
+in the docs that it is not in the right-click menu.
+
+---
+
 # Autonomous improvement loop
 URL: https://kb.duyet.net/m/tech-improvement-loop
 Type: tech
@@ -5015,6 +5098,58 @@ Public sites (prefer `/llms.txt` when present):
 | Agent / CH | https://agentstate.app · https://anyworker.dev · https://chmonitor.dev |
 
 Atoms: [[user-duyet-site-blog]], [[user-duyet-github]], [[user-duyet-site-kb]], [[user-duyet-site-homelab]]. Portfolio: [[user-duyet-active-projects]]. Profile: [[user-duyet-profile]].
+
+---
+
+# Inbox — 2026-10-21
+URL: https://kb.duyet.net/d/2026-10-21
+Date: 2026-10-21
+
+# Inbox — 2026-10-21
+
+- 14:30 — AnyRouter film work: owner wants best-quality, impressive videos but cost-aware — right-size model tier per job, decide on 1080p and render 4K once, one review round, stop idle agents, free assets (Kokoro TTS, CC0/CC BY music) first
+
+---
+
+# Inbox — 2026-10-17
+URL: https://kb.duyet.net/d/2026-10-17
+Date: 2026-10-17
+
+# Inbox — 2026-10-17
+
+- 02:24 — SQLite-backed single-pod apps on Kubernetes: keep the live DB on a node-local PV (local-path), not NFS (SQLite locking/atomic rename is unreliable on NFS). Use NFS only as the backup target: nightly CronJob scales the app to 0, tars the data dir + sha256 onto an inline nfs volume, scales back to 1. local-path PVs carry node affinity, so a Job mounting the same PVC lands on the right node automatically.
+- 04:08 — versitygw 1.4.1 (posix backend) works with @aws-sdk/client-s3 3.1109 + lib-storage under the SDK default CRC32 checksums: put, multipart, ranged GET, metadata all pass a real contract test in CI. Gotchas: SigV4 region must equal the gateway --region (default us-east-1); posix dir needs user. xattrs or --sidecar; on ext4 CompleteMultipartUpload stores all parts in one xattr and fails near ~1418 parts (versity/versitygw#2424); If-None-Match:* create is not atomic before 1.8.0; streamed aws-chunked uploads store Content-Encoding until 1.9.0.
+- 12:40 — Amazon republished the RDS global CA bundle (the global-bundle file on truststore.pki.rds.amazonaws.com) on 2026-10-14: 114 self-signed RDS roots, 38 regions x RSA2048/RSA4096/ECC384, new sha256 90a6f1a7978a1b1b096dca6c57511ca48d3b8cf052f8e704baf358f34ea2f21b. Dockerfiles that pin it with ADD --checksum fail with 'digest mismatch' until re-pinned (hit plannotator/artifact-server and the duyet fork).
+- 12:40 — In the user's zsh profile, 'paste' is aliased to pbpaste: shell pipelines using paste -sd/-d silently emit clipboard text. Use awk or tr instead.
+- 13:55 — SQLite over NFS 4.2 (Linux 6.8 client+server), WAL mode, single writer: ~7 ms/commit vs ~1.4 ms local; kill -9 mid-write left integrity ok with no lost commits; a second writer got 'database is locked' from the same host AND from another host (NFSv4 locks are server-side); after release the other host read every row. Workable for one low-traffic writer; never run two writers (k8s: replicas 1 + strategy Recreate).
+- 13:55 — Helm 4 'helm template' assumes its own newest Kubernetes version unless told; a chart with an upper kubeVersion bound (e.g. <1.37) then fails with 'incompatible with Kubernetes v1.37.0'. Pass --kube-version <cluster version> when rendering offline.
+- 13:55 — 'helm template --output-dir' appends hook manifests (e.g. a pre-install migration Job) to files already in the output dir, so a second render duplicates the Job and kustomize fails with 'already registered id'. Clean the output dir before every render.
+- 13:55 — GitHub auto-merge needs a required check (branch protection or a ruleset with required_status_checks) to wait for CI. With allow_auto_merge on but no required checks, arming auto-merge merges immediately even while checks are still running.
+- 13:55 — Correction to an earlier note: for a SQLite app on Kubernetes with NFS available, live data on NFS can work for a single writer (see the NFS 4.2 probe note); the earlier 'never put SQLite on NFS, use local-path + NFS backups' advice is the conservative default, not a hard rule.
+
+---
+
+# Inbox 2026-10-12
+URL: https://kb.duyet.net/d/2026-10-12
+Date: 2026-10-12
+
+- 10:25 — Installed the Herdr **agent guide** (`https://herdr.dev/agent-guide.md`, fetched from `raw.githubusercontent.com/herdrdev/herdr/master/distribution/agent-guide.md`, 100 lines). The guide's core installation step is the `herdr` skill for coding agents, which is **already installed and current**: `~/.hermes/skills/local/herdr/SKILL.md` (253 lines, `skill_view herdr` loads cleanly, includes "Spawn a dedicated agent session from a chat gateway", "Babysit an agent unattended", and "Install or update this skill" sections). Herdr server/client v0.9.1 is running on `socket /root/.config/herdr/herdr.sock` with agents `wA:p1`, `wB:p1` (idle claude) and `cost-invoice` (wD:p1, done).
+- 13:28 — Universal babysit deployed: `herdr_anyrouter_watch.py` now watches ALL Herdr agents (iterates the agent list, one state set per pane). Auto-approvals silent + logged; nudges capped at 3/hour per agent; risky prompts escalated; heartbeat fires if all agents go down. Cron `bde02806b2f6` (*/2 * * * *) scheduled. PR #3: no review requested, repo collaborators are `duyet` + `duyetbot`, so Duyệt is the reviewer/merger — nothing auto-merges. Telegram duplication fix still pending.
+- 15:02 — hermes-provider-anyrouter: CI lint-test workflow opened as PR #5 (targets master, ruff pinned 0.17.0); all checks green; awaiting human merge. feat/usage-cost branch is stale (PR #3 squash-merged).
+- 15:07 — Hermes Telegram duplicate replies ('💬 <same text>'): root cause is display.platforms.telegram.thinking_progress: true. Hermes relays the assistant's between-tool text as _thinking progress (prefix '💬 {text}') on top of the streamed or interim copy. Fix: set it to false (global default is false). Not applied: agent-config edit needs user approval.
+- 15:31 — anyrouter triage: #5150 merged (OCR error leak, refs #4602; billing half needs owner). #5151 draft = #5034 retry race + cross-day budget fix, typecheck pending. main lockfile mismatch @anyr/sdk ^1.0.2 vs ^1.0.3.
+- 15:56 — anyrouter: #5151 typecheck ok, biome fmt fix c5c02efc3, local-ci 20/20 signed success; ready, NOT merged (migrations). No herdr agent named 'anyrouter' exists, ran local-ci directly. Gotcha: never wrap scripts/worktree-setup.sh in heavy.sh (nested flock deadlock). anyrouter-ocr worktree removed.
+
+---
+
+# Inbox — 2026-10-11
+URL: https://kb.duyet.net/d/2026-10-11
+Date: 2026-10-11
+
+# Inbox — 2026-10-11
+
+- 19:59 — openclaw VPS: earlyoom (prefer node/jest/build tools, avoid agents) + /usr/local/sbin/agent-guard (renice on CPU PSI, kill build tools on sustained load) + 4G swap + BBR; SSH tailscale-only via ufw, password auth off (00-hardening.conf)
+- 20:48 — Hermes VPS: busy_input_mode=steer (all channels); SOUL.md style = short answers, reply in user's language (VI/EN), Telegram markdown w/o tables, plain-text email (adapter only sends text/plain)
 
 ---
 

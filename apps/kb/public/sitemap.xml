@@ -162,6 +162,9 @@
     <loc>https://kb.duyet.net/m</loc>
   </url>
   <url>
+    <loc>https://kb.duyet.net/m/000-subagent-orchestration</loc>
+  </url>
+  <url>
     <loc>https://kb.duyet.net/m/feedback-cheap-models-subagents</loc>
   </url>
   <url>
@@ -426,6 +429,9 @@
     <loc>https://kb.duyet.net/m/tech-codexbar-new-provider-is-a-plugin</loc>
   </url>
   <url>
+    <loc>https://kb.duyet.net/m/tech-gh-squash-uses-head-commit-title</loc>
+  </url>
+  <url>
     <loc>https://kb.duyet.net/m/tech-helm-vendored-deps-gitignore</loc>
   </url>
   <url>
@@ -540,6 +546,9 @@
     <loc>https://kb.duyet.net/m/tech-hermes-steer-mode</loc>
   </url>
   <url>
+    <loc>https://kb.duyet.net/m/tech-hermes-vps-backup-restore</loc>
+  </url>
+  <url>
     <loc>https://kb.duyet.net/m/tech-llm-gateway-byok-sibling</loc>
   </url>
   <url>
@@ -651,6 +660,9 @@
     <loc>https://kb.duyet.net/m/tech-herdr-morning-issue-desk</loc>
   </url>
   <url>
+    <loc>https://kb.duyet.net/m/tech-herdr-no-plugin-context-menu</loc>
+  </url>
+  <url>
     <loc>https://kb.duyet.net/m/tech-improvement-loop</loc>
   </url>
   <url>
@@ -748,6 +760,22 @@
   </url>
   <url>
     <loc>https://kb.duyet.net/d</loc>
+  </url>
+  <url>
+    <loc>https://kb.duyet.net/d/2026-10-21</loc>
+    <lastmod>2026-10-21</lastmod>
+  </url>
+  <url>
+    <loc>https://kb.duyet.net/d/2026-10-17</loc>
+    <lastmod>2026-10-17</lastmod>
+  </url>
+  <url>
+    <loc>https://kb.duyet.net/d/2026-10-12</loc>
+    <lastmod>2026-10-12</lastmod>
+  </url>
+  <url>
+    <loc>https://kb.duyet.net/d/2026-10-11</loc>
+    <lastmod>2026-10-11</lastmod>
   </url>
   <url>
     <loc>https://kb.duyet.net/d/2026-10-05</loc>

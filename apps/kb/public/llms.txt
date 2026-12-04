@@ -4,7 +4,7 @@ URL: https://kb.duyet.net
 Sitemap: https://kb.duyet.net/sitemap.xml
 Raw Markdown: https://kb.duyet.net/k/<slug>.md
 
-32 articles across 8 categories, 195 memory notes, 35 inbox notes.
+32 articles across 8 categories, 199 memory notes, 39 inbox notes.
 
 ## Pages
 
@@ -240,6 +240,11 @@ Updated: 2026-03-16
 Summary: Nine improvement cycles completed as of March 2026 — ~155 total fixes across security, dead code, design, and test coverage.
 
 ## Memory
+
+### 000-subagent-orchestration
+URL: https://kb.duyet.net/m/000-subagent-orchestration
+Markdown: https://kb.duyet.net/m/000-subagent-orchestration.md
+Type: reference
 
 ### Cheap models for sub-agents
 URL: https://kb.duyet.net/m/feedback-cheap-models-subagents
@@ -769,6 +774,12 @@ Markdown: https://kb.duyet.net/m/tech-codexbar-new-provider-is-a-plugin.md
 Type: tech
 Description: CodexBar moved simple API-key providers to bundled QuickJS plugins; a new provider is ~25 lines of Swift plus a .ts file, not bespoke Swift
 
+### gh pr merge --squash titles the commit from the head commit, not the PR title
+URL: https://kb.duyet.net/m/tech-gh-squash-uses-head-commit-title
+Markdown: https://kb.duyet.net/m/tech-gh-squash-uses-head-commit-title.md
+Type: tech
+Description: Editing the PR title does not change the squash commit message unless --subject is passed; release-please then reads the wrong type
+
 ### Vendor Helm deps; bare `charts/` in .gitignore hides them
 URL: https://kb.duyet.net/m/tech-helm-vendored-deps-gitignore
 Markdown: https://kb.duyet.net/m/tech-helm-vendored-deps-gitignore.md
@@ -997,6 +1008,12 @@ Markdown: https://kb.duyet.net/m/tech-hermes-steer-mode.md
 Type: tech
 Description: While busy, new user messages can adjust the current task instead of being ignored
 
+### Hermes VPS backup & restore (restic → R2)
+URL: https://kb.duyet.net/m/tech-hermes-vps-backup-restore
+Markdown: https://kb.duyet.net/m/tech-hermes-vps-backup-restore.md
+Type: tech
+Description: Daily encrypted restic backup of ~/.hermes, ~/kb, SQLite DBs and host config to Cloudflare R2; one-command restore
+
 ### BYOK sibling before disabling backend
 URL: https://kb.duyet.net/m/tech-llm-gateway-byok-sibling
 Markdown: https://kb.duyet.net/m/tech-llm-gateway-byok-sibling.md
@@ -1219,6 +1236,12 @@ Markdown: https://kb.duyet.net/m/tech-herdr-morning-issue-desk.md
 Type: tech
 Description: Daily cron starts a Grok manager on main; children get isolated git worktrees; dated run folder stays on disk for review
 
+### Herdr cannot put plugin items in the sidebar right-click menu
+URL: https://kb.duyet.net/m/tech-herdr-no-plugin-context-menu
+Markdown: https://kb.duyet.net/m/tech-herdr-no-plugin-context-menu.md
+Type: tech
+Description: Herdr 0.9.3 builds the workspace context menu from hardcoded variants; contexts=["workspace"] is parsed and never acted on
+
 ### Autonomous improvement loop
 URL: https://kb.duyet.net/m/tech-improvement-loop
 Markdown: https://kb.duyet.net/m/tech-improvement-loop.md
@@ -1412,6 +1435,26 @@ Type: reference
 Description: Index of public sites and llms.txt sources
 
 ## Inbox
+
+### Inbox — 2026-10-21
+URL: https://kb.duyet.net/d/2026-10-21
+Markdown: https://kb.duyet.net/d/2026-10-21.md
+Date: 2026-10-21
+
+### Inbox — 2026-10-17
+URL: https://kb.duyet.net/d/2026-10-17
+Markdown: https://kb.duyet.net/d/2026-10-17.md
+Date: 2026-10-17
+
+### Inbox 2026-10-12
+URL: https://kb.duyet.net/d/2026-10-12
+Markdown: https://kb.duyet.net/d/2026-10-12.md
+Date: 2026-10-12
+
+### Inbox — 2026-10-11
+URL: https://kb.duyet.net/d/2026-10-11
+Markdown: https://kb.duyet.net/d/2026-10-11.md
+Date: 2026-10-11
 
 ### Inbox — 2026-10-05
 URL: https://kb.duyet.net/d/2026-10-05
