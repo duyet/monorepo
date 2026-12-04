@@ -22,7 +22,7 @@ export function BarList({ data, className }: BarListProps) {
       {data.map((item, index) => {
         const percentage = (item.value / maxValue) * 100;
 
-        const ItemContent = () => (
+        const content = (
           <>
             <div className="mb-1 flex items-center justify-between">
               <span className="truncate text-sm font-medium">{item.name}</span>
@@ -43,12 +43,10 @@ export function BarList({ data, className }: BarListProps) {
                 rel="noopener noreferrer"
                 className="hover:bg-muted/50 block rounded-md p-2 transition-colors"
               >
-                <ItemContent />
+                {content}
               </a>
             ) : (
-              <div className="p-2">
-                <ItemContent />
-              </div>
+              <div className="p-2">{content}</div>
             )}
           </div>
         );

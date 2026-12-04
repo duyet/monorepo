@@ -90,28 +90,43 @@ const SUGGESTIONS = [
   { prompt: "Anything else" },
 ];
 
+function Harness({
+  messages,
+  suggestions,
+  isRunning,
+}: {
+  messages: ThreadMessage[];
+  suggestions: SUGGESTION[];
+  isRunning?: boolean;
+}) {
+  const runtime = useExternalStoreRuntime({
+    messages,
+    suggestions,
+    isRunning,
+    // Required by `ExternalStoreAdapterBase`, and the one callback a render
+    // golden cannot exercise: sending needs a real backend. Recording the
+    // attempts would be dead weight until a test asserts on it.
+    onNew: async () => {},
+  });
+  return (
+    <AssistantRuntimeProvider runtime={runtime}>
+      <Thread />
+    </AssistantRuntimeProvider>
+  );
+}
+
 function renderThread(
   messages: ThreadMessage[],
   suggestions: SUGGESTION[],
   isRunning?: boolean
 ) {
-  function Harness() {
-    const runtime = useExternalStoreRuntime({
-      messages,
-      suggestions,
-      isRunning,
-      // Required by `ExternalStoreAdapterBase`, and the one callback a render
-      // golden cannot exercise: sending needs a real backend. Recording the
-      // attempts would be dead weight until a test asserts on it.
-      onNew: async () => {},
-    });
-    return (
-      <AssistantRuntimeProvider runtime={runtime}>
-        <Thread />
-      </AssistantRuntimeProvider>
-    );
-  }
-  return render(<Harness />).container.innerHTML;
+  return render(
+    <Harness
+      messages={messages}
+      suggestions={suggestions}
+      isRunning={isRunning}
+    />
+  ).container.innerHTML;
 }
 
 type SUGGESTION = { prompt: string };

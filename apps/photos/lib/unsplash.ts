@@ -453,7 +453,7 @@ if (photosNeedingEnrichment.length > 0) {
    * Fall back to an expired cache entry for a photo whose API enrichment did
    * not happen. Returns true when the cache entry was usable.
    */
-  const useStaleCache = (
+  const applyStaleCache = (
     photo: UnsplashPhoto,
     cacheResult: ReturnType<typeof getCachedPhotoData>
   ): boolean => {
@@ -501,7 +501,7 @@ if (photosNeedingEnrichment.length > 0) {
             `   ⏭️  Skipping ${photo.id} (rate limit reached, no cache available)`
           );
         }
-        useStaleCache(photo, cacheResult);
+        applyStaleCache(photo, cacheResult);
         continue;
       }
 
@@ -520,7 +520,7 @@ if (photosNeedingEnrichment.length > 0) {
         console.warn("");
 
         // Use expired cache as fallback for this photo
-        useStaleCache(photo, cacheResult);
+        applyStaleCache(photo, cacheResult);
         continue;
       }
 
@@ -541,7 +541,7 @@ if (photosNeedingEnrichment.length > 0) {
         if (cacheResult) {
           console.log(`   📦 API error for ${photo.id}, using stale cache`);
         }
-        useStaleCache(photo, cacheResult);
+        applyStaleCache(photo, cacheResult);
       }
 
       // Rate limiting: add delay after API calls

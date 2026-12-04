@@ -13,6 +13,22 @@ function Boom({ error = BOOM }: { error?: Error }): React.ReactNode {
   throw error;
 }
 
+function Flaky({ isBroken }: { isBroken: () => boolean }) {
+  if (isBroken()) throw BOOM;
+  return <p>recovered</p>;
+}
+
+/** Hands its state setter to the test, so the test can re-break the subtree. */
+function Harness({
+  expose,
+}: {
+  expose: (setBroken: (broken: boolean) => void) => void;
+}) {
+  const [broken, setBroken] = useState(true);
+  expose(setBroken);
+  return <ErrorBoundary>{broken ? <Boom /> : <p>recovered</p>}</ErrorBoundary>;
+}
+
 /** `console.error` is React's own report for an uncaught render error. */
 const silenceReactErrorLog = () =>
   vi.spyOn(console, "error").mockImplementation(() => {});
@@ -83,11 +99,9 @@ describe("ErrorBoundary", () => {
     // look at the props each render received, never at how many there were.
     it("hands the error and a reset callback to a custom fallback", () => {
       silenceReactErrorLog();
-      const seen: { error?: Error; retry: () => void }[] = [];
-      const Fallback = (props: { error?: Error; retry: () => void }) => {
-        seen.push(props);
-        return <p>fallback</p>;
-      };
+      const Fallback = vi.fn((_props: { error?: Error; retry: () => void }) => (
+        <p>fallback</p>
+      ));
 
       render(
         <ErrorBoundary fallback={Fallback}>
@@ -95,6 +109,7 @@ describe("ErrorBoundary", () => {
         </ErrorBoundary>
       );
 
+      const seen = Fallback.mock.calls.map(([props]) => props);
       expect(seen.length).toBeGreaterThan(0);
       for (const props of seen) {
         expect(props.error).toBe(BOOM);
@@ -107,14 +122,10 @@ describe("ErrorBoundary", () => {
       // Flipped by the test, not by a render counter: React is free to retry
       // the failed subtree, which would otherwise paper over a broken reset.
       let broken = true;
-      const Flaky = () => {
-        if (broken) throw BOOM;
-        return <p>recovered</p>;
-      };
 
       render(
         <ErrorBoundary>
-          <Flaky />
+          <Flaky isBroken={() => broken} />
         </ErrorBoundary>
       );
       expect(screen.getByText("Something went wrong")).toBeDefined();
@@ -130,15 +141,13 @@ describe("ErrorBoundary", () => {
     it("clears the remembered error, so a later failure can fall back again", () => {
       silenceReactErrorLog();
       let setBroken: (broken: boolean) => void = () => {};
-      const Harness = () => {
-        const [broken, set] = useState(true);
-        setBroken = set;
-        return (
-          <ErrorBoundary>{broken ? <Boom /> : <p>recovered</p>}</ErrorBoundary>
-        );
-      };
-
-      render(<Harness />);
+      render(
+        <Harness
+          expose={(set) => {
+            setBroken = set;
+          }}
+        />
+      );
       expect(screen.getByText("Something went wrong")).toBeDefined();
 
       // Re-break before resetting, so the reset re-runs a subtree that still
@@ -153,10 +162,6 @@ describe("ErrorBoundary", () => {
     it("routes the fallback's own retry callback back into a reset", () => {
       silenceReactErrorLog();
       let broken = true;
-      const Flaky = () => {
-        if (broken) throw BOOM;
-        return <p>recovered</p>;
-      };
       let capturedRetry: (() => void) | undefined;
 
       render(
@@ -166,7 +171,7 @@ describe("ErrorBoundary", () => {
             return <p>fallback</p>;
           }}
         >
-          <Flaky />
+          <Flaky isBroken={() => broken} />
         </ErrorBoundary>
       );
       expect(screen.getByText("fallback")).toBeDefined();

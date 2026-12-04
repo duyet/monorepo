@@ -14,6 +14,17 @@ function ExplodingTile(): React.ReactNode {
   throw TILE_ERROR;
 }
 
+function FlakyTile({ isBroken }: { isBroken: () => boolean }) {
+  if (isBroken()) {
+    throw TILE_ERROR;
+  }
+  return <p>recovered tile</p>;
+}
+
+function Nameless(): React.ReactNode {
+  throw new Error("");
+}
+
 beforeAll(() => {
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
@@ -60,16 +71,10 @@ describe("homelab error boundary", () => {
 
   it("re-renders the section on retry once the fault clears", () => {
     let broken = true;
-    const FlakyTile = () => {
-      if (broken) {
-        throw TILE_ERROR;
-      }
-      return <p>recovered tile</p>;
-    };
 
     render(
       <ErrorBoundary>
-        <FlakyTile />
+        <FlakyTile isBroken={() => broken} />
       </ErrorBoundary>
     );
     expect(screen.getByText("Something went wrong")).toBeDefined();
@@ -84,10 +89,6 @@ describe("homelab error boundary", () => {
   it("falls back to generic copy when the error carries no message", () => {
     // The old fork's default text promised a refresh; the shared copy is
     // app-agnostic, and homelab passes no override.
-    function Nameless(): React.ReactNode {
-      throw new Error("");
-    }
-
     render(
       <ErrorBoundary>
         <Nameless />

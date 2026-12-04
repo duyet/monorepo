@@ -92,12 +92,24 @@ describe("Header: the closed mobile menu is inert", () => {
   });
 });
 
-describe("useCardDescription: changing cardType refetches", () => {
-  function Card({ cardType }: { cardType: "blog" | "featured" }) {
-    const { description, isLoading } = useCardDescription({ cardType });
-    return <p>{description ?? (isLoading ? "loading" : "none")}</p>;
-  }
+function Card({ cardType }: { cardType: "blog" | "featured" }) {
+  const { description, isLoading } = useCardDescription({ cardType });
+  return <p>{description ?? (isLoading ? "loading" : "none")}</p>;
+}
 
+function Host() {
+  const [cardType, setCardType] = useState<"blog" | "featured">("blog");
+  return (
+    <>
+      <button type="button" onClick={() => setCardType("featured")}>
+        promote
+      </button>
+      <Card cardType={cardType} />
+    </>
+  );
+}
+
+describe("useCardDescription: changing cardType refetches", () => {
   it("re-runs the request when cardType changes", async () => {
     // Regression: the effect body bailed out with
     // `if (description && !error) return`, so once any description had been
@@ -116,18 +128,6 @@ describe("useCardDescription: changing cardType refetches", () => {
       );
     });
     vi.stubGlobal("fetch", fetchMock);
-
-    function Host() {
-      const [cardType, setCardType] = useState<"blog" | "featured">("blog");
-      return (
-        <>
-          <button type="button" onClick={() => setCardType("featured")}>
-            promote
-          </button>
-          <Card cardType={cardType} />
-        </>
-      );
-    }
 
     render(<Host />);
     await waitFor(() => expect(screen.getByText("blog copy")).toBeTruthy());
