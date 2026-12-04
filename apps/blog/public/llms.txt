@@ -12,7 +12,7 @@ A comprehensive collection of technical blog posts covering Data Engineering, So
 
 ## About This Blog
 
-321+ technical articles covering topics including:
+320+ technical articles covering topics including:
 - Data Engineering & Big Data
 - Apache Spark, ClickHouse, Apache Airflow
 - Cloud Computing (AWS, GCP, Azure)
@@ -24,13 +24,6 @@ A comprehensive collection of technical blog posts covering Data Engineering, So
 Articles span from 2015 to 2026, documenting the evolution of modern data engineering and software development practices.
 
 ## Recent Posts
-
-### [AnyRouter, 3 months after launch](https://blog.duyet.net/2026/11/anyrouter-3-months)
-- **Date**: 2026-11-08
-- **Category**: AI
-- **Tags**: Ai, Llm, Agents
-- **URL**: https://blog.duyet.net/2026/11/anyrouter-3-months
-- **Description**: Three months after launch, AnyRouter is the foundation other products run on: 15k valid users, 1.3M requests and 65B tokens in the last 30 days — and an agent runs most of it, with me on the sidelines giving optional direction.
 
 ### [herdr](https://blog.duyet.net/2026/10/herdr)
 - **Date**: 2026-10-04
@@ -165,12 +158,18 @@ Articles span from 2015 to 2026, documenting the evolution of modern data engine
 - **URL**: https://blog.duyet.net/2026/01/coding-agent/interview-mode
 - **Description**: Ask clarifying questions before planning complex tasks
 
+### [Long-running and self-improving coding agent](https://blog.duyet.net/2026/01/coding-agent/long-running-agent)
+- **Date**: 2026-01-01
+- **Category**: AI
+- **Tags**: Ai
+- **URL**: https://blog.duyet.net/2026/01/coding-agent/long-running-agent
+- **Description**: Build a long-running autonomous coding agent that runs 24/7
+
 
 ## All Blog Posts by Year
 
-### 2026 (25 posts)
+### 2026 (24 posts)
 
-- [AnyRouter, 3 months after launch](https://blog.duyet.net/2026/11/anyrouter-3-months) - 2026-11-08
 - [herdr](https://blog.duyet.net/2026/10/herdr) - 2026-10-04
 - [I don't read code anymore](https://blog.duyet.net/2026/09/i-dont-read-code-anymore) - 2026-09-26
 - [Grok Bot](https://blog.duyet.net/2026/08/grok-bot) - 2026-08-19
@@ -601,7 +600,7 @@ Short-form thoughts and notes. Full list: https://blog.duyet.net/notes
 ---
 
 **Blog Statistics:**
-- Total Posts: 321
+- Total Posts: 320
 - Years Active: 2015-2026
 - Categories: 15
 - Tags: 65
