@@ -4,8 +4,15 @@
         <description><![CDATA[Sr. Data Engineer. Rustacean at night]]></description>
         <link>https://blog.duyet.net</link>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Wed, 21 Oct 2026 07:39:39 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 03 Dec 2026 20:49:46 GMT</lastBuildDate>
         <atom:link href="https://blog.duyet.net/rss.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[AnyRouter, 3 months after launch]]></title>
+            <description><![CDATA[Three months after launch, AnyRouter is the foundation other products run on: 15k valid users, 1.3M requests and 65B tokens in the last 30 days — and an agent runs most of it, with me on the sidelines giving optional direction.]]></description>
+            <link>https://blog.duyet.net/2026/11/anyrouter-3-months</link>
+            <guid isPermaLink="true">https://blog.duyet.net/2026/11/anyrouter-3-months</guid>
+            <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[herdr]]></title>
             <description><![CDATA[I landed 1000+ PRs this week, and this is how I use Herdr these days to achieve that.]]></description>
@@ -347,13 +354,6 @@
             <description><![CDATA[Since 1.64.0, Cargo now supports workspace inheritance, so you can avoid duplicating similar field values between crates while working within a workspace. Workspace inheritance can include things like shared version numbers, repository URLs, or rust-version.]]></description>
             <link>https://blog.duyet.net/2022/09/cargo-workspace-inheritance</link>
             <guid isPermaLink="true">https://blog.duyet.net/2022/09/cargo-workspace-inheritance</guid>
-            <pubDate>Sat, 24 Sep 2022 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Rust: Why ? is good]]></title>
-            <description><![CDATA[In Rust, the question mark (?) operator is used as an alternate error propagation method for functions that yield Result or Option types. The ? operator is a shortcut that minimizes the amount of code required in a function to quickly return Err or None from the types Result<T, Err>, or Option.]]></description>
-            <link>https://blog.duyet.net/2022/09/rust-question-mark-operator</link>
-            <guid isPermaLink="true">https://blog.duyet.net/2022/09/rust-question-mark-operator</guid>
             <pubDate>Sat, 24 Sep 2022 00:00:00 GMT</pubDate>
         </item>
     </channel>

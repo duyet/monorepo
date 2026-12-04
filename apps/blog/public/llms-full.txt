@@ -1,7 +1,97 @@
 # Duyet Le - Technical Blog (Full Content)
 
-> This file contains the full markdown content of all 320 blog posts.
+> This file contains the full markdown content of all 321 blog posts.
 > For a summary index, see https://blog.duyet.net/llms.txt
+
+---
+
+# AnyRouter, 3 months after launch
+
+- **URL**: https://blog.duyet.net/2026/11/anyrouter-3-months
+- **Date**: 2026-11-08
+- **Category**: AI
+- **Tags**: Ai, Llm, Agents
+
+
+Three months after [I launched AnyRouter](/2026/07/anyrouter/), the numbers are in: **15k valid users, 1.3M requests and 65B tokens in the last 30 days**. What makes it more interesting to me is not the numbers. It's that an agent runs most of it. I give optional direction from time to time. That's the whole job description.
+
+This is the follow-up I owed you, because the interesting question is no longer "can an agent write the code" — it's whether an agent can actually run the thing.
+
+<!-- TODO: screenshot: dashboard — 1.3M requests / 65B tokens, last 30 days -->
+
+# AnyRouter is the foundation, not the product
+
+The original post said this is the foundation and there was a lot I wanted to build on top of it. Three months later, that's what happened.
+
+[AI;DR](https://aidr.today) — the ranked AI news digest — runs on AnyRouter. Every story it picks, scores and summarizes is an LLM call through the gateway, plus the decision API (`anyrouter/decision`, TypeSafe's Jev) for ranking. The news-to-video pipeline and the new-model hunting are AnyRouter customers too. Products on top of the gateway get cheaper, more reliable and more boring every month, because every fix to the foundation lands in all of them at once.
+
+That's the bet from the first post: **a router of routers, plus a foundation for everything else I build.** It held.
+
+<!-- TODO: screenshot: AI;DR (aidr.today) home, with a note that the digest calls route through AnyRouter -->
+
+# The loop that actually runs it
+
+Everything is on one loop: **implement → deploy → test → found issue → fix → note → learn**. The bot building anyrouter.dev landed ~5K commits so far and shipped 753 deploys. I don't remember most of them. That's the point.
+
+The loop has engineers' guards, not vibes:
+
+- A **self-heal** lane every few hours turns production errors into one GitHub issue per fingerprint (never one per symptom), dedupes against known noise, opens at most two fix lanes, and never deploys.
+- An **error-spike root-cause** lane groups spikes by error class + upstream + first-seen deploy, keeps one canonical issue and closes duplicates.
+- A **merge guard** for anything billing, auth, routing or migrations — those always get an independent reviewer. The agent can't touch money paths alone. This is my rule, not its suggestion.
+- A **weekly self-improve** lane reads the last 7 days of fix-requests and proposes changes to its own operating system — prompt templates, review checklists, desk cadence — as one PR. The reviewer decides; the lane never merges its own PR.
+- A **health sweep** lane fixes mechanical perf issues (serial awaits, N+1, missing indexes) one recipe at a time, each as its own commit.
+- A **morning-summary** Telegram digest tells me what the overnight team did, which bugs came in, and what's blocked on me.
+- An **issue-hunt** lane files zero-context issues a cold agent can fix — prod impact first, corrections second, docs last.
+- A **goal-watchdog** wakes parked or budget-limited goal sessions and keeps them going instead of stopping to ask me.
+
+The prompt for code is automated too. It's not a hand-tuned prompt I wrote once and froze. The `po-tech-lead` template — the prompt every fix lane gets — is rewritten from failure evidence: repeated fix-request, missing rule in the prompt. The coding instructions are a build artifact that improves itself weekly. Ditto the review checklist (`pr-review-merge`): every gap that let a bad PR through becomes a line in the checklist.
+
+<!-- TODO: screenshot: Telegram morning-summary message, or the self-improve PR that rewrote the prompt -->
+
+# It broke a lot
+
+I'm not going to pretend it was smooth. It was broken many times, and Cloudflare billing went **up and down** — sometimes scary fast.
+
+A few war stories, all public in the repo:
+
+- **100% log sampling on every Worker.** Every inference and every page view — including vulnerability scanners hitting `/wp-login.php` — paid per-event logging. That became the dominant billed-events cost. Fixed with head sampling (API 0.5, web 0.2).
+- **Bot scans burning full SSR CPU** on 404s. Now short-circuited before routing, static 404, zero Worker invocations.
+- **The AI Gateway spend limit blocks all upstreams at once.** When the cap hit, it wasn't "one provider degraded", it was everything down — every BYOK and platform upstream behind it. Spend caps are a blast-radius decision, not a safety switch.
+- **KV write caps.** The durable fix was paying for Workers Paid and re-architecting the hot path (batching, fewer reads), not adding retries.
+- **Deploys reset in-flight Workflow instances.** Deploy cadence is not free either.
+
+Every incident ends the same way: fix it, then **take note and learn**. The note becomes a kb rule, the rule becomes a check or a test colocated with the code, so the same class of incident can't come back quietly. That's why `docs/kb/` in the repo is as important as `src/` — it's the scar tissue, written down, and the agent reads it before touching anything.
+
+On billing specifically: a daily **billable-usage monitor** polls Cloudflare's Billable Usage API, persists snapshots, computes deltas and pages Telegram on any non-zero ContractedCost. The projected monthly bill has a guard with a hard target. The bill still wobbles — it's a busy inference gateway — but it wobbles inside a fence now.
+
+# The news reader
+
+One of the weirder-looking lanes is the one that **reads the news**. AnyRouter has several automations that watch for new models, new providers and new tech — the model-hunt lane reads lists and feeds, dedupes candidates, tracks a persistent state per candidate (`new → dispatched → merged`, or rejected with a reason), and files what's worth a look. The benchmark-sync lane keeps measurements honest. New upstreams get smoke-tested, benchmarked, priced into the catalog, and either merged or rejected with a reason — automatically.
+
+The world ships new models weekly. A human keeping a 370+ model catalog honest can't keep up — not me, certainly not on a hobby budget. The news reader keeps AnyRouter's catalog current without me paying attention.
+
+<!-- TODO: screenshot: a model added to the catalog by the hunt lane, or the Telegram summary -->
+
+# Finding issues, not waiting for them
+
+Alerts tell you something is on fire. They don't tell you something is quietly wrong. The bot walks a **state graph** of the system — deploys, health, error spikes, catalog drift, smoke-test failures — to locate issues instead of reacting to one alert at a time. Four times a day it turns error spikes into root causes. The weekly pass hunts defects before they page anyone. Most of what gets fixed never reaches my Telegram at all, and that's the goal.
+
+<!-- TODO: flesh out the state graph — what the nodes/edges are, and one example issue it found that an alert would have missed -->
+
+# What I actually do
+
+Honest answer: optional direction from time to time. I approve money, auth, routing and migration changes. I pick what to build next — product taste is mine — and occasionally I say "no" to something the agent is very excited about. Everything else — triage, implementation, tests, deploys, monitoring, incident response, catalog upkeep, prompt tuning — runs without me.
+
+It still breaks. It broke this week, it will break next week. The difference now is the blast radius is smaller each time, because every break becomes a rule, and rules are enforced by something that never gets tired.
+
+# Can an agent run a product without a human?
+
+Almost. The loop closes without me: implement, deploy, test, found issue, fix, note, learn — 753 deploys in, that part is boring now, which is exactly what you want from infrastructure. What doesn't close without me: deciding what AnyRouter *is*, signing for money, and judgement calls where "correct" and "right for the users" disagree.
+
+I set out to build a router of routers. Three months and 65B tokens later, AnyRouter is closer to the thing I actually wanted: proof that a one-person company can run real products on agent labor, if you build the guards first and let the agents take it from there.
+
+Try it: [anyrouter.dev](https://anyrouter.dev/?utm_source=blog&utm_medium=post&ref=blog) · the AI;DR digest it powers: [aidr.today](https://aidr.today) · feedback is very welcome.
+
 
 ---
 
@@ -1415,7 +1505,7 @@ While people are still scared of vibe coding, I ship it to production. For me, A
 I didn't stop writing, tons of drafts in my [obsidian](https://obsidian.md/), none published because they became outdated before I could finish them. I want to kick off this first 2026 post as my [digital garden](https://joelhooks.com/digital-garden/) - a place to reflect on what I'm thinking and doing in this LLM era. This post will be updated from time to time.
 
 <div class="not-prose my-8 rounded-2xl border border-border dark:border-white/10 p-6 sm:p-8">
-  <p class="text-[0.7rem] uppercase tracking-[0.2em] font-mono text-terracotta">Updated Aug 2026</p>
+  <p class="text-[0.7rem] uppercase tracking-[0.2em] font-mono text-terracotta">Updated Nov 2026</p>
   <p class="text-2xl font-serif text-foreground mt-2">Top on my list</p>
   <div class="mt-5 border-t border-border dark:border-white/10 divide-y divide-border dark:divide-white/10">
     <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-1 sm:gap-4 py-3.5">
@@ -1430,11 +1520,11 @@ I didn't stop writing, tons of drafts in my [obsidian](https://obsidian.md/), no
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-1 sm:gap-4 py-3.5">
       <span class="text-xs uppercase tracking-wide font-mono text-terracotta">Model</span>
-      <span class="text-foreground"><a href="/2026/01/coding-agent/z-claude-mi-claude-or-claude" class="underline underline-offset-2">Fable 5</a>, Grok 4.6</span>
+      <span class="text-foreground"><a href="/2026/01/coding-agent/z-claude-mi-claude-or-claude" class="underline underline-offset-2">Fable 5.2</a>, Opus 5.5, Grok 4.8</span>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-1 sm:gap-4 py-3.5">
       <span class="text-xs uppercase tracking-wide font-mono text-terracotta">Provider</span>
-      <span class="text-foreground"><a href="/2026/01/coding-agent/long-running-agent" class="underline underline-offset-2">OpenRouter</a>, <a href="https://anyrouter.dev" class="underline underline-offset-2">AnyRouter</a>, Cloudflare AI Gateway</span>
+      <span class="text-foreground"><a href="/2026/01/coding-agent/long-running-agent" class="underline underline-offset-2">OpenRouter</a>, <a href="https://anyrouter.dev" class="underline underline-offset-2">AnyRouter</a></span>
     </div>
   </div>
 </div>
@@ -33884,7 +33974,7 @@ Open the browser and go to: [http://localhost:8080](http://localhost:8080/)
 
 [pstack](https://github.com/cursor/plugins/tree/main/pstack) is a set of agent skills from [poteto](https://x.com/poteto) (Lauren Tan). I am collecting the parts that help me run many agents in parallel, keep the quality, and trust the result more. The idea is to go deep on one agent first, trust it, then parallelize.
 
-This is a cheat sheet grouped by what you want to do. Almost everything is one command, `/pstack:poteto-mode`.
+This is a cheat sheet grouped by what you want to do. Almost everything is one command, `/poteto-mode`.
 
 ## Why this matters
 
@@ -33910,7 +34000,7 @@ These skills are worth learning even if you never install pstack.
 /plugin install pstack@cursor-plugins
 ```
 
-Run `/pstack:setup-pstack` once to pick models and a reasoning budget.
+Run `/setup-pstack` once to pick models and a reasoning budget.
 
 ## Adopt it one step at a time
 
@@ -33918,14 +34008,14 @@ Do not turn everything on at once. Add one step, use it until it feels normal, t
 
 | Step | Add | What you get |
 |---|---|---|
-| 1 | Prefix prompts with `/pstack:poteto-mode` | Rigor by default. The agent picks a playbook, proves its work, and names the principles it used. |
-| 2 | `/pstack:create-verification-skill` | The agent can run your app and check its own work, so you stop babysitting. |
-| 3 | `/pstack:in-your-own-words`, `/pstack:teach` | You catch misunderstandings before any code, and you keep a mental model of the codebase. |
-| 4 | Prototype playbook, `/pstack:architect` | Better designs, decided by evidence and not by abstract plans. |
-| 5 | `/pstack:swarm`, `/pstack:arena` | Several agents at once without losing quality, because step 2 verifies each one. |
-| 6 | `/pstack:no-comments`, `/pstack:correct`, lints | Agents stop copying each other's hacks, so quality improves instead of decaying. |
-| 7 | Babysit and shipping playbooks, daily `/pstack:maintain-verification-skill` | PRs land with less of your time, even overnight. |
-| 8 | `/pstack:reflect`, `/pstack:automate-me` | The setup tunes itself to how you work. |
+| 1 | Prefix prompts with `/poteto-mode` | Rigor by default. The agent picks a playbook, proves its work, and names the principles it used. |
+| 2 | `/create-verification-skill` | The agent can run your app and check its own work, so you stop babysitting. |
+| 3 | `/in-your-own-words`, `/teach` | You catch misunderstandings before any code, and you keep a mental model of the codebase. |
+| 4 | Prototype playbook, `/architect` | Better designs, decided by evidence and not by abstract plans. |
+| 5 | `/swarm`, `/arena` | Several agents at once without losing quality, because step 2 verifies each one. |
+| 6 | `/no-comments`, `/correct`, lints | Agents stop copying each other's hacks, so quality improves instead of decaying. |
+| 7 | Babysit and shipping playbooks, daily `/maintain-verification-skill` | PRs land with less of your time, even overnight. |
+| 8 | `/reflect`, `/automate-me` | The setup tunes itself to how you work. |
 
 Parallelism comes late on purpose. Without step 2, more agents only means more output to babysit.
 
@@ -33940,70 +34030,70 @@ A user reports in Slack that the list scrolls and jitters. Here is how the steps
 1. Understand (step 3). Do not give your theory.
 
 ```
-/pstack:poteto-mode read this slack thread. restate in your own words and in plain english what you think the underlying issue is.
+/poteto-mode read this slack thread. restate in your own words and in plain english what you think the underlying issue is.
 ```
 
 2. Reproduce (step 2). The agent drives the app with the verification skill.
 
 ```
-/pstack:poteto-mode repro this with the verification skill. if it repros on main, fix it and show me a video as proof.
+/poteto-mode repro this with the verification skill. if it repros on main, fix it and show me a video as proof.
 ```
 
 3. Not a one-line fix (step 4). Compare options with evidence.
 
 ```
-/pstack:poteto-mode prototype a few options for the fix. drive the app, take screenshots, and pick one with data.
+/poteto-mode prototype a few options for the fix. drive the app, take screenshots, and pick one with data.
 ```
 
 4. Large change (steps 4 and 5). Design first, then fan out.
 
 ```
-/pstack:poteto-mode /architect a new virtualization approach that removes the jitter. answer open questions with prototypes, then let me review.
+/poteto-mode /architect a new virtualization approach that removes the jitter. answer open questions with prototypes, then let me review.
 ```
 
 ```
-/pstack:poteto-mode create a plan to migrate every list to it. small PRs, each with visual regression tests and live verification steps.
+/poteto-mode create a plan to migrate every list to it. small PRs, each with visual regression tests and live verification steps.
 ```
 
 5. Land it (step 7), even when you are away.
 
 ```
-/pstack:poteto-mode i'm going to bed. land the stack even if ci flakes. i want everything merged by morning.
+/poteto-mode i'm going to bed. land the stack even if ci flakes. i want everything merged by morning.
 ```
 
 What changes for you. You read a short restated problem, a video, and a verified result, not a diff full of guesses.
 
 ## Start here
 
-**`/pstack:poteto-mode`** is the main shortcut. Use it whenever you are doing anything that requires rigor. It picks one of twenty-three playbooks (investigation, bug fix, perf, feature, refactoring, prototype, babysit, shipping, autonomous run, orchestrate, and more) and calls the other skills when the steps need them.
+**`/poteto-mode`** is the main shortcut. Use it whenever you are doing anything that requires rigor. It picks one of twenty-three playbooks (investigation, bug fix, perf, feature, refactoring, prototype, babysit, shipping, autonomous run, orchestrate, and more) and calls the other skills when the steps need them.
 
 ```
-/pstack:poteto-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro first, then fix and verify.
+/poteto-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro first, then fix and verify.
 ```
 
 ## Trust the output
 
 An agent that cannot verify its own work leaves you as the bottleneck. Fix that first.
 
-- **`/pstack:create-verification-skill`** makes a skill that teaches the agent to run, control and debug your app, plus a feature map of what the app does and how a user reaches it.
-- **`/pstack:maintain-verification-skill`** keeps that map current. Run it daily as an automation.
-- **`/pstack:blast-radius`** finds what a small change can break outside the diff.
-- **`/pstack:benchmark-checklist`** checks whether a performance number is trustworthy.
+- **`/create-verification-skill`** makes a skill that teaches the agent to run, control and debug your app, plus a feature map of what the app does and how a user reaches it.
+- **`/maintain-verification-skill`** keeps that map current. Run it daily as an automation.
+- **`/blast-radius`** finds what a small change can break outside the diff.
+- **`/benchmark-checklist`** checks whether a performance number is trustworthy.
 
 ```
-/pstack:create-verification-skill for this app, with a feature map.
+/create-verification-skill for this app, with a feature map.
 ```
 
 ## Understand before you build
 
 Most bad output comes from unclear intent or missing context.
 
-- **Ask in its own words.** Do not state your own hypothesis. Make the agent restate the problem, so you catch a wrong turn before any code. `/pstack:in-your-own-words` is the skill for it.
-- **`/pstack:teach`** explains a change so you understand it. It calls **`/pstack:how`** (runtime mechanics) and **`/pstack:why`** (history and intent).
-- **`/pstack:recall`** pulls context from past chats so a fresh agent starts well.
+- **Ask in its own words.** Do not state your own hypothesis. Make the agent restate the problem, so you catch a wrong turn before any code. `/in-your-own-words` is the skill for it.
+- **`/teach`** explains a change so you understand it. It calls **`/how`** (runtime mechanics) and **`/why`** (history and intent).
+- **`/recall`** pulls context from past chats so a fresh agent starts well.
 
 ```
-/pstack:poteto-mode read this slack thread. restate in your own words and in plain english what you think the underlying issue is.
+/poteto-mode read this slack thread. restate in your own words and in plain english what you think the underlying issue is.
 ```
 
 ## Design without abstract plans
@@ -34011,41 +34101,41 @@ Most bad output comes from unclear intent or missing context.
 Plan with code, not with long documents.
 
 - **Prototype playbook.** Ask for a few options and let the agent answer its own questions with evidence.
-- **`/pstack:architect`** grounds the problem, sketches competing designs across model families, has another model judge them, implements against the sketch, and scraps it if it proves wrong.
+- **`/architect`** grounds the problem, sketches competing designs across model families, has another model judge them, implements against the sketch, and scraps it if it proves wrong.
 - **Planning playbook.** Turn a settled design into small PRs, each with live verification steps.
-- **`/pstack:technical-writing`** for readme-driven design. Write the tutorial for the API first.
+- **`/technical-writing`** for readme-driven design. Write the tutorial for the API first.
 
 ![pstack-p2-architect.jpg](/media/notes/pstack-p2-architect.jpg)
 
 ```
-/pstack:poteto-mode prototype a few options for <feature>. drive the app and take screenshots for me to choose from.
+/poteto-mode prototype a few options for <feature>. drive the app and take screenshots for me to choose from.
 ```
 
 ```
-/pstack:poteto-mode /architect this new <feature>. answer open questions with prototypes, then let me review.
+/poteto-mode /architect this new <feature>. answer open questions with prototypes, then let me review.
 ```
 
 ## Parallel at scale
 
-- **`/pstack:swarm`** splits work into slices for coverage, or races several routes.
-- **`/pstack:arena`** runs N attempts at the same brief, picks a base, and grafts in the best parts.
-- **`/pstack:interrogate`** has models from different families review a diff.
+- **`/swarm`** splits work into slices for coverage, or races several routes.
+- **`/arena`** runs N attempts at the same brief, picks a base, and grafts in the best parts.
+- **`/interrogate`** has models from different families review a diff.
 - **Projects.** A coordinator manages hundreds of cloud agents.
-- **Multiple models.** Opus is a good manager of other models. Set roles in `/pstack:setup-pstack`.
+- **Multiple models.** Opus is a good manager of other models. Set roles in `/setup-pstack`.
 
 ```
-/pstack:poteto-mode review every package for the same bug class. one agent per slice, one report at the end.
+/poteto-mode review every package for the same bug class. one agent per slice, one report at the end.
 ```
 
 ## Keep the code clean
 
-- **`/pstack:no-comments`.** Ban and delete most code comments. Agents copy a workaround comment, and it spreads. Move that prose into lint rules, types and better APIs.
-- **`/pstack:correct`** fixes a repeated agent mistake at the highest layer that works, from architecture down to docs.
+- **`/no-comments`.** Ban and delete most code comments. Agents copy a workaround comment, and it spreads. Move that prose into lint rules, types and better APIs.
+- **`/correct`** fixes a repeated agent mistake at the highest layer that works, from architecture down to docs.
 - **Refactor for agents.** Make the code easier for an agent to navigate and verify.
 - **Still read the code.** For each smell, refactor it away or add a lint so it cannot return.
 
 ```
-/pstack:poteto-mode spawn a /swarm that uses /no-comments to find useless comments. plan which workarounds to fix by refactoring and which to delete.
+/poteto-mode spawn a /swarm that uses /no-comments to find useless comments. plan which workarounds to fix by refactoring and which to delete.
 ```
 
 ## Ship and run unattended
@@ -34053,15 +34143,15 @@ Plan with code, not with long documents.
 - **Babysit playbook** drives a PR to green and handles review comments.
 - **Shipping playbook** verifies a green stack independently, then lands it.
 - **Autonomous run** keeps going until done.
-- **`/pstack:show-me-your-work`** keeps a decision log so you can audit a long run.
+- **`/show-me-your-work`** keeps a decision log so you can audit a long run.
 
 ```
-/pstack:poteto-mode i'm going to bed. land the stack even if ci flakes. i want everything merged by morning.
+/poteto-mode i'm going to bed. land the stack even if ci flakes. i want everything merged by morning.
 ```
 
 ## Principles
 
-Principles are tiny skills of 10 to 20 lines. `poteto-mode` loads an index of them and asks the agent to name each principle that shaped a decision. Call one directly as `/pstack:principle-<name>`.
+Principles are tiny skills of 10 to 20 lines. `poteto-mode` loads an index of them and asks the agent to name each principle that shaped a decision. Call one directly as `/principle-<name>`.
 
 - **prove-it-works.** Verify against the real artifact, not "it compiles".
 - **attack-the-premise.** When two fixes fail the same way, write the premise down and test it.
@@ -34072,10 +34162,10 @@ Principles are tiny skills of 10 to 20 lines. `poteto-mode` loads an index of th
 
 ## Make it yours
 
-- **`/pstack:reflect`** mines a session for lessons and proposes skill edits.
-- **`/pstack:automate-me`** builds your own `-mode` skill from your chat habits.
+- **`/reflect`** mines a session for lessons and proposes skill edits.
+- **`/automate-me`** builds your own `-mode` skill from your chat habits.
 
-## `/pstack:bro`
+## `/bro`
 
 My favorite. It restates the last reply in plain language. When an agent answer is long or too technical, type it and get the short version.
 
