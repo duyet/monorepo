@@ -190,6 +190,17 @@ function useTwitterWidgets() {
   });
 }
 
+/**
+ * Prebuilt HTML carries KaTeX markup for math. Without the stylesheet every
+ * formula shows twice (MathML and unstyled HTML). Loaded only when needed.
+ */
+function useKatexStyles(html: string) {
+  const hasMath = html.includes('class="katex');
+  useEffect(() => {
+    if (hasMath) import("katex/dist/katex.min.css");
+  }, [hasMath]);
+}
+
 function StaticArticle({ html }: { html: string }) {
   return (
     <article
@@ -238,6 +249,7 @@ export default function Content({ post }: { post: ContentPost }) {
   const copyRef = useCodeCopyButtons();
   useTwitterWidgets();
   const html = embedXPosts(post.content || "") || (post.isMDX ? "" : "No content");
+  useKatexStyles(html);
 
   return (
     <>
