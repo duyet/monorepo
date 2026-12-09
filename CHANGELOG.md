@@ -1,5 +1,27 @@
 # Changelog
 
+## [0.1.12](https://github.com/duyet/monorepo/compare/v0.1.11...v0.1.12) (2026-12-09)
+
+
+### ✨ Features
+
+* **blog:** add AnyRouter 3 months post ([ee34560](https://github.com/duyet/monorepo/commit/ee3456004634cd5b756847401719321ade418666))
+* **blog:** add pstack shortform note ([8ae5657](https://github.com/duyet/monorepo/commit/8ae56577cafda33d5a4687e425a85bc31b0ac704))
+* **blog:** redesign categories page ([85eb1c7](https://github.com/duyet/monorepo/commit/85eb1c7d346a5aed400b58be0054705874ab1865))
+* **home,blog:** redesign home, projects, blog, series and notes pages ([9317d66](https://github.com/duyet/monorepo/commit/9317d66260a39988964afebb06cdbc2355c5212f))
+* **home:** show the built-at time on the projects page ([#1819](https://github.com/duyet/monorepo/issues/1819)) ([388e9ac](https://github.com/duyet/monorepo/commit/388e9ace11c3e09ed7ff6f7fdd1d5c9079187236))
+
+
+### 🐛 Bug Fixes
+
+* **blog:** disable anyrouter-3-months post ([9e3a3f7](https://github.com/duyet/monorepo/commit/9e3a3f73ef4cf62e5d87d3ef816f8ad5af14303b))
+* **blog:** label the recall formula in ir-evaluation-2 ([cff2392](https://github.com/duyet/monorepo/commit/cff2392af3de5058fda39a1efbca7529dc8b84c0))
+* **blog:** load KaTeX styles for markdown posts with math ([5500d44](https://github.com/duyet/monorepo/commit/5500d446e17d450ea35a396e8a1fb07d40c65221))
+* **burns:** count each daily row once across direct and hub copies ([#1836](https://github.com/duyet/monorepo/issues/1836)) ([2772437](https://github.com/duyet/monorepo/commit/277243738adc6310a69d21aef4721ec67f316783))
+* **deps:** update all non-major dependencies ([#1838](https://github.com/duyet/monorepo/issues/1838)) ([d7c105a](https://github.com/duyet/monorepo/commit/d7c105a1cf30d22a5e74335325278cfa2d49e026))
+* **deps:** update rust crate zip to v9 [security] ([#1826](https://github.com/duyet/monorepo/issues/1826)) ([3d6f05a](https://github.com/duyet/monorepo/commit/3d6f05a9cc047b3c9094a5113de05943e1847456))
+* **lint:** stop defining components inside functions ([d460838](https://github.com/duyet/monorepo/commit/d4608384d560f84ed76220ea0d18256dbce2a15d))
+
 ## [0.1.11](https://github.com/duyet/monorepo/compare/v0.1.10...v0.1.11) (2026-10-19)
 
 
