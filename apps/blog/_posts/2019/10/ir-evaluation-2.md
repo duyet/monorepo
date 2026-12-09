@@ -42,7 +42,7 @@ $$
 - **Recall**: độ phủ
 
 $$
-{\displaystyle {\text{precision}}={\frac {\{{\text{Tổng số kết quả trả về đúng}}\}}{|\{{\text{Tổng số kết quả đúng}}\}|}}}
+{\displaystyle {\text{recall}}={\frac {\{{\text{Tổng số kết quả trả về đúng}}\}}{|\{{\text{Tổng số kết quả đúng}}\}|}}}
 $$
 
 ![Trade off](/media/2019/ir-evaluation/precision-recall.png)
