@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { type JSX, useMemo, useState } from "react";
 import { AnimatedCounter } from "../components/AnimatedCounter";
 import { BreakdownDialog } from "../components/BreakdownDialog";
@@ -21,6 +21,13 @@ import {
 } from "../lib/usage";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): Search => ({
+    daily: Number(search.daily) === 1 ? 1 : undefined,
+    monthly: Number(search.monthly) === 1 ? 1 : undefined,
+    range: RANGES.some((r) => r.key === search.range)
+      ? (search.range as RangeKey)
+      : undefined,
+  }),
   loader: async () => {
     const data = await readPublicJson<TokenData>("token-data.json");
     return data;
@@ -28,13 +35,38 @@ export const Route = createFileRoute("/")({
   component: Page,
 });
 
+/** Selected options, mirrored in the URL so a link reopens the same view. */
+export interface Search {
+  daily?: 1;
+  monthly?: 1;
+  range?: RangeKey;
+}
+
 const RANGE_OPTIONS = RANGES.map(({ key, label }) => ({ key, label }));
 
 function Page(): JSX.Element {
   const data = Route.useLoaderData();
+  const navigate = useNavigate({ from: "/" });
+  const search = Route.useSearch();
   const [filter, setFilter] = useState<string | null>(null);
-  const [rangeKey, setRangeKey] = useState<RangeKey>("90d");
-  const [view, setView] = useState<View>("daily");
+
+  const view: View = search.monthly === 1 ? "monthly" : "daily";
+  const rangeKey: RangeKey = search.range ?? "90d";
+
+  const setView = (next: View) =>
+    navigate({
+      search: (prev) => ({
+        ...prev,
+        daily: next === "daily" ? 1 : undefined,
+        monthly: next === "monthly" ? 1 : undefined,
+      }),
+      replace: true,
+    });
+  const setRangeKey = (next: RangeKey) =>
+    navigate({
+      search: (prev) => ({ ...prev, range: next }),
+      replace: true,
+    });
 
   const sourceTotals = useMemo(
     () =>
