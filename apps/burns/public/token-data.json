@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-04T04:43:54.935Z",
+  "generatedAt": "2026-12-17T10:14:03.053Z",
   "firstDate": "2025-08-02",
-  "lastDate": "2026-12-04",
+  "lastDate": "2026-12-17",
   "sources": [
     "Claude Code",
     "opencode",
@@ -19,22 +19,22 @@
     "copilot"
   ],
   "totals": {
-    "input_tokens": 9286678553,
-    "output_tokens": 1077130557,
-    "cache_creation_tokens": 9279797324,
-    "cache_read_tokens": 342084048375,
-    "total_tokens": 361769965793,
-    "total_cost": 154212.35
+    "input_tokens": 9436704555,
+    "output_tokens": 1163952702,
+    "cache_creation_tokens": 9804062311,
+    "cache_read_tokens": 361140828527,
+    "total_tokens": 381587859079,
+    "total_cost": 160532.77
   },
   "source_totals": [
     {
       "source": "Claude Code",
-      "total_tokens": 263248737426,
-      "cost": 123521.37
+      "total_tokens": 282792498404,
+      "cost": 129817.53
     },
     {
       "source": "opencode",
-      "total_tokens": 44971936052,
+      "total_tokens": 45098276845,
       "cost": 588.93
     },
     {
@@ -44,8 +44,8 @@
     },
     {
       "source": "Grok",
-      "total_tokens": 13766560513,
-      "cost": 11619.53
+      "total_tokens": 13767984646,
+      "cost": 11620.69
     },
     {
       "source": "Codex",
@@ -59,7 +59,7 @@
     },
     {
       "source": "command-code",
-      "total_tokens": 2026198050,
+      "total_tokens": 2052352634,
       "cost": 5.81
     },
     {
@@ -74,8 +74,8 @@
     },
     {
       "source": "Hermes",
-      "total_tokens": 909869303,
-      "cost": 185.57
+      "total_tokens": 1030082101,
+      "cost": 208.67
     },
     {
       "source": "devin",
@@ -100,23 +100,331 @@
   ],
   "daily": [
     {
-      "date": "2026-12-04",
-      "input_tokens": 6549377,
-      "output_tokens": 7064954,
-      "cache_creation_tokens": 131032783,
-      "cache_read_tokens": 1304858003,
-      "total_tokens": 1449505117,
-      "cost": 941.36,
+      "date": "2026-12-17",
+      "input_tokens": 1280494,
+      "output_tokens": 1731987,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 717911424,
+      "total_tokens": 720923905,
+      "cost": 9.05,
       "by_source": [
         {
           "source": "Claude Code",
-          "total_tokens": 1447234197,
-          "cost": 940.91
+          "total_tokens": 713769241,
+          "cost": 7.96
         },
         {
           "source": "Hermes",
-          "total_tokens": 2270920,
-          "cost": 0.45
+          "total_tokens": 7154664,
+          "cost": 1.09
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "input_tokens": 2496395,
+      "output_tokens": 4290467,
+      "cache_creation_tokens": 25868683,
+      "cache_read_tokens": 1598166450,
+      "total_tokens": 1630821995,
+      "cost": 170.77,
+      "by_source": [
+        {
+          "source": "Claude Code",
+          "total_tokens": 1617906928,
+          "cost": 168.74
+        },
+        {
+          "source": "Hermes",
+          "total_tokens": 12915067,
+          "cost": 2.03
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "input_tokens": 2045707,
+      "output_tokens": 3604214,
+      "cache_creation_tokens": 34088749,
+      "cache_read_tokens": 1207645284,
+      "total_tokens": 1247383954,
+      "cost": 240.39,
+      "by_source": [
+        {
+          "source": "Claude Code",
+          "total_tokens": 1238213760,
+          "cost": 238.99
+        },
+        {
+          "source": "Hermes",
+          "total_tokens": 9170194,
+          "cost": 1.4
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "input_tokens": 19375552,
+      "output_tokens": 7230726,
+      "cache_creation_tokens": 31874895,
+      "cache_read_tokens": 1273671808,
+      "total_tokens": 1332152981,
+      "cost": 517.59,
+      "by_source": [
+        {
+          "source": "Claude Code",
+          "total_tokens": 1316379227,
+          "cost": 514.69
+        },
+        {
+          "source": "Hermes",
+          "total_tokens": 7926990,
+          "cost": 1.74
+        },
+        {
+          "source": "command-code",
+          "total_tokens": 6422631,
+          "cost": 0
+        },
+        {
+          "source": "Grok",
+          "total_tokens": 1424133,
+          "cost": 1.17
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "input_tokens": 7081589,
+      "output_tokens": 3156636,
+      "cache_creation_tokens": 17161748,
+      "cache_read_tokens": 581708258,
+      "total_tokens": 609108231,
+      "cost": 261.87,
+      "by_source": [
+        {
+          "source": "Claude Code",
+          "total_tokens": 601703247,
+          "cost": 260.41
+        },
+        {
+          "source": "Hermes",
+          "total_tokens": 7404984,
+          "cost": 1.46
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "input_tokens": 16927025,
+      "output_tokens": 9159645,
+      "cache_creation_tokens": 40624801,
+      "cache_read_tokens": 1617880048,
+      "total_tokens": 1684591519,
+      "cost": 654.38,
+      "by_source": [
+        {
+          "source": "Claude Code",
+          "total_tokens": 1676646725,
+          "cost": 652.63
+        },
+        {
+          "source": "Hermes",
+          "total_tokens": 7944794,
+          "cost": 1.75
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "input_tokens": 20540747,
+      "output_tokens": 11626871,
+      "cache_creation_tokens": 68031499,
+      "cache_read_tokens": 2342763665,
+      "total_tokens": 2442962782,
+      "cost": 963.88,
+      "by_source": [
+        {
+          "source": "Claude Code",
+          "total_tokens": 2434410009,
+          "cost": 962.01
+        },
+        {
+          "source": "Hermes",
+          "total_tokens": 8552773,
+          "cost": 1.87
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "input_tokens": 17425217,
+      "output_tokens": 15013483,
+      "cache_creation_tokens": 93144540,
+      "cache_read_tokens": 2905815127,
+      "total_tokens": 3031398367,
+      "cost": 1007.7,
+      "by_source": [
+        {
+          "source": "Claude Code",
+          "total_tokens": 3022122518,
+          "cost": 1005.7
+        },
+        {
+          "source": "Hermes",
+          "total_tokens": 9275849,
+          "cost": 2
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "input_tokens": 9638834,
+      "output_tokens": 9304938,
+      "cache_creation_tokens": 54368751,
+      "cache_read_tokens": 1807343620,
+      "total_tokens": 1880656143,
+      "cost": 609.9,
+      "by_source": [
+        {
+          "source": "Claude Code",
+          "total_tokens": 1870963892,
+          "cost": 608.1
+        },
+        {
+          "source": "Hermes",
+          "total_tokens": 9692251,
+          "cost": 1.8
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "input_tokens": 4189409,
+      "output_tokens": 2807305,
+      "cache_creation_tokens": 22274006,
+      "cache_read_tokens": 726245629,
+      "total_tokens": 755516349,
+      "cost": 248.48,
+      "by_source": [
+        {
+          "source": "Claude Code",
+          "total_tokens": 746366351,
+          "cost": 246.77
+        },
+        {
+          "source": "Hermes",
+          "total_tokens": 9149998,
+          "cost": 1.71
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "input_tokens": 16555291,
+      "output_tokens": 6696768,
+      "cache_creation_tokens": 44301049,
+      "cache_read_tokens": 1636979227,
+      "total_tokens": 1704532335,
+      "cost": 582.19,
+      "by_source": [
+        {
+          "source": "Claude Code",
+          "total_tokens": 1663570634,
+          "cost": 580.58
+        },
+        {
+          "source": "opencode",
+          "total_tokens": 24119203,
+          "cost": 0
+        },
+        {
+          "source": "Hermes",
+          "total_tokens": 8507111,
+          "cost": 1.61
+        },
+        {
+          "source": "command-code",
+          "total_tokens": 8335387,
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "input_tokens": 2710153,
+      "output_tokens": 427959,
+      "cache_creation_tokens": 4467024,
+      "cache_read_tokens": 203005105,
+      "total_tokens": 210610241,
+      "cost": 70.64,
+      "by_source": [
+        {
+          "source": "Claude Code",
+          "total_tokens": 202748065,
+          "cost": 69.08
+        },
+        {
+          "source": "Hermes",
+          "total_tokens": 7862176,
+          "cost": 1.56
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "input_tokens": 13229727,
+      "output_tokens": 5079450,
+      "cache_creation_tokens": 40088479,
+      "cache_read_tokens": 1008554616,
+      "total_tokens": 1066952272,
+      "cost": 453.1,
+      "by_source": [
+        {
+          "source": "Claude Code",
+          "total_tokens": 1035399347,
+          "cost": 451.47
+        },
+        {
+          "source": "opencode",
+          "total_tokens": 23360403,
+          "cost": 0
+        },
+        {
+          "source": "Hermes",
+          "total_tokens": 8192522,
+          "cost": 1.63
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "input_tokens": 23079239,
+      "output_tokens": 13756650,
+      "cache_creation_tokens": 179003546,
+      "cache_read_tokens": 2733947894,
+      "total_tokens": 2949787329,
+      "cost": 1471.83,
+      "by_source": [
+        {
+          "source": "Claude Code",
+          "total_tokens": 2850795231,
+          "cost": 1469.93
+        },
+        {
+          "source": "opencode",
+          "total_tokens": 78861187,
+          "cost": 0
+        },
+        {
+          "source": "command-code",
+          "total_tokens": 11396566,
+          "cost": 0
+        },
+        {
+          "source": "Hermes",
+          "total_tokens": 8734345,
+          "cost": 1.9
         }
       ]
     },
