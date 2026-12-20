@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T17:42:50.012Z",
+  "generatedAt": "2026-12-20T18:24:39.567Z",
   "patterns": [
     {
       "id": "intricate-vintage-textile-pattern-5516e6",
@@ -549,6 +549,77 @@
       "collectedAt": "2026-12-20T17:25:08.519Z"
     },
     {
+      "id": "unseenai-photo-1-4ed98e",
+      "title": "@unseenai · photo 1",
+      "image": "/p/unseenai-photo-1-4ed98e.webp",
+      "thumb": "/p/unseenai-photo-1-4ed98e-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#306ab0",
+        "#6d93c6",
+        "#4c7ab7",
+        "#718eb3",
+        "#5886c3"
+      ],
+      "tags": [
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134713527973597654",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 76,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 41,
+        "pattern": 49
+      },
+      "collectedAt": "2026-12-20T18:24:24.303Z"
+    },
+    {
+      "id": "unseenai-photo-5-1539b6",
+      "title": "@unseenai · photo 5",
+      "image": "/p/unseenai-photo-5-1539b6.webp",
+      "thumb": "/p/unseenai-photo-5-1539b6-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#cca772",
+        "#4e3426",
+        "#c99968",
+        "#295ba4",
+        "#cb9658"
+      ],
+      "tags": [
+        "ochre",
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134713527973597654",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 76,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 47,
+        "pattern": 43
+      },
+      "collectedAt": "2026-12-20T18:24:30.424Z"
+    },
+    {
       "id": "https-t-co-kkpwkgjouw-2-2-730d9d",
       "title": "https://t.co/kkpWkgJOUw (2/2)",
       "image": "/p/https-t-co-kkpwkgjouw-2-2-730d9d.webp",
@@ -868,6 +939,78 @@
         "pattern": 3
       },
       "collectedAt": "2026-12-20T17:40:56.752Z"
+    },
+    {
+      "id": "unseenai-photo-3-97d3da",
+      "title": "@unseenai · photo 3",
+      "image": "/p/unseenai-photo-3-97d3da.webp",
+      "thumb": "/p/unseenai-photo-3-97d3da-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#2d2b18",
+        "#3465ae",
+        "#181810",
+        "#265ba7",
+        "#4d72b0"
+      ],
+      "tags": [
+        "teal",
+        "sage",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134713527973597654",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 74,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 79,
+        "vintage": 45,
+        "pattern": 57
+      },
+      "collectedAt": "2026-12-20T18:24:27.554Z"
+    },
+    {
+      "id": "unseenai-photo-4-b2fc33",
+      "title": "@unseenai · photo 4",
+      "image": "/p/unseenai-photo-4-b2fc33.webp",
+      "thumb": "/p/unseenai-photo-4-b2fc33-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#b84a32",
+        "#2759a8",
+        "#3164b1",
+        "#d5b98b",
+        "#c65434"
+      ],
+      "tags": [
+        "teal",
+        "rose",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134713527973597654",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 74,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 30,
+        "pattern": 54
+      },
+      "collectedAt": "2026-12-20T18:24:28.919Z"
     },
     {
       "id": "vintage-wallpaper-8422a8",
@@ -1477,6 +1620,42 @@
         "pattern": 39
       },
       "collectedAt": "2026-12-20T17:25:12.835Z"
+    },
+    {
+      "id": "unseenai-photo-2-4c388a",
+      "title": "@unseenai · photo 2",
+      "image": "/p/unseenai-photo-2-4c388a.webp",
+      "thumb": "/p/unseenai-photo-2-4c388a-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#356ca9",
+        "#4e85b3",
+        "#b8702d",
+        "#467cb1",
+        "#c6742e"
+      ],
+      "tags": [
+        "teal",
+        "ochre",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134713527973597654",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 72,
+        "resolution": 96,
+        "sharpness": 84,
+        "color": 100,
+        "vintage": 39,
+        "pattern": 50
+      },
+      "collectedAt": "2026-12-20T18:24:25.782Z"
     },
     {
       "id": "aqua-indian-print-49b910",
