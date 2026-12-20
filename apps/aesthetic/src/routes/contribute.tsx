@@ -37,19 +37,18 @@ function Page() {
         Help the archive grow
       </h1>
       <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-        Every submission lands in{" "}
+        One link is enough. Submissions land in{" "}
         <code className="break-words rounded bg-muted px-1 py-0.5 text-[0.85em]">
-          apps/aesthetic/src/data/sources.json
+          src/data/sources.json
         </code>
-        , gets reviewed, and is then collected and rated by the pipeline. Send
-        one link or a whole account.
+        , get reviewed, then the pipeline collects and rates them.
       </p>
 
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         <section className="rounded-lg border border-border bg-card p-5 md:col-span-2">
           <h2 className="font-display text-2xl">Send a link</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            An X post, a Pinterest board, a museum page, or a direct image URL.
+            An X post, a board, a museum page, or an image URL.
           </p>
           <label className="mt-4 block">
             <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
@@ -88,16 +87,15 @@ function Page() {
             </a>
           </div>
           <p className="mt-3 text-xs leading-5 text-muted-foreground">
-            The issue form needs a GitHub account. The JSON edit opens a pull
-            request directly, which is fastest if you already have the links in
-            hand.
+            The issue needs a GitHub account; the JSON edit opens a PR.
           </p>
         </section>
 
         <section className="rounded-lg border border-border bg-card p-5">
           <h2 className="font-display text-2xl">Or let an agent do it</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            The app ships a small MCP server (stdio) with three tools:
+            A small MCP server (stdio), for people who send links through
+            agents.
           </p>
           <ul className="mt-3 space-y-1 font-mono text-[11px] text-muted-foreground">
             <li>list_patterns</li>
@@ -111,12 +109,10 @@ function Page() {
 }`}
           </pre>
           <p className="mt-2 text-xs leading-5 text-muted-foreground">
-            Agents can also read the rated catalog at{" "}
-            <code>/data/patterns.json</code> and the contract in{" "}
+            Catalog: <code>/data/patterns.json</code> ·{" "}
             <a href="/llms.txt" className="underline underline-offset-2">
               /llms.txt
             </a>
-            .
           </p>
         </section>
       </div>
@@ -151,11 +147,11 @@ function Page() {
           </span>
         </div>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-          These are the posts you sent in. Their media is harvested by{" "}
+          Your posts. The media is harvested by{" "}
           <code className="rounded bg-muted px-1 py-0.5 text-[0.85em]">
             pipeline x
-          </code>{" "}
-          through public embed mirrors; each link below points at the original.
+          </code>
+          ; each link goes to the original.
         </p>
         <ul className="mt-3 divide-y divide-border rounded-lg border border-border bg-card">
           {sourcesData.xPosts.map((post) => (

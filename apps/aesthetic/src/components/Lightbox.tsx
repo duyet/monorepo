@@ -132,7 +132,7 @@ export function Lightbox({
               height={pattern.height}
               decoding="async"
               onError={() => setFailedId(pattern.id)}
-              className="max-h-[55dvh] w-auto max-w-full object-contain md:max-h-[88dvh]"
+              className="max-h-[45dvh] w-auto max-w-full object-contain md:max-h-[88dvh]"
             />
           )}
         </div>
@@ -253,18 +253,18 @@ export function Lightbox({
             </a>
           </div>
 
-          <div className="mt-auto flex items-center justify-between pt-5">
+          <div className="sticky bottom-0 mt-5 flex items-center justify-between gap-2 border-t border-border bg-card pb-1 pt-3">
             <button
               type="button"
               onClick={onPrev}
-              className="min-h-11 rounded-md border border-border px-3 py-2 text-xs transition hover:bg-muted"
+              className="min-h-11 flex-1 rounded-md border border-border px-3 py-2 text-xs transition hover:bg-muted md:flex-none"
             >
               ← Prev
             </button>
             <button
               type="button"
               onClick={onNext}
-              className="min-h-11 rounded-md border border-border px-3 py-2 text-xs transition hover:bg-muted"
+              className="min-h-11 flex-1 rounded-md border border-border px-3 py-2 text-xs transition hover:bg-muted md:flex-none"
             >
               Next →
             </button>
