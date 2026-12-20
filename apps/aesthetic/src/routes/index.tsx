@@ -4,7 +4,6 @@ import { FilterBar } from "../components/FilterBar";
 import { Lightbox } from "../components/Lightbox";
 import { PatternCard } from "../components/PatternCard";
 import patternsData from "../data/patterns.json";
-import sourcesData from "../data/sources.json";
 import {
   DEFAULT_FILTERS,
   filterPatterns,
@@ -160,15 +159,12 @@ function Page() {
     <>
       <section className="border-b border-border">
         <div className="mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6 sm:pb-10 sm:pt-14">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
-            collected & rated
-          </p>
-          <h1 className="font-display mt-4 max-w-4xl text-balance text-4xl leading-[1.04] sm:text-6xl">
+          <h1 className="font-display max-w-4xl text-balance text-4xl leading-[1.04] sm:text-6xl">
             The vintage pattern archive
           </h1>
           <p className="mt-4 max-w-2xl text-pretty text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-            Vintage patterns, textiles and wallpapers from open collections,
-            scored and credited to their sources.
+            Patterns, textiles and wallpapers from open collections, scored and
+            credited.
           </p>
           <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-wider">
             <div className="flex items-baseline gap-2">
@@ -181,21 +177,6 @@ function Page() {
               <dt className="order-2 text-muted-foreground">avg score</dt>
               <dd className="order-1 font-display text-2xl normal-case tracking-normal">
                 {average}
-              </dd>
-            </div>
-            <div className="flex items-baseline gap-2">
-              <dt className="order-2 text-muted-foreground">collections</dt>
-              <dd className="order-1 font-display text-2xl normal-case tracking-normal">
-                {
-                  new Set(patterns.map((p) => p.source.name.split(" · ")[0]))
-                    .size
-                }
-              </dd>
-            </div>
-            <div className="flex items-baseline gap-2">
-              <dt className="order-2 text-muted-foreground">seeds queued</dt>
-              <dd className="order-1 font-display text-2xl normal-case tracking-normal">
-                {sourcesData.xPosts.length + sourcesData.images.length}
               </dd>
             </div>
           </dl>
@@ -214,9 +195,9 @@ function Page() {
       <section className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {visible.length === 0 ? (
           <div className="flex min-h-[40vh] flex-col items-center justify-center gap-2 text-center">
-            <p className="font-display text-2xl">Nothing matches that yet.</p>
+            <p className="font-display text-2xl">No matches.</p>
             <p className="text-sm text-muted-foreground">
-              Loosen the filters, or{" "}
+              Try fewer filters, or{" "}
               <Link to="/contribute" className="underline underline-offset-4">
                 send in a new source
               </Link>
@@ -238,13 +219,8 @@ function Page() {
       </section>
 
       <section className="border-t border-border bg-card/50">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-10 sm:px-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="font-display text-2xl">Add a pattern</h2>
-            <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-              Send a link, open a PR, or submit it over MCP.
-            </p>
-          </div>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-8 sm:px-6">
+          <h2 className="font-display text-xl">Add a pattern</h2>
           <Link
             to="/contribute"
             className="inline-flex shrink-0 items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:opacity-90"

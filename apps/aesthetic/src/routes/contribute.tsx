@@ -30,11 +30,8 @@ function Page() {
 
   return (
     <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+      <h1 className="font-display text-4xl leading-[1.05] sm:text-5xl">
         Contribute
-      </p>
-      <h1 className="font-display mt-4 text-4xl leading-[1.05] sm:text-5xl">
-        Help the archive grow
       </h1>
       <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
         One link is enough. Submissions land in{" "}
@@ -83,19 +80,18 @@ function Page() {
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-md border border-border px-4 py-2 text-sm transition hover:bg-muted"
             >
-              Edit sources.json ↗
+              Edit JSON ↗
             </a>
           </div>
           <p className="mt-3 text-xs leading-5 text-muted-foreground">
-            The issue needs a GitHub account; the JSON edit opens a PR.
+            Issue needs a GitHub account; JSON edit opens a PR.
           </p>
         </section>
 
         <section className="rounded-lg border border-border bg-card p-5">
-          <h2 className="font-display text-2xl">Or let an agent do it</h2>
+          <h2 className="font-display text-2xl">MCP</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            A small MCP server (stdio), for people who send links through
-            agents.
+            A small stdio server for agents.
           </p>
           <ul className="mt-3 space-y-1 font-mono text-[11px] text-muted-foreground">
             <li>list_patterns</li>
@@ -118,12 +114,7 @@ function Page() {
       </div>
 
       <section className="mt-10">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-display text-2xl">Accounts worth following</h2>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-            {sourcesData.accounts.length} handles
-          </span>
-        </div>
+        <h2 className="font-display text-2xl">Accounts</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {sourcesData.accounts.map((handle) => (
             <a
@@ -140,18 +131,13 @@ function Page() {
       </section>
 
       <section className="mt-10">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="font-display text-2xl">Queued from X</h2>
-          <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-            {sourcesData.xPosts.length} posts
-          </span>
-        </div>
+        <h2 className="font-display text-2xl">Queued</h2>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-          Your posts. The media is harvested by{" "}
+          Harvested by{" "}
           <code className="rounded bg-muted px-1 py-0.5 text-[0.85em]">
             pipeline x
           </code>
-          ; each link goes to the original.
+          . Each link opens the original.
         </p>
         <ul className="mt-3 divide-y divide-border rounded-lg border border-border bg-card">
           {sourcesData.xPosts.map((post) => (

@@ -1,16 +1,16 @@
 import type { GalleryFilters, PatternSource, SortKey } from "../lib/patterns";
 
 const SOURCE_LABELS: Record<PatternSource | "all", string> = {
-  all: "All sources",
+  all: "All",
   openverse: "Openverse",
   met: "The Met",
   wikimedia: "Wikimedia",
-  x: "From X",
+  x: "X",
   submission: "Submissions",
 };
 
 const SORTS: { value: SortKey; label: string }[] = [
-  { value: "rating", label: "Top rated" },
+  { value: "rating", label: "Top" },
   { value: "newest", label: "Newest" },
   { value: "resolution", label: "Largest" },
   { value: "title", label: "A–Z" },
@@ -39,7 +39,7 @@ export function FilterBar({
           <input
             value={filters.query}
             onChange={(e) => onChange({ ...filters, query: e.target.value })}
-            placeholder="Search patterns, colors, sources…"
+            placeholder="Search…"
             className="w-full rounded-md border border-input bg-card px-3 py-2 text-sm outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
           />
         </label>
@@ -105,7 +105,7 @@ export function FilterBar({
             className="min-h-9 max-w-[140px] rounded-md border border-border bg-card px-2 py-1.5 text-xs outline-none focus:border-ring"
             aria-label="Tag"
           >
-            <option value="all">All motifs</option>
+            <option value="all">All tags</option>
             {tags.map((tag) => (
               <option key={tag} value={tag}>
                 {tag}
