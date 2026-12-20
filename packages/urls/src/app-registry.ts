@@ -74,6 +74,11 @@ export const APP_REGISTRY = [
     href: "https://x-algo.duyet.net",
   },
   {
+    id: "aesthetic",
+    host: "aesthetic.duyet.net",
+    href: "https://aesthetic.duyet.net",
+  },
+  {
     id: "burn",
     host: "burn.duyet.net",
     href: "https://burn.duyet.net",

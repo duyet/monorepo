@@ -1,0 +1,43 @@
+{
+  "name": "aesthetic",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --import ../../scripts/force-workspace-react.mjs ../../node_modules/vite/bin/vite.js build && tsx ../../scripts/patch-html-for-cloudflare.ts",
+    "check-types": "tsrs --noEmit",
+    "dev": "vite dev --port 3013",
+    "fmt": "biome format --write .",
+    "lint": "biome lint .",
+    "mcp": "tsx mcp/server.ts",
+    "og:card": "tsx scripts/generate-og.ts",
+    "pipeline": "tsx pipeline/run.ts",
+    "pipeline:collect": "tsx pipeline/run.ts collect",
+    "pipeline:rate": "tsx pipeline/run.ts rate",
+    "pipeline:hunt": "tsx pipeline/run.ts hunt",
+    "pipeline:submit": "tsx pipeline/run.ts submit",
+    "test": "vitest run",
+    "cf:deploy:prod": "../../scripts/cf-deploy-prod.sh aesthetic duyet-aesthetic"
+  },
+  "dependencies": {
+    "@duyet/components": "*",
+    "@duyet/config": "*",
+    "@duyet/libs": "*",
+    "@tanstack/react-router": "^1.0.0",
+    "@tanstack/react-start": "^1.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@duyet/tailwind-config": "*",
+    "@duyet/tsconfig": "*",
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^19.1.4",
+    "@types/react-dom": "^19.1.5",
+    "sharp": "*",
+    "typescript": "*",
+    "vite": "^8.0.0",
+    "vite-tsconfig-paths": "^6.0.0",
+    "vitest": "^5.1.2"
+  }
+}

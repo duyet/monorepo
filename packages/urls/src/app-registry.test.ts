@@ -13,8 +13,8 @@ const EXTRA_AUTHORIZED_ORIGINS = [
 ];
 
 describe("app registry", () => {
-  it("lists all 19 nav apps", () => {
-    expect(APP_REGISTRY).toHaveLength(19);
+  it("lists all 20 nav apps", () => {
+    expect(APP_REGISTRY).toHaveLength(20);
   });
 
   it("resolves https origins for every registry entry", () => {
@@ -54,6 +54,7 @@ describe("app registry", () => {
   it("matches the derived registry snapshot", () => {
     expect(getRegistryOrigins()).toMatchInlineSnapshot(`
       [
+        "https://aesthetic.duyet.net",
         "https://agents.duyet.net",
         "https://ai-percentage.duyet.net",
         "https://aidr.today",

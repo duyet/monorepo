@@ -1,0 +1,14 @@
+{
+  "extends": "@duyet/tsconfig/vite.json",
+  "compilerOptions": {
+    "strictNullChecks": true,
+    "resolveJsonModule": true,
+    "paths": { "~/*": ["./src/*"] }
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "pipeline/**/*.ts",
+    "vite.config.ts"
+  ]
+}

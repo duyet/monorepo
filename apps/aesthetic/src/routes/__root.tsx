@@ -1,0 +1,96 @@
+import "../styles.css";
+
+import Analytics from "@duyet/components/Analytics";
+import {
+  duyetFaviconHeadLinks,
+  duyetFontHeadLinks,
+  THEME_BOOT_SCRIPT,
+  SiteFooter,
+  SiteHeader,
+} from "@duyet/components";
+import ThemeProvider from "@duyet/components/ThemeProvider";
+import { ogHeadLinks, ogMeta } from "@duyet/config/og";
+import {
+  createRootRoute,
+  HeadContent,
+  Outlet,
+  Scripts,
+} from "@tanstack/react-router";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "../lib/site";
+
+const SITE_OG_IMAGE = `${SITE_URL}/og.png`;
+
+function NotFoundComponent() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center">
+      <div className="text-center">
+        <h1 className="font-display text-5xl">404</h1>
+        <p className="mt-2 text-muted-foreground">Page not found</p>
+        <a href="/" className="mt-4 inline-block text-sm underline">
+          Back to the archive
+        </a>
+      </div>
+    </div>
+  );
+}
+
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1.0" },
+      { name: "robots", content: "follow, index" },
+      { title: `${SITE_TITLE} | duyet.net` },
+      { name: "description", content: SITE_DESCRIPTION },
+      ...ogMeta({
+        url: SITE_URL,
+        title: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+        image: SITE_OG_IMAGE,
+        imageAlt: SITE_TITLE,
+      }),
+      {
+        name: "theme-color",
+        content: "#f5efe3",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        name: "theme-color",
+        content: "#14110d",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
+    links: [
+      ...duyetFontHeadLinks(),
+      ...ogHeadLinks({ url: SITE_URL }),
+      ...duyetFaviconHeadLinks(),
+      { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
+    ],
+  }),
+  notFoundComponent: NotFoundComponent,
+  component: RootComponent,
+});
+
+function RootComponent() {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+        <HeadContent />
+      </head>
+      <body>
+        <ThemeProvider>
+          <div className="flex min-h-dvh flex-col bg-background text-foreground">
+            <SiteHeader currentApp="aesthetic" />
+            <main className="relative z-10 flex flex-1 flex-col">
+              <Outlet />
+            </main>
+            <SiteFooter />
+          </div>
+        </ThemeProvider>
+        <Analytics />
+        <Scripts />
+      </body>
+    </html>
+  );
+}

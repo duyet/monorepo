@@ -15,6 +15,7 @@ export type AppKey =
   | "kb"
   | "ai-percentage"
   | "x-algo"
+  | "aesthetic"
   | "agents"
   | "burn"
   | "tip"

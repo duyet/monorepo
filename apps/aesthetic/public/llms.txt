@@ -1,0 +1,30 @@
+# Aesthetic Archive
+
+A grid gallery of vintage patterns, textile motifs and ornamental backgrounds
+at https://aesthetic.duyet.net, collected by a small pipeline and rated on
+resolution, sharpness, colorfulness, vintage palette and pattern repeat.
+
+## Read
+
+- Catalog: https://aesthetic.duyet.net/data/patterns.json
+- Images: `/p/<id>.webp` (full) and `/p/<id>-thumb.webp` (480px)
+- Each pattern keeps its source URL, creator and license. Always credit them.
+
+## Contribute
+
+- Send a link: https://github.com/duyet/monorepo/issues/new with the link.
+- Open a PR: edit `apps/aesthetic/src/data/sources.json`.
+- Over MCP: run `pnpm --filter aesthetic mcp` (stdio). Tools:
+  `list_patterns`, `submit_source`, `list_accounts`.
+
+X posts are accepted as seeds but cannot be harvested without a logged-in
+session. Direct image links and museum pages are collected automatically.
+
+## Pipeline
+
+```
+pnpm --filter aesthetic pipeline collect   # pull from open collections
+pnpm --filter aesthetic pipeline hunt      # rotate queries for new finds
+pnpm --filter aesthetic pipeline rate      # score and write patterns.json
+pnpm --filter aesthetic pipeline submit <url>
+```

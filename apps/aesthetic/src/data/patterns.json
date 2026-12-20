@@ -1,0 +1,1107 @@
+{
+  "generatedAt": "2026-12-20T16:54:52.022Z",
+  "patterns": [
+    {
+      "id": "block-print-cushion-doji-4e1589",
+      "title": "Block print cushion Doji",
+      "image": "/p/block-print-cushion-doji-4e1589.webp",
+      "thumb": "/p/block-print-cushion-doji-4e1589-thumb.webp",
+      "width": 1600,
+      "height": 1600,
+      "palette": ["#fefefe", "#b2ac92", "#bbb9a5", "#c6c5b2", "#968f74"],
+      "tags": ["print", "block", "ochre", "sage", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Block_print_cushion_Doji.jpg",
+        "creator": "FabdivineArt",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Block_print_cushion_Doji.jpg"
+      },
+      "rating": {
+        "score": 84,
+        "resolution": 100,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 52,
+        "pattern": 79
+      },
+      "collectedAt": "2026-12-20T16:53:21.686Z"
+    },
+    {
+      "id": "ikat-textile-fragment-met-dp18282-90-5-2-3e597b",
+      "title": "Ikat Textile Fragment MET DP18282 90.5.24",
+      "image": "/p/ikat-textile-fragment-met-dp18282-90-5-2-3e597b.webp",
+      "thumb": "/p/ikat-textile-fragment-met-dp18282-90-5-2-3e597b-thumb.webp",
+      "width": 1400,
+      "height": 1872,
+      "palette": ["#503928", "#b4a38b", "#502c1c", "#674a33", "#564533"],
+      "tags": ["tile", "textile", "ikat", "ochre", "rose", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Ikat_Textile_Fragment_MET_DP18282_90.5.24.jpg",
+        "license": "CC0",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ikat_Textile_Fragment_MET_DP18282_90.5.24.jpg"
+      },
+      "rating": {
+        "score": 84,
+        "resolution": 100,
+        "sharpness": 94,
+        "color": 100,
+        "vintage": 57,
+        "pattern": 77
+      },
+      "collectedAt": "2026-12-20T16:53:32.266Z"
+    },
+    {
+      "id": "intricate-vintage-textile-pattern-5516e6",
+      "title": "Intricate vintage textile pattern",
+      "image": "/p/intricate-vintage-textile-pattern-5516e6.webp",
+      "thumb": "/p/intricate-vintage-textile-pattern-5516e6-thumb.webp",
+      "width": 1015,
+      "height": 1024,
+      "palette": ["#ebdcba", "#8d6f2e", "#6d5628", "#ae8a36", "#7b642f"],
+      "tags": ["tile", "textile", "ochre", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · rawpixel",
+        "url": "https://www.rawpixel.com/image/9006228/fragment",
+        "creator": "artinstitutechicago",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 83,
+        "resolution": 85,
+        "sharpness": 99,
+        "color": 100,
+        "vintage": 60,
+        "pattern": 80
+      },
+      "collectedAt": "2026-12-20T16:51:44.882Z"
+    },
+    {
+      "id": "a-wooden-pattern-for-textile-printing-fr-4773f7",
+      "title": "A Wooden Pattern for Textile Printing from William Morris's Company",
+      "image": "/p/a-wooden-pattern-for-textile-printing-fr-4773f7.webp",
+      "thumb": "/p/a-wooden-pattern-for-textile-printing-fr-4773f7-thumb.webp",
+      "width": 1600,
+      "height": 2844,
+      "palette": ["#4f4836", "#56544b", "#b59252", "#6a6e6d", "#393729"],
+      "tags": ["tile", "textile", "print", "ochre", "sage", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:A_Wooden_Pattern_for_Textile_Printing_from_William_Morris%27s_Company.jpg",
+        "creator": "Shani Evenstein (שני אבנשטיין)",
+        "license": "CC0",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:A_Wooden_Pattern_for_Textile_Printing_from_William_Morris%27s_Company.jpg"
+      },
+      "rating": {
+        "score": 80,
+        "resolution": 100,
+        "sharpness": 100,
+        "color": 99,
+        "vintage": 42,
+        "pattern": 71
+      },
+      "collectedAt": "2026-12-20T16:53:10.284Z"
+    },
+    {
+      "id": "rex-whistler-wallpaper-in-the-chinoiseri-4f96b9",
+      "title": "Rex Whistler - Wallpaper in the Chinoiserie Style, with a Picture Frame as its Central Motif 1932",
+      "image": "/p/rex-whistler-wallpaper-in-the-chinoiseri-4f96b9.webp",
+      "thumb": "/p/rex-whistler-wallpaper-in-the-chinoiseri-4f96b9-thumb.webp",
+      "width": 1200,
+      "height": 1588,
+      "palette": ["#cfcec9", "#cec5ba", "#b2a895", "#b3b5a9", "#c8b9af"],
+      "tags": ["wallpaper", "chinoiserie", "ochre", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Rex_Whistler_-_Wallpaper_in_the_Chinoiserie_Style,_with_a_Picture_Frame_as_its_Central_Motif_1932.jpg",
+        "creator": "Rex Whistler",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Rex_Whistler_-_Wallpaper_in_the_Chinoiserie_Style,_with_a_Picture_Frame_as_its_Central_Motif_1932.jpg"
+      },
+      "rating": {
+        "score": 78,
+        "resolution": 100,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 50,
+        "pattern": 41
+      },
+      "collectedAt": "2026-12-20T16:52:47.725Z"
+    },
+    {
+      "id": "tenun-ikat-lombok-9a2caa",
+      "title": "Tenun Ikat Lombok",
+      "image": "/p/tenun-ikat-lombok-9a2caa.webp",
+      "thumb": "/p/tenun-ikat-lombok-9a2caa-thumb.webp",
+      "width": 1600,
+      "height": 1200,
+      "palette": ["#6f4e50", "#8f4f52", "#544d4e", "#906c6c", "#d15152"],
+      "tags": ["ikat", "rose", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Tenun_Ikat_Lombok.JPG",
+        "creator": "Midori",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tenun_Ikat_Lombok.JPG"
+      },
+      "rating": {
+        "score": 77,
+        "resolution": 100,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 35,
+        "pattern": 62
+      },
+      "collectedAt": "2026-12-20T16:53:30.365Z"
+    },
+    {
+      "id": "ornate-vintage-textile-pattern-07acd4",
+      "title": "Ornate vintage textile pattern",
+      "image": "/p/ornate-vintage-textile-pattern-07acd4.webp",
+      "thumb": "/p/ornate-vintage-textile-pattern-07acd4-thumb.webp",
+      "width": 965,
+      "height": 1024,
+      "palette": ["#a8a8ad", "#725246", "#731131", "#734d3c", "#722e39"],
+      "tags": ["tile", "textile", "rose", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · rawpixel",
+        "url": "https://www.rawpixel.com/image/9037364/fragment",
+        "creator": "artinstitutechicago",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 76,
+        "resolution": 80,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 39,
+        "pattern": 74
+      },
+      "collectedAt": "2026-12-20T16:51:43.723Z"
+    },
+    {
+      "id": "woven-damask-fabric-purple-pattern-8a9b59",
+      "title": "woven damask fabric; purple pattern",
+      "image": "/p/woven-damask-fabric-purple-pattern-8a9b59.webp",
+      "thumb": "/p/woven-damask-fabric-purple-pattern-8a9b59-thumb.webp",
+      "width": 681,
+      "height": 1024,
+      "palette": ["#050402", "#d3c9b0", "#b8a892", "#c5b597", "#ad9888"],
+      "tags": ["damask", "ochre", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · rawpixel",
+        "url": "https://www.rawpixel.com/image/7450074/image-fabric-pattern-black",
+        "creator": null,
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 76,
+        "resolution": 57,
+        "sharpness": 100,
+        "color": 82,
+        "vintage": 58,
+        "pattern": 89
+      },
+      "collectedAt": "2026-12-20T16:52:05.939Z"
+    },
+    {
+      "id": "behang-chinoiserie-2d5a4f",
+      "title": "Behang.chinoiserie",
+      "image": "/p/behang-chinoiserie-2d5a4f.webp",
+      "thumb": "/p/behang-chinoiserie-2d5a4f-thumb.webp",
+      "width": 1381,
+      "height": 2037,
+      "palette": ["#899195", "#8d9ba5", "#79888f", "#97a6af", "#6d7272"],
+      "tags": ["chinoiserie", "teal", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Behang.chinoiserie.jpg",
+        "creator": "Taco Tichelaar",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Behang.chinoiserie.jpg"
+      },
+      "rating": {
+        "score": 76,
+        "resolution": 100,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 30,
+        "pattern": 66
+      },
+      "collectedAt": "2026-12-20T16:52:46.611Z"
+    },
+    {
+      "id": "plate-with-ikat-textile-pattern-british--c6ff01",
+      "title": "Plate with ikat textile pattern, British Museum",
+      "image": "/p/plate-with-ikat-textile-pattern-british--c6ff01.webp",
+      "thumb": "/p/plate-with-ikat-textile-pattern-british--c6ff01-thumb.webp",
+      "width": 1600,
+      "height": 1468,
+      "palette": ["#6c6958", "#8b8772", "#4c302d", "#afa693", "#7a7764"],
+      "tags": ["tile", "textile", "ikat", "rose", "ochre", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Plate_with_ikat_textile_pattern,_British_Museum.jpg",
+        "creator": "14GTR",
+        "license": "CC0",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Plate_with_ikat_textile_pattern,_British_Museum.jpg"
+      },
+      "rating": {
+        "score": 76,
+        "resolution": 100,
+        "sharpness": 86,
+        "color": 100,
+        "vintage": 40,
+        "pattern": 67
+      },
+      "collectedAt": "2026-12-20T16:53:34.393Z"
+    },
+    {
+      "id": "papierbehangsel-met-patroon-van-chinoise-6679d0",
+      "title": "Papierbehangsel met patroon van chinoiserie bloemenmanden en Andreaskruizen, BK-2001-16",
+      "image": "/p/papierbehangsel-met-patroon-van-chinoise-6679d0.webp",
+      "thumb": "/p/papierbehangsel-met-patroon-van-chinoise-6679d0-thumb.webp",
+      "width": 1600,
+      "height": 2413,
+      "palette": ["#ece5d9", "#f1ece2", "#e5dccc", "#d5d4d0", "#d3ccb5"],
+      "tags": ["chinoiserie", "ochre", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Papierbehangsel_met_patroon_van_chinoiserie_bloemenmanden_en_Andreaskruizen,_BK-2001-16.jpg",
+        "creator": "Rijksmuseum",
+        "license": "CC0",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Papierbehangsel_met_patroon_van_chinoiserie_bloemenmanden_en_Andreaskruizen,_BK-2001-16.jpg"
+      },
+      "rating": {
+        "score": 74,
+        "resolution": 100,
+        "sharpness": 71,
+        "color": 100,
+        "vintage": 59,
+        "pattern": 40
+      },
+      "collectedAt": "2026-12-20T16:52:50.864Z"
+    },
+    {
+      "id": "bronze-printing-blocks-for-printed-fabri-782c87",
+      "title": "Bronze Printing Blocks for Printed Fabric (9967101854)",
+      "image": "/p/bronze-printing-blocks-for-printed-fabri-782c87.webp",
+      "thumb": "/p/bronze-printing-blocks-for-printed-fabri-782c87-thumb.webp",
+      "width": 1600,
+      "height": 2400,
+      "palette": ["#b5aa8e", "#8c574e", "#986d6b", "#a98d8d", "#88330c"],
+      "tags": ["print", "block", "rose", "ochre", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Bronze_Printing_Blocks_for_Printed_Fabric_(9967101854).jpg",
+        "creator": "Gary Todd from Xinzheng, China",
+        "license": "CC0",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Bronze_Printing_Blocks_for_Printed_Fabric_(9967101854).jpg"
+      },
+      "rating": {
+        "score": 74,
+        "resolution": 100,
+        "sharpness": 40,
+        "color": 100,
+        "vintage": 53,
+        "pattern": 89
+      },
+      "collectedAt": "2026-12-20T16:53:17.517Z"
+    },
+    {
+      "id": "vintage-wallpaper-8422a8",
+      "title": "Vintage Wallpaper",
+      "image": "/p/vintage-wallpaper-8422a8.webp",
+      "thumb": "/p/vintage-wallpaper-8422a8-thumb.webp",
+      "width": 1023,
+      "height": 685,
+      "palette": ["#d1b391", "#d0ac72", "#e4ccb2", "#dcc4ab", "#d6bba5"],
+      "tags": ["wallpaper", "ochre", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · flickr",
+        "url": "https://www.flickr.com/photos/9979792@N04/3069013216",
+        "creator": "Mica_R",
+        "license": "BY",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "rating": {
+        "score": 73,
+        "resolution": 57,
+        "sharpness": 81,
+        "color": 100,
+        "vintage": 61,
+        "pattern": 69
+      },
+      "collectedAt": "2026-12-20T16:51:11.369Z"
+    },
+    {
+      "id": "east-block-draped-in-crepe-fabric-for-th-98eae7",
+      "title": "East block draped in crepe fabric for the mourning of King Edward VII, Ottawa (PR2004-004.8.4-594)",
+      "image": "/p/east-block-draped-in-crepe-fabric-for-th-98eae7.webp",
+      "thumb": "/p/east-block-draped-in-crepe-fabric-for-th-98eae7-thumb.webp",
+      "width": 1024,
+      "height": 820,
+      "palette": ["#504f49", "#cbc4ae", "#9b9687", "#343636", "#a29b8b"],
+      "tags": ["block", "ochre", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:East_block_draped_in_crepe_fabric_for_the_mourning_of_King_Edward_VII,_Ottawa_(PR2004-004.8.4-594).jpg",
+        "creator": "Edwin Lester Brittain",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:East_block_draped_in_crepe_fabric_for_the_mourning_of_King_Edward_VII,_Ottawa_(PR2004-004.8.4-594).jpg"
+      },
+      "rating": {
+        "score": 73,
+        "resolution": 68,
+        "sharpness": 88,
+        "color": 100,
+        "vintage": 39,
+        "pattern": 85
+      },
+      "collectedAt": "2026-12-20T16:53:18.605Z"
+    },
+    {
+      "id": "heirloom-ikat-textile-from-timor-b6fec6",
+      "title": "Heirloom Ikat Textile from Timor",
+      "image": "/p/heirloom-ikat-textile-from-timor-b6fec6.webp",
+      "thumb": "/p/heirloom-ikat-textile-from-timor-b6fec6-thumb.webp",
+      "width": 1226,
+      "height": 3185,
+      "palette": ["#852d25", "#741b0f", "#535449", "#6b6858", "#7b2415"],
+      "tags": ["tile", "textile", "ikat", "rose", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Heirloom_Ikat_Textile_from_Timor.jpg",
+        "creator": "Jainamishra",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Heirloom_Ikat_Textile_from_Timor.jpg"
+      },
+      "rating": {
+        "score": 73,
+        "resolution": 100,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 31,
+        "pattern": 45
+      },
+      "collectedAt": "2026-12-20T16:53:37.008Z"
+    },
+    {
+      "id": "fragment-with-a-simulated-silk-textile-p-cfdf74",
+      "title": "Fragment with a Simulated Silk Textile Pattern",
+      "image": "/p/fragment-with-a-simulated-silk-textile-p-cfdf74.webp",
+      "thumb": "/p/fragment-with-a-simulated-silk-textile-p-cfdf74-thumb.webp",
+      "width": 600,
+      "height": 604,
+      "palette": ["#764e33", "#6e342c", "#f2f1f0", "#856a3b", "#876e46"],
+      "tags": ["tile", "textile", "ochre", "rose", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/468425",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 72,
+        "resolution": 50,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 54,
+        "pattern": 56
+      },
+      "collectedAt": "2026-12-20T16:51:29.277Z"
+    },
+    {
+      "id": "aqua-indian-print-49b910",
+      "title": "Aqua Indian Print",
+      "image": "/p/aqua-indian-print-49b910.webp",
+      "thumb": "/p/aqua-indian-print-49b910-thumb.webp",
+      "width": 1024,
+      "height": 768,
+      "palette": ["#4e7370", "#6f8d73", "#154c74", "#132e53", "#2d3232"],
+      "tags": ["print", "teal", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · flickr",
+        "url": "https://www.flickr.com/photos/30099605@N04/3404583682",
+        "creator": "BuyandCreate.com",
+        "license": "BY-SA",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      "rating": {
+        "score": 71,
+        "resolution": 64,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 33,
+        "pattern": 69
+      },
+      "collectedAt": "2026-12-20T16:52:18.987Z"
+    },
+    {
+      "id": "vintage-textile-pattern-illustration-fa653f",
+      "title": "Vintage textile pattern illustration",
+      "image": "/p/vintage-textile-pattern-illustration-fa653f.webp",
+      "thumb": "/p/vintage-textile-pattern-illustration-fa653f-thumb.webp",
+      "width": 814,
+      "height": 1024,
+      "palette": ["#f3e1cf", "#efdecb", "#534f2c"],
+      "tags": ["tile", "textile", "ochre", "sage", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · rawpixel",
+        "url": "https://www.rawpixel.com/image/9005874/fragment",
+        "creator": "artinstitutechicago",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 70,
+        "resolution": 68,
+        "sharpness": 43,
+        "color": 100,
+        "vintage": 58,
+        "pattern": 89
+      },
+      "collectedAt": "2026-12-20T16:51:42.653Z"
+    },
+    {
+      "id": "elegant-vintage-textile-pattern-ee013b",
+      "title": "Elegant vintage textile pattern",
+      "image": "/p/elegant-vintage-textile-pattern-ee013b.webp",
+      "thumb": "/p/elegant-vintage-textile-pattern-ee013b-thumb.webp",
+      "width": 842,
+      "height": 1024,
+      "palette": ["#f3e6e5", "#192830", "#24323b", "#101c24", "#0a1219"],
+      "tags": ["tile", "textile", "teal", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · rawpixel",
+        "url": "https://www.rawpixel.com/image/9002385/fragment",
+        "creator": "artinstitutechicago",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 70,
+        "resolution": 70,
+        "sharpness": 82,
+        "color": 97,
+        "vintage": 30,
+        "pattern": 91
+      },
+      "collectedAt": "2026-12-20T16:51:46.335Z"
+    },
+    {
+      "id": "daisy-b6360e",
+      "title": "Daisy",
+      "image": "/p/daisy-b6360e.webp",
+      "thumb": "/p/daisy-b6360e-thumb.webp",
+      "width": 504,
+      "height": 625,
+      "palette": ["#d2d1b3", "#e7e2ca", "#e4ddc6", "#afb995", "#dddbc2"],
+      "tags": ["sage", "ochre", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/384017",
+        "creator": "William Morris",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 70,
+        "resolution": 42,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 59,
+        "pattern": 46
+      },
+      "collectedAt": "2026-12-20T16:53:05.126Z"
+    },
+    {
+      "id": "wooden-block-prints-jaipur-30a282",
+      "title": "Wooden Block prints Jaipur",
+      "image": "/p/wooden-block-prints-jaipur-30a282.webp",
+      "thumb": "/p/wooden-block-prints-jaipur-30a282-thumb.webp",
+      "width": 1600,
+      "height": 971,
+      "palette": ["#51312b", "#b0b1b0", "#52554c", "#70726d", "#725049"],
+      "tags": ["print", "block", "rose", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Wooden_Block_prints_Jaipur.jpg",
+        "creator": "Silverrays",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Wooden_Block_prints_Jaipur.jpg"
+      },
+      "rating": {
+        "score": 70,
+        "resolution": 81,
+        "sharpness": 100,
+        "color": 91,
+        "vintage": 29,
+        "pattern": 62
+      },
+      "collectedAt": "2026-12-20T16:53:23.784Z"
+    },
+    {
+      "id": "textile-fragment-with-interlace-pattern-f919ae",
+      "title": "Textile Fragment with Interlace Pattern",
+      "image": "/p/textile-fragment-with-interlace-pattern-f919ae.webp",
+      "thumb": "/p/textile-fragment-with-interlace-pattern-f919ae-thumb.webp",
+      "width": 599,
+      "height": 595,
+      "palette": ["#4c3027", "#c7c7c7", "#3d2622", "#3c241e", "#654430"],
+      "tags": ["tile", "textile", "rose", "ochre", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/443358",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 69,
+        "resolution": 50,
+        "sharpness": 100,
+        "color": 88,
+        "vintage": 44,
+        "pattern": 74
+      },
+      "collectedAt": "2026-12-20T16:51:52.465Z"
+    },
+    {
+      "id": "nouveau-1-3746bf",
+      "title": "nouveau 1",
+      "image": "/p/nouveau-1-3746bf.webp",
+      "thumb": "/p/nouveau-1-3746bf-thumb.webp",
+      "width": 1004,
+      "height": 1024,
+      "palette": ["#b18e8c", "#308fb0", "#927371", "#297390", "#17556f"],
+      "tags": ["nouveau", "teal", "rose", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · flickr",
+        "url": "https://www.flickr.com/photos/84144593@N00/6703666937",
+        "creator": "origami joel",
+        "license": "BY-SA",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/"
+      },
+      "rating": {
+        "score": 69,
+        "resolution": 84,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 31,
+        "pattern": 41
+      },
+      "collectedAt": "2026-12-20T16:51:59.945Z"
+    },
+    {
+      "id": "fragment-of-an-embroidered-textile-c8e954",
+      "title": "Fragment of an Embroidered Textile",
+      "image": "/p/fragment-of-an-embroidered-textile-c8e954.webp",
+      "thumb": "/p/fragment-of-an-embroidered-textile-c8e954-thumb.webp",
+      "width": 600,
+      "height": 569,
+      "palette": ["#86664d", "#765a44", "#705239", "#b9a895", "#c6b7a4"],
+      "tags": ["tile", "textile", "ochre", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/448302",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 69,
+        "resolution": 47,
+        "sharpness": 68,
+        "color": 100,
+        "vintage": 53,
+        "pattern": 82
+      },
+      "collectedAt": "2026-12-20T16:53:26.951Z"
+    },
+    {
+      "id": "thirteen-patch-block-quilt-with-japanesq-e95feb",
+      "title": "Thirteen-patch block quilt with Japanesque backing fabric",
+      "image": "/p/thirteen-patch-block-quilt-with-japanesq-e95feb.webp",
+      "thumb": "/p/thirteen-patch-block-quilt-with-japanesq-e95feb-thumb.webp",
+      "width": 600,
+      "height": 613,
+      "palette": ["#e9e9e7", "#505567", "#ae9490", "#6c6b76", "#928c90"],
+      "tags": ["block", "rose", "indigo", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/814560",
+        "creator": "Unknown",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 67,
+        "resolution": 50,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 36,
+        "pattern": 53
+      },
+      "collectedAt": "2026-12-20T16:53:13.451Z"
+    },
+    {
+      "id": "robe-de-dignitaire-mus-e-du-quai-branly-deb5c2",
+      "title": "Robe de dignitaire (musée du Quai Branly)",
+      "image": "/p/robe-de-dignitaire-mus-e-du-quai-branly-deb5c2.webp",
+      "thumb": "/p/robe-de-dignitaire-mus-e-du-quai-branly-deb5c2-thumb.webp",
+      "width": 1024,
+      "height": 768,
+      "palette": ["#ad6f4c", "#8e938f", "#b48a54", "#946b54", "#af8c6f"],
+      "tags": ["ochre", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · flickr",
+        "url": "https://www.flickr.com/photos/72746018@N00/6966580273",
+        "creator": "dalbera",
+        "license": "BY",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "rating": {
+        "score": 66,
+        "resolution": 64,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 45,
+        "pattern": 14
+      },
+      "collectedAt": "2026-12-20T16:52:20.045Z"
+    },
+    {
+      "id": "boisewallpaperchinoiserie-d75f4c",
+      "title": "BoiseWallpaperChinoiserie",
+      "image": "/p/boisewallpaperchinoiserie-d75f4c.webp",
+      "thumb": "/p/boisewallpaperchinoiserie-d75f4c-thumb.webp",
+      "width": 720,
+      "height": 960,
+      "palette": ["#8d8775", "#969487", "#706b57", "#747668", "#877a68"],
+      "tags": ["wallpaper", "chinoiserie", "ochre", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:BoiseWallpaperChinoiserie.jpg",
+        "creator": "Kencf0618",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:BoiseWallpaperChinoiserie.jpg"
+      },
+      "rating": {
+        "score": 66,
+        "resolution": 60,
+        "sharpness": 100,
+        "color": 94,
+        "vintage": 30,
+        "pattern": 58
+      },
+      "collectedAt": "2026-12-20T16:52:48.412Z"
+    },
+    {
+      "id": "brooklyn-museum-wallpaper-sample-book-1--1c5ae7",
+      "title": "Brooklyn Museum - Wallpaper Sample Book 1 - William Morris and Company - page014",
+      "image": "/p/brooklyn-museum-wallpaper-sample-book-1--1c5ae7.webp",
+      "thumb": "/p/brooklyn-museum-wallpaper-sample-book-1--1c5ae7-thumb.webp",
+      "width": 592,
+      "height": 768,
+      "palette": ["#cacbb3", "#adb294", "#8c9675", "#e6e5d4", "#d8d9c6"],
+      "tags": ["wallpaper", "sage", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Wallpaper_Sample_Book_1_-_William_Morris_and_Company_-_page014.jpg",
+        "creator": "Morris &amp; Co.",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Wallpaper_Sample_Book_1_-_William_Morris_and_Company_-_page014.jpg"
+      },
+      "rating": {
+        "score": 66,
+        "resolution": 49,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 49,
+        "pattern": 24
+      },
+      "collectedAt": "2026-12-20T16:53:06.909Z"
+    },
+    {
+      "id": "water-pattern-textile-8e72cb",
+      "title": "Water-pattern textile",
+      "image": "/p/water-pattern-textile-8e72cb.webp",
+      "thumb": "/p/water-pattern-textile-8e72cb-thumb.webp",
+      "width": 600,
+      "height": 502,
+      "palette": ["#b0b7a9", "#c6cbba", "#ced2c5", "#a4ab9b", "#bcc3b4"],
+      "tags": ["tile", "textile", "sage", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/14029",
+        "creator": "Associated Artists",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 65,
+        "resolution": 42,
+        "sharpness": 67,
+        "color": 100,
+        "vintage": 46,
+        "pattern": 75
+      },
+      "collectedAt": "2026-12-20T16:51:49.448Z"
+    },
+    {
+      "id": "length-3a7c8b",
+      "title": "Length",
+      "image": "/p/length-3a7c8b.webp",
+      "thumb": "/p/length-3a7c8b-thumb.webp",
+      "width": 600,
+      "height": 621,
+      "palette": ["#adacb2", "#958d8f", "#8b7570", "#9898aa", "#b5b9c8"],
+      "tags": ["indigo", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/229754",
+        "creator": "Bromley Hall Printworks",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 65,
+        "resolution": 50,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 37,
+        "pattern": 42
+      },
+      "collectedAt": "2026-12-20T16:52:43.063Z"
+    },
+    {
+      "id": "jasmine-9d1bb1",
+      "title": "Jasmine",
+      "image": "/p/jasmine-9d1bb1.webp",
+      "thumb": "/p/jasmine-9d1bb1-thumb.webp",
+      "width": 599,
+      "height": 570,
+      "palette": ["#aaaf93", "#9aa595", "#8e9989", "#d8d8cc", "#7a8678"],
+      "tags": ["sage", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/383485",
+        "creator": "William Morris",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 65,
+        "resolution": 48,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 45,
+        "pattern": 27
+      },
+      "collectedAt": "2026-12-20T16:53:03.765Z"
+    },
+    {
+      "id": "brooklyn-museum-wallpaper-sample-book-1--c1374a",
+      "title": "Brooklyn Museum - Wallpaper Sample Book 1 - William Morris and Company - page018",
+      "image": "/p/brooklyn-museum-wallpaper-sample-book-1--c1374a.webp",
+      "thumb": "/p/brooklyn-museum-wallpaper-sample-book-1--c1374a-thumb.webp",
+      "width": 592,
+      "height": 768,
+      "palette": ["#d0d7cb", "#a9b296", "#889775", "#bac4b0", "#b0baa5"],
+      "tags": ["wallpaper", "sage", "emerald", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Wallpaper_Sample_Book_1_-_William_Morris_and_Company_-_page018.jpg",
+        "creator": "Morris &amp; Co.",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Wallpaper_Sample_Book_1_-_William_Morris_and_Company_-_page018.jpg"
+      },
+      "rating": {
+        "score": 64,
+        "resolution": 49,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 40,
+        "pattern": 28
+      },
+      "collectedAt": "2026-12-20T16:53:08.567Z"
+    },
+    {
+      "id": "vintage-wallpaper-f3c5aa",
+      "title": "Vintage Wallpaper",
+      "image": "/p/vintage-wallpaper-f3c5aa.webp",
+      "thumb": "/p/vintage-wallpaper-f3c5aa-thumb.webp",
+      "width": 1024,
+      "height": 768,
+      "palette": ["#909289", "#73776d", "#878778", "#7c8279", "#6b6b5b"],
+      "tags": ["wallpaper", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · flickr",
+        "url": "https://www.flickr.com/photos/9822107@N08/3341768026",
+        "creator": "shaire productions",
+        "license": "BY",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "rating": {
+        "score": 62,
+        "resolution": 64,
+        "sharpness": 100,
+        "color": 96,
+        "vintage": 21,
+        "pattern": 35
+      },
+      "collectedAt": "2026-12-20T16:51:55.389Z"
+    },
+    {
+      "id": "flowery-wallpaper-4c15f0",
+      "title": "Flowery Wallpaper",
+      "image": "/p/flowery-wallpaper-4c15f0.webp",
+      "thumb": "/p/flowery-wallpaper-4c15f0-thumb.webp",
+      "width": 1024,
+      "height": 768,
+      "palette": ["#aea797", "#8a8b78", "#707a66", "#969786", "#7a8471"],
+      "tags": ["wallpaper", "ochre", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · flickr",
+        "url": "https://www.flickr.com/photos/26782864@N00/6963435064",
+        "creator": "wwarby",
+        "license": "BY",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "rating": {
+        "score": 62,
+        "resolution": 64,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 34,
+        "pattern": 10
+      },
+      "collectedAt": "2026-12-20T16:52:09.012Z"
+    },
+    {
+      "id": "snuffbox-chinoiserie-motifs-1768-1769-lo-580766",
+      "title": "Snuffbox Chinoiserie Motifs (1768-1769) Louis",
+      "image": "/p/snuffbox-chinoiserie-motifs-1768-1769-lo-580766.webp",
+      "thumb": "/p/snuffbox-chinoiserie-motifs-1768-1769-lo-580766-thumb.webp",
+      "width": 1024,
+      "height": 579,
+      "palette": ["#514c4f", "#131217", "#302d31", "#675950", "#cab8ca"],
+      "tags": ["chinoiserie", "plum", "ochre", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · rawpixel",
+        "url": "https://www.rawpixel.com/image/10124032/snuffbox-with-chinoiserie-motifs-1768-1769-louis-quizille",
+        "creator": null,
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 62,
+        "resolution": 48,
+        "sharpness": 100,
+        "color": 76,
+        "vintage": 27,
+        "pattern": 70
+      },
+      "collectedAt": "2026-12-20T16:52:37.067Z"
+    },
+    {
+      "id": "brooklyn-museum-wallpaper-sample-book-1--174f39",
+      "title": "Brooklyn Museum - Wallpaper Sample Book 1 - William Morris and Company - page016",
+      "image": "/p/brooklyn-museum-wallpaper-sample-book-1--174f39.webp",
+      "thumb": "/p/brooklyn-museum-wallpaper-sample-book-1--174f39-thumb.webp",
+      "width": 592,
+      "height": 768,
+      "palette": ["#a8b7af", "#b9cbc9", "#788773", "#8a9989", "#97a596"],
+      "tags": ["wallpaper", "teal", "wikimedia"],
+      "source": {
+        "kind": "wikimedia",
+        "name": "Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Wallpaper_Sample_Book_1_-_William_Morris_and_Company_-_page016.jpg",
+        "creator": "Morris &amp; Co.",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Wallpaper_Sample_Book_1_-_William_Morris_and_Company_-_page016.jpg"
+      },
+      "rating": {
+        "score": 62,
+        "resolution": 49,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 35,
+        "pattern": 25
+      },
+      "collectedAt": "2026-12-20T16:53:07.923Z"
+    },
+    {
+      "id": "green-silk-damask-8f241b",
+      "title": "Green Silk Damask",
+      "image": "/p/green-silk-damask-8f241b.webp",
+      "thumb": "/p/green-silk-damask-8f241b-thumb.webp",
+      "width": 600,
+      "height": 543,
+      "palette": ["#768766", "#697a59", "#889572", "#70825e", "#e7e7e6"],
+      "tags": ["damask", "emerald", "sage", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/216471",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 61,
+        "resolution": 45,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 24,
+        "pattern": 39
+      },
+      "collectedAt": "2026-12-20T16:52:13.726Z"
+    },
+    {
+      "id": "fruit-or-pomegranate-d29428",
+      "title": "Fruit (or Pomegranate)",
+      "image": "/p/fruit-or-pomegranate-d29428.webp",
+      "thumb": "/p/fruit-or-pomegranate-d29428-thumb.webp",
+      "width": 502,
+      "height": 624,
+      "palette": ["#6f7576", "#848b95", "#7b848f", "#767c87", "#8893a5"],
+      "tags": ["teal", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/365338",
+        "creator": "William Morris",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 61,
+        "resolution": 42,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 24,
+        "pattern": 45
+      },
+      "collectedAt": "2026-12-20T16:53:04.463Z"
+    },
+    {
+      "id": "vintage-wallpaper-i-free2use-tex-f80236",
+      "title": "vintage wallpaper I - free2use TEX",
+      "image": "/p/vintage-wallpaper-i-free2use-tex-f80236.webp",
+      "thumb": "/p/vintage-wallpaper-i-free2use-tex-f80236-thumb.webp",
+      "width": 1023,
+      "height": 681,
+      "palette": ["#51514c", "#323130", "#72726c", "#91928c", "#6c6858"],
+      "tags": ["wallpaper", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · flickr",
+        "url": "https://www.flickr.com/photos/30426423@N07/7162726819",
+        "creator": "H.Adam",
+        "license": "BY",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "rating": {
+        "score": 60,
+        "resolution": 57,
+        "sharpness": 100,
+        "color": 64,
+        "vintage": 22,
+        "pattern": 76
+      },
+      "collectedAt": "2026-12-20T16:51:56.460Z"
+    },
+    {
+      "id": "folk-embroidery-from-kalotaszeg-2-fba615",
+      "title": "Folk embroidery from Kalotaszeg 2",
+      "image": "/p/folk-embroidery-from-kalotaszeg-2-fba615.webp",
+      "thumb": "/p/folk-embroidery-from-kalotaszeg-2-fba615-thumb.webp",
+      "width": 1600,
+      "height": 1064,
+      "palette": ["#cb2b0b", "#b92409", "#af1d05", "#e43b14"],
+      "tags": ["embroidery", "folk", "rose", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · wikimedia",
+        "url": "https://commons.wikimedia.org/w/index.php?curid=22853133",
+        "creator": "Seres Bálint",
+        "license": "BY-SA",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "rating": {
+        "score": 57,
+        "resolution": 89,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 0,
+        "pattern": 8
+      },
+      "collectedAt": "2026-12-20T16:52:53.359Z"
+    },
+    {
+      "id": "paisley-fabric-7d071f",
+      "title": "Paisley Fabric",
+      "image": "/p/paisley-fabric-7d071f.webp",
+      "thumb": "/p/paisley-fabric-7d071f-thumb.webp",
+      "width": 960,
+      "height": 641,
+      "palette": ["#10100f", "#2f2e2d", "#50504c", "#71716a", "#64645d"],
+      "tags": ["paisley", "openverse"],
+      "source": {
+        "kind": "openverse",
+        "name": "Openverse · stocksnap",
+        "url": "https://stocksnap.io/photo/paisley-fabric-Y0OD4LQIA2",
+        "creator": "Seacoast Sage",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 48,
+        "resolution": 53,
+        "sharpness": 100,
+        "color": 37,
+        "vintage": 13,
+        "pattern": 53
+      },
+      "collectedAt": "2026-12-20T16:52:17.767Z"
+    }
+  ]
+}

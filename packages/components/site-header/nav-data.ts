@@ -11,6 +11,7 @@ import {
   Flame,
   List,
   Newspaper,
+  Palette,
   Percent,
   Plug,
   Server,
@@ -126,6 +127,14 @@ export const APPS: AppDef[] = [
     Icon: Share2,
     category: "AI & Data",
     blurb: "For You weights",
+  },
+  {
+    key: "aesthetic",
+    name: "Aesthetic",
+    ...appUrls("aesthetic"),
+    Icon: Palette,
+    category: "Personal",
+    blurb: "Vintage pattern archive",
   },
   {
     key: "burn",
