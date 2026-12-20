@@ -214,26 +214,37 @@ export async function rateImage(
   let rg = 0;
   let yb = 0;
   let ybY = 0;
+  let rg2 = 0;
+  let yb2 = 0;
   let warm = 0;
   let satSum = 0;
   let paper = 0;
   let n = 0;
   for (let i = 0; i < rgb.length; i += channels) {
     const r = rgb[i];
-    const g = rgb[i + 1];
-    const b = rgb[i + 2];
+    // Grayscale sources arrive as one channel; mirror it instead of reading
+    // undefined neighbours (that used to produce NaN ratings).
+    const g = channels >= 3 ? rgb[i + 1] : r;
+    const b = channels >= 3 ? rgb[i + 2] : r;
     rgY += (r + g) / 2 - b;
     rg += r - g;
     yb += (r + g) / 2 - b;
     ybY += (r + g) / 2 + b;
+    rg2 += (r - g) ** 2;
+    yb2 += ((r + g) / 2 - b) ** 2;
     const [hue, s, l] = rgbToHsl(r, g, b);
     if (hue >= 15 && hue <= 70) warm += s;
     satSum += s;
     if (s < 0.25 && l > 0.55) paper += 1;
     n++;
   }
-  const std = Math.sqrt(rg ** 2 + yb ** 2) / n;
-  const meanOffset = Math.sqrt(rgY ** 2 + ybY ** 2) / n;
+  const count = Math.max(1, n);
+  const meanRg = rg / count;
+  const meanYb = yb / count;
+  const stdRg = Math.sqrt(Math.max(0, rg2 / count - meanRg ** 2));
+  const stdYb = Math.sqrt(Math.max(0, yb2 / count - meanYb ** 2));
+  const std = Math.sqrt(stdRg ** 2 + stdYb ** 2);
+  const meanOffset = Math.sqrt(rgY ** 2 + ybY ** 2) / count;
   const colorfulness = clamp01((std + 0.3 * meanOffset) / 90);
   const warmShare = clamp01(warm / Math.max(1, n * 0.5));
   const paperShare = clamp01(paper / Math.max(1, n));
@@ -254,7 +265,7 @@ export async function rateImage(
     ]),
   ];
 
-  const score = Math.round(
+  const rawScore = Math.round(
     100 *
       (0.18 * resolution +
         0.2 * sharpness +
@@ -262,10 +273,14 @@ export async function rateImage(
         0.27 * vintage +
         0.15 * pattern)
   );
+  const score = Number.isFinite(rawScore)
+    ? Math.min(100, Math.max(0, rawScore))
+    : 0;
 
-  const pct = (v: number) => Math.round(clamp01(v) * 100);
+  const pct = (v: number) =>
+    Number.isFinite(v) ? Math.round(clamp01(v) * 100) : 0;
   return {
-    score: Math.min(100, Math.max(0, score)),
+    score,
     resolution: pct(resolution),
     sharpness: pct(sharpness),
     color: pct(colorfulness),

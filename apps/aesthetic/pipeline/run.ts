@@ -51,6 +51,8 @@ interface CatalogItem {
   source: PatternSourceInfo;
   sourceUrl: string;
   hash: string;
+  /** 64-bit difference hash, used to spot the same artwork re-encoded. */
+  phash?: string;
   collectedAt: string;
   rating?: ImageRating;
 }
@@ -93,6 +95,37 @@ function sha(value: Buffer | string, length = 8): string {
 }
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** 64-bit difference hash: robust to resizing and re-encoding. */
+async function perceptualHash(input: Buffer): Promise<string> {
+  const { data } = await sharp(input)
+    .resize(9, 8, { fit: "fill" })
+    .grayscale()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  let bits = "";
+  for (let y = 0; y < 8; y++) {
+    for (let x = 0; x < 8; x++) {
+      bits += data[y * 9 + x] < data[y * 9 + x + 1] ? "1" : "0";
+    }
+  }
+  return BigInt(`0b${bits}`).toString(16).padStart(16, "0");
+}
+
+function hammingDistance(a: string, b: string): number {
+  let x = BigInt(`0x${a}`) ^ BigInt(`0x${b}`);
+  let count = 0;
+  while (x) {
+    count += Number(x & 1n);
+    x >>= 1n;
+  }
+  return count;
+}
+
+function positiveInt(value: string | undefined, fallback: number): number {
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : fallback;
+}
 
 async function download(url: string): Promise<Buffer> {
   const res = await fetch(url, {
@@ -152,16 +185,33 @@ async function ingest(
   }
 
   const id = `${slug(candidate.title) || "pattern"}-${sha(candidate.pageUrl, 6)}`;
-  const full = await sharp(original)
-    .rotate()
-    .resize({ width: 1600, withoutEnlargement: true })
-    .webp({ quality: 80 })
-    .toBuffer({ resolveWithObject: true });
-  const thumb = await sharp(original)
-    .rotate()
-    .resize({ width: 480, withoutEnlargement: true })
-    .webp({ quality: 72 })
-    .toBuffer();
+
+  let phash: string;
+  let full: { data: Buffer; info: { width: number; height: number } };
+  let thumb: Buffer;
+  try {
+    phash = await perceptualHash(original);
+    if (
+      catalog.items.some((i) => i.phash && hammingDistance(i.phash, phash) <= 6)
+    ) {
+      counters.skipped++;
+      return;
+    }
+    full = await sharp(original)
+      .rotate()
+      .resize({ width: 1600, withoutEnlargement: true })
+      .webp({ quality: 80 })
+      .toBuffer({ resolveWithObject: true });
+    thumb = await sharp(original)
+      .rotate()
+      .resize({ width: 480, withoutEnlargement: true })
+      .webp({ quality: 68 })
+      .toBuffer();
+  } catch (error) {
+    console.warn(`  ! processing failed: ${(error as Error).message}`);
+    counters.failed++;
+    return;
+  }
 
   mkdirSync(publicDir, { recursive: true });
   writeFileSync(join(publicDir, `${id}.webp`), full.data);
@@ -177,8 +227,11 @@ async function ingest(
     source: candidate.source,
     sourceUrl: candidate.pageUrl,
     hash,
+    phash,
     collectedAt: new Date().toISOString(),
   });
+  // Persist after each item so an interrupted run never orphans files.
+  writeJson(itemsPath, catalog);
   counters.added++;
   console.log(`  + ${candidate.title.slice(0, 60)} [${candidate.source.kind}]`);
   await sleep(250);
@@ -203,8 +256,8 @@ async function collect(flags: Record<string, string>, hunt: boolean) {
   });
   const state = readJson<PipelineState>(statePath, { queryCursor: 0 });
 
-  const perQuery = Number(flags["per-query"] ?? (hunt ? 3 : 5));
-  const maxImages = Number(flags["max-images"] ?? 30);
+  const perQuery = positiveInt(flags["per-query"], hunt ? 3 : 5);
+  const maxImages = positiveInt(flags["max-images"], 30);
   const kinds = (
     flags.source ? flags.source.split(",") : Object.keys(SEARCHERS)
   ) as SourceKind[];
@@ -213,10 +266,39 @@ async function collect(flags: Record<string, string>, hunt: boolean) {
 
   const counters = { added: 0, skipped: 0, failed: 0 };
 
+  // Links contributed through the site, MCP or `submit` are ingested first.
+  if (!explicitQueries) {
+    for (const entry of sources.images) {
+      if (counters.added >= maxImages) break;
+      if (!/\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(entry.url)) continue;
+      await ingest(
+        {
+          title:
+            entry.title ??
+            decodeURIComponent(
+              entry.url.split("/").pop() ?? "submission"
+            ).replace(/\.[a-z0-9]+$/i, ""),
+          imageUrl: entry.url,
+          pageUrl: entry.url,
+          source: {
+            kind: "submission",
+            name: "Community submission",
+            url: entry.url,
+          },
+          query: "submission",
+        },
+        catalog,
+        counters
+      );
+    }
+  }
+
+  let processed = 0;
   for (let q = 0; q < queries.length && counters.added < maxImages; q++) {
     // Hunt rotates through the query list across runs; collect walks it all.
     const index = hunt ? (state.queryCursor + q) % queries.length : q;
     const query = queries[index];
+    processed++;
     for (const kind of kinds) {
       if (counters.added >= maxImages) break;
       console.log(`\n[${kind}] "${query}"`);
@@ -236,7 +318,8 @@ async function collect(flags: Record<string, string>, hunt: boolean) {
 
   if (hunt) {
     state.queryCursor =
-      (state.queryCursor + queries.length) % Math.max(1, queries.length);
+      (state.queryCursor + Math.max(1, processed)) %
+      Math.max(1, queries.length);
     writeJson(statePath, state);
   }
   writeJson(itemsPath, catalog);
@@ -254,13 +337,17 @@ async function rate() {
 
   let rated = 0;
   for (const item of catalog.items) {
-    if (item.rating) continue;
-    const file = join(appDir, "public", item.image.replace(/^\//, ""));
-    if (!existsSync(file)) {
+    const imageFile = join(appDir, "public", item.image.replace(/^\//, ""));
+    const thumbFile = join(appDir, "public", item.thumb.replace(/^\//, ""));
+    if (!existsSync(imageFile) || !existsSync(thumbFile)) {
       console.warn(`  ! missing file for ${item.id}`);
       continue;
     }
-    const rating = await rateImage(readFileSync(file), {
+    if (!item.phash) {
+      item.phash = await perceptualHash(readFileSync(thumbFile));
+    }
+    if (item.rating) continue;
+    const rating = await rateImage(readFileSync(imageFile), {
       width: item.width,
       height: item.height,
       title: item.title,
@@ -370,7 +457,9 @@ async function submit(args: string[]) {
 
   sources.images.push({ url });
   writeJson(sourcesPath, sources);
-  console.log("Saved link in src/data/sources.json for review.");
+  console.log(
+    "Saved link in src/data/sources.json. `pipeline collect` ingests image links; page links await review."
+  );
 }
 
 function drop(ids: string[]) {

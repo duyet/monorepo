@@ -51,4 +51,23 @@ describe("rateImage", () => {
     const large = await rateImage(buffer, { width: 2400, height: 2400 });
     expect(large.resolution).toBeGreaterThan(small.resolution);
   });
+
+  it("returns finite numbers for a grayscale image", async () => {
+    const { default: sharp } = await import("sharp");
+    const gray = await sharp(await render(stripes("#111111", "#eeeeee")))
+      .grayscale()
+      .png()
+      .toBuffer();
+    const rating = await rateImage(gray, { width: 800, height: 800 });
+    for (const key of [
+      "score",
+      "resolution",
+      "sharpness",
+      "color",
+      "vintage",
+      "pattern",
+    ] as const) {
+      expect(Number.isFinite(rating[key])).toBe(true);
+    }
+  });
 });

@@ -91,8 +91,14 @@ function listPatterns(args: Record<string, unknown>) {
       source: { name: string; url: string; license?: string };
     }[];
   };
-  const limit = Math.min(100, Number(args.limit ?? 20));
-  const minScore = Number(args.min_score ?? 0);
+  const requestedLimit = Number(args.limit ?? 20);
+  const limit = Number.isFinite(requestedLimit)
+    ? Math.min(100, Math.max(1, Math.floor(requestedLimit)))
+    : 20;
+  const requestedScore = Number(args.min_score ?? 0);
+  const minScore = Number.isFinite(requestedScore)
+    ? Math.min(100, Math.max(0, requestedScore))
+    : 0;
   const tag = typeof args.tag === "string" ? args.tag.toLowerCase() : null;
   const patterns = data.patterns
     .filter((p) => p.rating.score >= minScore)
@@ -147,7 +153,7 @@ function submitSource(args: Record<string, unknown>) {
   return {
     status: exists ? "already queued" : "queued link",
     url,
-    next: "Run `pnpm --filter aesthetic pipeline collect --queries=submission` after review.",
+    next: "Run `pnpm --filter aesthetic pipeline collect` to ingest queued image links after review.",
   };
 }
 
@@ -256,13 +262,29 @@ const rl = createInterface({ input: process.stdin, terminal: false });
 rl.on("line", (line) => {
   const trimmed = line.trim();
   if (!trimmed) return;
+  let parsed: unknown;
   try {
-    handle(JSON.parse(trimmed) as RpcRequest);
+    parsed = JSON.parse(trimmed);
   } catch {
     respond({
       jsonrpc: "2.0",
       id: null,
       error: { code: -32700, message: "Parse error" },
     });
+    return;
   }
+  if (
+    !parsed ||
+    typeof parsed !== "object" ||
+    Array.isArray(parsed) ||
+    typeof (parsed as { method?: unknown }).method !== "string"
+  ) {
+    respond({
+      jsonrpc: "2.0",
+      id: null,
+      error: { code: -32600, message: "Invalid Request" },
+    });
+    return;
+  }
+  handle(parsed as RpcRequest);
 });
