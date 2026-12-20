@@ -64,18 +64,24 @@ export function Lightbox({
 
   const isOpen = pattern !== null;
 
+  // Focus, scroll lock and focus restore belong to open/close only. Keeping
+  // them out of the key-handler effect stops re-renders from stealing focus.
   useEffect(() => {
     if (!isOpen) return;
     returnFocusRef.current = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
-    window.addEventListener("keydown", handleKey);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener("keydown", handleKey);
       document.body.style.overflow = previous;
       returnFocusRef.current?.focus();
     };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
   }, [isOpen, handleKey]);
 
   if (!pattern) return null;
@@ -85,7 +91,7 @@ export function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-labelledby="lightbox-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-6"
       onClick={onClose}
     >
       <div

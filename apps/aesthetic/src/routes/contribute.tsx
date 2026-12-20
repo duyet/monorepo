@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import sourcesData from "../data/sources.json";
-import { ISSUE_URL, SOURCES_EDIT_URL } from "../lib/site";
+import { ISSUE_URL, SITE_TITLE, SOURCES_EDIT_URL } from "../lib/site";
 
 export const Route = createFileRoute("/contribute")({
   head: () => ({
     meta: [
-      { title: "Contribute | Aesthetic Archive" },
+      { title: `Contribute | ${SITE_TITLE}` },
       {
         name: "description",
         content:
@@ -38,7 +38,7 @@ function Page() {
       </h1>
       <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
         Every submission lands in{" "}
-        <code className="rounded bg-muted px-1 py-0.5 text-[0.85em]">
+        <code className="break-words rounded bg-muted px-1 py-0.5 text-[0.85em]">
           apps/aesthetic/src/data/sources.json
         </code>
         , gets reviewed, and is then collected and rated by the pipeline. Send

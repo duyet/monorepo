@@ -45,7 +45,11 @@ export function FilterBar({
         </label>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap gap-1">
+          <div
+            role="group"
+            aria-label="Filter by source"
+            className="flex flex-wrap gap-1"
+          >
             {sources.map((source) => (
               <button
                 key={source}
@@ -108,7 +112,10 @@ export function FilterBar({
             ))}
           </select>
 
-          <span className="ml-auto font-mono text-[11px] tabular-nums text-muted-foreground">
+          <span
+            role="status"
+            className="ml-auto font-mono text-[11px] tabular-nums text-muted-foreground"
+          >
             {shown}/{total}
           </span>
         </div>

@@ -117,10 +117,6 @@ export function filterPatterns(
   });
 }
 
-export function aspectRatio(p: Pick<Pattern, "width" | "height">): number {
-  return p.width / Math.max(1, p.height);
-}
-
 export function formatDimensions(p: Pick<Pattern, "width" | "height">): string {
   return `${p.width} × ${p.height}`;
 }

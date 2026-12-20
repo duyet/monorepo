@@ -13,6 +13,7 @@ import { ogHeadLinks, ogMeta } from "@duyet/config/og";
 import {
   createRootRoute,
   HeadContent,
+  Link,
   Outlet,
   Scripts,
 } from "@tanstack/react-router";
@@ -26,9 +27,9 @@ function NotFoundComponent() {
       <div className="text-center">
         <h1 className="font-display text-5xl">404</h1>
         <p className="mt-2 text-muted-foreground">Page not found</p>
-        <a href="/" className="mt-4 inline-block text-sm underline">
+        <Link to="/" className="mt-4 inline-block text-sm underline">
           Back to the archive
-        </a>
+        </Link>
       </div>
     </div>
   );
@@ -80,15 +81,16 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <div className="flex min-h-dvh flex-col bg-background text-foreground">
+          <div className="paper-grain flex min-h-dvh flex-col bg-background text-foreground">
             <a
               href="#main"
-              className="sr-only z-[60] rounded-md bg-primary px-3 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+              className="sr-only z-[1000] rounded-md bg-primary px-3 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
             >
               Skip to content
             </a>
             <SiteHeader currentApp="aesthetic" />
-            <main id="main" className="relative z-10 flex flex-1 flex-col">
+            {/* No z-index: lets the fixed lightbox stack above the sticky header (z-999). */}
+            <main id="main" className="relative flex flex-1 flex-col">
               <Outlet />
             </main>
             <SiteFooter />

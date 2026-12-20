@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { FilterBar } from "../components/FilterBar";
 import { Lightbox } from "../components/Lightbox";
 import { PatternCard } from "../components/PatternCard";
@@ -61,12 +61,25 @@ function Page() {
           patterns.reduce((sum, p) => sum + p.rating.score, 0) / patterns.length
         );
 
-  const open = (pattern: Pattern) =>
-    setOpenIndex(visible.findIndex((p) => p.id === pattern.id));
-  const step = (delta: number) => {
-    if (openIndex === null || visible.length === 0) return;
-    setOpenIndex((openIndex + delta + visible.length) % visible.length);
-  };
+  const open = useCallback(
+    (pattern: Pattern) => {
+      const index = visible.findIndex((p) => p.id === pattern.id);
+      if (index >= 0) setOpenIndex(index);
+    },
+    [visible]
+  );
+  const step = useCallback(
+    (delta: number) => {
+      setOpenIndex((current) => {
+        if (current === null || visible.length === 0) return current;
+        return (current + delta + visible.length) % visible.length;
+      });
+    },
+    [visible]
+  );
+  const close = useCallback(() => setOpenIndex(null), []);
+  const prev = useCallback(() => step(-1), [step]);
+  const next = useCallback(() => step(1), [step]);
 
   return (
     <>
@@ -173,9 +186,9 @@ function Page() {
 
       <Lightbox
         pattern={openIndex === null ? null : (visible[openIndex] ?? null)}
-        onClose={() => setOpenIndex(null)}
-        onPrev={() => step(-1)}
-        onNext={() => step(1)}
+        onClose={close}
+        onPrev={prev}
+        onNext={next}
       />
     </>
   );
