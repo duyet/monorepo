@@ -455,14 +455,16 @@ async function submit(args: string[]) {
       url
     );
   if (xMatch) {
-    const account = xMatch[1];
-    if (!sources.xPosts.some((p) => p.url === url)) {
-      sources.xPosts.push({ url, account });
+    const [, account, statusId] = xMatch;
+    // Strip t.co tracking params so dedupe and metadata stay canonical.
+    const canonical = `https://x.com/${account}/status/${statusId}`;
+    if (!sources.xPosts.some((p) => p.url === canonical)) {
+      sources.xPosts.push({ url: canonical, account });
     }
     if (!sources.accounts.includes(account)) sources.accounts.push(account);
     writeJson(sourcesPath, sources);
     console.log(
-      `Saved X post from @${account}. X images cannot be fetched without auth; they stay queued as seeds.`
+      `Saved X post from @${account}. Run \`pipeline x\` to collect its media.`
     );
     return;
   }

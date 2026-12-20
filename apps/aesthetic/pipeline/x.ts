@@ -47,6 +47,9 @@ export async function fetchXMedia(postUrl: string): Promise<Candidate[]> {
   const data = (await res.json()) as VxResponse;
 
   const handle = data.user_screen_name ?? "unknown";
+  const caption = data.text?.trim();
+  // A bare t.co link makes a poor gallery title; fall back to the handle.
+  const hasCaption = Boolean(caption && !/^https?:\/\/\S+$/.test(caption));
   const media: VxMedia[] = data.media_extended
     ? data.media_extended.filter((m) => m.type === "image")
     : (data.mediaURLs ?? []).map((url) => ({ url, type: "image" }));
@@ -54,8 +57,8 @@ export async function fetchXMedia(postUrl: string): Promise<Candidate[]> {
   return media.map((m, index) => ({
     title:
       m.altText?.trim() ||
-      (data.text?.trim()
-        ? `${data.text.trim().slice(0, 70)} (${index + 1}/${media.length})`
+      (hasCaption && caption
+        ? `${caption.slice(0, 70)} (${index + 1}/${media.length})`
         : `@${handle} · photo ${index + 1}`),
     imageUrl: largeImage(m.url),
     // Unique per photo; ingest dedupes on this URL.
