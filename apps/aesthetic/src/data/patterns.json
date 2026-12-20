@@ -1,59 +1,6 @@
 {
-  "generatedAt": "2026-12-20T16:54:52.022Z",
+  "generatedAt": "2026-12-20T17:25:54.606Z",
   "patterns": [
-    {
-      "id": "block-print-cushion-doji-4e1589",
-      "title": "Block print cushion Doji",
-      "image": "/p/block-print-cushion-doji-4e1589.webp",
-      "thumb": "/p/block-print-cushion-doji-4e1589-thumb.webp",
-      "width": 1600,
-      "height": 1600,
-      "palette": ["#fefefe", "#b2ac92", "#bbb9a5", "#c6c5b2", "#968f74"],
-      "tags": ["print", "block", "ochre", "sage", "wikimedia"],
-      "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Block_print_cushion_Doji.jpg",
-        "creator": "FabdivineArt",
-        "license": "CC BY 4.0",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Block_print_cushion_Doji.jpg"
-      },
-      "rating": {
-        "score": 84,
-        "resolution": 100,
-        "sharpness": 100,
-        "color": 100,
-        "vintage": 52,
-        "pattern": 79
-      },
-      "collectedAt": "2026-12-20T16:53:21.686Z"
-    },
-    {
-      "id": "ikat-textile-fragment-met-dp18282-90-5-2-3e597b",
-      "title": "Ikat Textile Fragment MET DP18282 90.5.24",
-      "image": "/p/ikat-textile-fragment-met-dp18282-90-5-2-3e597b.webp",
-      "thumb": "/p/ikat-textile-fragment-met-dp18282-90-5-2-3e597b-thumb.webp",
-      "width": 1400,
-      "height": 1872,
-      "palette": ["#503928", "#b4a38b", "#502c1c", "#674a33", "#564533"],
-      "tags": ["tile", "textile", "ikat", "ochre", "rose", "wikimedia"],
-      "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Ikat_Textile_Fragment_MET_DP18282_90.5.24.jpg",
-        "license": "CC0",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Ikat_Textile_Fragment_MET_DP18282_90.5.24.jpg"
-      },
-      "rating": {
-        "score": 84,
-        "resolution": 100,
-        "sharpness": 94,
-        "color": 100,
-        "vintage": 57,
-        "pattern": 77
-      },
-      "collectedAt": "2026-12-20T16:53:32.266Z"
-    },
     {
       "id": "intricate-vintage-textile-pattern-5516e6",
       "title": "Intricate vintage textile pattern",
@@ -82,85 +29,108 @@
       "collectedAt": "2026-12-20T16:51:44.882Z"
     },
     {
-      "id": "a-wooden-pattern-for-textile-printing-fr-4773f7",
-      "title": "A Wooden Pattern for Textile Printing from William Morris's Company",
-      "image": "/p/a-wooden-pattern-for-textile-printing-fr-4773f7.webp",
-      "thumb": "/p/a-wooden-pattern-for-textile-printing-fr-4773f7-thumb.webp",
-      "width": 1600,
-      "height": 2844,
-      "palette": ["#4f4836", "#56544b", "#b59252", "#6a6e6d", "#393729"],
-      "tags": ["tile", "textile", "print", "ochre", "sage", "wikimedia"],
+      "id": "fujifilm-3-4-3f445e",
+      "title": "FUJIFILM. (3/4)",
+      "image": "/p/fujifilm-3-4-3f445e.webp",
+      "thumb": "/p/fujifilm-3-4-3f445e-thumb.webp",
+      "width": 1366,
+      "height": 2048,
+      "palette": ["#93b0c7", "#f0f0f3", "#a7bbce", "#6c99af", "#b5c5d5"],
+      "tags": ["teal", "x"],
       "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:A_Wooden_Pattern_for_Textile_Printing_from_William_Morris%27s_Company.jpg",
-        "creator": "Shani Evenstein (שני אבנשטיין)",
-        "license": "CC0",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:A_Wooden_Pattern_for_Textile_Printing_from_William_Morris%27s_Company.jpg"
+        "kind": "x",
+        "name": "X · @saa09895275",
+        "url": "https://x.com/saa09895275/status/2134620265091047778",
+        "creator": "saori",
+        "license": "© the author"
       },
       "rating": {
-        "score": 80,
-        "resolution": 100,
-        "sharpness": 100,
-        "color": 99,
-        "vintage": 42,
-        "pattern": 71
-      },
-      "collectedAt": "2026-12-20T16:53:10.284Z"
-    },
-    {
-      "id": "rex-whistler-wallpaper-in-the-chinoiseri-4f96b9",
-      "title": "Rex Whistler - Wallpaper in the Chinoiserie Style, with a Picture Frame as its Central Motif 1932",
-      "image": "/p/rex-whistler-wallpaper-in-the-chinoiseri-4f96b9.webp",
-      "thumb": "/p/rex-whistler-wallpaper-in-the-chinoiseri-4f96b9-thumb.webp",
-      "width": 1200,
-      "height": 1588,
-      "palette": ["#cfcec9", "#cec5ba", "#b2a895", "#b3b5a9", "#c8b9af"],
-      "tags": ["wallpaper", "chinoiserie", "ochre", "wikimedia"],
-      "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Rex_Whistler_-_Wallpaper_in_the_Chinoiserie_Style,_with_a_Picture_Frame_as_its_Central_Motif_1932.jpg",
-        "creator": "Rex Whistler",
-        "license": "Public domain",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Rex_Whistler_-_Wallpaper_in_the_Chinoiserie_Style,_with_a_Picture_Frame_as_its_Central_Motif_1932.jpg"
-      },
-      "rating": {
-        "score": 78,
+        "score": 79,
         "resolution": 100,
         "sharpness": 100,
         "color": 100,
-        "vintage": 50,
-        "pattern": 41
+        "vintage": 35,
+        "pattern": 81
       },
-      "collectedAt": "2026-12-20T16:52:47.725Z"
+      "collectedAt": "2026-12-20T17:24:41.611Z"
     },
     {
-      "id": "tenun-ikat-lombok-9a2caa",
-      "title": "Tenun Ikat Lombok",
-      "image": "/p/tenun-ikat-lombok-9a2caa.webp",
-      "thumb": "/p/tenun-ikat-lombok-9a2caa-thumb.webp",
-      "width": 1600,
-      "height": 1200,
-      "palette": ["#6f4e50", "#8f4f52", "#544d4e", "#906c6c", "#d15152"],
-      "tags": ["ikat", "rose", "wikimedia"],
+      "id": "final-5-5-0a5e49",
+      "title": "final (5/5)",
+      "image": "/p/final-5-5-0a5e49.webp",
+      "thumb": "/p/final-5-5-0a5e49-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": ["#1a2947", "#28344f", "#d3cfcd", "#6e6f72", "#d1c6b7"],
+      "tags": ["indigo", "ochre", "x"],
       "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Tenun_Ikat_Lombok.JPG",
-        "creator": "Midori",
-        "license": "CC BY 3.0",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Tenun_Ikat_Lombok.JPG"
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134593092435247421",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 78,
+        "resolution": 85,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 38,
+        "pattern": 85
+      },
+      "collectedAt": "2026-12-20T17:24:13.547Z"
+    },
+    {
+      "id": "https-t-co-kkpwkgjouw-1-2-1bcd86",
+      "title": "https://t.co/kkpWkgJOUw (1/2)",
+      "image": "/p/https-t-co-kkpwkgjouw-1-2-1bcd86.webp",
+      "thumb": "/p/https-t-co-kkpwkgjouw-1-2-1bcd86-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#1b263b", "#1e2941", "#a99a8a", "#2e3234", "#2c3446"],
+      "tags": ["indigo", "teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @AiMeowing",
+        "url": "https://x.com/AiMeowing/status/2134328579785707580",
+        "creator": "Nisho 👦🏻🙀",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 78,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 37,
+        "pattern": 72
+      },
+      "collectedAt": "2026-12-20T17:24:20.061Z"
+    },
+    {
+      "id": "space-in-me-3-4-fc0012",
+      "title": "Space in me (3/4)",
+      "image": "/p/space-in-me-3-4-fc0012.webp",
+      "thumb": "/p/space-in-me-3-4-fc0012-thumb.webp",
+      "width": 1366,
+      "height": 2048,
+      "palette": ["#5076ac", "#2d322c", "#516c92", "#171913", "#4b5351"],
+      "tags": ["teal", "sage", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @gizakdag",
+        "url": "https://x.com/gizakdag/status/2134377517763154255",
+        "creator": "Gizem Akdag",
+        "license": "© the author"
       },
       "rating": {
         "score": 77,
         "resolution": 100,
         "sharpness": 100,
         "color": 100,
-        "vintage": 35,
-        "pattern": 62
+        "vintage": 31,
+        "pattern": 69
       },
-      "collectedAt": "2026-12-20T16:53:30.365Z"
+      "collectedAt": "2026-12-20T17:24:51.077Z"
     },
     {
       "id": "ornate-vintage-textile-pattern-07acd4",
@@ -217,112 +187,264 @@
       "collectedAt": "2026-12-20T16:52:05.939Z"
     },
     {
-      "id": "behang-chinoiserie-2d5a4f",
-      "title": "Behang.chinoiserie",
-      "image": "/p/behang-chinoiserie-2d5a4f.webp",
-      "thumb": "/p/behang-chinoiserie-2d5a4f-thumb.webp",
-      "width": 1381,
-      "height": 2037,
-      "palette": ["#899195", "#8d9ba5", "#79888f", "#97a6af", "#6d7272"],
-      "tags": ["chinoiserie", "teal", "wikimedia"],
+      "id": "5-9-f958be",
+      "title": "骑士 (5/9)",
+      "image": "/p/5-9-f958be.webp",
+      "thumb": "/p/5-9-f958be-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": ["#162851", "#b3abaf", "#334b6e", "#8f8e92", "#d4c8cb"],
+      "tags": ["indigo", "teal", "x"],
       "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Behang.chinoiserie.jpg",
-        "creator": "Taco Tichelaar",
-        "license": "Public domain",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Behang.chinoiserie.jpg"
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134561887530676559",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 76,
+        "resolution": 85,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 37,
+        "pattern": 74
+      },
+      "collectedAt": "2026-12-20T17:23:56.714Z"
+    },
+    {
+      "id": "space-in-me-2-4-4279dc",
+      "title": "Space in me (2/4)",
+      "image": "/p/space-in-me-2-4-4279dc.webp",
+      "thumb": "/p/space-in-me-2-4-4279dc-thumb.webp",
+      "width": 1366,
+      "height": 2048,
+      "palette": ["#262932", "#283349", "#1f2531", "#304a6b", "#4e4c4f"],
+      "tags": ["indigo", "teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @gizakdag",
+        "url": "https://x.com/gizakdag/status/2134377517763154255",
+        "creator": "Gizem Akdag",
+        "license": "© the author"
       },
       "rating": {
         "score": 76,
         "resolution": 100,
         "sharpness": 100,
         "color": 100,
-        "vintage": 30,
-        "pattern": 66
+        "vintage": 32,
+        "pattern": 63
       },
-      "collectedAt": "2026-12-20T16:52:46.611Z"
+      "collectedAt": "2026-12-20T17:24:50.060Z"
     },
     {
-      "id": "plate-with-ikat-textile-pattern-british--c6ff01",
-      "title": "Plate with ikat textile pattern, British Museum",
-      "image": "/p/plate-with-ikat-textile-pattern-british--c6ff01.webp",
-      "thumb": "/p/plate-with-ikat-textile-pattern-british--c6ff01-thumb.webp",
-      "width": 1600,
-      "height": 1468,
-      "palette": ["#6c6958", "#8b8772", "#4c302d", "#afa693", "#7a7764"],
-      "tags": ["tile", "textile", "ikat", "rose", "ochre", "wikimedia"],
+      "id": "space-in-me-4-4-bbc45a",
+      "title": "Space in me (4/4)",
+      "image": "/p/space-in-me-4-4-bbc45a.webp",
+      "thumb": "/p/space-in-me-4-4-bbc45a-thumb.webp",
+      "width": 1366,
+      "height": 2048,
+      "palette": ["#233d66", "#294471", "#21395d", "#b2adac", "#928d8c"],
+      "tags": ["teal", "x"],
       "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Plate_with_ikat_textile_pattern,_British_Museum.jpg",
-        "creator": "14GTR",
-        "license": "CC0",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Plate_with_ikat_textile_pattern,_British_Museum.jpg"
+        "kind": "x",
+        "name": "X · @gizakdag",
+        "url": "https://x.com/gizakdag/status/2134377517763154255",
+        "creator": "Gizem Akdag",
+        "license": "© the author"
       },
       "rating": {
         "score": 76,
         "resolution": 100,
-        "sharpness": 86,
+        "sharpness": 81,
         "color": 100,
-        "vintage": 40,
-        "pattern": 67
+        "vintage": 41,
+        "pattern": 71
       },
-      "collectedAt": "2026-12-20T16:53:34.393Z"
+      "collectedAt": "2026-12-20T17:24:52.202Z"
     },
     {
-      "id": "papierbehangsel-met-patroon-van-chinoise-6679d0",
-      "title": "Papierbehangsel met patroon van chinoiserie bloemenmanden en Andreaskruizen, BK-2001-16",
-      "image": "/p/papierbehangsel-met-patroon-van-chinoise-6679d0.webp",
-      "thumb": "/p/papierbehangsel-met-patroon-van-chinoise-6679d0-thumb.webp",
-      "width": 1600,
-      "height": 2413,
-      "palette": ["#ece5d9", "#f1ece2", "#e5dccc", "#d5d4d0", "#d3ccb5"],
-      "tags": ["chinoiserie", "ochre", "wikimedia"],
+      "id": "useless-post-5-8-41721c",
+      "title": "Useless post (5/8)",
+      "image": "/p/useless-post-5-8-41721c.webp",
+      "thumb": "/p/useless-post-5-8-41721c-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#080b05", "#b59470", "#5574b4", "#6e6e78", "#8e6f4f"],
+      "tags": ["ochre", "indigo", "x"],
       "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Papierbehangsel_met_patroon_van_chinoiserie_bloemenmanden_en_Andreaskruizen,_BK-2001-16.jpg",
-        "creator": "Rijksmuseum",
-        "license": "CC0",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Papierbehangsel_met_patroon_van_chinoiserie_bloemenmanden_en_Andreaskruizen,_BK-2001-16.jpg"
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134541105794371923",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 76,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 43,
+        "pattern": 49
+      },
+      "collectedAt": "2026-12-20T17:25:08.519Z"
+    },
+    {
+      "id": "https-t-co-kkpwkgjouw-2-2-730d9d",
+      "title": "https://t.co/kkpWkgJOUw (2/2)",
+      "image": "/p/https-t-co-kkpwkgjouw-2-2-730d9d.webp",
+      "thumb": "/p/https-t-co-kkpwkgjouw-2-2-730d9d-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#6f6e4e", "#2e2d28", "#504e35", "#8e8f90", "#211d1b"],
+      "tags": ["sage", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @AiMeowing",
+        "url": "https://x.com/AiMeowing/status/2134328579785707580",
+        "creator": "Nisho 👦🏻🙀",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 75,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 32,
+        "pattern": 59
+      },
+      "collectedAt": "2026-12-20T17:24:21.449Z"
+    },
+    {
+      "id": "4-9-3aa934",
+      "title": "骑士 (4/9)",
+      "image": "/p/4-9-3aa934.webp",
+      "thumb": "/p/4-9-3aa934-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": ["#355091", "#0d0d0b", "#2a344a", "#7688af", "#8a97b1"],
+      "tags": ["indigo", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134561887530676559",
+        "creator": "Mr. P",
+        "license": "© the author"
       },
       "rating": {
         "score": 74,
-        "resolution": 100,
-        "sharpness": 71,
+        "resolution": 85,
+        "sharpness": 100,
         "color": 100,
-        "vintage": 59,
-        "pattern": 40
+        "vintage": 32,
+        "pattern": 66
       },
-      "collectedAt": "2026-12-20T16:52:50.864Z"
+      "collectedAt": "2026-12-20T17:23:55.524Z"
     },
     {
-      "id": "bronze-printing-blocks-for-printed-fabri-782c87",
-      "title": "Bronze Printing Blocks for Printed Fabric (9967101854)",
-      "image": "/p/bronze-printing-blocks-for-printed-fabri-782c87.webp",
-      "thumb": "/p/bronze-printing-blocks-for-printed-fabri-782c87-thumb.webp",
-      "width": 1600,
-      "height": 2400,
-      "palette": ["#b5aa8e", "#8c574e", "#986d6b", "#a98d8d", "#88330c"],
-      "tags": ["print", "block", "rose", "ochre", "wikimedia"],
+      "id": "https-t-co-t8jgtdqatq-2-9-83c52d",
+      "title": "https://t.co/t8JGTDqaTQ (2/9)",
+      "image": "/p/https-t-co-t8jgtdqatq-2-9-83c52d.webp",
+      "thumb": "/p/https-t-co-t8jgtdqatq-2-9-83c52d-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#cd0a06", "#141314", "#2c2b2b", "#b90b09", "#eb0806"],
+      "tags": ["rose", "x"],
       "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Bronze_Printing_Blocks_for_Printed_Fabric_(9967101854).jpg",
-        "creator": "Gary Todd from Xinzheng, China",
-        "license": "CC0",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Bronze_Printing_Blocks_for_Printed_Fabric_(9967101854).jpg"
+        "kind": "x",
+        "name": "X · @houseofuday_",
+        "url": "https://x.com/houseofuday_/status/2134665068591849575",
+        "creator": "u^day",
+        "license": "© the author"
       },
       "rating": {
         "score": 74,
-        "resolution": 100,
-        "sharpness": 40,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 29,
+        "pattern": 60
+      },
+      "collectedAt": "2026-12-20T17:24:27.975Z"
+    },
+    {
+      "id": "useless-post-1-8-04c466",
+      "title": "Useless post (1/8)",
+      "image": "/p/useless-post-1-8-04c466.webp",
+      "thumb": "/p/useless-post-1-8-04c466-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#3c67a7", "#ab8d74", "#8f6f50", "#d5c6b9", "#dacec3"],
+      "tags": ["ochre", "teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134541105794371923",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 74,
+        "resolution": 96,
+        "sharpness": 100,
         "color": 100,
         "vintage": 53,
-        "pattern": 89
+        "pattern": 18
       },
-      "collectedAt": "2026-12-20T16:53:17.517Z"
+      "collectedAt": "2026-12-20T17:25:02.899Z"
+    },
+    {
+      "id": "useless-post-3-8-15aaba",
+      "title": "Useless post (3/8)",
+      "image": "/p/useless-post-3-8-15aaba.webp",
+      "thumb": "/p/useless-post-3-8-15aaba-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#3a6ba5", "#d7914d", "#4c6b90", "#d1722f", "#3a6696"],
+      "tags": ["ochre", "teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134541105794371923",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 74,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 39,
+        "pattern": 40
+      },
+      "collectedAt": "2026-12-20T17:25:05.418Z"
+    },
+    {
+      "id": "useless-post-4-8-20317c",
+      "title": "Useless post (4/8)",
+      "image": "/p/useless-post-4-8-20317c.webp",
+      "thumb": "/p/useless-post-4-8-20317c-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#5791cd", "#141709", "#292913", "#d5a856", "#517490"],
+      "tags": ["teal", "ochre", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134541105794371923",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 74,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 42,
+        "pattern": 40
+      },
+      "collectedAt": "2026-12-20T17:25:06.936Z"
     },
     {
       "id": "vintage-wallpaper-8422a8",
@@ -352,58 +474,160 @@
       "collectedAt": "2026-12-20T16:51:11.369Z"
     },
     {
-      "id": "east-block-draped-in-crepe-fabric-for-th-98eae7",
-      "title": "East block draped in crepe fabric for the mourning of King Edward VII, Ottawa (PR2004-004.8.4-594)",
-      "image": "/p/east-block-draped-in-crepe-fabric-for-th-98eae7.webp",
-      "thumb": "/p/east-block-draped-in-crepe-fabric-for-th-98eae7-thumb.webp",
-      "width": 1024,
-      "height": 820,
-      "palette": ["#504f49", "#cbc4ae", "#9b9687", "#343636", "#a29b8b"],
-      "tags": ["block", "ochre", "wikimedia"],
+      "id": "afternoon-dress-1d6f76",
+      "title": "Afternoon dress",
+      "image": "/p/afternoon-dress-1d6f76.webp",
+      "thumb": "/p/afternoon-dress-1d6f76-thumb.webp",
+      "width": 502,
+      "height": 625,
+      "palette": ["#d0c5b7", "#d9d0c6", "#b5a693", "#8a7156", "#aa9074"],
+      "tags": ["ochre", "met"],
       "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:East_block_draped_in_crepe_fabric_for_the_mourning_of_King_Edward_VII,_Ottawa_(PR2004-004.8.4-594).jpg",
-        "creator": "Edwin Lester Brittain",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:East_block_draped_in_crepe_fabric_for_the_mourning_of_King_Edward_VII,_Ottawa_(PR2004-004.8.4-594).jpg"
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/81110",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "rating": {
         "score": 73,
-        "resolution": 68,
-        "sharpness": 88,
+        "resolution": 42,
+        "sharpness": 98,
         "color": 100,
-        "vintage": 39,
-        "pattern": 85
+        "vintage": 54,
+        "pattern": 74
       },
-      "collectedAt": "2026-12-20T16:53:18.605Z"
+      "collectedAt": "2026-12-20T17:09:19.572Z"
     },
     {
-      "id": "heirloom-ikat-textile-from-timor-b6fec6",
-      "title": "Heirloom Ikat Textile from Timor",
-      "image": "/p/heirloom-ikat-textile-from-timor-b6fec6.webp",
-      "thumb": "/p/heirloom-ikat-textile-from-timor-b6fec6-thumb.webp",
-      "width": 1226,
-      "height": 3185,
-      "palette": ["#852d25", "#741b0f", "#535449", "#6b6858", "#7b2415"],
-      "tags": ["tile", "textile", "ikat", "rose", "wikimedia"],
+      "id": "final-2-5-9dbca4",
+      "title": "final (2/5)",
+      "image": "/p/final-2-5-9dbca4.webp",
+      "thumb": "/p/final-2-5-9dbca4-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": ["#486fad", "#262b30", "#334e73", "#6588ce", "#4b6991"],
+      "tags": ["teal", "indigo", "x"],
       "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Heirloom_Ikat_Textile_from_Timor.jpg",
-        "creator": "Jainamishra",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Heirloom_Ikat_Textile_from_Timor.jpg"
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134593092435247421",
+        "creator": "Mr. P",
+        "license": "© the author"
       },
       "rating": {
         "score": 73,
-        "resolution": 100,
+        "resolution": 85,
         "sharpness": 100,
         "color": 100,
-        "vintage": 31,
-        "pattern": 45
+        "vintage": 29,
+        "pattern": 67
       },
-      "collectedAt": "2026-12-20T16:53:37.008Z"
+      "collectedAt": "2026-12-20T17:24:09.890Z"
+    },
+    {
+      "id": "final-4-5-5ff160",
+      "title": "final (4/5)",
+      "image": "/p/final-4-5-5ff160.webp",
+      "thumb": "/p/final-4-5-5ff160-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": ["#335692", "#2c2f2c", "#536998", "#68779b", "#8b91a5"],
+      "tags": ["indigo", "teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134593092435247421",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 73,
+        "resolution": 85,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 29,
+        "pattern": 65
+      },
+      "collectedAt": "2026-12-20T17:24:12.475Z"
+    },
+    {
+      "id": "https-t-co-t8jgtdqatq-1-9-91ba54",
+      "title": "https://t.co/t8JGTDqaTQ (1/9)",
+      "image": "/p/https-t-co-t8jgtdqatq-1-9-91ba54.webp",
+      "thumb": "/p/https-t-co-t8jgtdqatq-1-9-91ba54-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#0e0404", "#ca2917", "#483931", "#332c2b", "#534c49"],
+      "tags": ["rose", "ochre", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @houseofuday_",
+        "url": "https://x.com/houseofuday_/status/2134665068591849575",
+        "creator": "u^day",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 73,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 27,
+        "pattern": 55
+      },
+      "collectedAt": "2026-12-20T17:24:26.426Z"
+    },
+    {
+      "id": "https-t-co-t8jgtdqatq-4-9-da2710",
+      "title": "https://t.co/t8JGTDqaTQ (4/9)",
+      "image": "/p/https-t-co-t8jgtdqatq-4-9-da2710.webp",
+      "thumb": "/p/https-t-co-t8jgtdqatq-4-9-da2710-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#131015", "#cd0f08", "#90120b", "#ae160d", "#70100a"],
+      "tags": ["rose", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @houseofuday_",
+        "url": "https://x.com/houseofuday_/status/2134665068591849575",
+        "creator": "u^day",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 73,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 20,
+        "pattern": 67
+      },
+      "collectedAt": "2026-12-20T17:24:30.970Z"
+    },
+    {
+      "id": "useless-post-6-8-2dffd3",
+      "title": "Useless post (6/8)",
+      "image": "/p/useless-post-6-8-2dffd3.webp",
+      "thumb": "/p/useless-post-6-8-2dffd3-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#244e8a", "#524d2c", "#69562f", "#103d72", "#726a4f"],
+      "tags": ["teal", "ochre", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134541105794371923",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 73,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 40,
+        "pattern": 33
+      },
+      "collectedAt": "2026-12-20T17:25:10.270Z"
     },
     {
       "id": "fragment-with-a-simulated-silk-textile-p-cfdf74",
@@ -432,6 +656,214 @@
       "collectedAt": "2026-12-20T16:51:29.277Z"
     },
     {
+      "id": "vintage-pattern-aesthetic-midjourney-9-4-741ca1",
+      "title": "Vintage pattern Aesthetic\nMidjourney 9 (4/4)",
+      "image": "/p/vintage-pattern-aesthetic-midjourney-9-4-741ca1.webp",
+      "thumb": "/p/vintage-pattern-aesthetic-midjourney-9-4-741ca1-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#d18b74", "#ec928a", "#b18c70", "#e88a76", "#8f8b6e"],
+      "tags": ["rose", "ochre", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134650029893914964",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 72,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 39,
+        "pattern": 60
+      },
+      "collectedAt": "2026-12-20T17:23:40.517Z"
+    },
+    {
+      "id": "https-t-co-26umiqtof8-6-7-82e854",
+      "title": "https://t.co/26UMiqtoF8 (6/7)",
+      "image": "/p/https-t-co-26umiqtof8-6-7-82e854.webp",
+      "thumb": "/p/https-t-co-26umiqtof8-6-7-82e854-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#040b08", "#7397b6", "#90aec9", "#aec5da", "#cad8e9"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134578804677071250",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 72,
+        "resolution": 68,
+        "sharpness": 93,
+        "color": 100,
+        "vintage": 31,
+        "pattern": 81
+      },
+      "collectedAt": "2026-12-20T17:23:48.934Z"
+    },
+    {
+      "id": "final-1-5-cbfa34",
+      "title": "final (1/5)",
+      "image": "/p/final-1-5-cbfa34.webp",
+      "thumb": "/p/final-1-5-cbfa34-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": ["#172b4c", "#2e4771", "#4d5054", "#4c556d", "#6d6e6e"],
+      "tags": ["teal", "indigo", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134593092435247421",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 72,
+        "resolution": 85,
+        "sharpness": 100,
+        "color": 89,
+        "vintage": 30,
+        "pattern": 71
+      },
+      "collectedAt": "2026-12-20T17:24:08.820Z"
+    },
+    {
+      "id": "final-3-5-dd78af",
+      "title": "final (3/5)",
+      "image": "/p/final-3-5-dd78af.webp",
+      "thumb": "/p/final-3-5-dd78af-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": ["#2f3652", "#272a35", "#4868a8", "#394569", "#49536c"],
+      "tags": ["indigo", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134593092435247421",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 72,
+        "resolution": 85,
+        "sharpness": 100,
+        "color": 92,
+        "vintage": 26,
+        "pattern": 73
+      },
+      "collectedAt": "2026-12-20T17:24:10.869Z"
+    },
+    {
+      "id": "made-you-look-twice-4-4-c963ec",
+      "title": "Made you look twice. (4/4)",
+      "image": "/p/made-you-look-twice-4-4-c963ec.webp",
+      "thumb": "/p/made-you-look-twice-4-4-c963ec-thumb.webp",
+      "width": 1148,
+      "height": 2048,
+      "palette": ["#768fc9", "#6d84b8", "#2a2a2c", "#1a1a1b", "#657cae"],
+      "tags": ["indigo", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @lajevardistudio",
+        "url": "https://x.com/lajevardistudio/status/2134547591736021022",
+        "creator": "L STUDIO",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 72,
+        "resolution": 96,
+        "sharpness": 71,
+        "color": 100,
+        "vintage": 30,
+        "pattern": 80
+      },
+      "collectedAt": "2026-12-20T17:24:47.114Z"
+    },
+    {
+      "id": "space-in-me-1-4-29467d",
+      "title": "Space in me (1/4)",
+      "image": "/p/space-in-me-1-4-29467d.webp",
+      "thumb": "/p/space-in-me-1-4-29467d-thumb.webp",
+      "width": 1366,
+      "height": 2048,
+      "palette": ["#7192b4", "#acb4cc", "#2d4d70", "#91adcd", "#afabb2"],
+      "tags": ["teal", "indigo", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @gizakdag",
+        "url": "https://x.com/gizakdag/status/2134377517763154255",
+        "creator": "Gizem Akdag",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 72,
+        "resolution": 100,
+        "sharpness": 64,
+        "color": 100,
+        "vintage": 43,
+        "pattern": 66
+      },
+      "collectedAt": "2026-12-20T17:24:48.912Z"
+    },
+    {
+      "id": "useless-post-7-8-30cf8e",
+      "title": "Useless post (7/8)",
+      "image": "/p/useless-post-7-8-30cf8e.webp",
+      "thumb": "/p/useless-post-7-8-30cf8e-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#1c5c9a", "#8e7450", "#746b50", "#6e6f6a", "#4d522f"],
+      "tags": ["teal", "ochre", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134541105794371923",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 72,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 36,
+        "pattern": 36
+      },
+      "collectedAt": "2026-12-20T17:25:11.575Z"
+    },
+    {
+      "id": "useless-post-8-8-81ec7f",
+      "title": "Useless post (8/8)",
+      "image": "/p/useless-post-8-8-81ec7f.webp",
+      "thumb": "/p/useless-post-8-8-81ec7f-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#4a85b6", "#354953", "#d2b48b"],
+      "tags": ["teal", "ochre", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134541105794371923",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 72,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 35,
+        "pattern": 39
+      },
+      "collectedAt": "2026-12-20T17:25:12.835Z"
+    },
+    {
       "id": "aqua-indian-print-49b910",
       "title": "Aqua Indian Print",
       "image": "/p/aqua-indian-print-49b910.webp",
@@ -457,6 +889,214 @@
         "pattern": 69
       },
       "collectedAt": "2026-12-20T16:52:18.987Z"
+    },
+    {
+      "id": "vintage-pattern-aesthetic-midjourney-9-1-d94a18",
+      "title": "Vintage pattern Aesthetic\nMidjourney 9 (1/4)",
+      "image": "/p/vintage-pattern-aesthetic-midjourney-9-1-d94a18.webp",
+      "thumb": "/p/vintage-pattern-aesthetic-midjourney-9-1-d94a18-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#d2756d", "#eb958c", "#6d752e", "#536b2f", "#6f8852"],
+      "tags": ["rose", "sage", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134650029893914964",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 71,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 34,
+        "pattern": 64
+      },
+      "collectedAt": "2026-12-20T17:23:36.528Z"
+    },
+    {
+      "id": "1-9-6490ad",
+      "title": "骑士 (1/9)",
+      "image": "/p/1-9-6490ad.webp",
+      "thumb": "/p/1-9-6490ad-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": ["#3d5d93", "#8d9191", "#4c6ea7", "#2a2d31", "#496596"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134561887530676559",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 71,
+        "resolution": 85,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 27,
+        "pattern": 59
+      },
+      "collectedAt": "2026-12-20T17:23:51.692Z"
+    },
+    {
+      "id": "7-9-1e4767",
+      "title": "骑士 (7/9)",
+      "image": "/p/7-9-1e4767.webp",
+      "thumb": "/p/7-9-1e4767-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": ["#26375c", "#253964", "#6d746f", "#33486f", "#8f9090"],
+      "tags": ["indigo", "teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134561887530676559",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 71,
+        "resolution": 85,
+        "sharpness": 100,
+        "color": 98,
+        "vintage": 28,
+        "pattern": 58
+      },
+      "collectedAt": "2026-12-20T17:23:58.874Z"
+    },
+    {
+      "id": "https-t-co-82wtxcetwj-3-6-abe9ae",
+      "title": "https://t.co/82wTxceTWj (3/6)",
+      "image": "/p/https-t-co-82wtxcetwj-3-6-abe9ae.webp",
+      "thumb": "/p/https-t-co-82wtxcetwj-3-6-abe9ae-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#2d3334", "#4d4e4f", "#b0acad", "#918f91", "#6f6f73"],
+      "tags": ["x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134673589517627661",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 71,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 32,
+        "pattern": 67
+      },
+      "collectedAt": "2026-12-20T17:24:04.413Z"
+    },
+    {
+      "id": "https-t-co-82wtxcetwj-5-6-700fba",
+      "title": "https://t.co/82wTxceTWj (5/6)",
+      "image": "/p/https-t-co-82wtxcetwj-5-6-700fba.webp",
+      "thumb": "/p/https-t-co-82wtxcetwj-5-6-700fba-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#303634", "#4b596f", "#586989", "#4a534e", "#3a4652"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134673589517627661",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 71,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 27,
+        "pattern": 75
+      },
+      "collectedAt": "2026-12-20T17:24:06.118Z"
+    },
+    {
+      "id": "https-t-co-t8jgtdqatq-3-9-97c957",
+      "title": "https://t.co/t8JGTDqaTQ (3/9)",
+      "image": "/p/https-t-co-t8jgtdqatq-3-9-97c957.webp",
+      "thumb": "/p/https-t-co-t8jgtdqatq-3-9-97c957-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#0f0a0a", "#8d0c07", "#af1207", "#2c100e", "#740e09"],
+      "tags": ["rose", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @houseofuday_",
+        "url": "https://x.com/houseofuday_/status/2134665068591849575",
+        "creator": "u^day",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 71,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 26,
+        "pattern": 46
+      },
+      "collectedAt": "2026-12-20T17:24:29.635Z"
+    },
+    {
+      "id": "https-t-co-t8jgtdqatq-5-9-582ca1",
+      "title": "https://t.co/t8JGTDqaTQ (5/9)",
+      "image": "/p/https-t-co-t8jgtdqatq-5-9-582ca1.webp",
+      "thumb": "/p/https-t-co-t8jgtdqatq-5-9-582ca1-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#960805", "#100c0d", "#353133", "#a60a06", "#4d3635"],
+      "tags": ["rose", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @houseofuday_",
+        "url": "https://x.com/houseofuday_/status/2134665068591849575",
+        "creator": "u^day",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 71,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 20,
+        "pattern": 57
+      },
+      "collectedAt": "2026-12-20T17:24:32.356Z"
+    },
+    {
+      "id": "https-t-co-t8jgtdqatq-6-9-0cfba8",
+      "title": "https://t.co/t8JGTDqaTQ (6/9)",
+      "image": "/p/https-t-co-t8jgtdqatq-6-9-0cfba8.webp",
+      "thumb": "/p/https-t-co-t8jgtdqatq-6-9-0cfba8-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#100b0e", "#ed300f", "#b30402", "#8e0302", "#d42d14"],
+      "tags": ["rose", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @houseofuday_",
+        "url": "https://x.com/houseofuday_/status/2134665068591849575",
+        "creator": "u^day",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 71,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 18,
+        "pattern": 61
+      },
+      "collectedAt": "2026-12-20T17:24:33.599Z"
     },
     {
       "id": "vintage-textile-pattern-illustration-fa653f",
@@ -540,31 +1180,161 @@
       "collectedAt": "2026-12-20T16:53:05.126Z"
     },
     {
-      "id": "wooden-block-prints-jaipur-30a282",
-      "title": "Wooden Block prints Jaipur",
-      "image": "/p/wooden-block-prints-jaipur-30a282.webp",
-      "thumb": "/p/wooden-block-prints-jaipur-30a282-thumb.webp",
-      "width": 1600,
-      "height": 971,
-      "palette": ["#51312b", "#b0b1b0", "#52554c", "#70726d", "#725049"],
-      "tags": ["print", "block", "rose", "wikimedia"],
+      "id": "saint-peter-as-pope-26ab40",
+      "title": "Saint Peter as Pope",
+      "image": "/p/saint-peter-as-pope-26ab40.webp",
+      "thumb": "/p/saint-peter-as-pope-26ab40-thumb.webp",
+      "width": 575,
+      "height": 625,
+      "palette": ["#8e5618", "#744717", "#503013", "#9b631c", "#673c14"],
+      "tags": ["ochre", "met"],
       "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Wooden_Block_prints_Jaipur.jpg",
-        "creator": "Silverrays",
-        "license": "CC BY-SA 4.0",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Wooden_Block_prints_Jaipur.jpg"
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/199388",
+        "creator": "Savonnerie Manufactory",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "rating": {
         "score": 70,
-        "resolution": 81,
+        "resolution": 48,
         "sharpness": 100,
-        "color": 91,
-        "vintage": 29,
-        "pattern": 62
+        "color": 88,
+        "vintage": 54,
+        "pattern": 63
       },
-      "collectedAt": "2026-12-20T16:53:23.784Z"
+      "collectedAt": "2026-12-20T17:09:09.515Z"
+    },
+    {
+      "id": "https-t-co-26umiqtof8-3-7-fa3c3c",
+      "title": "https://t.co/26UMiqtoF8 (3/7)",
+      "image": "/p/https-t-co-26umiqtof8-3-7-fa3c3c.webp",
+      "thumb": "/p/https-t-co-26umiqtof8-3-7-fa3c3c-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#546e74", "#040503", "#49502f", "#6c8896", "#6d8ea6"],
+      "tags": ["teal", "sage", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134578804677071250",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 70,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 30,
+        "pattern": 66
+      },
+      "collectedAt": "2026-12-20T17:23:46.120Z"
+    },
+    {
+      "id": "https-t-co-82wtxcetwj-1-6-a90696",
+      "title": "https://t.co/82wTxceTWj (1/6)",
+      "image": "/p/https-t-co-82wtxcetwj-1-6-a90696.webp",
+      "thumb": "/p/https-t-co-82wtxcetwj-1-6-a90696-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#cecfd5", "#495152", "#afb8c9", "#8b9aaf", "#3c4752"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134673589517627661",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 70,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 33,
+        "pattern": 59
+      },
+      "collectedAt": "2026-12-20T17:24:02.807Z"
+    },
+    {
+      "id": "https-t-co-t8jgtdqatq-8-9-3dd743",
+      "title": "https://t.co/t8JGTDqaTQ (8/9)",
+      "image": "/p/https-t-co-t8jgtdqatq-8-9-3dd743.webp",
+      "thumb": "/p/https-t-co-t8jgtdqatq-8-9-3dd743-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#502d2a", "#d1150a", "#6e2b28", "#2e0e0c", "#352e2b"],
+      "tags": ["rose", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @houseofuday_",
+        "url": "https://x.com/houseofuday_/status/2134665068591849575",
+        "creator": "u^day",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 70,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 22,
+        "pattern": 45
+      },
+      "collectedAt": "2026-12-20T17:24:36.524Z"
+    },
+    {
+      "id": "fujifilm-1-4-45c7ab",
+      "title": "FUJIFILM. (1/4)",
+      "image": "/p/fujifilm-1-4-45c7ab.webp",
+      "thumb": "/p/fujifilm-1-4-45c7ab-thumb.webp",
+      "width": 1366,
+      "height": 2048,
+      "palette": ["#030b0c", "#0c2d30", "#4f6e73", "#2b4f54", "#72898e"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @saa09895275",
+        "url": "https://x.com/saa09895275/status/2134620265091047778",
+        "creator": "saori",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 70,
+        "resolution": 100,
+        "sharpness": 75,
+        "color": 70,
+        "vintage": 34,
+        "pattern": 93
+      },
+      "collectedAt": "2026-12-20T17:24:39.700Z"
+    },
+    {
+      "id": "fujifilm-4-4-e2c60a",
+      "title": "FUJIFILM. (4/4)",
+      "image": "/p/fujifilm-4-4-e2c60a.webp",
+      "thumb": "/p/fujifilm-4-4-e2c60a-thumb.webp",
+      "width": 1179,
+      "height": 1768,
+      "palette": ["#d8e5e9", "#e6ecec", "#ccd8d6", "#b1c9cc", "#4b6975"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @saa09895275",
+        "url": "https://x.com/saa09895275/status/2134620265091047778",
+        "creator": "saori",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 70,
+        "resolution": 98,
+        "sharpness": 46,
+        "color": 100,
+        "vintage": 41,
+        "pattern": 82
+      },
+      "collectedAt": "2026-12-20T17:24:42.347Z"
     },
     {
       "id": "textile-fragment-with-interlace-pattern-f919ae",
@@ -646,6 +1416,345 @@
       "collectedAt": "2026-12-20T16:53:26.951Z"
     },
     {
+      "id": "6-9-aee3f5",
+      "title": "骑士 (6/9)",
+      "image": "/p/6-9-aee3f5.webp",
+      "thumb": "/p/6-9-aee3f5-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": ["#1a1d26", "#9092ad", "#73768b", "#252833", "#6b6a77"],
+      "tags": ["indigo", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134561887530676559",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 69,
+        "resolution": 85,
+        "sharpness": 100,
+        "color": 78,
+        "vintage": 25,
+        "pattern": 76
+      },
+      "collectedAt": "2026-12-20T17:23:57.644Z"
+    },
+    {
+      "id": "9-9-050891",
+      "title": "骑士 (9/9)",
+      "image": "/p/9-9-050891.webp",
+      "thumb": "/p/9-9-050891-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": ["#25374b", "#334754", "#1b2632", "#283333", "#141915"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134561887530676559",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 69,
+        "resolution": 85,
+        "sharpness": 100,
+        "color": 82,
+        "vintage": 27,
+        "pattern": 63
+      },
+      "collectedAt": "2026-12-20T17:24:01.220Z"
+    },
+    {
+      "id": "https-t-co-82wtxcetwj-4-6-5880fa",
+      "title": "https://t.co/82wTxceTWj (4/6)",
+      "image": "/p/https-t-co-82wtxcetwj-4-6-5880fa.webp",
+      "thumb": "/p/https-t-co-82wtxcetwj-4-6-5880fa-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#537292", "#344454", "#2e3a49", "#7daad0", "#8bb0d0"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134673589517627661",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 69,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 29,
+        "pattern": 57
+      },
+      "collectedAt": "2026-12-20T17:24:05.143Z"
+    },
+    {
+      "id": "https-t-co-t8jgtdqatq-7-9-bb4f4b",
+      "title": "https://t.co/t8JGTDqaTQ (7/9)",
+      "image": "/p/https-t-co-t8jgtdqatq-7-9-bb4f4b.webp",
+      "thumb": "/p/https-t-co-t8jgtdqatq-7-9-bb4f4b-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#cf1309", "#0d0506", "#d22a18", "#b10f09", "#50150d"],
+      "tags": ["rose", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @houseofuday_",
+        "url": "https://x.com/houseofuday_/status/2134665068591849575",
+        "creator": "u^day",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 69,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 14,
+        "pattern": 51
+      },
+      "collectedAt": "2026-12-20T17:24:34.851Z"
+    },
+    {
+      "id": "https-t-co-t8jgtdqatq-9-9-6a4716",
+      "title": "https://t.co/t8JGTDqaTQ (9/9)",
+      "image": "/p/https-t-co-t8jgtdqatq-9-9-6a4716.webp",
+      "thumb": "/p/https-t-co-t8jgtdqatq-9-9-6a4716-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#520506", "#6b0806", "#d03013", "#2d1310", "#d55127"],
+      "tags": ["rose", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @houseofuday_",
+        "url": "https://x.com/houseofuday_/status/2134665068591849575",
+        "creator": "u^day",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 69,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 19,
+        "pattern": 47
+      },
+      "collectedAt": "2026-12-20T17:24:38.096Z"
+    },
+    {
+      "id": "fujifilm-2-4-588b2c",
+      "title": "FUJIFILM. (2/4)",
+      "image": "/p/fujifilm-2-4-588b2c.webp",
+      "thumb": "/p/fujifilm-2-4-588b2c-thumb.webp",
+      "width": 1600,
+      "height": 1067,
+      "palette": ["#37474c", "#8e9194", "#b0adac", "#697276", "#475457"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @saa09895275",
+        "url": "https://x.com/saa09895275/status/2134620265091047778",
+        "creator": "saori",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 69,
+        "resolution": 89,
+        "sharpness": 49,
+        "color": 100,
+        "vintage": 35,
+        "pattern": 89
+      },
+      "collectedAt": "2026-12-20T17:24:40.495Z"
+    },
+    {
+      "id": "https-t-co-cgedai9ukx-3-4-c93895",
+      "title": "https://t.co/cgEdAI9UKX (3/4)",
+      "image": "/p/https-t-co-cgedai9ukx-3-4-c93895.webp",
+      "thumb": "/p/https-t-co-cgedai9ukx-3-4-c93895-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#294579", "#25292c", "#2a4b84", "#1e1d1a", "#26344a"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134364012020150729",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 69,
+        "resolution": 96,
+        "sharpness": 49,
+        "color": 100,
+        "vintage": 32,
+        "pattern": 87
+      },
+      "collectedAt": "2026-12-20T17:24:59.931Z"
+    },
+    {
+      "id": "tile-a53d5d",
+      "title": "Tile",
+      "image": "/p/tile-a53d5d.webp",
+      "thumb": "/p/tile-a53d5d-thumb.webp",
+      "width": 599,
+      "height": 599,
+      "palette": ["#0a1345", "#575754", "#b5b6b8", "#0a113c", "#6f6d6b"],
+      "tags": ["tile", "indigo", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/207966",
+        "creator": "Minton(s)",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 68,
+        "resolution": 50,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 34,
+        "pattern": 62
+      },
+      "collectedAt": "2026-12-20T17:18:34.143Z"
+    },
+    {
+      "id": "jupiter-midjourney-9-1-4-bc0e47",
+      "title": "Jupiter\nMidjourney 9 (1/4)",
+      "image": "/p/jupiter-midjourney-9-1-4-bc0e47.webp",
+      "thumb": "/p/jupiter-midjourney-9-1-4-bc0e47-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#2e281b", "#333833", "#374344", "#6f4647", "#524547"],
+      "tags": ["ochre", "rose", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134340487108870539",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 68,
+        "resolution": 68,
+        "sharpness": 57,
+        "color": 100,
+        "vintage": 43,
+        "pattern": 86
+      },
+      "collectedAt": "2026-12-20T17:23:41.779Z"
+    },
+    {
+      "id": "https-t-co-26umiqtof8-2-7-991faa",
+      "title": "https://t.co/26UMiqtoF8 (2/7)",
+      "image": "/p/https-t-co-26umiqtof8-2-7-991faa.webp",
+      "thumb": "/p/https-t-co-26umiqtof8-2-7-991faa-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#284f6f", "#122a35", "#1e496f", "#516e86", "#1b3646"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134578804677071250",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 68,
+        "resolution": 68,
+        "sharpness": 96,
+        "color": 97,
+        "vintage": 29,
+        "pattern": 60
+      },
+      "collectedAt": "2026-12-20T17:23:45.453Z"
+    },
+    {
+      "id": "8-9-f81a71",
+      "title": "骑士 (8/9)",
+      "image": "/p/8-9-f81a71.webp",
+      "thumb": "/p/8-9-f81a71-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": ["#31496e", "#0a0d12", "#1a2e54", "#243c65", "#556b87"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134561887530676559",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 68,
+        "resolution": 85,
+        "sharpness": 100,
+        "color": 73,
+        "vintage": 30,
+        "pattern": 64
+      },
+      "collectedAt": "2026-12-20T17:24:00.104Z"
+    },
+    {
+      "id": "https-t-co-82wtxcetwj-2-6-fad487",
+      "title": "https://t.co/82wTxceTWj (2/6)",
+      "image": "/p/https-t-co-82wtxcetwj-2-6-fad487.webp",
+      "thumb": "/p/https-t-co-82wtxcetwj-2-6-fad487-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#4d4e52", "#4b5869", "#6a96ba", "#6e6d72", "#343b44"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134673589517627661",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 68,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 26,
+        "pattern": 57
+      },
+      "collectedAt": "2026-12-20T17:24:03.658Z"
+    },
+    {
+      "id": "https-t-co-cgedai9ukx-2-4-e73903",
+      "title": "https://t.co/cgEdAI9UKX (2/4)",
+      "image": "/p/https-t-co-cgedai9ukx-2-4-e73903.webp",
+      "thumb": "/p/https-t-co-cgedai9ukx-2-4-e73903-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#1c1a18", "#4a75d4", "#6e8fd7", "#d3c6d1", "#aeb4d2"],
+      "tags": ["indigo", "plum", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134364012020150729",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 68,
+        "resolution": 96,
+        "sharpness": 37,
+        "color": 100,
+        "vintage": 35,
+        "pattern": 95
+      },
+      "collectedAt": "2026-12-20T17:24:58.818Z"
+    },
+    {
       "id": "thirteen-patch-block-quilt-with-japanesq-e95feb",
       "title": "Thirteen-patch block quilt with Japanesque backing fabric",
       "image": "/p/thirteen-patch-block-quilt-with-japanesq-e95feb.webp",
@@ -671,6 +1780,32 @@
         "pattern": 53
       },
       "collectedAt": "2026-12-20T16:53:13.451Z"
+    },
+    {
+      "id": "3-9-41ec9a",
+      "title": "骑士 (3/9)",
+      "image": "/p/3-9-41ec9a.webp",
+      "thumb": "/p/3-9-41ec9a-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": ["#1e2134", "#1d1f30", "#272834", "#6a6d73", "#4b4c53"],
+      "tags": ["indigo", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134561887530676559",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 67,
+        "resolution": 85,
+        "sharpness": 100,
+        "color": 71,
+        "vintage": 24,
+        "pattern": 73
+      },
+      "collectedAt": "2026-12-20T17:23:54.536Z"
     },
     {
       "id": "robe-de-dignitaire-mus-e-du-quai-branly-deb5c2",
@@ -700,58 +1835,213 @@
       "collectedAt": "2026-12-20T16:52:20.045Z"
     },
     {
-      "id": "boisewallpaperchinoiserie-d75f4c",
-      "title": "BoiseWallpaperChinoiserie",
-      "image": "/p/boisewallpaperchinoiserie-d75f4c.webp",
-      "thumb": "/p/boisewallpaperchinoiserie-d75f4c-thumb.webp",
-      "width": 720,
-      "height": 960,
-      "palette": ["#8d8775", "#969487", "#706b57", "#747668", "#877a68"],
-      "tags": ["wallpaper", "chinoiserie", "ochre", "wikimedia"],
+      "id": "pink-and-rose-43d2b9",
+      "title": "Pink and Rose",
+      "image": "/p/pink-and-rose-43d2b9.webp",
+      "thumb": "/p/pink-and-rose-43d2b9-thumb.webp",
+      "width": 504,
+      "height": 624,
+      "palette": ["#b19667", "#ac8b58", "#90774f", "#c8a874", "#998358"],
+      "tags": ["ochre", "met"],
       "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:BoiseWallpaperChinoiserie.jpg",
-        "creator": "Kencf0618",
-        "license": "CC BY-SA 3.0",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:BoiseWallpaperChinoiserie.jpg"
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/337071",
+        "creator": "William Morris",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "rating": {
         "score": 66,
-        "resolution": 60,
-        "sharpness": 100,
-        "color": 94,
-        "vintage": 30,
-        "pattern": 58
-      },
-      "collectedAt": "2026-12-20T16:52:48.412Z"
-    },
-    {
-      "id": "brooklyn-museum-wallpaper-sample-book-1--1c5ae7",
-      "title": "Brooklyn Museum - Wallpaper Sample Book 1 - William Morris and Company - page014",
-      "image": "/p/brooklyn-museum-wallpaper-sample-book-1--1c5ae7.webp",
-      "thumb": "/p/brooklyn-museum-wallpaper-sample-book-1--1c5ae7-thumb.webp",
-      "width": 592,
-      "height": 768,
-      "palette": ["#cacbb3", "#adb294", "#8c9675", "#e6e5d4", "#d8d9c6"],
-      "tags": ["wallpaper", "sage", "wikimedia"],
-      "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Wallpaper_Sample_Book_1_-_William_Morris_and_Company_-_page014.jpg",
-        "creator": "Morris &amp; Co.",
-        "license": "Public domain",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Wallpaper_Sample_Book_1_-_William_Morris_and_Company_-_page014.jpg"
-      },
-      "rating": {
-        "score": 66,
-        "resolution": 49,
+        "resolution": 42,
         "sharpness": 100,
         "color": 100,
-        "vintage": 49,
-        "pattern": 24
+        "vintage": 56,
+        "pattern": 20
       },
-      "collectedAt": "2026-12-20T16:53:06.909Z"
+      "collectedAt": "2026-12-20T17:18:17.059Z"
+    },
+    {
+      "id": "tile-panel-bb9a77",
+      "title": "Tile Panel",
+      "image": "/p/tile-panel-bb9a77.webp",
+      "thumb": "/p/tile-panel-bb9a77-thumb.webp",
+      "width": 600,
+      "height": 597,
+      "palette": ["#b1b2b0", "#d0d3d3", "#6b758f", "#546b8c", "#8e8f91"],
+      "tags": ["tile", "teal", "indigo", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/447013",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 66,
+        "resolution": 50,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 33,
+        "pattern": 54
+      },
+      "collectedAt": "2026-12-20T17:18:29.797Z"
+    },
+    {
+      "id": "jupiter-midjourney-9-2-4-c22466",
+      "title": "Jupiter\nMidjourney 9 (2/4)",
+      "image": "/p/jupiter-midjourney-9-2-4-c22466.webp",
+      "thumb": "/p/jupiter-midjourney-9-2-4-c22466-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#303531", "#2c3b42", "#2e271a", "#364547", "#4c5148"],
+      "tags": ["teal", "ochre", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134340487108870539",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 66,
+        "resolution": 68,
+        "sharpness": 60,
+        "color": 100,
+        "vintage": 37,
+        "pattern": 82
+      },
+      "collectedAt": "2026-12-20T17:23:42.588Z"
+    },
+    {
+      "id": "jupiter-midjourney-9-4-4-0c7255",
+      "title": "Jupiter\nMidjourney 9 (4/4)",
+      "image": "/p/jupiter-midjourney-9-4-4-0c7255.webp",
+      "thumb": "/p/jupiter-midjourney-9-4-4-0c7255-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#344a66", "#2f2b29", "#2f4559", "#263c53", "#4e576b"],
+      "tags": ["teal", "indigo", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134340487108870539",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 66,
+        "resolution": 68,
+        "sharpness": 62,
+        "color": 100,
+        "vintage": 33,
+        "pattern": 82
+      },
+      "collectedAt": "2026-12-20T17:23:43.974Z"
+    },
+    {
+      "id": "2-9-34ef3e",
+      "title": "骑士 (2/9)",
+      "image": "/p/2-9-34ef3e.webp",
+      "thumb": "/p/2-9-34ef3e-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": ["#1a294b", "#121b30", "#162338", "#283650", "#49586d"],
+      "tags": ["teal", "indigo", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134561887530676559",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 66,
+        "resolution": 85,
+        "sharpness": 100,
+        "color": 68,
+        "vintage": 30,
+        "pattern": 63
+      },
+      "collectedAt": "2026-12-20T17:23:52.935Z"
+    },
+    {
+      "id": "https-t-co-82wtxcetwj-6-6-e035d9",
+      "title": "https://t.co/82wTxceTWj (6/6)",
+      "image": "/p/https-t-co-82wtxcetwj-6-6-e035d9.webp",
+      "thumb": "/p/https-t-co-82wtxcetwj-6-6-e035d9-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#353836", "#4c534e", "#6c746f", "#4b4d3a", "#6d6e51"],
+      "tags": ["sage", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134673589517627661",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 66,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 97,
+        "vintage": 24,
+        "pattern": 54
+      },
+      "collectedAt": "2026-12-20T17:24:06.988Z"
+    },
+    {
+      "id": "made-you-look-twice-2-4-5aa688",
+      "title": "Made you look twice. (2/4)",
+      "image": "/p/made-you-look-twice-2-4-5aa688.webp",
+      "thumb": "/p/made-you-look-twice-2-4-5aa688-thumb.webp",
+      "width": 1147,
+      "height": 2048,
+      "palette": ["#25272f", "#1e1f21", "#2f354e", "#1d1d1d", "#374673"],
+      "tags": ["indigo", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @lajevardistudio",
+        "url": "https://x.com/lajevardistudio/status/2134547591736021022",
+        "creator": "L STUDIO",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 66,
+        "resolution": 96,
+        "sharpness": 45,
+        "color": 97,
+        "vintage": 25,
+        "pattern": 89
+      },
+      "collectedAt": "2026-12-20T17:24:44.783Z"
+    },
+    {
+      "id": "https-t-co-cgedai9ukx-4-4-732819",
+      "title": "https://t.co/cgEdAI9UKX (4/4)",
+      "image": "/p/https-t-co-cgedai9ukx-4-4-732819.webp",
+      "thumb": "/p/https-t-co-cgedai9ukx-4-4-732819-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#8eb5da", "#71aadc", "#3288d5", "#cec9cf", "#8cb8e1"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134364012020150729",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 66,
+        "resolution": 96,
+        "sharpness": 34,
+        "color": 100,
+        "vintage": 30,
+        "pattern": 91
+      },
+      "collectedAt": "2026-12-20T17:25:01.125Z"
     },
     {
       "id": "water-pattern-textile-8e72cb",
@@ -835,31 +2125,265 @@
       "collectedAt": "2026-12-20T16:53:03.765Z"
     },
     {
-      "id": "brooklyn-museum-wallpaper-sample-book-1--c1374a",
-      "title": "Brooklyn Museum - Wallpaper Sample Book 1 - William Morris and Company - page018",
-      "image": "/p/brooklyn-museum-wallpaper-sample-book-1--c1374a.webp",
-      "thumb": "/p/brooklyn-museum-wallpaper-sample-book-1--c1374a-thumb.webp",
-      "width": 592,
-      "height": 768,
-      "palette": ["#d0d7cb", "#a9b296", "#889775", "#bac4b0", "#b0baa5"],
-      "tags": ["wallpaper", "sage", "emerald", "wikimedia"],
+      "id": "petticoat-f4a4da",
+      "title": "Petticoat",
+      "image": "/p/petticoat-f4a4da.webp",
+      "thumb": "/p/petticoat-f4a4da-thumb.webp",
+      "width": 509,
+      "height": 624,
+      "palette": ["#918e8f", "#716f71", "#d6d2ca", "#b6b1a9", "#cfc7b8"],
+      "tags": ["ochre", "met"],
       "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Wallpaper_Sample_Book_1_-_William_Morris_and_Company_-_page018.jpg",
-        "creator": "Morris &amp; Co.",
-        "license": "Public domain",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Wallpaper_Sample_Book_1_-_William_Morris_and_Company_-_page018.jpg"
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/158085",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 65,
+        "resolution": 42,
+        "sharpness": 85,
+        "color": 100,
+        "vintage": 34,
+        "pattern": 75
+      },
+      "collectedAt": "2026-12-20T17:09:26.426Z"
+    },
+    {
+      "id": "vintage-pattern-aesthetic-midjourney-9-2-c822fe",
+      "title": "Vintage pattern Aesthetic\nMidjourney 9 (2/4)",
+      "image": "/p/vintage-pattern-aesthetic-midjourney-9-2-c822fe.webp",
+      "thumb": "/p/vintage-pattern-aesthetic-midjourney-9-2-c822fe-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#344719", "#6b722b", "#48591c", "#5a6722", "#273c16"],
+      "tags": ["sage", "emerald", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134650029893914964",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 65,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 98,
+        "vintage": 39,
+        "pattern": 13
+      },
+      "collectedAt": "2026-12-20T17:23:37.983Z"
+    },
+    {
+      "id": "vintage-pattern-aesthetic-midjourney-9-3-0e904c",
+      "title": "Vintage pattern Aesthetic\nMidjourney 9 (3/4)",
+      "image": "/p/vintage-pattern-aesthetic-midjourney-9-3-0e904c.webp",
+      "thumb": "/p/vintage-pattern-aesthetic-midjourney-9-3-0e904c-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#cd706c", "#b45350", "#536c4e", "#6c774e", "#c65b57"],
+      "tags": ["rose", "sage", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134650029893914964",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 65,
+        "resolution": 68,
+        "sharpness": 80,
+        "color": 100,
+        "vintage": 33,
+        "pattern": 55
+      },
+      "collectedAt": "2026-12-20T17:23:39.057Z"
+    },
+    {
+      "id": "https-t-co-26umiqtof8-1-7-826e72",
+      "title": "https://t.co/26UMiqtoF8 (1/7)",
+      "image": "/p/https-t-co-26umiqtof8-1-7-826e72.webp",
+      "thumb": "/p/https-t-co-26umiqtof8-1-7-826e72-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#1a2435", "#1d2f46", "#708fac", "#507291", "#31526d"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134578804677071250",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 65,
+        "resolution": 68,
+        "sharpness": 65,
+        "color": 93,
+        "vintage": 30,
+        "pattern": 85
+      },
+      "collectedAt": "2026-12-20T17:23:44.723Z"
+    },
+    {
+      "id": "useless-post-2-8-085844",
+      "title": "Useless post (2/8)",
+      "image": "/p/useless-post-2-8-085844.webp",
+      "thumb": "/p/useless-post-2-8-085844-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#45668e", "#3e6189", "#3c5e87", "#caab90", "#b3906f"],
+      "tags": ["teal", "ochre", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134541105794371923",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 65,
+        "resolution": 96,
+        "sharpness": 49,
+        "color": 100,
+        "vintage": 33,
+        "pattern": 61
+      },
+      "collectedAt": "2026-12-20T17:25:04.099Z"
+    },
+    {
+      "id": "floral-wallpaper-with-classical-elements-be6292",
+      "title": "Floral Wallpaper with Classical Elements",
+      "image": "/p/floral-wallpaper-with-classical-elements-be6292.webp",
+      "thumb": "/p/floral-wallpaper-with-classical-elements-be6292-thumb.webp",
+      "width": 531,
+      "height": 625,
+      "palette": ["#afb0ae", "#929190", "#a9978f", "#6f7272", "#ada49b"],
+      "tags": ["floral", "wallpaper", "rose", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/367795",
+        "creator": "Réveillon",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "rating": {
         "score": 64,
-        "resolution": 49,
+        "resolution": 44,
         "sharpness": 100,
         "color": 100,
-        "vintage": 40,
-        "pattern": 28
+        "vintage": 38,
+        "pattern": 37
       },
-      "collectedAt": "2026-12-20T16:53:08.567Z"
+      "collectedAt": "2026-12-20T17:18:13.938Z"
+    },
+    {
+      "id": "https-t-co-26umiqtof8-4-7-6e39ee",
+      "title": "https://t.co/26UMiqtoF8 (4/7)",
+      "image": "/p/https-t-co-26umiqtof8-4-7-6e39ee.webp",
+      "thumb": "/p/https-t-co-26umiqtof8-4-7-6e39ee-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#333432", "#343b48", "#4d4b36", "#4c504b", "#6a5537"],
+      "tags": ["ochre", "sage", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134578804677071250",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 64,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 84,
+        "vintage": 23,
+        "pattern": 60
+      },
+      "collectedAt": "2026-12-20T17:23:47.204Z"
+    },
+    {
+      "id": "jupiter-midjourney-9-3-4-62c69b",
+      "title": "Jupiter\nMidjourney 9 (3/4)",
+      "image": "/p/jupiter-midjourney-9-3-4-62c69b.webp",
+      "thumb": "/p/jupiter-midjourney-9-3-4-62c69b-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#2e2c28", "#324557", "#263b4d", "#4c4e52", "#6f524f"],
+      "tags": ["teal", "rose", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134340487108870539",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 63,
+        "resolution": 68,
+        "sharpness": 55,
+        "color": 100,
+        "vintage": 28,
+        "pattern": 80
+      },
+      "collectedAt": "2026-12-20T17:23:43.265Z"
+    },
+    {
+      "id": "https-t-co-26umiqtof8-5-7-a5110d",
+      "title": "https://t.co/26UMiqtoF8 (5/7)",
+      "image": "/p/https-t-co-26umiqtof8-5-7-a5110d.webp",
+      "thumb": "/p/https-t-co-26umiqtof8-5-7-a5110d-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#254d4e", "#1e423a", "#346a73", "#5788a9", "#467b8e"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134578804677071250",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 63,
+        "resolution": 68,
+        "sharpness": 46,
+        "color": 100,
+        "vintage": 32,
+        "pattern": 86
+      },
+      "collectedAt": "2026-12-20T17:23:48.080Z"
+    },
+    {
+      "id": "made-you-look-twice-1-4-5783a9",
+      "title": "Made you look twice. (1/4)",
+      "image": "/p/made-you-look-twice-1-4-5783a9.webp",
+      "thumb": "/p/made-you-look-twice-1-4-5783a9-thumb.webp",
+      "width": 1147,
+      "height": 2048,
+      "palette": ["#262728", "#21211f", "#1f201d", "#b5c9ed", "#c9d0ed"],
+      "tags": ["teal", "indigo", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @lajevardistudio",
+        "url": "https://x.com/lajevardistudio/status/2134547591736021022",
+        "creator": "L STUDIO",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 63,
+        "resolution": 96,
+        "sharpness": 41,
+        "color": 92,
+        "vintage": 22,
+        "pattern": 91
+      },
+      "collectedAt": "2026-12-20T17:24:43.701Z"
     },
     {
       "id": "vintage-wallpaper-f3c5aa",
@@ -943,31 +2467,31 @@
       "collectedAt": "2026-12-20T16:52:37.067Z"
     },
     {
-      "id": "brooklyn-museum-wallpaper-sample-book-1--174f39",
-      "title": "Brooklyn Museum - Wallpaper Sample Book 1 - William Morris and Company - page016",
-      "image": "/p/brooklyn-museum-wallpaper-sample-book-1--174f39.webp",
-      "thumb": "/p/brooklyn-museum-wallpaper-sample-book-1--174f39-thumb.webp",
-      "width": 592,
-      "height": 768,
-      "palette": ["#a8b7af", "#b9cbc9", "#788773", "#8a9989", "#97a596"],
-      "tags": ["wallpaper", "teal", "wikimedia"],
+      "id": "ka-ba-tile-144e7f",
+      "title": "Ka'ba Tile",
+      "image": "/p/ka-ba-tile-144e7f.webp",
+      "thumb": "/p/ka-ba-tile-144e7f-thumb.webp",
+      "width": 507,
+      "height": 625,
+      "palette": ["#b0b2b1", "#c9d2ce", "#8e918f", "#719190", "#b6ccc8"],
+      "tags": ["tile", "teal", "met"],
       "source": {
-        "kind": "wikimedia",
-        "name": "Wikimedia Commons",
-        "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Wallpaper_Sample_Book_1_-_William_Morris_and_Company_-_page016.jpg",
-        "creator": "Morris &amp; Co.",
-        "license": "Public domain",
-        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Wallpaper_Sample_Book_1_-_William_Morris_and_Company_-_page016.jpg"
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/457791",
+        "creator": "Osman Ibn Mehmed",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "rating": {
         "score": 62,
-        "resolution": 49,
+        "resolution": 42,
         "sharpness": 100,
         "color": 100,
-        "vintage": 35,
-        "pattern": 25
+        "vintage": 38,
+        "pattern": 31
       },
-      "collectedAt": "2026-12-20T16:53:07.923Z"
+      "collectedAt": "2026-12-20T17:18:25.997Z"
     },
     {
       "id": "green-silk-damask-8f241b",
@@ -1050,6 +2574,110 @@
       "collectedAt": "2026-12-20T16:51:56.460Z"
     },
     {
+      "id": "https-t-co-26umiqtof8-7-7-0979c7",
+      "title": "https://t.co/26UMiqtoF8 (7/7)",
+      "image": "/p/https-t-co-26umiqtof8-7-7-0979c7.webp",
+      "thumb": "/p/https-t-co-26umiqtof8-7-7-0979c7-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": ["#031213", "#1a456f", "#031b24", "#0a2731", "#285077"],
+      "tags": ["teal", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134578804677071250",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 59,
+        "resolution": 68,
+        "sharpness": 76,
+        "color": 80,
+        "vintage": 19,
+        "pattern": 74
+      },
+      "collectedAt": "2026-12-20T17:23:49.873Z"
+    },
+    {
+      "id": "made-you-look-twice-3-4-15e4d4",
+      "title": "Made you look twice. (3/4)",
+      "image": "/p/made-you-look-twice-3-4-15e4d4.webp",
+      "thumb": "/p/made-you-look-twice-3-4-15e4d4-thumb.webp",
+      "width": 1147,
+      "height": 2048,
+      "palette": ["#1d1b1a", "#29282a", "#201e1d", "#6b768d", "#8e97ae"],
+      "tags": ["indigo", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @lajevardistudio",
+        "url": "https://x.com/lajevardistudio/status/2134547591736021022",
+        "creator": "L STUDIO",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 59,
+        "resolution": 96,
+        "sharpness": 47,
+        "color": 68,
+        "vintage": 22,
+        "pattern": 84
+      },
+      "collectedAt": "2026-12-20T17:24:46.032Z"
+    },
+    {
+      "id": "https-t-co-cgedai9ukx-1-4-04c023",
+      "title": "https://t.co/cgEdAI9UKX (1/4)",
+      "image": "/p/https-t-co-cgedai9ukx-1-4-04c023.webp",
+      "thumb": "/p/https-t-co-cgedai9ukx-1-4-04c023-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": ["#1b1916", "#1e2945", "#232b45", "#252834", "#1e253a"],
+      "tags": ["indigo", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134364012020150729",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 59,
+        "resolution": 96,
+        "sharpness": 47,
+        "color": 64,
+        "vintage": 28,
+        "pattern": 81
+      },
+      "collectedAt": "2026-12-20T17:24:57.528Z"
+    },
+    {
+      "id": "rank-badge-with-diaper-pattern-and-wave--0abb88",
+      "title": "Rank Badge with Diaper Pattern and Wave Design",
+      "image": "/p/rank-badge-with-diaper-pattern-and-wave--0abb88.webp",
+      "thumb": "/p/rank-badge-with-diaper-pattern-and-wave--0abb88-thumb.webp",
+      "width": 600,
+      "height": 603,
+      "palette": ["#8e8e8e", "#727272", "#505050", "#adadad", "#f2f2f2"],
+      "tags": ["met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/68934",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 58,
+        "resolution": 50,
+        "sharpness": 100,
+        "color": 87,
+        "vintage": 21,
+        "pattern": 36
+      },
+      "collectedAt": "2026-12-20T17:18:23.044Z"
+    },
+    {
       "id": "folk-embroidery-from-kalotaszeg-2-fba615",
       "title": "Folk embroidery from Kalotaszeg 2",
       "image": "/p/folk-embroidery-from-kalotaszeg-2-fba615.webp",
@@ -1075,6 +2703,138 @@
         "pattern": 8
       },
       "collectedAt": "2026-12-20T16:52:53.359Z"
+    },
+    {
+      "id": "https-t-co-m98g33gwkv-2-4-2e0941",
+      "title": "https://t.co/M98G33gwkv (2/4)",
+      "image": "/p/https-t-co-m98g33gwkv-2-4-2e0941.webp",
+      "thumb": "/p/https-t-co-m98g33gwkv-2-4-2e0941-thumb.webp",
+      "width": 828,
+      "height": 1792,
+      "palette": ["#340c2b", "#460a3a", "#c96f66", "#e9aa58", "#b44f68"],
+      "tags": ["plum", "rose", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @aan__x",
+        "url": "https://x.com/aan__x/status/2134425385022771404",
+        "creator": "ᴀɴ ᴡᴀʟʟᴘᴀᴘᴇʀꜱ 𝕩",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 57,
+        "resolution": 69,
+        "sharpness": 15,
+        "color": 100,
+        "vintage": 26,
+        "pattern": 96
+      },
+      "collectedAt": "2026-12-20T17:24:16.139Z"
+    },
+    {
+      "id": "https-t-co-m98g33gwkv-4-4-4bd314",
+      "title": "https://t.co/M98G33gwkv (4/4)",
+      "image": "/p/https-t-co-m98g33gwkv-4-4-4bd314.webp",
+      "thumb": "/p/https-t-co-m98g33gwkv-4-4-4bd314-thumb.webp",
+      "width": 828,
+      "height": 1792,
+      "palette": ["#981872", "#47688f", "#289197", "#397791", "#56588c"],
+      "tags": ["teal", "plum", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @aan__x",
+        "url": "https://x.com/aan__x/status/2134425385022771404",
+        "creator": "ᴀɴ ᴡᴀʟʟᴘᴀᴘᴇʀꜱ 𝕩",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 57,
+        "resolution": 69,
+        "sharpness": 17,
+        "color": 100,
+        "vintage": 24,
+        "pattern": 99
+      },
+      "collectedAt": "2026-12-20T17:24:18.231Z"
+    },
+    {
+      "id": "tile-f00056",
+      "title": "Tile",
+      "image": "/p/tile-f00056.webp",
+      "thumb": "/p/tile-f00056-thumb.webp",
+      "width": 506,
+      "height": 624,
+      "palette": ["#8f8f8f", "#717171", "#323232", "#ababab", "#515151"],
+      "tags": ["tile", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/8516",
+        "creator": "J. and J. G. Low Art Tile Works",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 55,
+        "resolution": 42,
+        "sharpness": 100,
+        "color": 74,
+        "vintage": 18,
+        "pattern": 54
+      },
+      "collectedAt": "2026-12-20T17:13:07.011Z"
+    },
+    {
+      "id": "https-t-co-m98g33gwkv-1-4-23052a",
+      "title": "https://t.co/M98G33gwkv (1/4)",
+      "image": "/p/https-t-co-m98g33gwkv-1-4-23052a.webp",
+      "thumb": "/p/https-t-co-m98g33gwkv-1-4-23052a-thumb.webp",
+      "width": 828,
+      "height": 1792,
+      "palette": ["#b3384f", "#5cb6eb", "#6b8fd2", "#c55438", "#7b6ab9"],
+      "tags": ["teal", "rose", "x"],
+      "source": {
+        "kind": "x",
+        "name": "X · @aan__x",
+        "url": "https://x.com/aan__x/status/2134425385022771404",
+        "creator": "ᴀɴ ᴡᴀʟʟᴘᴀᴘᴇʀꜱ 𝕩",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 55,
+        "resolution": 69,
+        "sharpness": 16,
+        "color": 100,
+        "vintage": 19,
+        "pattern": 95
+      },
+      "collectedAt": "2026-12-20T17:24:15.198Z"
+    },
+    {
+      "id": "tile-e74f9e",
+      "title": "Tile",
+      "image": "/p/tile-e74f9e.webp",
+      "thumb": "/p/tile-e74f9e-thumb.webp",
+      "width": 599,
+      "height": 602,
+      "palette": ["#161616", "#2f2f2f", "#4f4f4f", "#707070", "#efefef"],
+      "tags": ["tile", "met"],
+      "source": {
+        "kind": "met",
+        "name": "The Met · Open Access",
+        "url": "https://www.metmuseum.org/art/collection/search/8519",
+        "creator": "J. and J. G. Low Art Tile Works",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "rating": {
+        "score": 53,
+        "resolution": 50,
+        "sharpness": 100,
+        "color": 66,
+        "vintage": 17,
+        "pattern": 42
+      },
+      "collectedAt": "2026-12-20T17:10:11.345Z"
     },
     {
       "id": "paisley-fabric-7d071f",
