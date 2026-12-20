@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { formatDimensions, type Pattern } from "../lib/patterns";
 import { PaletteDots } from "./PatternCard";
 
@@ -21,25 +21,62 @@ export function Lightbox({
   onPrev: () => void;
   onNext: () => void;
 }) {
+  const panelRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
   const handleKey = useCallback(
     (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-      if (event.key === "ArrowLeft") onPrev();
-      if (event.key === "ArrowRight") onNext();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        onPrev();
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        onNext();
+      }
+      if (event.key === "Tab") {
+        const panel = panelRef.current;
+        if (!panel) return;
+        const focusable = [
+          ...panel.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          ),
+        ];
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     },
     [onClose, onPrev, onNext]
   );
 
+  const isOpen = pattern !== null;
+
   useEffect(() => {
-    if (!pattern) return;
+    if (!isOpen) return;
+    returnFocusRef.current = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
     window.addEventListener("keydown", handleKey);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       window.removeEventListener("keydown", handleKey);
       document.body.style.overflow = previous;
+      returnFocusRef.current?.focus();
     };
-  }, [pattern, handleKey]);
+  }, [isOpen, handleKey]);
 
   if (!pattern) return null;
 
@@ -47,11 +84,12 @@ export function Lightbox({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={pattern.title}
+      aria-labelledby="lightbox-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-6"
       onClick={onClose}
     >
       <div
+        ref={panelRef}
         className="flex max-h-[92dvh] w-full max-w-6xl flex-col overflow-hidden rounded-lg border border-border bg-card shadow-2xl md:flex-row"
         onClick={(event) => event.stopPropagation()}
       >
@@ -59,14 +97,20 @@ export function Lightbox({
           <img
             src={pattern.image}
             alt={pattern.title}
+            width={pattern.width}
+            height={pattern.height}
+            decoding="async"
             className="max-h-[55dvh] w-auto max-w-full object-contain md:max-h-[88dvh]"
           />
         </div>
 
-        <aside className="flex w-full shrink-0 flex-col overflow-y-auto p-5 md:w-[340px]">
+        <aside className="flex min-h-0 w-full flex-col overflow-y-auto p-5 md:w-[340px] md:shrink-0">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <h2 className="font-display text-2xl leading-tight">
+              <h2
+                id="lightbox-title"
+                className="font-display text-2xl leading-tight"
+              >
                 {pattern.title}
               </h2>
               <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
@@ -74,10 +118,11 @@ export function Lightbox({
               </p>
             </div>
             <button
+              ref={closeRef}
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="shrink-0 rounded-full border border-border px-2 py-0.5 text-sm text-muted-foreground transition hover:text-foreground"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full border border-border text-sm text-muted-foreground transition hover:text-foreground"
             >
               ✕
             </button>
@@ -166,20 +211,27 @@ export function Lightbox({
             >
               Open the original ↗
             </a>
+            <a
+              href={pattern.image}
+              download={`${pattern.id}.webp`}
+              className="mt-1 inline-block underline underline-offset-2 hover:text-foreground"
+            >
+              Download image ↓
+            </a>
           </div>
 
           <div className="mt-auto flex items-center justify-between pt-5">
             <button
               type="button"
               onClick={onPrev}
-              className="rounded-md border border-border px-2.5 py-1 text-xs transition hover:bg-muted"
+              className="min-h-11 rounded-md border border-border px-3 py-2 text-xs transition hover:bg-muted"
             >
               ← Prev
             </button>
             <button
               type="button"
               onClick={onNext}
-              className="rounded-md border border-border px-2.5 py-1 text-xs transition hover:bg-muted"
+              className="min-h-11 rounded-md border border-border px-3 py-2 text-xs transition hover:bg-muted"
             >
               Next →
             </button>

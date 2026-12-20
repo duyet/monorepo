@@ -5,6 +5,7 @@ const SOURCE_LABELS: Record<PatternSource | "all", string> = {
   openverse: "Openverse",
   met: "The Met",
   wikimedia: "Wikimedia",
+  x: "From X",
   submission: "Submissions",
 };
 
@@ -49,8 +50,9 @@ export function FilterBar({
               <button
                 key={source}
                 type="button"
+                aria-pressed={filters.source === source}
                 onClick={() => onChange({ ...filters, source })}
-                className={`rounded-full border px-2.5 py-1 text-xs transition ${
+                className={`min-h-9 rounded-full border px-2.5 py-1 text-xs transition ${
                   filters.source === source
                     ? "border-foreground bg-foreground text-background"
                     : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground"

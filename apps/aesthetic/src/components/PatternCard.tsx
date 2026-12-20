@@ -1,6 +1,7 @@
+import { memo } from "react";
 import { fallbackColor, type Pattern } from "../lib/patterns";
 
-export function PaletteDots({
+export const PaletteDots = memo(function PaletteDots({
   palette,
   size = "size-2.5",
 }: {
@@ -8,7 +9,7 @@ export function PaletteDots({
   size?: string;
 }) {
   return (
-    <span className="flex items-center gap-1.5">
+    <span aria-hidden="true" className="flex items-center gap-1.5">
       {palette.slice(0, 5).map((hex) => (
         <span
           key={hex}
@@ -19,14 +20,17 @@ export function PaletteDots({
       ))}
     </span>
   );
-}
+});
 
-export function PatternCard({
+export const PatternCard = memo(function PatternCard({
   pattern,
   onOpen,
+  priority = false,
 }: {
   pattern: Pattern;
   onOpen: (pattern: Pattern) => void;
+  /** First rows load eagerly so the largest visible image is not delayed. */
+  priority?: boolean;
 }) {
   return (
     <button
@@ -40,15 +44,18 @@ export function PatternCard({
       >
         <img
           src={pattern.thumb}
-          alt={pattern.title}
+          alt=""
           width={pattern.width}
           height={pattern.height}
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           decoding="async"
           className="block h-auto w-full transition duration-300 group-hover:scale-[1.015]"
-          style={{ aspectRatio: `${pattern.width} / ${pattern.height}` }}
         />
-        <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/60 to-transparent px-3 pb-2 pt-10 font-mono text-[10px] uppercase tracking-wider text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/60 to-transparent px-3 pb-2 pt-10 font-mono text-[10px] uppercase tracking-wider text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100"
+        >
           <span className="truncate">{pattern.source.name}</span>
           <span>{pattern.rating.score}</span>
         </span>
@@ -71,4 +78,4 @@ export function PatternCard({
       </span>
     </button>
   );
-}
+});

@@ -31,6 +31,7 @@ import type {
 } from "../src/lib/patterns";
 import { rateImage, type ImageRating } from "./rate";
 import { SEARCHERS, type Candidate, type SourceKind } from "./sources";
+import { fetchXMedia } from "./x";
 
 const appDir = join(dirname(fileURLToPath(import.meta.url)), "..");
 const publicDir = join(appDir, "public", "p");
@@ -259,7 +260,10 @@ async function collect(flags: Record<string, string>, hunt: boolean) {
   const perQuery = positiveInt(flags["per-query"], hunt ? 3 : 5);
   const maxImages = positiveInt(flags["max-images"], 30);
   const kinds = (
-    flags.source ? flags.source.split(",") : Object.keys(SEARCHERS)
+    flags.source
+      ? flags.source.split(",")
+      : // Wikimedia is opt-in only (owner, 2026-12-21: ignore it).
+        ["openverse", "met"]
   ) as SourceKind[];
   const explicitQueries = flags.queries?.split(",").filter(Boolean);
   const queries = explicitQueries ?? sources.queries;
@@ -322,6 +326,40 @@ async function collect(flags: Record<string, string>, hunt: boolean) {
       Math.max(1, queries.length);
     writeJson(statePath, state);
   }
+  writeJson(itemsPath, catalog);
+  console.log(
+    `\nAdded ${counters.added}, skipped ${counters.skipped}, failed ${counters.failed}. Catalog: ${catalog.items.length}.`
+  );
+}
+
+async function collectX(flags: Record<string, string>) {
+  const catalog = readJson<Catalog>(itemsPath, { items: [] });
+  const sources = readJson<SourcesFile>(sourcesPath, {
+    xPosts: [],
+    accounts: [],
+    queries: [],
+    images: [],
+  });
+  const maxImages = positiveInt(flags["max-images"], 200);
+  const counters = { added: 0, skipped: 0, failed: 0 };
+
+  for (const post of sources.xPosts) {
+    if (counters.added >= maxImages) break;
+    console.log(`\n[x] ${post.url}`);
+    let candidates: Candidate[] = [];
+    try {
+      candidates = await fetchXMedia(post.url);
+    } catch (error) {
+      console.warn(`  ! fetch failed: ${(error as Error).message}`);
+      counters.failed++;
+      continue;
+    }
+    for (const candidate of candidates) {
+      if (counters.added >= maxImages) break;
+      await ingest(candidate, catalog, counters);
+    }
+  }
+
   writeJson(itemsPath, catalog);
   console.log(
     `\nAdded ${counters.added}, skipped ${counters.skipped}, failed ${counters.failed}. Catalog: ${catalog.items.length}.`
@@ -511,6 +549,9 @@ async function main() {
       break;
     case "rate":
       await rate();
+      break;
+    case "x":
+      await collectX(flags);
       break;
     case "submit":
       await submit(rest);

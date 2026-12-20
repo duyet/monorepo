@@ -1,4 +1,9 @@
-export type PatternSource = "openverse" | "met" | "wikimedia" | "submission";
+export type PatternSource =
+  | "openverse"
+  | "met"
+  | "wikimedia"
+  | "x"
+  | "submission";
 
 export interface PatternSourceInfo {
   kind: PatternSource;

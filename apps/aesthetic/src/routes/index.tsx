@@ -29,7 +29,13 @@ export const Route = createFileRoute("/")({
 const data = patternsData as PatternsFile;
 
 function Page() {
-  const [filters, setFilters] = useState<GalleryFilters>(DEFAULT_FILTERS);
+  // The seeded X posts are the artist's own picks, so open on that view when
+  // their images exist. Everything else stays one filter click away.
+  const [filters, setFilters] = useState<GalleryFilters>(() =>
+    data.patterns.some((p) => p.source.kind === "x")
+      ? { ...DEFAULT_FILTERS, source: "x" }
+      : DEFAULT_FILTERS
+  );
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const patterns = data.patterns;
@@ -39,7 +45,7 @@ function Page() {
     return [
       "all",
       ...(
-        ["openverse", "met", "wikimedia", "submission"] as PatternSource[]
+        ["x", "openverse", "met", "wikimedia", "submission"] as PatternSource[]
       ).filter((s) => present.has(s)),
     ] as (PatternSource | "all")[];
   }, [patterns]);
@@ -80,31 +86,31 @@ function Page() {
           </p>
           <dl className="mt-7 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-wider">
             <div className="flex items-baseline gap-2">
-              <dd className="font-display text-2xl normal-case tracking-normal">
+              <dt className="order-2 text-muted-foreground">patterns</dt>
+              <dd className="order-1 font-display text-2xl normal-case tracking-normal">
                 {patterns.length}
               </dd>
-              <dt className="text-muted-foreground">patterns</dt>
             </div>
             <div className="flex items-baseline gap-2">
-              <dd className="font-display text-2xl normal-case tracking-normal">
+              <dt className="order-2 text-muted-foreground">avg score</dt>
+              <dd className="order-1 font-display text-2xl normal-case tracking-normal">
                 {average}
               </dd>
-              <dt className="text-muted-foreground">avg score</dt>
             </div>
             <div className="flex items-baseline gap-2">
-              <dd className="font-display text-2xl normal-case tracking-normal">
+              <dt className="order-2 text-muted-foreground">collections</dt>
+              <dd className="order-1 font-display text-2xl normal-case tracking-normal">
                 {
                   new Set(patterns.map((p) => p.source.name.split(" · ")[0]))
                     .size
                 }
               </dd>
-              <dt className="text-muted-foreground">collections</dt>
             </div>
             <div className="flex items-baseline gap-2">
-              <dd className="font-display text-2xl normal-case tracking-normal">
+              <dt className="order-2 text-muted-foreground">seeds queued</dt>
+              <dd className="order-1 font-display text-2xl normal-case tracking-normal">
                 {sourcesData.xPosts.length + sourcesData.images.length}
               </dd>
-              <dt className="text-muted-foreground">seeds queued</dt>
             </div>
           </dl>
         </div>
@@ -133,8 +139,13 @@ function Page() {
           </div>
         ) : (
           <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4">
-            {visible.map((pattern) => (
-              <PatternCard key={pattern.id} pattern={pattern} onOpen={open} />
+            {visible.map((pattern, index) => (
+              <PatternCard
+                key={pattern.id}
+                pattern={pattern}
+                onOpen={open}
+                priority={index < 4}
+              />
             ))}
           </div>
         )}

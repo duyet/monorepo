@@ -9,8 +9,11 @@
   X-Content-Type-Options: nosniff
 
 /p/*
-  Cache-Control: public, max-age=604800, must-revalidate
+  Cache-Control: public, max-age=31536000, immutable
   X-Content-Type-Options: nosniff
+
+/og.png
+  Cache-Control: public, max-age=86400, must-revalidate
 
 /data/*
   Cache-Control: public, max-age=300, must-revalidate

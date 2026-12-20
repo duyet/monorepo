@@ -81,8 +81,14 @@ function RootComponent() {
       <body>
         <ThemeProvider>
           <div className="flex min-h-dvh flex-col bg-background text-foreground">
+            <a
+              href="#main"
+              className="sr-only z-[60] rounded-md bg-primary px-3 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+            >
+              Skip to content
+            </a>
             <SiteHeader currentApp="aesthetic" />
-            <main className="relative z-10 flex flex-1 flex-col">
+            <main id="main" className="relative z-10 flex flex-1 flex-col">
               <Outlet />
             </main>
             <SiteFooter />

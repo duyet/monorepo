@@ -15,6 +15,7 @@
     "pipeline:collect": "tsx pipeline/run.ts collect",
     "pipeline:rate": "tsx pipeline/run.ts rate",
     "pipeline:hunt": "tsx pipeline/run.ts hunt",
+    "pipeline:x": "tsx pipeline/run.ts x",
     "pipeline:submit": "tsx pipeline/run.ts submit",
     "test": "vitest run",
     "cf:deploy:prod": "../../scripts/cf-deploy-prod.sh aesthetic duyet-aesthetic"

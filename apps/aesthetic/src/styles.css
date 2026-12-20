@@ -24,7 +24,7 @@
     --destructive: #b3261e;
     --destructive-foreground: #fff8ee;
     --border: #ddd0b8;
-    --input: #ddd0b8;
+    --input: #9c8d74;
     --ring: #a8492a;
     --radius: 0.375rem;
     --font-display:
@@ -84,6 +84,17 @@
 @layer base {
   * {
     border-color: var(--border);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   /* Paper grain: a faint speckle that keeps the warm background from
