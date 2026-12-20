@@ -1,5 +1,4 @@
 #!/usr/bin/env tsx
-/** Renders public/og.png (1200×630) from the archive's own palette. */
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

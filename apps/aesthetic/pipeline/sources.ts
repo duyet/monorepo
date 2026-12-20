@@ -3,9 +3,6 @@
  *
  * Every source returns candidates with a direct image URL plus attribution
  * (creator, license, landing page) so the gallery can credit the original.
- * X/Twitter is intentionally absent: its syndication endpoints refuse
- * unauthenticated clients, so X posts are kept as seed links in
- * src/data/sources.json until a logged-in collector is available.
  */
 import type { PatternSourceInfo } from "../src/lib/patterns";
 
@@ -21,10 +18,18 @@ export interface Candidate {
 
 const USER_AGENT = "duyet-aesthetic/0.1 (+https://aesthetic.duyet.net)";
 
-async function getJson<T>(url: string): Promise<T> {
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+async function getJson<T>(url: string, retried = false): Promise<T> {
   const res = await fetch(url, {
     headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
   });
+  // Openverse rate-limits often: one short backoff, then let the caller skip.
+  if (res.status === 429 && !retried) {
+    console.warn(`  ~ 429 from ${new URL(url).host}, retrying once`);
+    await sleep(1500);
+    return getJson<T>(url, true);
+  }
   if (!res.ok) {
     throw new Error(`${res.status} ${res.statusText} for ${url}`);
   }
@@ -37,8 +42,6 @@ function stripHtml(value: string): string {
     .replace(/\s+/g, " ")
     .trim();
 }
-
-/* ---------------------------------- Openverse --------------------------------- */
 
 interface OpenverseResult {
   id: string;
@@ -58,7 +61,6 @@ interface OpenverseResponse {
   results: OpenverseResult[];
 }
 
-/** Openverse indexes openly licensed media (Flickr, museums, Rawpixel, …). */
 export async function searchOpenverse(
   query: string,
   limit: number
@@ -92,8 +94,6 @@ export async function searchOpenverse(
       query,
     }));
 }
-
-/* ------------------------------- The Met Museum ------------------------------- */
 
 interface MetSearch {
   total: number;
@@ -155,8 +155,6 @@ export async function searchMet(
   });
 }
 
-/* ------------------------------- Wikimedia Commons ------------------------------ */
-
 interface CommonsImageInfo {
   thumburl?: string;
   url: string;
@@ -172,7 +170,6 @@ interface CommonsResponse {
   };
 }
 
-/** Wikimedia Commons search over bitmap files, with license metadata. */
 export async function searchWikimedia(
   query: string,
   limit: number

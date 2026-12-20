@@ -59,7 +59,6 @@ function hslToHex(h: number, s: number, l: number): string {
     .join("")}`;
 }
 
-/** Bucket colors coarsely, then return the most common buckets as hex. */
 function extractPalette(data: Buffer, channels: number): string[] {
   const buckets = new Map<
     string,
@@ -67,8 +66,9 @@ function extractPalette(data: Buffer, channels: number): string[] {
   >();
   for (let i = 0; i < data.length; i += channels) {
     const r = data[i];
-    const g = data[i + 1];
-    const b = data[i + 2];
+    // A single-channel source has no neighbours to read; mirror it.
+    const g = channels >= 3 ? data[i + 1] : r;
+    const b = channels >= 3 ? data[i + 2] : r;
     const key = `${r >> 5}-${g >> 5}-${b >> 5}`;
     const entry = buckets.get(key) ?? { n: 0, r: 0, g: 0, b: 0 };
     entry.n += 1;
@@ -150,7 +150,6 @@ export async function rateImage(
   input: Buffer,
   meta: { width: number; height: number; title?: string }
 ): Promise<ImageRating> {
-  // 128px grayscale for structure metrics.
   const { data: gray, info } = await sharp(input)
     .resize(128, 128, { fit: "inside" })
     .removeAlpha()
@@ -203,17 +202,14 @@ export async function rateImage(
   }
   const pattern = clamp01(bestCorr);
 
-  // Color metrics from a small RGB sample.
   const { data: rgb, info: rgbInfo } = await sharp(input)
     .resize(64, 64, { fit: "inside" })
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
   const channels = rgbInfo.channels;
-  let rgY = 0;
   let rg = 0;
   let yb = 0;
-  let ybY = 0;
   let rg2 = 0;
   let yb2 = 0;
   let warm = 0;
@@ -226,10 +222,8 @@ export async function rateImage(
     // undefined neighbours (that used to produce NaN ratings).
     const g = channels >= 3 ? rgb[i + 1] : r;
     const b = channels >= 3 ? rgb[i + 2] : r;
-    rgY += (r + g) / 2 - b;
     rg += r - g;
     yb += (r + g) / 2 - b;
-    ybY += (r + g) / 2 + b;
     rg2 += (r - g) ** 2;
     yb2 += ((r + g) / 2 - b) ** 2;
     const [hue, s, l] = rgbToHsl(r, g, b);
@@ -244,7 +238,10 @@ export async function rateImage(
   const stdRg = Math.sqrt(Math.max(0, rg2 / count - meanRg ** 2));
   const stdYb = Math.sqrt(Math.max(0, yb2 / count - meanYb ** 2));
   const std = Math.sqrt(stdRg ** 2 + stdYb ** 2);
-  const meanOffset = Math.sqrt(rgY ** 2 + ybY ** 2) / count;
+  // Hasler-Susstrunk colorfulness: spread plus 0.3x the mean chroma offset.
+  // The mean must use chroma (rg, yb); folding in luminance made white and
+  // other achromatic images score as maximally colorful.
+  const meanOffset = Math.sqrt(meanRg ** 2 + meanYb ** 2);
   const colorfulness = clamp01((std + 0.3 * meanOffset) / 90);
   const warmShare = clamp01(warm / Math.max(1, n * 0.5));
   const paperShare = clamp01(paper / Math.max(1, n));

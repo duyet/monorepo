@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { fallbackColor, type Pattern } from "../lib/patterns";
 
 export const PaletteDots = memo(function PaletteDots({
@@ -32,6 +32,17 @@ export const PatternCard = memo(function PatternCard({
   /** First rows load eagerly so the largest visible image is not delayed. */
   priority?: boolean;
 }) {
+  // The palette tone holds the image's space while it loads; the img stays in
+  // the layout (width/height attributes) and only fades in once decoded.
+  const [status, setStatus] = useState<"loading" | "loaded" | "error">(
+    "loading"
+  );
+  const imgRef = useRef<HTMLImageElement>(null);
+  // A cached image can finish before hydration attaches onLoad, so check once.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img?.complete) setStatus(img.naturalWidth > 0 ? "loaded" : "error");
+  }, []);
   return (
     <button
       type="button"
@@ -39,10 +50,13 @@ export const PatternCard = memo(function PatternCard({
       className="group mb-4 block w-full break-inside-avoid overflow-hidden rounded-md border border-border bg-card text-left transition duration-200 hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <span
-        className="relative block overflow-hidden"
+        className={`relative block overflow-hidden ${
+          status === "loading" ? "animate-pulse" : ""
+        }`}
         style={{ backgroundColor: fallbackColor(pattern.palette) }}
       >
         <img
+          ref={imgRef}
           src={pattern.thumb}
           alt=""
           width={pattern.width}
@@ -50,8 +64,17 @@ export const PatternCard = memo(function PatternCard({
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           decoding="async"
-          className="block h-auto w-full transition duration-300 group-hover:scale-[1.015]"
+          onLoad={() => setStatus("loaded")}
+          onError={() => setStatus("error")}
+          className={`block h-auto w-full transition duration-300 group-hover:scale-[1.015] ${
+            status === "loaded" ? "opacity-100" : "opacity-0"
+          }`}
         />
+        {status === "error" && (
+          <span className="absolute inset-0 flex items-center justify-center p-4 text-center text-xs text-muted-foreground">
+            Preview unavailable
+          </span>
+        )}
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/60 to-transparent px-3 pb-2 pt-10 font-mono text-[10px] uppercase tracking-wider text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100"

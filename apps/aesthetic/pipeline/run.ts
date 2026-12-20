@@ -2,12 +2,6 @@
 /**
  * Aesthetic collection pipeline.
  *
- *   pnpm --filter aesthetic pipeline collect   # pull from all sources
- *   pnpm --filter aesthetic pipeline hunt      # rotate queries, find new images
- *   pnpm --filter aesthetic pipeline rate      # score + write src/data/patterns.json
- *   pnpm --filter aesthetic pipeline submit <url>
- *   pnpm --filter aesthetic pipeline status
- *
  * Collected originals are stored as WebP in public/p/, the catalog in
  * pipeline/items.json and the query cursor in pipeline/state.json. Everything
  * is committed, so a deploy never depends on the network.
@@ -41,6 +35,9 @@ const sourcesPath = join(appDir, "src", "data", "sources.json");
 const patternsPath = join(appDir, "src", "data", "patterns.json");
 
 const USER_AGENT = "duyet-aesthetic/0.1 (+https://aesthetic.duyet.net)";
+
+/** Hard ceiling per source call, so one bad response can't flood a run. */
+const MAX_CANDIDATES = 50;
 
 interface CatalogItem {
   id: string;
@@ -142,7 +139,6 @@ async function download(url: string): Promise<Buffer> {
   return buf;
 }
 
-/** Download, dedupe, resize and store one candidate. */
 async function ingest(
   candidate: Candidate,
   catalog: Catalog,
@@ -260,17 +256,14 @@ async function collect(flags: Record<string, string>, hunt: boolean) {
   const perQuery = positiveInt(flags["per-query"], hunt ? 3 : 5);
   const maxImages = positiveInt(flags["max-images"], 30);
   const kinds = (
-    flags.source
-      ? flags.source.split(",")
-      : // Wikimedia is opt-in only (owner, 2026-12-21: ignore it).
-        ["openverse", "met"]
+    flags.source ? flags.source.split(",") : ["openverse", "met"]
   ) as SourceKind[];
   const explicitQueries = flags.queries?.split(",").filter(Boolean);
   const queries = explicitQueries ?? sources.queries;
 
   const counters = { added: 0, skipped: 0, failed: 0 };
 
-  // Links contributed through the site, MCP or `submit` are ingested first.
+  // Contributed links run first so maxImages cannot crowd them out.
   if (!explicitQueries) {
     for (const entry of sources.images) {
       if (counters.added >= maxImages) break;
@@ -308,7 +301,10 @@ async function collect(flags: Record<string, string>, hunt: boolean) {
       console.log(`\n[${kind}] "${query}"`);
       let candidates: Candidate[] = [];
       try {
-        candidates = await SEARCHERS[kind](query, perQuery);
+        candidates = (await SEARCHERS[kind](query, perQuery)).slice(
+          0,
+          MAX_CANDIDATES
+        );
       } catch (error) {
         console.warn(`  ! search failed: ${(error as Error).message}`);
         continue;
@@ -348,10 +344,14 @@ async function collectX(flags: Record<string, string>) {
     console.log(`\n[x] ${post.url}`);
     let candidates: Candidate[] = [];
     try {
-      candidates = await fetchXMedia(post.url);
+      candidates = (await fetchXMedia(post.url)).slice(0, MAX_CANDIDATES);
     } catch (error) {
       console.warn(`  ! fetch failed: ${(error as Error).message}`);
       counters.failed++;
+      continue;
+    }
+    if (candidates.length === 0) {
+      console.log("  · no media, skipped");
       continue;
     }
     for (const candidate of candidates) {
@@ -430,7 +430,7 @@ async function rate() {
     patterns,
   };
   writeJson(patternsPath, file);
-  // Same catalog at a public URL so agents and the MCP server can read it.
+  // Public copy for agents that read the catalog over HTTP.
   writeJson(join(appDir, "public", "data", "patterns.json"), file);
   console.log(
     `\nRated ${rated} new item(s). Wrote ${patterns.length} pattern(s) to src/data/patterns.json.`

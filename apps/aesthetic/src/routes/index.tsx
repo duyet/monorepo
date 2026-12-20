@@ -13,10 +13,88 @@ import {
   type Pattern,
   type PatternSource,
   type PatternsFile,
+  type SortKey,
 } from "../lib/patterns";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../lib/site";
 
+const data = patternsData as PatternsFile;
+
+const SOURCE_VALUES: (PatternSource | "all")[] = [
+  "all",
+  "openverse",
+  "met",
+  "wikimedia",
+  "x",
+  "submission",
+];
+const SORT_VALUES: SortKey[] = ["rating", "newest", "title", "resolution"];
+
+// The seeded X posts are the artist's own picks, so the bare URL opens on that
+// view when their images exist. Everything else stays one filter click away.
+const DEFAULT_SOURCE: PatternSource | "all" = data.patterns.some(
+  (p) => p.source.kind === "x"
+)
+  ? "x"
+  : "all";
+
+/** Filters live in the URL, so a view can be shared and survives a reload. */
+export interface GallerySearch {
+  q?: string;
+  source?: PatternSource | "all";
+  tag?: string;
+  min?: number;
+  sort?: SortKey;
+}
+
+function parseSearch(input: Record<string, unknown>): GallerySearch {
+  const search: GallerySearch = {};
+  if (typeof input.q === "string" && input.q) search.q = input.q;
+  if (
+    typeof input.source === "string" &&
+    SOURCE_VALUES.includes(input.source as PatternSource | "all")
+  ) {
+    search.source = input.source as PatternSource | "all";
+  }
+  if (typeof input.tag === "string" && input.tag !== "all") {
+    search.tag = input.tag;
+  }
+  const min = Number(input.min);
+  if (Number.isFinite(min) && min > 0) {
+    search.min = Math.min(100, Math.round(min));
+  }
+  if (
+    typeof input.sort === "string" &&
+    SORT_VALUES.includes(input.sort as SortKey)
+  ) {
+    search.sort = input.sort as SortKey;
+  }
+  return search;
+}
+
+function toFilters(search: GallerySearch): GalleryFilters {
+  return {
+    ...DEFAULT_FILTERS,
+    query: search.q ?? "",
+    source: search.source ?? DEFAULT_SOURCE,
+    tag: search.tag ?? "all",
+    minScore: search.min ?? 0,
+    sort: search.sort ?? "rating",
+  };
+}
+
+/** Writes only non-default values, so the clean URL keeps the seeded default. */
+function toSearch(filters: GalleryFilters): GallerySearch {
+  const search: GallerySearch = {};
+  if (filters.query) search.q = filters.query;
+  if (filters.source !== DEFAULT_SOURCE) search.source = filters.source;
+  if (filters.tag !== "all") search.tag = filters.tag;
+  if (filters.minScore > 0) search.min = filters.minScore;
+  if (filters.sort !== "rating") search.sort = filters.sort;
+  return search;
+}
+
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>) => parseSearch(search),
   head: () => ({
     meta: [
       { title: `${SITE_TITLE} | duyet.net` },
@@ -26,15 +104,15 @@ export const Route = createFileRoute("/")({
   component: Page,
 });
 
-const data = patternsData as PatternsFile;
-
 function Page() {
-  // The seeded X posts are the artist's own picks, so open on that view when
-  // their images exist. Everything else stays one filter click away.
-  const [filters, setFilters] = useState<GalleryFilters>(() =>
-    data.patterns.some((p) => p.source.kind === "x")
-      ? { ...DEFAULT_FILTERS, source: "x" }
-      : DEFAULT_FILTERS
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const filters = useMemo(() => toFilters(search), [search]);
+  const setFilters = useCallback(
+    (next: GalleryFilters) => {
+      navigate({ search: toSearch(next), replace: true, resetScroll: false });
+    },
+    [navigate]
   );
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -42,12 +120,9 @@ function Page() {
   const tags = useMemo(() => patternTags(patterns), [patterns]);
   const sources = useMemo(() => {
     const present = new Set(patterns.map((p) => p.source.kind));
-    return [
-      "all",
-      ...(
-        ["x", "openverse", "met", "wikimedia", "submission"] as PatternSource[]
-      ).filter((s) => present.has(s)),
-    ] as (PatternSource | "all")[];
+    return SOURCE_VALUES.filter(
+      (s) => s === "all" || present.has(s as PatternSource)
+    );
   }, [patterns]);
 
   const visible = useMemo(
@@ -186,6 +261,8 @@ function Page() {
 
       <Lightbox
         pattern={openIndex === null ? null : (visible[openIndex] ?? null)}
+        index={openIndex ?? 0}
+        total={visible.length}
         onClose={close}
         onPrev={prev}
         onNext={next}

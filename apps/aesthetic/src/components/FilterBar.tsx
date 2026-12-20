@@ -56,7 +56,7 @@ export function FilterBar({
                 type="button"
                 aria-pressed={filters.source === source}
                 onClick={() => onChange({ ...filters, source })}
-                className={`min-h-9 rounded-full border px-2.5 py-1 text-xs transition ${
+                className={`min-h-10 rounded-full border px-3 py-1.5 text-xs transition ${
                   filters.source === source
                     ? "border-foreground bg-foreground text-background"
                     : "border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground"
@@ -67,7 +67,7 @@ export function FilterBar({
             ))}
           </div>
 
-          <label className="flex items-center gap-2 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground">
+          <label className="flex min-h-9 items-center gap-2 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground">
             Min
             <input
               type="range"
@@ -75,6 +75,7 @@ export function FilterBar({
               max={100}
               step={5}
               value={filters.minScore}
+              aria-label="Minimum score"
               onChange={(e) =>
                 onChange({ ...filters, minScore: Number(e.target.value) })
               }
@@ -88,7 +89,7 @@ export function FilterBar({
             onChange={(e) =>
               onChange({ ...filters, sort: e.target.value as SortKey })
             }
-            className="rounded-md border border-border bg-card px-2 py-1.5 text-xs outline-none focus:border-ring"
+            className="min-h-9 rounded-md border border-border bg-card px-2 py-1.5 text-xs outline-none focus:border-ring"
             aria-label="Sort"
           >
             {SORTS.map((sort) => (
@@ -101,7 +102,7 @@ export function FilterBar({
           <select
             value={filters.tag}
             onChange={(e) => onChange({ ...filters, tag: e.target.value })}
-            className="max-w-[140px] rounded-md border border-border bg-card px-2 py-1.5 text-xs outline-none focus:border-ring"
+            className="min-h-9 max-w-[140px] rounded-md border border-border bg-card px-2 py-1.5 text-xs outline-none focus:border-ring"
             aria-label="Tag"
           >
             <option value="all">All motifs</option>

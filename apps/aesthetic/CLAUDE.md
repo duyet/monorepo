@@ -9,11 +9,13 @@ Vintage pattern gallery for https://aesthetic.duyet.net (Pages project `duyet-ae
 ## Pipeline
 
 ```bash
-pnpm run pipeline collect   # pull from Openverse, the Met, Wikimedia
+pnpm run pipeline collect   # Openverse + the Met (Wikimedia opt-in)
 pnpm run pipeline hunt      # rotate queries for new finds
+pnpm run pipeline x         # media from queued X posts
 pnpm run pipeline rate      # score images, rebuild patterns.json
 pnpm run pipeline submit <url>
 pnpm run pipeline drop <id> # curate out an off-topic item
+pnpm run pipeline status    # counts
 ```
 
 `pipeline/items.json` is the raw catalog; ratings are cached there, so
@@ -24,8 +26,9 @@ pnpm run pipeline drop <id> # curate out an off-topic item
 `pnpm run mcp` starts a stdio MCP server (`mcp/server.ts`) with
 `list_patterns`, `submit_source`, `list_accounts`.
 
-X links cannot be harvested without a logged-in session; they stay queued in
-`sources.json` and are shown on /contribute.
+X posts are queued in `sources.json` and harvested by `pipeline x` from public
+embed mirrors. Direct image links are ingested by `pipeline collect`; other
+links wait for review.
 
 Keep both routes prerendered and static. Images and data are baked at build
 time.

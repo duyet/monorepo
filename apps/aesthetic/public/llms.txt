@@ -17,14 +17,17 @@ resolution, sharpness, colorfulness, vintage palette and pattern repeat.
 - Over MCP: run `pnpm --filter aesthetic mcp` (stdio). Tools:
   `list_patterns`, `submit_source`, `list_accounts`.
 
-X posts are accepted as seeds but cannot be harvested without a logged-in
-session. Direct image links and museum pages are collected automatically.
+X posts are collected by `pipeline x` from public embed mirrors. Direct
+image links are ingested by `pipeline collect`; other links wait for review.
+Openverse and the Met are searched by default; Wikimedia is opt-in
+(`--source=openverse,met,wikimedia`).
 
 ## Pipeline
 
 ```
-pnpm --filter aesthetic pipeline collect   # pull from open collections
+pnpm --filter aesthetic pipeline collect   # Openverse + the Met
 pnpm --filter aesthetic pipeline hunt      # rotate queries for new finds
+pnpm --filter aesthetic pipeline x         # media from queued X posts
 pnpm --filter aesthetic pipeline rate      # score and write patterns.json
 pnpm --filter aesthetic pipeline submit <url>
 ```

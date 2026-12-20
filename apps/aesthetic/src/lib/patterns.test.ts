@@ -90,6 +90,61 @@ describe("filterPatterns", () => {
       )
     ).toEqual(["b", "a", "c"]);
   });
+
+  it("treats an empty or whitespace query as no query", () => {
+    const expected = filterPatterns(patterns, DEFAULT_FILTERS).map((p) => p.id);
+    expect(
+      filterPatterns(patterns, { ...DEFAULT_FILTERS, query: "   " }).map(
+        (p) => p.id
+      )
+    ).toEqual(expected);
+  });
+
+  it("keeps only a perfect score at minScore 100", () => {
+    const scores = [
+      make({
+        id: "perfect",
+        rating: { ...make({ id: "x" }).rating, score: 100 },
+      }),
+      make({
+        id: "almost",
+        rating: { ...make({ id: "x" }).rating, score: 99 },
+      }),
+    ];
+    expect(
+      filterPatterns(scores, { ...DEFAULT_FILTERS, minScore: 100 }).map(
+        (p) => p.id
+      )
+    ).toEqual(["perfect"]);
+  });
+
+  it("returns nothing for an unknown tag", () => {
+    expect(
+      filterPatterns(patterns, { ...DEFAULT_FILTERS, tag: "no-such-tag" })
+    ).toEqual([]);
+  });
+
+  it("matches every query word regardless of order", () => {
+    expect(
+      filterPatterns(patterns, {
+        ...DEFAULT_FILTERS,
+        query: "textile ikat",
+      }).map((p) => p.id)
+    ).toEqual(["b"]);
+    expect(
+      filterPatterns(patterns, {
+        ...DEFAULT_FILTERS,
+        query: "ikat textile",
+      }).map((p) => p.id)
+    ).toEqual(["b"]);
+  });
+
+  it("does not reorder the input array", () => {
+    const input = [...patterns];
+    const before = input.map((p) => p.id);
+    filterPatterns(input, { ...DEFAULT_FILTERS, sort: "title" });
+    expect(input.map((p) => p.id)).toEqual(before);
+  });
 });
 
 describe("patternTags", () => {

@@ -34,7 +34,8 @@ pnpm --filter aesthetic pipeline drop <id...>    # curate out an item
 ```
 
 - `xPosts` are harvested by `pipeline x` (via public embed mirrors).
-- `images` with a direct image URL are ingested by `collect`.
+- `images` with a direct image URL are ingested by `collect`; other links
+  wait for review.
 - `queries` feed `collect` and `hunt`.
 
 People can submit through the site's GitHub issue form, edit the JSON in a

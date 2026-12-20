@@ -151,9 +151,11 @@ function Page() {
           </span>
         </div>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-          X blocks unauthenticated image access, so these stay as seed links
-          until they can be harvested with a logged-in session. They still point
-          at the originals.
+          These are the posts you sent in. Their media is harvested by{" "}
+          <code className="rounded bg-muted px-1 py-0.5 text-[0.85em]">
+            pipeline x
+          </code>{" "}
+          through public embed mirrors; each link below points at the original.
         </p>
         <ul className="mt-3 divide-y divide-border rounded-lg border border-border bg-card">
           {sourcesData.xPosts.map((post) => (

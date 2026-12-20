@@ -9,7 +9,7 @@ import type { Candidate } from "./sources";
 
 const USER_AGENT = "duyet-aesthetic/0.1 (+https://aesthetic.duyet.net)";
 
-interface VxMedia {
+export interface VxMedia {
   url: string;
   type: string;
   altText?: string;
@@ -37,6 +37,23 @@ function largeImage(url: string): string {
   }
 }
 
+/**
+ * Normalize every media URL to its largest variant and keep the first of each.
+ * A mirror can list the same photo twice (or once per size); ingest would only
+ * pay for the duplicate download.
+ */
+export function dedupeMedia(media: VxMedia[]): VxMedia[] {
+  const seen = new Set<string>();
+  const out: VxMedia[] = [];
+  for (const item of media) {
+    const url = largeImage(item.url);
+    if (seen.has(url)) continue;
+    seen.add(url);
+    out.push({ ...item, url });
+  }
+  return out;
+}
+
 export async function fetchXMedia(postUrl: string): Promise<Candidate[]> {
   const path = postUrl.replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//, "");
   const res = await fetch(`https://api.vxtwitter.com/${path}`, {
@@ -50,9 +67,11 @@ export async function fetchXMedia(postUrl: string): Promise<Candidate[]> {
   const caption = data.text?.trim();
   // A bare t.co link makes a poor gallery title; fall back to the handle.
   const hasCaption = Boolean(caption && !/^https?:\/\/\S+$/.test(caption));
-  const media: VxMedia[] = data.media_extended
-    ? data.media_extended.filter((m) => m.type === "image")
-    : (data.mediaURLs ?? []).map((url) => ({ url, type: "image" }));
+  const media = dedupeMedia(
+    data.media_extended
+      ? data.media_extended.filter((m) => m.type === "image")
+      : (data.mediaURLs ?? []).map((url) => ({ url, type: "image" }))
+  );
 
   return media.map((m, index) => ({
     title:
@@ -60,7 +79,7 @@ export async function fetchXMedia(postUrl: string): Promise<Candidate[]> {
       (hasCaption && caption
         ? `${caption.slice(0, 70)} (${index + 1}/${media.length})`
         : `@${handle} · photo ${index + 1}`),
-    imageUrl: largeImage(m.url),
+    imageUrl: m.url,
     // Unique per photo; ingest dedupes on this URL.
     pageUrl: `${postUrl}/photo/${index + 1}`,
     width: m.width,

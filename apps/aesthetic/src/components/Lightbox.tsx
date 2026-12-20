@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { formatDimensions, type Pattern } from "../lib/patterns";
 import { PaletteDots } from "./PatternCard";
 
@@ -12,11 +12,15 @@ const AXES = [
 
 export function Lightbox({
   pattern,
+  index,
+  total,
   onClose,
   onPrev,
   onNext,
 }: {
   pattern: Pattern | null;
+  index: number;
+  total: number;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
@@ -24,6 +28,7 @@ export function Lightbox({
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
+  const [failedId, setFailedId] = useState<string | null>(null);
 
   const handleKey = useCallback(
     (event: KeyboardEvent) => {
@@ -74,7 +79,9 @@ export function Lightbox({
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
-      returnFocusRef.current?.focus();
+      // The card may be gone if a filter changed while the lightbox was open.
+      const target = returnFocusRef.current;
+      if (target && document.contains(target)) target.focus();
     };
   }, [isOpen]);
 
@@ -99,18 +106,38 @@ export function Lightbox({
         className="flex max-h-[92dvh] w-full max-w-6xl flex-col overflow-hidden rounded-lg border border-border bg-card shadow-2xl md:flex-row"
         onClick={(event) => event.stopPropagation()}
       >
+        <p aria-live="polite" className="sr-only">
+          {`${index + 1} of ${total}: ${pattern.title}`}
+        </p>
+
         <div className="flex min-h-0 flex-1 items-center justify-center bg-black/5 p-3 dark:bg-black/40">
-          <img
-            src={pattern.image}
-            alt={pattern.title}
-            width={pattern.width}
-            height={pattern.height}
-            decoding="async"
-            className="max-h-[55dvh] w-auto max-w-full object-contain md:max-h-[88dvh]"
-          />
+          {failedId === pattern.id ? (
+            <div className="flex flex-col items-center gap-2 p-6 text-center text-sm text-muted-foreground">
+              <p>This image could not be loaded.</p>
+              <a
+                href={pattern.source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 hover:text-foreground"
+              >
+                Open the original ↗
+              </a>
+            </div>
+          ) : (
+            <img
+              key={pattern.id}
+              src={pattern.image}
+              alt={pattern.title}
+              width={pattern.width}
+              height={pattern.height}
+              decoding="async"
+              onError={() => setFailedId(pattern.id)}
+              className="max-h-[55dvh] w-auto max-w-full object-contain md:max-h-[88dvh]"
+            />
+          )}
         </div>
 
-        <aside className="flex min-h-0 w-full flex-col overflow-y-auto p-5 md:w-[340px] md:shrink-0">
+        <aside className="flex min-h-0 w-full flex-col overflow-y-auto overscroll-contain p-5 md:w-[340px] md:shrink-0">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <h2

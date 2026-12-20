@@ -1,15 +1,5 @@
 #!/usr/bin/env tsx
-/**
- * Minimal stdio MCP server for the aesthetic archive.
- *
- * Tools:
- *   list_patterns  – read the rated catalog
- *   submit_source  – append a link to src/data/sources.json
- *   list_accounts  – the X accounts and queued posts
- *
- * Run with `pnpm --filter aesthetic mcp`. Wire it into an agent with:
- *   { "command": "pnpm", "args": ["--filter", "aesthetic", "mcp"] }
- */
+/** Stdio MCP server for the aesthetic archive; tool contracts live in TOOLS. */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { dirname, join } from "node:path";
@@ -45,11 +35,15 @@ const TOOLS = [
   {
     name: "list_patterns",
     description:
-      "List rated patterns from the archive, highest score first. Returns id, title, score, tags, palette, source and image path.",
+      "List rated patterns from the archive, highest score first. Returns id, title, score, tags, palette, image path and source attribution.",
+    annotations: { readOnlyHint: true },
     inputSchema: {
       type: "object",
       properties: {
-        limit: { type: "number", description: "Max results (default 20)." },
+        limit: {
+          type: "number",
+          description: "Max results, 1-100 (default 20).",
+        },
         min_score: {
           type: "number",
           description: "Only patterns rated at least this (0-100).",
@@ -61,19 +55,29 @@ const TOOLS = [
   {
     name: "submit_source",
     description:
-      "Submit a link to grow the archive: an X post, a museum page, a board, or a direct image URL. X links are queued in sources.json; image URLs are queued for the collector.",
+      "Submit a link to grow the archive. An X post is queued in src/data/sources.json for `pipeline x`. A direct image URL is queued for `pipeline collect`. Any other link is saved for review.",
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: true,
+    },
     inputSchema: {
       type: "object",
       properties: {
-        url: { type: "string", description: "The link to submit." },
-        note: { type: "string", description: "Optional reason or title." },
+        url: { type: "string", description: "The http(s) link to submit." },
+        note: {
+          type: "string",
+          description: "Optional reason, or a title for the queued image.",
+        },
       },
       required: ["url"],
     },
   },
   {
     name: "list_accounts",
-    description: "List the X accounts worth following and the queued X posts.",
+    description:
+      "List the X accounts worth following, the queued X posts, and the search queries.",
+    annotations: { readOnlyHint: true },
     inputSchema: { type: "object", properties: {} },
   },
 ];
@@ -103,6 +107,7 @@ function listPatterns(args: Record<string, unknown>) {
   const patterns = data.patterns
     .filter((p) => p.rating.score >= minScore)
     .filter((p) => !tag || p.tags.some((t) => t.toLowerCase() === tag))
+    .sort((a, b) => b.rating.score - a.rating.score)
     .slice(0, limit)
     .map((p) => ({
       id: p.id,
@@ -118,9 +123,12 @@ function listPatterns(args: Record<string, unknown>) {
 
 function submitSource(args: Record<string, unknown>) {
   const url = typeof args.url === "string" ? args.url.trim() : "";
-  if (!/^https?:\/\//.test(url)) {
-    throw new Error("url must be an http(s) link");
+  if (!/^https?:\/\/\S+$/.test(url)) {
+    throw new Error(
+      "url must be an http(s) link, e.g. https://x.com/user/status/123"
+    );
   }
+  const note = typeof args.note === "string" ? args.note.trim() : undefined;
   const sources = readSources();
   const xMatch =
     /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/([^/]+)\/status\/(\d+)/.exec(
@@ -130,30 +138,30 @@ function submitSource(args: Record<string, unknown>) {
     const account = xMatch[1];
     const exists = sources.xPosts.some((post) => post.url === url);
     if (!exists) sources.xPosts.push({ url, account });
-    if (!sources.accounts.includes(account)) sources.accounts.push(account);
-    writeSources(sources);
+    const newAccount = !sources.accounts.includes(account);
+    if (newAccount) sources.accounts.push(account);
+    if (!exists || newAccount) writeSources(sources);
     return {
       status: exists ? "already queued" : "queued X post",
       account,
       note:
-        typeof args.note === "string"
-          ? args.note
-          : "X images need a logged-in collector; the post link is kept.",
+        note ??
+        "Run `pnpm --filter aesthetic pipeline x` to collect its media.",
     };
   }
 
   const exists = sources.images.some((image) => image.url === url);
   if (!exists) {
-    sources.images.push({
-      url,
-      title: typeof args.note === "string" ? args.note : undefined,
-    });
+    sources.images.push({ url, title: note });
     writeSources(sources);
   }
+  const isImage = /\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(url);
   return {
     status: exists ? "already queued" : "queued link",
     url,
-    next: "Run `pnpm --filter aesthetic pipeline collect` to ingest queued image links after review.",
+    next: isImage
+      ? "Run `pnpm --filter aesthetic pipeline collect` to ingest it."
+      : "Saved for review. `pipeline collect` only ingests direct image links.",
   };
 }
 
@@ -178,7 +186,9 @@ function callTool(name: string, args: Record<string, unknown>) {
     case "list_accounts":
       return listAccounts();
     default:
-      throw new Error(`Unknown tool: ${name}`);
+      throw new Error(
+        `Unknown tool: ${name}. Available: ${TOOLS.map((t) => t.name).join(", ")}`
+      );
   }
 }
 

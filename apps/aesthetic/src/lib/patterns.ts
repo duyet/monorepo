@@ -80,14 +80,14 @@ export function filterPatterns(
   patterns: Pattern[],
   filters: GalleryFilters
 ): Pattern[] {
-  const q = filters.query.trim().toLowerCase();
+  const terms = filters.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const filtered = patterns.filter((p) => {
     if (filters.source !== "all" && p.source.kind !== filters.source) {
       return false;
     }
     if (filters.tag !== "all" && !p.tags.includes(filters.tag)) return false;
     if (p.rating.score < filters.minScore) return false;
-    if (!q) return true;
+    if (terms.length === 0) return true;
     const haystack = [
       p.title,
       p.source.name,
@@ -97,7 +97,7 @@ export function filterPatterns(
     ]
       .join(" ")
       .toLowerCase();
-    return haystack.includes(q);
+    return terms.every((term) => haystack.includes(term));
   });
 
   return filtered.sort((a, b) => {
