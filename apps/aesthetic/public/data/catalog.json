@@ -1,8 +1,8 @@
 {
   "name": "Aesthetic",
   "url": "https://aesthetic.duyet.net",
-  "generatedAt": "2026-12-21T08:28:23.742Z",
-  "count": 190,
+  "generatedAt": "2026-12-21T13:44:19.324Z",
+  "count": 198,
   "note": "Every image keeps its source, creator and license. Credit the creator and keep the license when reusing an image.",
   "images": [
     {
@@ -1756,6 +1756,44 @@
       "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-5-f9b78b-thumb.webp"
     },
     {
+      "id": "silk-flower-patterns-with-midjourney-9-4-fa275e",
+      "title": "Silk flower patterns with Midjourney 9 (4/4)",
+      "description": "Red-orange flower with a dark center on a green ground.",
+      "tags": [
+        "ochre",
+        "sage",
+        "x"
+      ],
+      "palette": [
+        "#2b3331",
+        "#4a574b",
+        "#6e6f4d",
+        "#55674f",
+        "#cf712f"
+      ],
+      "width": 816,
+      "height": 1456,
+      "score": 73,
+      "rating": {
+        "score": 73,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 94,
+        "vintage": 50,
+        "pattern": 56
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134959563518697655",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T13:42:15.913Z",
+      "image": "https://aesthetic.duyet.net/p/silk-flower-patterns-with-midjourney-9-4-fa275e.webp",
+      "thumb": "https://aesthetic.duyet.net/p/silk-flower-patterns-with-midjourney-9-4-fa275e-thumb.webp"
+    },
+    {
       "id": "fragment-with-a-simulated-silk-textile-p-cfdf74",
       "title": "Fragment with a Simulated Silk Textile Pattern",
       "description": "Red and gold silk fragment with a repeating floral lattice.",
@@ -2697,6 +2735,44 @@
       "collectedAt": "2026-12-21T07:01:18.681Z",
       "image": "https://aesthetic.duyet.net/p/rezamilani-photo-17-5135c5.webp",
       "thumb": "https://aesthetic.duyet.net/p/rezamilani-photo-17-5135c5-thumb.webp"
+    },
+    {
+      "id": "silk-flower-patterns-with-midjourney-9-3-281f85",
+      "title": "Silk flower patterns with Midjourney 9 (3/4)",
+      "description": "Large peach-orange flower with a textured center on teal.",
+      "tags": [
+        "teal",
+        "emerald",
+        "x"
+      ],
+      "palette": [
+        "#2d4e53",
+        "#4e6a52",
+        "#27342c",
+        "#50706a",
+        "#1c374b"
+      ],
+      "width": 816,
+      "height": 1456,
+      "score": 71,
+      "rating": {
+        "score": 71,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 80,
+        "vintage": 47,
+        "pattern": 66
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134959563518697655",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T13:42:14.868Z",
+      "image": "https://aesthetic.duyet.net/p/silk-flower-patterns-with-midjourney-9-3-281f85.webp",
+      "thumb": "https://aesthetic.duyet.net/p/silk-flower-patterns-with-midjourney-9-3-281f85-thumb.webp"
     },
     {
       "id": "vintage-textile-pattern-illustration-fa653f",
@@ -4442,6 +4518,43 @@
       "thumb": "https://aesthetic.duyet.net/p/somewhere-midjourney-v9-6-6-476c16-thumb.webp"
     },
     {
+      "id": "silk-flower-patterns-with-midjourney-9-2-7cec31",
+      "title": "Silk flower patterns with Midjourney 9 (2/4)",
+      "description": "Orange flower with a yellow center amid blue-green swirls.",
+      "tags": [
+        "teal",
+        "x"
+      ],
+      "palette": [
+        "#4f716d",
+        "#2e5267",
+        "#2e4955",
+        "#1c344d",
+        "#6f8872"
+      ],
+      "width": 816,
+      "height": 1456,
+      "score": 66,
+      "rating": {
+        "score": 66,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 74,
+        "vintage": 41,
+        "pattern": 54
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134959563518697655",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T13:42:13.913Z",
+      "image": "https://aesthetic.duyet.net/p/silk-flower-patterns-with-midjourney-9-2-7cec31.webp",
+      "thumb": "https://aesthetic.duyet.net/p/silk-flower-patterns-with-midjourney-9-2-7cec31-thumb.webp"
+    },
+    {
       "id": "water-pattern-textile-8e72cb",
       "title": "Water-pattern textile",
       "description": "Cream silk textile with faint rippling water lines.",
@@ -5201,6 +5314,44 @@
       "thumb": "https://aesthetic.duyet.net/p/somewhere-beyond-midjourney-v9-3-4-00a7fb-thumb.webp"
     },
     {
+      "id": "silk-flower-patterns-with-midjourney-9-1-de149f",
+      "title": "Silk flower patterns with Midjourney 9 (1/4)",
+      "description": "Pale cream flowers with gold centers on a teal ground.",
+      "tags": [
+        "ochre",
+        "sage",
+        "x"
+      ],
+      "palette": [
+        "#8e9172",
+        "#b3ad8b",
+        "#cbb88e",
+        "#76866e",
+        "#516f6a"
+      ],
+      "width": 816,
+      "height": 1456,
+      "score": 63,
+      "rating": {
+        "score": 63,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 56,
+        "vintage": 42,
+        "pattern": 54
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134959563518697655",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T13:42:13.046Z",
+      "image": "https://aesthetic.duyet.net/p/silk-flower-patterns-with-midjourney-9-1-de149f.webp",
+      "thumb": "https://aesthetic.duyet.net/p/silk-flower-patterns-with-midjourney-9-1-de149f-thumb.webp"
+    },
+    {
       "id": "vintage-wallpaper-f3c5aa",
       "title": "Vintage Wallpaper",
       "description": "Muted blue-green damask wallpaper with a repeating ogee medallion pattern.",
@@ -5847,6 +5998,44 @@
       "thumb": "https://aesthetic.duyet.net/p/midjourney-v8-2-is-still-beautiful-2-7-ba49f6-thumb.webp"
     },
     {
+      "id": "life-3-4-8b851f",
+      "title": "life (3/4)",
+      "description": "Person in a dark coat sitting among red chairs against a green wall.",
+      "tags": [
+        "teal",
+        "emerald",
+        "x"
+      ],
+      "palette": [
+        "#142d26",
+        "#0c1618",
+        "#0e1e21",
+        "#284737",
+        "#77706c"
+      ],
+      "width": 816,
+      "height": 1456,
+      "score": 60,
+      "rating": {
+        "score": 60,
+        "resolution": 68,
+        "sharpness": 83,
+        "color": 60,
+        "vintage": 31,
+        "pattern": 72
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134991280027627981",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T13:44:17.320Z",
+      "image": "https://aesthetic.duyet.net/p/life-3-4-8b851f.webp",
+      "thumb": "https://aesthetic.duyet.net/p/life-3-4-8b851f-thumb.webp"
+    },
+    {
       "id": "https-t-co-26umiqtof8-7-7-0979c7",
       "title": "https://t.co/26UMiqtoF8 (7/7)",
       "description": "Car parked under a pink cloud between dark trees.",
@@ -5995,6 +6184,44 @@
       "thumb": "https://aesthetic.duyet.net/p/somewhere-midjourney-v9-3-6-b7c2fc-thumb.webp"
     },
     {
+      "id": "life-4-4-446255",
+      "title": "life (4/4)",
+      "description": "Person in a black coat and green mask sitting on a bench by the sea.",
+      "tags": [
+        "teal",
+        "emerald",
+        "x"
+      ],
+      "palette": [
+        "#356aa3",
+        "#1c2927",
+        "#253128",
+        "#31669d",
+        "#18251d"
+      ],
+      "width": 816,
+      "height": 1456,
+      "score": 59,
+      "rating": {
+        "score": 59,
+        "resolution": 68,
+        "sharpness": 71,
+        "color": 73,
+        "vintage": 28,
+        "pattern": 68
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134991280027627981",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T13:44:18.212Z",
+      "image": "https://aesthetic.duyet.net/p/life-4-4-446255.webp",
+      "thumb": "https://aesthetic.duyet.net/p/life-4-4-446255-thumb.webp"
+    },
+    {
       "id": "rank-badge-with-diaper-pattern-and-wave--0abb88",
       "title": "Rank Badge with Diaper Pattern and Wave Design",
       "description": "Black-and-white rank badge with a diapered field and a wave-pattern border.",
@@ -6104,6 +6331,44 @@
       "collectedAt": "2026-12-21T08:17:48.753Z",
       "image": "https://aesthetic.duyet.net/p/the-unaccounted-for-midjourney-v9-7-9-e5e287.webp",
       "thumb": "https://aesthetic.duyet.net/p/the-unaccounted-for-midjourney-v9-7-9-e5e287-thumb.webp"
+    },
+    {
+      "id": "life-1-4-a3afac",
+      "title": "life (1/4)",
+      "description": "Figure in a red coat standing on a white ledge beside a reclining red figure, against deep blue.",
+      "tags": [
+        "indigo",
+        "emerald",
+        "x"
+      ],
+      "palette": [
+        "#3b4894",
+        "#333532",
+        "#4f494b",
+        "#101b12",
+        "#cac7c9"
+      ],
+      "width": 816,
+      "height": 1456,
+      "score": 58,
+      "rating": {
+        "score": 58,
+        "resolution": 68,
+        "sharpness": 68,
+        "color": 67,
+        "vintage": 29,
+        "pattern": 76
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134991280027627981",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T13:44:15.714Z",
+      "image": "https://aesthetic.duyet.net/p/life-1-4-a3afac.webp",
+      "thumb": "https://aesthetic.duyet.net/p/life-1-4-a3afac-thumb.webp"
     },
     {
       "id": "folk-embroidery-from-kalotaszeg-2-fba615",
@@ -6855,6 +7120,44 @@
       "collectedAt": "2026-12-21T07:01:28.529Z",
       "image": "https://aesthetic.duyet.net/p/4-4-3663d2.webp",
       "thumb": "https://aesthetic.duyet.net/p/4-4-3663d2-thumb.webp"
+    },
+    {
+      "id": "life-2-4-7ca537",
+      "title": "life (2/4)",
+      "description": "Silhouetted figure at a crosswalk under a red traffic light, with city lights below.",
+      "tags": [
+        "indigo",
+        "emerald",
+        "x"
+      ],
+      "palette": [
+        "#364370",
+        "#091a12",
+        "#0c2514",
+        "#2c2f34",
+        "#494e76"
+      ],
+      "width": 816,
+      "height": 1456,
+      "score": 50,
+      "rating": {
+        "score": 50,
+        "resolution": 68,
+        "sharpness": 57,
+        "color": 43,
+        "vintage": 30,
+        "pattern": 66
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @pcjusthere",
+        "url": "https://x.com/pcjusthere/status/2134991280027627981",
+        "creator": "Mr. P",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T13:44:16.428Z",
+      "image": "https://aesthetic.duyet.net/p/life-2-4-7ca537.webp",
+      "thumb": "https://aesthetic.duyet.net/p/life-2-4-7ca537-thumb.webp"
     },
     {
       "id": "paisley-fabric-7d071f",
