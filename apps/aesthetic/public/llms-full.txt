@@ -1,6 +1,6 @@
 # Aesthetic - full catalog
 
-184 images from https://aesthetic.duyet.net. Each section has a description, tags, palette, size, score, source and download links.
+190 images from https://aesthetic.duyet.net. Each section has a description, tags, palette, size, score, source and download links.
 
 ## Intricate vintage textile pattern
 
@@ -256,6 +256,21 @@
 - image: https://aesthetic.duyet.net/p/unseenai-photo-5-1539b6.webp
 - thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-5-1539b6-thumb.webp
 
+## @unseenai · photo 6
+
+- id: `unseenai-photo-6-dc8c0d`
+- description: Figs on a branch, one cut open, against a blue ground.
+- tags: teal, ochre, x
+- palette: #396cc6, #2e2c1b, #b0522b, #d07229, #3b68b6
+- size: 1146 x 2047
+- score: 76/100 (resolution 96, sharpness 100, color 100, vintage 46, pattern 43)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2134918023471325369
+- image: https://aesthetic.duyet.net/p/unseenai-photo-6-dc8c0d.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-6-dc8c0d-thumb.webp
+
 ## https://t.co/kkpWkgJOUw (2/2)
 
 - id: `https-t-co-kkpwkgjouw-2-2-730d9d`
@@ -345,6 +360,21 @@
 - source URL: https://x.com/remvze/status/2133134800466653255
 - image: https://aesthetic.duyet.net/p/somewhere-beyond-midjourney-v9-1-4-f0eb2f.webp
 - thumbnail: https://aesthetic.duyet.net/p/somewhere-beyond-midjourney-v9-1-4-f0eb2f-thumb.webp
+
+## @unseenai · photo 4
+
+- id: `unseenai-photo-4-caba55`
+- description: Grid of whole and halved oranges on a blue ground.
+- tags: ochre, teal, x
+- palette: #b07433, #4772ae, #3866aa, #b7864d, #cb5029
+- size: 1146 x 2047
+- score: 75/100 (resolution 96, sharpness 100, color 100, vintage 41, pattern 41)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2134918023471325369
+- image: https://aesthetic.duyet.net/p/unseenai-photo-4-caba55.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-4-caba55-thumb.webp
 
 ## 骑士 (4/9)
 
@@ -629,6 +659,36 @@
 - source URL: https://x.com/remvze/status/2133134800466653255
 - image: https://aesthetic.duyet.net/p/somewhere-beyond-midjourney-v9-4-4-764f28.webp
 - thumbnail: https://aesthetic.duyet.net/p/somewhere-beyond-midjourney-v9-4-4-764f28-thumb.webp
+
+## @unseenai · photo 2
+
+- id: `unseenai-photo-2-d65efd`
+- description: Pale peaches with pink blush and dark stems on a blue ground.
+- tags: ochre, teal, x
+- palette: #c8baab, #cfc4b7, #3473b3, #c9af95, #d5cec5
+- size: 1146 x 2047
+- score: 73/100 (resolution 96, sharpness 100, color 80, vintage 51, pattern 44)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2134918023471325369
+- image: https://aesthetic.duyet.net/p/unseenai-photo-2-d65efd.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-2-d65efd-thumb.webp
+
+## @unseenai · photo 5
+
+- id: `unseenai-photo-5-f9b78b`
+- description: Apples, whole and halved, with leaves on a blue ground.
+- tags: teal, ochre, x
+- palette: #2a5794, #33629a, #d2a974, #576938, #345471
+- size: 1146 x 2047
+- score: 73/100 (resolution 96, sharpness 100, color 99, vintage 32, pattern 47)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2134918023471325369
+- image: https://aesthetic.duyet.net/p/unseenai-photo-5-f9b78b.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-5-f9b78b-thumb.webp
 
 ## Fragment with a Simulated Silk Textile Pattern
 
@@ -1332,6 +1392,21 @@
 - image: https://aesthetic.duyet.net/p/rezamilani-photo-15-63a174.webp
 - thumbnail: https://aesthetic.duyet.net/p/rezamilani-photo-15-63a174-thumb.webp
 
+## @unseenai · photo 3
+
+- id: `unseenai-photo-3-422348`
+- description: Single orange with a leaf and white blossom on a blue ground.
+- tags: teal, ochre, x
+- palette: #3774c6, #c9934b, #417cc8, #2d6bbb, #c88a3b
+- size: 1146 x 2047
+- score: 69/100 (resolution 96, sharpness 73, color 100, vintage 31, pattern 60)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2134918023471325369
+- image: https://aesthetic.duyet.net/p/unseenai-photo-3-422348.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-3-422348-thumb.webp
+
 ## Tile
 
 - id: `tile-a53d5d`
@@ -1884,6 +1959,21 @@
 - source URL: https://x.com/remvze/status/2131775318323044384
 - image: https://aesthetic.duyet.net/p/somewhere-midjourney-v9-1-6-e20a80.webp
 - thumbnail: https://aesthetic.duyet.net/p/somewhere-midjourney-v9-1-6-e20a80-thumb.webp
+
+## @unseenai · photo 1
+
+- id: `unseenai-photo-1-6cef3d`
+- description: Pomegranates and pale blue blossoms among dark green leaves.
+- tags: sage, x
+- palette: #2d3015, #130f0b, #524e27, #484c1b, #1d2311
+- size: 1146 x 2047
+- score: 64/100 (resolution 96, sharpness 100, color 52, vintage 45, pattern 29)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2134918023471325369
+- image: https://aesthetic.duyet.net/p/unseenai-photo-1-6cef3d.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-1-6cef3d-thumb.webp
 
 ## Jupiter Midjourney 9 (3/4)
 

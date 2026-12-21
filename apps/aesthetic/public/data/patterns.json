@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T08:20:50.498Z",
+  "generatedAt": "2026-12-21T08:28:23.742Z",
   "patterns": [
     {
       "id": "intricate-vintage-textile-pattern-5516e6",
@@ -620,6 +620,42 @@
       "collectedAt": "2026-12-20T18:24:30.424Z"
     },
     {
+      "id": "unseenai-photo-6-dc8c0d",
+      "title": "@unseenai · photo 6",
+      "image": "/p/unseenai-photo-6-dc8c0d.webp",
+      "thumb": "/p/unseenai-photo-6-dc8c0d-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#396cc6",
+        "#2e2c1b",
+        "#b0522b",
+        "#d07229",
+        "#3b68b6"
+      ],
+      "tags": [
+        "teal",
+        "ochre",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134918023471325369",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 76,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 46,
+        "pattern": 43
+      },
+      "collectedAt": "2026-12-21T08:28:20.940Z"
+    },
+    {
       "id": "https-t-co-kkpwkgjouw-2-2-730d9d",
       "title": "https://t.co/kkpWkgJOUw (2/2)",
       "image": "/p/https-t-co-kkpwkgjouw-2-2-730d9d.webp",
@@ -833,6 +869,42 @@
         "pattern": 70
       },
       "collectedAt": "2026-12-21T08:18:09.321Z"
+    },
+    {
+      "id": "unseenai-photo-4-caba55",
+      "title": "@unseenai · photo 4",
+      "image": "/p/unseenai-photo-4-caba55.webp",
+      "thumb": "/p/unseenai-photo-4-caba55-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#b07433",
+        "#4772ae",
+        "#3866aa",
+        "#b7864d",
+        "#cb5029"
+      ],
+      "tags": [
+        "ochre",
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134918023471325369",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 75,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 41,
+        "pattern": 41
+      },
+      "collectedAt": "2026-12-21T08:28:17.238Z"
     },
     {
       "id": "4-9-3aa934",
@@ -1514,6 +1586,78 @@
         "pattern": 66
       },
       "collectedAt": "2026-12-21T08:18:13.693Z"
+    },
+    {
+      "id": "unseenai-photo-2-d65efd",
+      "title": "@unseenai · photo 2",
+      "image": "/p/unseenai-photo-2-d65efd.webp",
+      "thumb": "/p/unseenai-photo-2-d65efd-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#c8baab",
+        "#cfc4b7",
+        "#3473b3",
+        "#c9af95",
+        "#d5cec5"
+      ],
+      "tags": [
+        "ochre",
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134918023471325369",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 73,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 80,
+        "vintage": 51,
+        "pattern": 44
+      },
+      "collectedAt": "2026-12-21T08:28:13.037Z"
+    },
+    {
+      "id": "unseenai-photo-5-f9b78b",
+      "title": "@unseenai · photo 5",
+      "image": "/p/unseenai-photo-5-f9b78b.webp",
+      "thumb": "/p/unseenai-photo-5-f9b78b-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#2a5794",
+        "#33629a",
+        "#d2a974",
+        "#576938",
+        "#345471"
+      ],
+      "tags": [
+        "teal",
+        "ochre",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134918023471325369",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 73,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 99,
+        "vintage": 32,
+        "pattern": 47
+      },
+      "collectedAt": "2026-12-21T08:28:19.286Z"
     },
     {
       "id": "fragment-with-a-simulated-silk-textile-p-cfdf74",
@@ -3199,6 +3343,42 @@
       "collectedAt": "2026-12-21T07:01:16.353Z"
     },
     {
+      "id": "unseenai-photo-3-422348",
+      "title": "@unseenai · photo 3",
+      "image": "/p/unseenai-photo-3-422348.webp",
+      "thumb": "/p/unseenai-photo-3-422348-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#3774c6",
+        "#c9934b",
+        "#417cc8",
+        "#2d6bbb",
+        "#c88a3b"
+      ],
+      "tags": [
+        "teal",
+        "ochre",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134918023471325369",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 69,
+        "resolution": 96,
+        "sharpness": 73,
+        "color": 100,
+        "vintage": 31,
+        "pattern": 60
+      },
+      "collectedAt": "2026-12-21T08:28:15.395Z"
+    },
+    {
       "id": "tile-a53d5d",
       "title": "Tile",
       "image": "/p/tile-a53d5d.webp",
@@ -4527,6 +4707,41 @@
         "pattern": 83
       },
       "collectedAt": "2026-12-21T08:20:43.242Z"
+    },
+    {
+      "id": "unseenai-photo-1-6cef3d",
+      "title": "@unseenai · photo 1",
+      "image": "/p/unseenai-photo-1-6cef3d.webp",
+      "thumb": "/p/unseenai-photo-1-6cef3d-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#2d3015",
+        "#130f0b",
+        "#524e27",
+        "#484c1b",
+        "#1d2311"
+      ],
+      "tags": [
+        "sage",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134918023471325369",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 64,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 52,
+        "vintage": 45,
+        "pattern": 29
+      },
+      "collectedAt": "2026-12-21T08:28:10.925Z"
     },
     {
       "id": "jupiter-midjourney-9-3-4-62c69b",

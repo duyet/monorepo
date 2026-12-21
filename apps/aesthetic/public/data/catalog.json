@@ -1,8 +1,8 @@
 {
   "name": "Aesthetic",
   "url": "https://aesthetic.duyet.net",
-  "generatedAt": "2026-12-21T08:20:50.498Z",
-  "count": 184,
+  "generatedAt": "2026-12-21T08:28:23.742Z",
+  "count": 190,
   "note": "Every image keeps its source, creator and license. Credit the creator and keep the license when reusing an image.",
   "images": [
     {
@@ -658,6 +658,44 @@
       "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-5-1539b6-thumb.webp"
     },
     {
+      "id": "unseenai-photo-6-dc8c0d",
+      "title": "@unseenai · photo 6",
+      "description": "Figs on a branch, one cut open, against a blue ground.",
+      "tags": [
+        "teal",
+        "ochre",
+        "x"
+      ],
+      "palette": [
+        "#396cc6",
+        "#2e2c1b",
+        "#b0522b",
+        "#d07229",
+        "#3b68b6"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 76,
+      "rating": {
+        "score": 76,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 46,
+        "pattern": 43
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134918023471325369",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T08:28:20.940Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-6-dc8c0d.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-6-dc8c0d-thumb.webp"
+    },
+    {
       "id": "https-t-co-kkpwkgjouw-2-2-730d9d",
       "title": "https://t.co/kkpWkgJOUw (2/2)",
       "description": "Two black cats peering from a dense flower garden.",
@@ -883,6 +921,44 @@
       "collectedAt": "2026-12-21T08:18:09.321Z",
       "image": "https://aesthetic.duyet.net/p/somewhere-beyond-midjourney-v9-1-4-f0eb2f.webp",
       "thumb": "https://aesthetic.duyet.net/p/somewhere-beyond-midjourney-v9-1-4-f0eb2f-thumb.webp"
+    },
+    {
+      "id": "unseenai-photo-4-caba55",
+      "title": "@unseenai · photo 4",
+      "description": "Grid of whole and halved oranges on a blue ground.",
+      "tags": [
+        "ochre",
+        "teal",
+        "x"
+      ],
+      "palette": [
+        "#b07433",
+        "#4772ae",
+        "#3866aa",
+        "#b7864d",
+        "#cb5029"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 75,
+      "rating": {
+        "score": 75,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 41,
+        "pattern": 41
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134918023471325369",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T08:28:17.238Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-4-caba55.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-4-caba55-thumb.webp"
     },
     {
       "id": "4-9-3aa934",
@@ -1602,6 +1678,82 @@
       "collectedAt": "2026-12-21T08:18:13.693Z",
       "image": "https://aesthetic.duyet.net/p/somewhere-beyond-midjourney-v9-4-4-764f28.webp",
       "thumb": "https://aesthetic.duyet.net/p/somewhere-beyond-midjourney-v9-4-4-764f28-thumb.webp"
+    },
+    {
+      "id": "unseenai-photo-2-d65efd",
+      "title": "@unseenai · photo 2",
+      "description": "Pale peaches with pink blush and dark stems on a blue ground.",
+      "tags": [
+        "ochre",
+        "teal",
+        "x"
+      ],
+      "palette": [
+        "#c8baab",
+        "#cfc4b7",
+        "#3473b3",
+        "#c9af95",
+        "#d5cec5"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 73,
+      "rating": {
+        "score": 73,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 80,
+        "vintage": 51,
+        "pattern": 44
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134918023471325369",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T08:28:13.037Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-2-d65efd.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-2-d65efd-thumb.webp"
+    },
+    {
+      "id": "unseenai-photo-5-f9b78b",
+      "title": "@unseenai · photo 5",
+      "description": "Apples, whole and halved, with leaves on a blue ground.",
+      "tags": [
+        "teal",
+        "ochre",
+        "x"
+      ],
+      "palette": [
+        "#2a5794",
+        "#33629a",
+        "#d2a974",
+        "#576938",
+        "#345471"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 73,
+      "rating": {
+        "score": 73,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 99,
+        "vintage": 32,
+        "pattern": 47
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134918023471325369",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T08:28:19.286Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-5-f9b78b.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-5-f9b78b-thumb.webp"
     },
     {
       "id": "fragment-with-a-simulated-silk-textile-p-cfdf74",
@@ -3381,6 +3533,44 @@
       "thumb": "https://aesthetic.duyet.net/p/rezamilani-photo-15-63a174-thumb.webp"
     },
     {
+      "id": "unseenai-photo-3-422348",
+      "title": "@unseenai · photo 3",
+      "description": "Single orange with a leaf and white blossom on a blue ground.",
+      "tags": [
+        "teal",
+        "ochre",
+        "x"
+      ],
+      "palette": [
+        "#3774c6",
+        "#c9934b",
+        "#417cc8",
+        "#2d6bbb",
+        "#c88a3b"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 69,
+      "rating": {
+        "score": 69,
+        "resolution": 96,
+        "sharpness": 73,
+        "color": 100,
+        "vintage": 31,
+        "pattern": 60
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134918023471325369",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T08:28:15.395Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-3-422348.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-3-422348-thumb.webp"
+    },
+    {
       "id": "tile-a53d5d",
       "title": "Tile",
       "description": "Deep blue tile painted with white cranes, waves and a full moon.",
@@ -4783,6 +4973,43 @@
       "collectedAt": "2026-12-21T08:20:43.242Z",
       "image": "https://aesthetic.duyet.net/p/somewhere-midjourney-v9-1-6-e20a80.webp",
       "thumb": "https://aesthetic.duyet.net/p/somewhere-midjourney-v9-1-6-e20a80-thumb.webp"
+    },
+    {
+      "id": "unseenai-photo-1-6cef3d",
+      "title": "@unseenai · photo 1",
+      "description": "Pomegranates and pale blue blossoms among dark green leaves.",
+      "tags": [
+        "sage",
+        "x"
+      ],
+      "palette": [
+        "#2d3015",
+        "#130f0b",
+        "#524e27",
+        "#484c1b",
+        "#1d2311"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 64,
+      "rating": {
+        "score": 64,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 52,
+        "vintage": 45,
+        "pattern": 29
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2134918023471325369",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T08:28:10.925Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-1-6cef3d.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-1-6cef3d-thumb.webp"
     },
     {
       "id": "jupiter-midjourney-9-3-4-62c69b",
