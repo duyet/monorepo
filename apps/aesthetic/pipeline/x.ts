@@ -25,6 +25,53 @@ interface VxResponse {
   text?: string;
 }
 
+interface FxPhoto {
+  url: string;
+  altText?: string;
+  width?: number;
+  height?: number;
+}
+
+interface FxResponse {
+  tweet?: {
+    text?: string;
+    author?: { screen_name?: string; name?: string };
+    media?: { photos?: FxPhoto[] };
+  };
+}
+
+async function getJson<T>(url: string): Promise<T> {
+  const res = await fetch(url, {
+    headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+  return (await res.json()) as T;
+}
+
+/** fxtwitter exposes the same media under a different shape. */
+async function fetchFromFx(path: string): Promise<VxResponse | null> {
+  try {
+    const data = await getJson<FxResponse>(`https://api.fxtwitter.com/${path}`);
+    const tweet = data.tweet;
+    if (!tweet) return null;
+    return {
+      user_screen_name: tweet.author?.screen_name,
+      user_name: tweet.author?.name,
+      text: tweet.text,
+      media_extended: (tweet.media?.photos ?? []).map((photo) => ({
+        url: photo.url,
+        type: "image",
+        altText: photo.altText,
+        width: photo.width,
+        height: photo.height,
+      })),
+    };
+  } catch {
+    return null;
+  }
+}
+
 function largeImage(url: string): string {
   try {
     const parsed = new URL(url);
@@ -56,12 +103,14 @@ export function dedupeMedia(media: VxMedia[]): VxMedia[] {
 
 export async function fetchXMedia(postUrl: string): Promise<Candidate[]> {
   const path = postUrl.replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//, "");
-  const res = await fetch(`https://api.vxtwitter.com/${path}`, {
-    headers: { "User-Agent": USER_AGENT, Accept: "application/json" },
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-  const data = (await res.json()) as VxResponse;
+  // vxtwitter is the primary mirror; fxtwitter covers its rate limits.
+  let data: VxResponse | null = null;
+  try {
+    data = await getJson<VxResponse>(`https://api.vxtwitter.com/${path}`);
+  } catch {
+    data = await fetchFromFx(path);
+  }
+  if (!data) throw new Error(`no mirror returned media for ${postUrl}`);
 
   const handle = data.user_screen_name ?? "unknown";
   const caption = data.text?.trim();

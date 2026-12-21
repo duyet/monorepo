@@ -75,6 +75,18 @@
     {
       "url": "https://x.com/unseenai/status/2134713527973597654",
       "account": "unseenai"
+    },
+    {
+      "url": "https://x.com/pcjusthere/status/2134540570060349531",
+      "account": "pcjusthere"
+    },
+    {
+      "url": "https://x.com/RezaMilani/status/2134688915122733454",
+      "account": "RezaMilani"
+    },
+    {
+      "url": "https://x.com/ito_asa_/status/2134568617299804589",
+      "account": "ito_asa_"
     }
   ],
   "accounts": [
@@ -89,7 +101,9 @@
     "gizakdag",
     "_385j",
     "unseenai",
-    "OVolosin82152"
+    "OVolosin82152",
+    "RezaMilani",
+    "ito_asa_"
   ],
   "queries": [
     "vintage textile pattern",
