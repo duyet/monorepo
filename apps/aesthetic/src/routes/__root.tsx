@@ -66,6 +66,12 @@ export const Route = createRootRoute({
       ...ogHeadLinks({ url: SITE_URL }),
       ...duyetFaviconHeadLinks(),
       { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
+      {
+        rel: "alternate",
+        type: "application/json",
+        href: "/data/catalog.json",
+        title: "Image catalog",
+      },
     ],
   }),
   notFoundComponent: NotFoundComponent,

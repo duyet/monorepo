@@ -1,33 +1,23 @@
-# Aesthetic Archive
+# Aesthetic
 
-A grid gallery of vintage patterns, textile motifs and ornamental backgrounds
-at https://aesthetic.duyet.net, collected by a small pipeline and rated on
-resolution, sharpness, colorfulness, vintage palette and pattern repeat.
+> A collection of backgrounds, vintage patterns and designs at https://aesthetic.duyet.net - each image scored, tagged and credited to its source.
 
-## Read
+Agents can list, read and download every image. All URLs are absolute.
 
-- Catalog: https://aesthetic.duyet.net/data/patterns.json
-- Images: `/p/<id>.webp` (full) and `/p/<id>-thumb.webp` (480px)
-- Each pattern keeps its source URL, creator and license. Always credit them.
+## Catalog
+
+- [catalog.json](https://aesthetic.duyet.net/data/catalog.json): machine-readable list of all 154 images - id, title, description, tags, palette, dimensions, score, source, license, image and thumbnail URLs.
+- [llms-full.txt](https://aesthetic.duyet.net/llms-full.txt): the same catalog as markdown, one section per image.
+
+## Reading images
+
+- Full image: `https://aesthetic.duyet.net/p/<id>.webp` (WebP, up to 1600 px on the long edge)
+- Thumbnail: `https://aesthetic.duyet.net/p/<id>-thumb.webp` (480 px)
+
+Pick by tag, palette, score or description, then fetch the image URL. Keep the creator and license from each entry; the source URL is always included.
 
 ## Contribute
 
-- Send a link: https://github.com/duyet/monorepo/issues/new with the link.
-- Open a PR: edit `apps/aesthetic/src/data/sources.json`.
-- Over MCP: run `pnpm --filter aesthetic mcp` (stdio). Tools:
-  `list_patterns`, `submit_source`, `list_accounts`.
-
-X posts are collected by `pipeline x` from public embed mirrors. Direct
-image links are ingested by `pipeline collect`; other links wait for review.
-Openverse and the Met are searched by default; Wikimedia is opt-in
-(`--source=openverse,met,wikimedia`).
-
-## Pipeline
-
-```
-pnpm --filter aesthetic pipeline collect   # Openverse + the Met
-pnpm --filter aesthetic pipeline hunt      # rotate queries for new finds
-pnpm --filter aesthetic pipeline x         # media from queued X posts
-pnpm --filter aesthetic pipeline rate      # score and write patterns.json
-pnpm --filter aesthetic pipeline submit <url>
-```
+- Send a link: https://aesthetic.duyet.net/contribute
+- Open a PR: edit `apps/aesthetic/src/data/sources.json` in https://github.com/duyet/monorepo
+- Over MCP: `pnpm --filter aesthetic mcp` (stdio) exposes `list_patterns`, `submit_source`, `list_accounts`.
