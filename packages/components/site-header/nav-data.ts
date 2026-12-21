@@ -35,7 +35,6 @@ function appUrls(id: keyof typeof registryById) {
 export const CATEGORY_ORDER: AppCategory[] = [
   "Personal",
   "AI & Data",
-  "Build",
   "Infra",
 ];
 
@@ -133,7 +132,7 @@ export const APPS: AppDef[] = [
     name: "Aesthetic",
     ...appUrls("aesthetic"),
     Icon: Palette,
-    category: "Personal",
+    category: "AI & Data",
     blurb: "Vintage pattern archive",
   },
   {
@@ -165,7 +164,7 @@ export const APPS: AppDef[] = [
     name: "Agents",
     ...appUrls("agents"),
     Icon: Bot,
-    category: "Build",
+    category: "AI & Data",
     blurb: "AI chat & tools",
   },
   {
@@ -173,7 +172,7 @@ export const APPS: AppDef[] = [
     name: "Knowledge base",
     ...appUrls("kb"),
     Icon: Brain,
-    category: "Build",
+    category: "AI & Data",
     blurb: "Second brain",
   },
   {
@@ -181,7 +180,7 @@ export const APPS: AppDef[] = [
     name: "HTML",
     ...appUrls("html"),
     Icon: Code2,
-    category: "Build",
+    category: "AI & Data",
     blurb: "HTML artifacts",
   },
   {
@@ -189,7 +188,7 @@ export const APPS: AppDef[] = [
     name: "MCP",
     ...appUrls("mcp"),
     Icon: Plug,
-    category: "Build",
+    category: "AI & Data",
     blurb: "MCP server",
   },
   {

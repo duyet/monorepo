@@ -32,12 +32,6 @@ const CATEGORY_THEME: Record<
       `<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="1.2" height="1.2" fill="#4a6d92"/><rect x="4" y="3" width="1" height="1" fill="#4a6d92" opacity=".7"/><rect x="6.5" y="6.5" width="1.1" height="1.1" fill="#4a6d92" opacity=".55"/><rect x="2" y="6" width=".8" height=".8" fill="#4a6d92" opacity=".45"/></svg>`
     ),
   },
-  Build: {
-    tone: "#7a4560",
-    dither: dither(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><path d="M0 7 L7 0" stroke="#7a4560" stroke-width=".7"/><path d="M3 8 L8 3" stroke="#7a4560" stroke-width=".5" opacity=".55"/></svg>`
-    ),
-  },
   Infra: {
     tone: "#2f6a4c",
     dither: dither(

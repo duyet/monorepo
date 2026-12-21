@@ -24,7 +24,7 @@ export type AppKey =
   | "mcp"
   | "news";
 
-export type AppCategory = "Personal" | "AI & Data" | "Build" | "Infra";
+export type AppCategory = "Personal" | "AI & Data" | "Infra";
 
 export interface AppDef {
   key: AppKey;
