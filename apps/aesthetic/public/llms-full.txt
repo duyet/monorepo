@@ -1,6 +1,6 @@
 # Aesthetic - full catalog
 
-198 images from https://aesthetic.duyet.net. Each section has a description, tags, palette, size, score, source and download links.
+222 images from https://aesthetic.duyet.net. Each section has a description, tags, palette, size, score, source and download links.
 
 ## Intricate vintage textile pattern
 
@@ -1632,6 +1632,21 @@
 - image: https://aesthetic.duyet.net/p/rezamilani-photo-16-e7a641.webp
 - thumbnail: https://aesthetic.duyet.net/p/rezamilani-photo-16-e7a641-thumb.webp
 
+## Floral patterns Midjourney 9 (3/4)
+
+- id: `floral-patterns-midjourney-9-3-4-3c098a`
+- description: Large pink chrysanthemum in full bloom.
+- tags: floral, rose, x
+- palette: #f0908d, #d0746e, #f7afaa, #f17370, #d38c8b
+- size: 816 x 1456
+- score: 67/100 (resolution 68, sharpness 100, color 89, vintage 26, pattern 64)
+- source: X · @KsunnyWazowski
+- creator: Ksunny_Wazowski
+- license: © the author
+- source URL: https://x.com/KsunnyWazowski/status/2135008133604852037
+- image: https://aesthetic.duyet.net/p/floral-patterns-midjourney-9-3-4-3c098a.webp
+- thumbnail: https://aesthetic.duyet.net/p/floral-patterns-midjourney-9-3-4-3c098a-thumb.webp
+
 ## Robe de dignitaire (musée du Quai Branly)
 
 - id: `robe-de-dignitaire-mus-e-du-quai-branly-deb5c2`
@@ -1795,6 +1810,36 @@
 - source URL: https://x.com/KsunnyWazowski/status/2134959563518697655
 - image: https://aesthetic.duyet.net/p/silk-flower-patterns-with-midjourney-9-2-7cec31.webp
 - thumbnail: https://aesthetic.duyet.net/p/silk-flower-patterns-with-midjourney-9-2-7cec31-thumb.webp
+
+## Floral patterns Midjourney 9 (2/4)
+
+- id: `floral-patterns-midjourney-9-2-4-026e08`
+- description: Pink fern-like fronds on a green ground.
+- tags: floral, sage, rose, x
+- palette: #da918d, #6f7128, #36491a, #4b561c, #908b32
+- size: 816 x 1456
+- score: 66/100 (resolution 68, sharpness 100, color 74, vintage 42, pattern 48)
+- source: X · @KsunnyWazowski
+- creator: Ksunny_Wazowski
+- license: © the author
+- source URL: https://x.com/KsunnyWazowski/status/2135008133604852037
+- image: https://aesthetic.duyet.net/p/floral-patterns-midjourney-9-2-4-026e08.webp
+- thumbnail: https://aesthetic.duyet.net/p/floral-patterns-midjourney-9-2-4-026e08-thumb.webp
+
+## Floral patterns Midjourney 9 (4/4)
+
+- id: `floral-patterns-midjourney-9-4-4-e296e4`
+- description: Pink coral-like foliage against green.
+- tags: floral, sage, ochre, x
+- palette: #4e5318, #384617, #6e671b, #706e2d, #8e722e
+- size: 816 x 1456
+- score: 66/100 (resolution 68, sharpness 100, color 73, vintage 43, pattern 50)
+- source: X · @KsunnyWazowski
+- creator: Ksunny_Wazowski
+- license: © the author
+- source URL: https://x.com/KsunnyWazowski/status/2135008133604852037
+- image: https://aesthetic.duyet.net/p/floral-patterns-midjourney-9-4-4-e296e4.webp
+- thumbnail: https://aesthetic.duyet.net/p/floral-patterns-midjourney-9-4-4-e296e4-thumb.webp
 
 ## Water-pattern textile
 
@@ -2020,6 +2065,21 @@
 - image: https://aesthetic.duyet.net/p/unseenai-photo-1-6cef3d.webp
 - thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-1-6cef3d-thumb.webp
 
+## Floral patterns Midjourney 9 (1/4)
+
+- id: `floral-patterns-midjourney-9-1-4-bbb50f`
+- description: Pink chrysanthemum-like flower surrounded by green striped leaves.
+- tags: floral, sage, rose, x
+- palette: #d28b74, #918b2c, #6e762d, #526b30, #d89285
+- size: 816 x 1456
+- score: 64/100 (resolution 68, sharpness 100, color 81, vintage 40, pattern 35)
+- source: X · @KsunnyWazowski
+- creator: Ksunny_Wazowski
+- license: © the author
+- source URL: https://x.com/KsunnyWazowski/status/2135008133604852037
+- image: https://aesthetic.duyet.net/p/floral-patterns-midjourney-9-1-4-bbb50f.webp
+- thumbnail: https://aesthetic.duyet.net/p/floral-patterns-midjourney-9-1-4-bbb50f-thumb.webp
+
 ## Jupiter Midjourney 9 (3/4)
 
 - id: `jupiter-midjourney-9-3-4-62c69b`
@@ -2229,6 +2289,21 @@
 - image: https://aesthetic.duyet.net/p/somewhere-midjourney-v9-4-6-6b2cbb.webp
 - thumbnail: https://aesthetic.duyet.net/p/somewhere-midjourney-v9-4-6-6b2cbb-thumb.webp
 
+## A memory. (2/4)
+
+- id: `a-memory-2-4-12ae2c`
+- description: Tall grass silhouetted against a pale sunset.
+- tags: teal, x
+- palette: #1c1c1e, #2a2c2a, #709193, #4b6d72, #879a92
+- size: 1600 x 1066
+- score: 62/100 (resolution 89, sharpness 98, color 32, vintage 25, pattern 88)
+- source: X · @mochi_nostalgia
+- creator: mochi
+- license: © the author
+- source URL: https://x.com/mochi_nostalgia/status/2134933139315446262
+- image: https://aesthetic.duyet.net/p/a-memory-2-4-12ae2c.webp
+- thumbnail: https://aesthetic.duyet.net/p/a-memory-2-4-12ae2c-thumb.webp
+
 ## Green Silk Damask
 
 - id: `green-silk-damask-8f241b`
@@ -2287,6 +2362,21 @@
 - source URL: https://x.com/remvze/status/2131775318323044384
 - image: https://aesthetic.duyet.net/p/somewhere-midjourney-v9-2-6-53a1c6.webp
 - thumbnail: https://aesthetic.duyet.net/p/somewhere-midjourney-v9-2-6-53a1c6-thumb.webp
+
+## survivor.. Who controls his negative thoughts.. (1/5)
+
+- id: `survivor-who-controls-his-negative-thoug-61a477`
+- description: Tiny figure on a vast red plain beneath a dark curling wave.
+- tags: rose, indigo, x
+- palette: #14141a, #151a25, #e73723, #d9281a, #e94a30
+- size: 1146 x 2047
+- score: 61/100 (resolution 96, sharpness 20, color 100, vintage 18, pattern 98)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135035970839892456
+- image: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-61a477.webp
+- thumbnail: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-61a477-thumb.webp
 
 ## vintage wallpaper I - free2use TEX
 
@@ -2378,6 +2468,21 @@
 - image: https://aesthetic.duyet.net/p/life-3-4-8b851f.webp
 - thumbnail: https://aesthetic.duyet.net/p/life-3-4-8b851f-thumb.webp
 
+## Waves Midjourney 9 (3/4)
+
+- id: `waves-midjourney-9-3-4-acb138`
+- description: White foam rings eddying in blue water.
+- tags: ochre, teal, x
+- palette: #516b89, #b0a996, #90958e, #cab394, #74878f
+- size: 816 x 1456
+- score: 60/100 (resolution 68, sharpness 97, color 42, vintage 35, pattern 67)
+- source: X · @KsunnyWazowski
+- creator: Ksunny_Wazowski
+- license: © the author
+- source URL: https://x.com/KsunnyWazowski/status/2134972649894039909
+- image: https://aesthetic.duyet.net/p/waves-midjourney-9-3-4-acb138.webp
+- thumbnail: https://aesthetic.duyet.net/p/waves-midjourney-9-3-4-acb138-thumb.webp
+
 ## https://t.co/26UMiqtoF8 (7/7)
 
 - id: `https-t-co-26umiqtof8-7-7-0979c7`
@@ -2453,6 +2558,21 @@
 - image: https://aesthetic.duyet.net/p/life-4-4-446255.webp
 - thumbnail: https://aesthetic.duyet.net/p/life-4-4-446255-thumb.webp
 
+## Waves Midjourney 9 (1/4)
+
+- id: `waves-midjourney-9-1-4-f15e73`
+- description: Shimmering blue water with a glowing center.
+- tags: teal, x
+- palette: #334855, #2a312e, #4d5353, #1c292c, #2a3b48
+- size: 816 x 1456
+- score: 59/100 (resolution 68, sharpness 100, color 39, vintage 28, pattern 74)
+- source: X · @KsunnyWazowski
+- creator: Ksunny_Wazowski
+- license: © the author
+- source URL: https://x.com/KsunnyWazowski/status/2134972649894039909
+- image: https://aesthetic.duyet.net/p/waves-midjourney-9-1-4-f15e73.webp
+- thumbnail: https://aesthetic.duyet.net/p/waves-midjourney-9-1-4-f15e73-thumb.webp
+
 ## Rank Badge with Diaper Pattern and Wave Design
 
 - id: `rank-badge-with-diaper-pattern-and-wave--0abb88`
@@ -2511,6 +2631,81 @@
 - source URL: https://x.com/pcjusthere/status/2134991280027627981
 - image: https://aesthetic.duyet.net/p/life-1-4-a3afac.webp
 - thumbnail: https://aesthetic.duyet.net/p/life-1-4-a3afac-thumb.webp
+
+## 2027 green gradients + (testing water drops) (1/7)
+
+- id: `2027-green-gradients-testing-water-drops-abbb78`
+- description: Dark green gradient swirl with scattered water droplets.
+- tags: sage, emerald, x
+- palette: #a8cb54, #1e3025, #98c450, #70ac4d, #254b35
+- size: 1024 x 2048
+- score: 58/100 (resolution 85, sharpness 32, color 76, vintage 28, pattern 94)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135039308989890936
+- image: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-abbb78.webp
+- thumbnail: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-abbb78-thumb.webp
+
+## 2027 green gradients + (testing water drops) (6/7)
+
+- id: `2027-green-gradients-testing-water-drops-683a1d`
+- description: Blue-to-green gradient with a small water droplet.
+- tags: teal, emerald, x
+- palette: #4f93c8, #70aad7, #53924f, #6ea958, #adcbe5
+- size: 1024 x 2048
+- score: 58/100 (resolution 85, sharpness 24, color 90, vintage 24, pattern 90)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135039308989890936
+- image: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-683a1d.webp
+- thumbnail: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-683a1d-thumb.webp
+
+## A memory. (1/4)
+
+- id: `a-memory-1-4-66f154`
+- description: White flowers with yellow centers against a dark background.
+- tags: ochre, x
+- palette: #1d1d1f, #282926, #1d1e20, #1e2121, #d0b492
+- size: 1600 x 1066
+- score: 58/100 (resolution 89, sharpness 62, color 47, vintage 32, pattern 76)
+- source: X · @mochi_nostalgia
+- creator: mochi
+- license: © the author
+- source URL: https://x.com/mochi_nostalgia/status/2134933139315446262
+- image: https://aesthetic.duyet.net/p/a-memory-1-4-66f154.webp
+- thumbnail: https://aesthetic.duyet.net/p/a-memory-1-4-66f154-thumb.webp
+
+## A memory. (3/4)
+
+- id: `a-memory-3-4-2a7e15`
+- description: Yellow roses against a deep blue sky.
+- tags: teal, x
+- palette: #14384f, #10120d, #194e6b, #2d6a8d, #16425b
+- size: 1600 x 1066
+- score: 58/100 (resolution 89, sharpness 61, color 68, vintage 27, pattern 59)
+- source: X · @mochi_nostalgia
+- creator: mochi
+- license: © the author
+- source URL: https://x.com/mochi_nostalgia/status/2134933139315446262
+- image: https://aesthetic.duyet.net/p/a-memory-3-4-2a7e15.webp
+- thumbnail: https://aesthetic.duyet.net/p/a-memory-3-4-2a7e15-thumb.webp
+
+## Waves Midjourney 9 (4/4)
+
+- id: `waves-midjourney-9-4-4-3847c0`
+- description: Warm-lit rings of foam swirling across blue water.
+- tags: teal, x
+- palette: #48718c, #334850, #2c3135, #4b534f, #6f7271
+- size: 816 x 1456
+- score: 58/100 (resolution 68, sharpness 82, color 53, vintage 29, pattern 72)
+- source: X · @KsunnyWazowski
+- creator: Ksunny_Wazowski
+- license: © the author
+- source URL: https://x.com/KsunnyWazowski/status/2134972649894039909
+- image: https://aesthetic.duyet.net/p/waves-midjourney-9-4-4-3847c0.webp
+- thumbnail: https://aesthetic.duyet.net/p/waves-midjourney-9-4-4-3847c0-thumb.webp
 
 ## Folk embroidery from Kalotaszeg 2
 
@@ -2602,6 +2797,21 @@
 - image: https://aesthetic.duyet.net/p/somewhere-midjourney-v9-5-6-ec3f83.webp
 - thumbnail: https://aesthetic.duyet.net/p/somewhere-midjourney-v9-5-6-ec3f83-thumb.webp
 
+## 2027 green gradients + (testing water drops) (7/7)
+
+- id: `2027-green-gradients-testing-water-drops-cde94d`
+- description: Teal-to-green grainy gradient.
+- tags: emerald, teal, x
+- palette: #8fd56b, #6fc869, #50b9aa, #50b56d, #4db45c
+- size: 1024 x 2048
+- score: 56/100 (resolution 85, sharpness 19, color 81, vintage 21, pattern 97)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135039308989890936
+- image: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-cde94d.webp
+- thumbnail: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-cde94d-thumb.webp
+
 ## Tile
 
 - id: `tile-f00056`
@@ -2662,6 +2872,36 @@
 - image: https://aesthetic.duyet.net/p/midjourney-v8-2-is-still-beautiful-3-7-6ce0ed.webp
 - thumbnail: https://aesthetic.duyet.net/p/midjourney-v8-2-is-still-beautiful-3-7-6ce0ed-thumb.webp
 
+## 2027 green gradients + (testing water drops) (4/7)
+
+- id: `2027-green-gradients-testing-water-drops-f41ea5`
+- description: Blue-green gradient with a small star sparkle.
+- tags: emerald, teal, x
+- palette: #4a904b, #aed1ed, #377543, #32663c, #70af52
+- size: 1024 x 2048
+- score: 55/100 (resolution 85, sharpness 26, color 69, vintage 25, pattern 94)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135039308989890936
+- image: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-f41ea5.webp
+- thumbnail: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-f41ea5-thumb.webp
+
+## Waves Midjourney 9 (2/4)
+
+- id: `waves-midjourney-9-2-4-51c45a`
+- description: Swirling white and blue water currents.
+- tags: teal, x
+- palette: #346a8e, #526971, #4b718f, #2d4a56, #6d7676
+- size: 816 x 1456
+- score: 55/100 (resolution 68, sharpness 79, color 51, vintage 28, pattern 60)
+- source: X · @KsunnyWazowski
+- creator: Ksunny_Wazowski
+- license: © the author
+- source URL: https://x.com/KsunnyWazowski/status/2134972649894039909
+- image: https://aesthetic.duyet.net/p/waves-midjourney-9-2-4-51c45a.webp
+- thumbnail: https://aesthetic.duyet.net/p/waves-midjourney-9-2-4-51c45a-thumb.webp
+
 ## with you (2/4)
 
 - id: `with-you-2-4-77707a`
@@ -2691,6 +2931,21 @@
 - source URL: https://x.com/ito_asa_/status/2134568617299804589
 - image: https://aesthetic.duyet.net/p/2-4-ae50cc.webp
 - thumbnail: https://aesthetic.duyet.net/p/2-4-ae50cc-thumb.webp
+
+## 2027 green gradients + (testing water drops) (3/7)
+
+- id: `2027-green-gradients-testing-water-drops-1d9fc3`
+- description: Soft green and white gradient with a single water droplet and a light flare.
+- tags: sage, teal, x
+- palette: #92b951, #b2cf68, #a7c75b, #b1d1eb, #d3e492
+- size: 1024 x 2048
+- score: 54/100 (resolution 85, sharpness 22, color 68, vintage 25, pattern 91)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135039308989890936
+- image: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-1d9fc3.webp
+- thumbnail: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-1d9fc3-thumb.webp
 
 ## Tile
 
@@ -2782,6 +3037,36 @@
 - image: https://aesthetic.duyet.net/p/midjourney-v8-2-is-still-beautiful-5-7-827499.webp
 - thumbnail: https://aesthetic.duyet.net/p/midjourney-v8-2-is-still-beautiful-5-7-827499-thumb.webp
 
+## 2027 green gradients + (testing water drops) (2/7)
+
+- id: `2027-green-gradients-testing-water-drops-31f6fc`
+- description: Lime-green gradient swirl dotted with tiny water droplets.
+- tags: sage, emerald, x
+- palette: #91c751, #b5d96b, #71b64b, #aad354, #c9e290
+- size: 1024 x 2048
+- score: 52/100 (resolution 85, sharpness 22, color 65, vintage 20, pattern 92)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135039308989890936
+- image: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-31f6fc.webp
+- thumbnail: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-31f6fc-thumb.webp
+
+## survivor.. Who controls his negative thoughts.. (4/5)
+
+- id: `survivor-who-controls-his-negative-thoug-bf3fb8`
+- description: Tiny figure in a green valley beneath an opening of blue sky.
+- tags: emerald, x
+- palette: #162919, #0f1811, #274f2a, #1c3c21, #1d4425
+- size: 1146 x 2047
+- score: 52/100 (resolution 96, sharpness 33, color 37, vintage 27, pattern 92)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135035970839892456
+- image: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-bf3fb8.webp
+- thumbnail: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-bf3fb8-thumb.webp
+
 ## I am lost Midjourney 9 (2/4)
 
 - id: `i-am-lost-midjourney-9-2-4-f2a037`
@@ -2796,6 +3081,36 @@
 - source URL: https://x.com/KsunnyWazowski/status/2134733074290422227
 - image: https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-2-4-f2a037.webp
 - thumbnail: https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-2-4-f2a037-thumb.webp
+
+## 2027 green gradients + (testing water drops) (5/7)
+
+- id: `2027-green-gradients-testing-water-drops-da7ff0`
+- description: Gloomy green gradient with a glowing droplet and its ring.
+- tags: emerald, sage, x
+- palette: #304c2f, #273726, #477239, #8eb14a, #6a9946
+- size: 1024 x 2048
+- score: 51/100 (resolution 85, sharpness 31, color 45, vintage 25, pattern 89)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135039308989890936
+- image: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-da7ff0.webp
+- thumbnail: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-da7ff0-thumb.webp
+
+## A memory. (4/4)
+
+- id: `a-memory-4-4-b26da0`
+- description: Glowing bokeh light spots in the dark.
+- tags: ochre, sage, x
+- palette: #171817, #2d261a, #221e18, #2f2d23, #f8f6f2
+- size: 1600 x 1066
+- score: 51/100 (resolution 89, sharpness 42, color 29, vintage 31, pattern 84)
+- source: X · @mochi_nostalgia
+- creator: mochi
+- license: © the author
+- source URL: https://x.com/mochi_nostalgia/status/2134933139315446262
+- image: https://aesthetic.duyet.net/p/a-memory-4-4-b26da0.webp
+- thumbnail: https://aesthetic.duyet.net/p/a-memory-4-4-b26da0-thumb.webp
 
 ## 波の光は、冷たくて温かくなるよう描いています (4/4)
 
@@ -2826,6 +3141,36 @@
 - source URL: https://x.com/pcjusthere/status/2134991280027627981
 - image: https://aesthetic.duyet.net/p/life-2-4-7ca537.webp
 - thumbnail: https://aesthetic.duyet.net/p/life-2-4-7ca537-thumb.webp
+
+## survivor.. Who controls his negative thoughts.. (2/5)
+
+- id: `survivor-who-controls-his-negative-thoug-a7f8fd`
+- description: Figure standing at the center of a swirling snow-white vortex.
+- tags: teal, x
+- palette: #1a1c1c, #34506a, #253a50, #2d4458, #1c2224
+- size: 1146 x 2047
+- score: 50/100 (resolution 96, sharpness 32, color 30, vintage 23, pattern 93)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135035970839892456
+- image: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-a7f8fd.webp
+- thumbnail: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-a7f8fd-thumb.webp
+
+## survivor.. Who controls his negative thoughts.. (3/5)
+
+- id: `survivor-who-controls-his-negative-thoug-1a6d3a`
+- description: Tiny figure beside a glowing blue pool on a dark green hill.
+- tags: teal, emerald, x
+- palette: #171c18, #1b241a, #161d26, #162230, #314a27
+- size: 1146 x 2047
+- score: 49/100 (resolution 96, sharpness 36, color 26, vintage 23, pattern 88)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135035970839892456
+- image: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-1a6d3a.webp
+- thumbnail: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-1a6d3a-thumb.webp
 
 ## Paisley Fabric
 
@@ -2946,6 +3291,21 @@
 - source URL: https://x.com/remvze/status/2134023535076970755
 - image: https://aesthetic.duyet.net/p/midjourney-v8-2-is-still-beautiful-6-7-93993c.webp
 - thumbnail: https://aesthetic.duyet.net/p/midjourney-v8-2-is-still-beautiful-6-7-93993c-thumb.webp
+
+## survivor.. Who controls his negative thoughts.. (5/5)
+
+- id: `survivor-who-controls-his-negative-thoug-b1a433`
+- description: Person with a red flag on a sweeping black and white slope.
+- tags: x
+- palette: #121314, #bab9b4
+- size: 1146 x 2047
+- score: 43/100 (resolution 96, sharpness 40, color 5, vintage 19, pattern 81)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135035970839892456
+- image: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-b1a433.webp
+- thumbnail: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-b1a433-thumb.webp
 
 ## with you (3/4)
 
