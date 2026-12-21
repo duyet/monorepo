@@ -1,8 +1,8 @@
 {
   "name": "Aesthetic",
   "url": "https://aesthetic.duyet.net",
-  "generatedAt": "2026-12-21T07:01:39.570Z",
-  "count": 154,
+  "generatedAt": "2026-12-21T08:08:33.902Z",
+  "count": 158,
   "note": "Every image keeps its source, creator and license. Credit the creator and keep the license when reusing an image.",
   "images": [
     {
@@ -1570,7 +1570,7 @@
     },
     {
       "id": "vintage-pattern-aesthetic-midjourney-9-4-741ca1",
-      "title": "Vintage pattern Aesthetic\nMidjourney 9 (4/4)",
+      "title": "Vintage pattern Aesthetic Midjourney 9 (4/4)",
       "description": "Pink leafy repeat on a green ground.",
       "tags": [
         "rose",
@@ -2022,7 +2022,7 @@
     },
     {
       "id": "vintage-pattern-aesthetic-midjourney-9-1-d94a18",
-      "title": "Vintage pattern Aesthetic\nMidjourney 9 (1/4)",
+      "title": "Vintage pattern Aesthetic Midjourney 9 (1/4)",
       "description": "Pink and green floral pattern with large blossoms and swirling leaves.",
       "tags": [
         "rose",
@@ -3308,7 +3308,7 @@
     },
     {
       "id": "jupiter-midjourney-9-1-4-bc0e47",
-      "title": "Jupiter\nMidjourney 9 (1/4)",
+      "title": "Jupiter Midjourney 9 (1/4)",
       "description": "Ringed planet rising over a dark landscape, with pink clouds at sunset.",
       "tags": [
         "ochre",
@@ -3877,7 +3877,7 @@
     },
     {
       "id": "jupiter-midjourney-9-2-4-c22466",
-      "title": "Jupiter\nMidjourney 9 (2/4)",
+      "title": "Jupiter Midjourney 9 (2/4)",
       "description": "Ringed planet in a swirl of pink and orange clouds.",
       "tags": [
         "teal",
@@ -3915,7 +3915,7 @@
     },
     {
       "id": "jupiter-midjourney-9-4-4-0c7255",
-      "title": "Jupiter\nMidjourney 9 (4/4)",
+      "title": "Jupiter Midjourney 9 (4/4)",
       "description": "Ringed planet in a blue and pink sunset above a mountain ridge.",
       "tags": [
         "teal",
@@ -4255,7 +4255,7 @@
     },
     {
       "id": "vintage-pattern-aesthetic-midjourney-9-2-c822fe",
-      "title": "Vintage pattern Aesthetic\nMidjourney 9 (2/4)",
+      "title": "Vintage pattern Aesthetic Midjourney 9 (2/4)",
       "description": "Green and pink leaf pattern in a dense organic repeat.",
       "tags": [
         "sage",
@@ -4293,7 +4293,7 @@
     },
     {
       "id": "vintage-pattern-aesthetic-midjourney-9-3-0e904c",
-      "title": "Vintage pattern Aesthetic\nMidjourney 9 (3/4)",
+      "title": "Vintage pattern Aesthetic Midjourney 9 (3/4)",
       "description": "Close-up of red-pink petal-like shapes edged in green.",
       "tags": [
         "rose",
@@ -4597,7 +4597,7 @@
     },
     {
       "id": "jupiter-midjourney-9-3-4-62c69b",
-      "title": "Jupiter\nMidjourney 9 (3/4)",
+      "title": "Jupiter Midjourney 9 (3/4)",
       "description": "Ringed planet above dark mountains under an orange sky.",
       "tags": [
         "teal",
@@ -5542,6 +5542,43 @@
       "thumb": "https://aesthetic.duyet.net/p/https-t-co-m98g33gwkv-4-4-4bd314-thumb.webp"
     },
     {
+      "id": "i-am-lost-midjourney-9-3-4-c80255",
+      "title": "I am lost Midjourney 9 (3/4)",
+      "description": "Dreamlike floating island with a glowing city on top, surrounded by clouds and starry water.",
+      "tags": [
+        "teal",
+        "x"
+      ],
+      "palette": [
+        "#2b2f30",
+        "#374a51",
+        "#51676b",
+        "#1a181a",
+        "#4b5650"
+      ],
+      "width": 816,
+      "height": 1456,
+      "score": 56,
+      "rating": {
+        "score": 56,
+        "resolution": 68,
+        "sharpness": 91,
+        "color": 43,
+        "vintage": 29,
+        "pattern": 61
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134733074290422227",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T08:08:14.340Z",
+      "image": "https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-3-4-c80255.webp",
+      "thumb": "https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-3-4-c80255-thumb.webp"
+    },
+    {
       "id": "tile-f00056",
       "title": "Tile",
       "description": "Grey repeating tile pattern with a fine woven texture.",
@@ -5730,6 +5767,44 @@
       "thumb": "https://aesthetic.duyet.net/p/tile-e74f9e-thumb.webp"
     },
     {
+      "id": "i-am-lost-midjourney-9-2-4-f2a037",
+      "title": "I am lost Midjourney 9 (2/4)",
+      "description": "Dark petal-like shapes floating over a red glowing field.",
+      "tags": [
+        "indigo",
+        "teal",
+        "x"
+      ],
+      "palette": [
+        "#282834",
+        "#28344a",
+        "#1a1b26",
+        "#16171c",
+        "#1e2333"
+      ],
+      "width": 816,
+      "height": 1456,
+      "score": 51,
+      "rating": {
+        "score": 51,
+        "resolution": 68,
+        "sharpness": 66,
+        "color": 44,
+        "vintage": 24,
+        "pattern": 71
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134733074290422227",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T08:08:13.220Z",
+      "image": "https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-2-4-f2a037.webp",
+      "thumb": "https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-2-4-f2a037-thumb.webp"
+    },
+    {
       "id": "4-4-3663d2",
       "title": "波の光は、冷たくて温かくなるよう描いています (4/4)",
       "description": "Silver water with a bright path of reflected sun.",
@@ -5802,6 +5877,81 @@
       "collectedAt": "2026-12-20T16:52:17.767Z",
       "image": "https://aesthetic.duyet.net/p/paisley-fabric-7d071f.webp",
       "thumb": "https://aesthetic.duyet.net/p/paisley-fabric-7d071f-thumb.webp"
+    },
+    {
+      "id": "i-am-lost-midjourney-9-4-4-b00d0c",
+      "title": "I am lost Midjourney 9 (4/4)",
+      "description": "Dark flowing forms with ember-like highlights beneath a starry sky.",
+      "tags": [
+        "teal",
+        "x"
+      ],
+      "palette": [
+        "#2c3330",
+        "#304750",
+        "#181614",
+        "#4b514f",
+        "#2b5369"
+      ],
+      "width": 816,
+      "height": 1456,
+      "score": 48,
+      "rating": {
+        "score": 48,
+        "resolution": 68,
+        "sharpness": 52,
+        "color": 34,
+        "vintage": 23,
+        "pattern": 80
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134733074290422227",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T08:08:15.358Z",
+      "image": "https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-4-4-b00d0c.webp",
+      "thumb": "https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-4-4-b00d0c-thumb.webp"
+    },
+    {
+      "id": "i-am-lost-midjourney-9-1-4-75cf49",
+      "title": "I am lost Midjourney 9 (1/4)",
+      "description": "Tiny figure standing on a glowing orange cloud ridge in a dark, starry sky.",
+      "tags": [
+        "teal",
+        "ochre",
+        "x"
+      ],
+      "palette": [
+        "#29302d",
+        "#1b2f35",
+        "#1b3843",
+        "#1d1c18",
+        "#26241d"
+      ],
+      "width": 816,
+      "height": 1456,
+      "score": 46,
+      "rating": {
+        "score": 46,
+        "resolution": 68,
+        "sharpness": 47,
+        "color": 39,
+        "vintage": 27,
+        "pattern": 63
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134733074290422227",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-21T08:08:11.867Z",
+      "image": "https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-1-4-75cf49.webp",
+      "thumb": "https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-1-4-75cf49-thumb.webp"
     },
     {
       "id": "with-you-3-4-b40cdd",

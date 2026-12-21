@@ -1,6 +1,6 @@
 # Aesthetic - full catalog
 
-154 images from https://aesthetic.duyet.net. Each section has a description, tags, palette, size, score, source and download links.
+158 images from https://aesthetic.duyet.net. Each section has a description, tags, palette, size, score, source and download links.
 
 ## Intricate vintage textile pattern
 
@@ -614,8 +614,7 @@
 - image: https://aesthetic.duyet.net/p/fragment-with-a-simulated-silk-textile-p-cfdf74.webp
 - thumbnail: https://aesthetic.duyet.net/p/fragment-with-a-simulated-silk-textile-p-cfdf74-thumb.webp
 
-## Vintage pattern Aesthetic
-Midjourney 9 (4/4)
+## Vintage pattern Aesthetic Midjourney 9 (4/4)
 
 - id: `vintage-pattern-aesthetic-midjourney-9-4-741ca1`
 - description: Pink leafy repeat on a green ground.
@@ -795,8 +794,7 @@ Midjourney 9 (4/4)
 - image: https://aesthetic.duyet.net/p/aqua-indian-print-49b910.webp
 - thumbnail: https://aesthetic.duyet.net/p/aqua-indian-print-49b910-thumb.webp
 
-## Vintage pattern Aesthetic
-Midjourney 9 (1/4)
+## Vintage pattern Aesthetic Midjourney 9 (1/4)
 
 - id: `vintage-pattern-aesthetic-midjourney-9-1-d94a18`
 - description: Pink and green floral pattern with large blossoms and swirling leaves.
@@ -1304,8 +1302,7 @@ Midjourney 9 (1/4)
 - image: https://aesthetic.duyet.net/p/tile-a53d5d.webp
 - thumbnail: https://aesthetic.duyet.net/p/tile-a53d5d-thumb.webp
 
-## Jupiter
-Midjourney 9 (1/4)
+## Jupiter Midjourney 9 (1/4)
 
 - id: `jupiter-midjourney-9-1-4-bc0e47`
 - description: Ringed planet rising over a dark landscape, with pink clouds at sunset.
@@ -1529,8 +1526,7 @@ Midjourney 9 (1/4)
 - image: https://aesthetic.duyet.net/p/tile-panel-bb9a77.webp
 - thumbnail: https://aesthetic.duyet.net/p/tile-panel-bb9a77-thumb.webp
 
-## Jupiter
-Midjourney 9 (2/4)
+## Jupiter Midjourney 9 (2/4)
 
 - id: `jupiter-midjourney-9-2-4-c22466`
 - description: Ringed planet in a swirl of pink and orange clouds.
@@ -1545,8 +1541,7 @@ Midjourney 9 (2/4)
 - image: https://aesthetic.duyet.net/p/jupiter-midjourney-9-2-4-c22466.webp
 - thumbnail: https://aesthetic.duyet.net/p/jupiter-midjourney-9-2-4-c22466-thumb.webp
 
-## Jupiter
-Midjourney 9 (4/4)
+## Jupiter Midjourney 9 (4/4)
 
 - id: `jupiter-midjourney-9-4-4-0c7255`
 - description: Ringed planet in a blue and pink sunset above a mountain ridge.
@@ -1680,8 +1675,7 @@ Midjourney 9 (4/4)
 - image: https://aesthetic.duyet.net/p/petticoat-f4a4da.webp
 - thumbnail: https://aesthetic.duyet.net/p/petticoat-f4a4da-thumb.webp
 
-## Vintage pattern Aesthetic
-Midjourney 9 (2/4)
+## Vintage pattern Aesthetic Midjourney 9 (2/4)
 
 - id: `vintage-pattern-aesthetic-midjourney-9-2-c822fe`
 - description: Green and pink leaf pattern in a dense organic repeat.
@@ -1696,8 +1690,7 @@ Midjourney 9 (2/4)
 - image: https://aesthetic.duyet.net/p/vintage-pattern-aesthetic-midjourney-9-2-c822fe.webp
 - thumbnail: https://aesthetic.duyet.net/p/vintage-pattern-aesthetic-midjourney-9-2-c822fe-thumb.webp
 
-## Vintage pattern Aesthetic
-Midjourney 9 (3/4)
+## Vintage pattern Aesthetic Midjourney 9 (3/4)
 
 - id: `vintage-pattern-aesthetic-midjourney-9-3-0e904c`
 - description: Close-up of red-pink petal-like shapes edged in green.
@@ -1817,8 +1810,7 @@ Midjourney 9 (3/4)
 - image: https://aesthetic.duyet.net/p/rezamilani-photo-14-d97a98.webp
 - thumbnail: https://aesthetic.duyet.net/p/rezamilani-photo-14-d97a98-thumb.webp
 
-## Jupiter
-Midjourney 9 (3/4)
+## Jupiter Midjourney 9 (3/4)
 
 - id: `jupiter-midjourney-9-3-4-62c69b`
 - description: Ringed planet above dark mountains under an orange sky.
@@ -2190,6 +2182,21 @@ Midjourney 9 (3/4)
 - image: https://aesthetic.duyet.net/p/https-t-co-m98g33gwkv-4-4-4bd314.webp
 - thumbnail: https://aesthetic.duyet.net/p/https-t-co-m98g33gwkv-4-4-4bd314-thumb.webp
 
+## I am lost Midjourney 9 (3/4)
+
+- id: `i-am-lost-midjourney-9-3-4-c80255`
+- description: Dreamlike floating island with a glowing city on top, surrounded by clouds and starry water.
+- tags: teal, x
+- palette: #2b2f30, #374a51, #51676b, #1a181a, #4b5650
+- size: 816 x 1456
+- score: 56/100 (resolution 68, sharpness 91, color 43, vintage 29, pattern 61)
+- source: X · @KsunnyWazowski
+- creator: Ksunny_Wazowski
+- license: © the author
+- source URL: https://x.com/KsunnyWazowski/status/2134733074290422227
+- image: https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-3-4-c80255.webp
+- thumbnail: https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-3-4-c80255-thumb.webp
+
 ## Tile
 
 - id: `tile-f00056`
@@ -2265,6 +2272,21 @@ Midjourney 9 (3/4)
 - image: https://aesthetic.duyet.net/p/tile-e74f9e.webp
 - thumbnail: https://aesthetic.duyet.net/p/tile-e74f9e-thumb.webp
 
+## I am lost Midjourney 9 (2/4)
+
+- id: `i-am-lost-midjourney-9-2-4-f2a037`
+- description: Dark petal-like shapes floating over a red glowing field.
+- tags: indigo, teal, x
+- palette: #282834, #28344a, #1a1b26, #16171c, #1e2333
+- size: 816 x 1456
+- score: 51/100 (resolution 68, sharpness 66, color 44, vintage 24, pattern 71)
+- source: X · @KsunnyWazowski
+- creator: Ksunny_Wazowski
+- license: © the author
+- source URL: https://x.com/KsunnyWazowski/status/2134733074290422227
+- image: https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-2-4-f2a037.webp
+- thumbnail: https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-2-4-f2a037-thumb.webp
+
 ## 波の光は、冷たくて温かくなるよう描いています (4/4)
 
 - id: `4-4-3663d2`
@@ -2294,6 +2316,36 @@ Midjourney 9 (3/4)
 - source URL: https://stocksnap.io/photo/paisley-fabric-Y0OD4LQIA2
 - image: https://aesthetic.duyet.net/p/paisley-fabric-7d071f.webp
 - thumbnail: https://aesthetic.duyet.net/p/paisley-fabric-7d071f-thumb.webp
+
+## I am lost Midjourney 9 (4/4)
+
+- id: `i-am-lost-midjourney-9-4-4-b00d0c`
+- description: Dark flowing forms with ember-like highlights beneath a starry sky.
+- tags: teal, x
+- palette: #2c3330, #304750, #181614, #4b514f, #2b5369
+- size: 816 x 1456
+- score: 48/100 (resolution 68, sharpness 52, color 34, vintage 23, pattern 80)
+- source: X · @KsunnyWazowski
+- creator: Ksunny_Wazowski
+- license: © the author
+- source URL: https://x.com/KsunnyWazowski/status/2134733074290422227
+- image: https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-4-4-b00d0c.webp
+- thumbnail: https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-4-4-b00d0c-thumb.webp
+
+## I am lost Midjourney 9 (1/4)
+
+- id: `i-am-lost-midjourney-9-1-4-75cf49`
+- description: Tiny figure standing on a glowing orange cloud ridge in a dark, starry sky.
+- tags: teal, ochre, x
+- palette: #29302d, #1b2f35, #1b3843, #1d1c18, #26241d
+- size: 816 x 1456
+- score: 46/100 (resolution 68, sharpness 47, color 39, vintage 27, pattern 63)
+- source: X · @KsunnyWazowski
+- creator: Ksunny_Wazowski
+- license: © the author
+- source URL: https://x.com/KsunnyWazowski/status/2134733074290422227
+- image: https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-1-4-75cf49.webp
+- thumbnail: https://aesthetic.duyet.net/p/i-am-lost-midjourney-9-1-4-75cf49-thumb.webp
 
 ## with you (3/4)
 

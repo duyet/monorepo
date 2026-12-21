@@ -5831,6 +5831,156 @@
         ],
         "tags": []
       }
+    },
+    {
+      "id": "i-am-lost-midjourney-9-1-4-75cf49",
+      "title": "I am lost \nMidjourney 9 (1/4)",
+      "image": "/p/i-am-lost-midjourney-9-1-4-75cf49.webp",
+      "thumb": "/p/i-am-lost-midjourney-9-1-4-75cf49-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134733074290422227",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "sourceUrl": "https://x.com/KsunnyWazowski/status/2134733074290422227/photo/1",
+      "hash": "fd4487dada24a4a3",
+      "phash": "78fc4ef1f08e7234",
+      "collectedAt": "2026-12-21T08:08:11.867Z",
+      "rating": {
+        "score": 46,
+        "resolution": 68,
+        "sharpness": 47,
+        "color": 39,
+        "vintage": 27,
+        "pattern": 63,
+        "palette": [
+          "#29302d",
+          "#1b2f35",
+          "#1b3843",
+          "#1d1c18",
+          "#26241d"
+        ],
+        "tags": [
+          "teal",
+          "ochre"
+        ]
+      }
+    },
+    {
+      "id": "i-am-lost-midjourney-9-2-4-f2a037",
+      "title": "I am lost \nMidjourney 9 (2/4)",
+      "image": "/p/i-am-lost-midjourney-9-2-4-f2a037.webp",
+      "thumb": "/p/i-am-lost-midjourney-9-2-4-f2a037-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134733074290422227",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "sourceUrl": "https://x.com/KsunnyWazowski/status/2134733074290422227/photo/2",
+      "hash": "ce9999578a44ee4a",
+      "phash": "d0c4e3e0f2f0f0bc",
+      "collectedAt": "2026-12-21T08:08:13.220Z",
+      "rating": {
+        "score": 51,
+        "resolution": 68,
+        "sharpness": 66,
+        "color": 44,
+        "vintage": 24,
+        "pattern": 71,
+        "palette": [
+          "#282834",
+          "#28344a",
+          "#1a1b26",
+          "#16171c",
+          "#1e2333"
+        ],
+        "tags": [
+          "indigo",
+          "teal"
+        ]
+      }
+    },
+    {
+      "id": "i-am-lost-midjourney-9-3-4-c80255",
+      "title": "I am lost \nMidjourney 9 (3/4)",
+      "image": "/p/i-am-lost-midjourney-9-3-4-c80255.webp",
+      "thumb": "/p/i-am-lost-midjourney-9-3-4-c80255-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134733074290422227",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "sourceUrl": "https://x.com/KsunnyWazowski/status/2134733074290422227/photo/3",
+      "hash": "2c760ba190c09b11",
+      "phash": "daf87778f8a2e0fc",
+      "collectedAt": "2026-12-21T08:08:14.340Z",
+      "rating": {
+        "score": 56,
+        "resolution": 68,
+        "sharpness": 91,
+        "color": 43,
+        "vintage": 29,
+        "pattern": 61,
+        "palette": [
+          "#2b2f30",
+          "#374a51",
+          "#51676b",
+          "#1a181a",
+          "#4b5650"
+        ],
+        "tags": [
+          "teal"
+        ]
+      }
+    },
+    {
+      "id": "i-am-lost-midjourney-9-4-4-b00d0c",
+      "title": "I am lost \nMidjourney 9 (4/4)",
+      "image": "/p/i-am-lost-midjourney-9-4-4-b00d0c.webp",
+      "thumb": "/p/i-am-lost-midjourney-9-4-4-b00d0c-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134733074290422227",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "sourceUrl": "https://x.com/KsunnyWazowski/status/2134733074290422227/photo/4",
+      "hash": "693d5ea194c3dc95",
+      "phash": "f0f8d07168f2f02c",
+      "collectedAt": "2026-12-21T08:08:15.358Z",
+      "rating": {
+        "score": 48,
+        "resolution": 68,
+        "sharpness": 52,
+        "color": 34,
+        "vintage": 23,
+        "pattern": 80,
+        "palette": [
+          "#2c3330",
+          "#304750",
+          "#181614",
+          "#4b514f",
+          "#2b5369"
+        ],
+        "tags": [
+          "teal"
+        ]
+      }
     }
   ]
 }

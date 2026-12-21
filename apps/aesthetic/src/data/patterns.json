@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T07:01:39.570Z",
+  "generatedAt": "2026-12-21T08:08:33.902Z",
   "patterns": [
     {
       "id": "intricate-vintage-textile-pattern-5516e6",
@@ -5246,6 +5246,41 @@
       "collectedAt": "2026-12-20T17:24:18.231Z"
     },
     {
+      "id": "i-am-lost-midjourney-9-3-4-c80255",
+      "title": "I am lost \nMidjourney 9 (3/4)",
+      "image": "/p/i-am-lost-midjourney-9-3-4-c80255.webp",
+      "thumb": "/p/i-am-lost-midjourney-9-3-4-c80255-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": [
+        "#2b2f30",
+        "#374a51",
+        "#51676b",
+        "#1a181a",
+        "#4b5650"
+      ],
+      "tags": [
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134733074290422227",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 56,
+        "resolution": 68,
+        "sharpness": 91,
+        "color": 43,
+        "vintage": 29,
+        "pattern": 61
+      },
+      "collectedAt": "2026-12-21T08:08:14.340Z"
+    },
+    {
       "id": "tile-f00056",
       "title": "Tile",
       "image": "/p/tile-f00056.webp",
@@ -5424,6 +5459,42 @@
       "collectedAt": "2026-12-20T17:10:11.345Z"
     },
     {
+      "id": "i-am-lost-midjourney-9-2-4-f2a037",
+      "title": "I am lost \nMidjourney 9 (2/4)",
+      "image": "/p/i-am-lost-midjourney-9-2-4-f2a037.webp",
+      "thumb": "/p/i-am-lost-midjourney-9-2-4-f2a037-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": [
+        "#282834",
+        "#28344a",
+        "#1a1b26",
+        "#16171c",
+        "#1e2333"
+      ],
+      "tags": [
+        "indigo",
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134733074290422227",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 51,
+        "resolution": 68,
+        "sharpness": 66,
+        "color": 44,
+        "vintage": 24,
+        "pattern": 71
+      },
+      "collectedAt": "2026-12-21T08:08:13.220Z"
+    },
+    {
       "id": "4-4-3663d2",
       "title": "波の光は、冷たくて温かくなるよう描いています (4/4)",
       "image": "/p/4-4-3663d2.webp",
@@ -5492,6 +5563,77 @@
         "pattern": 53
       },
       "collectedAt": "2026-12-20T16:52:17.767Z"
+    },
+    {
+      "id": "i-am-lost-midjourney-9-4-4-b00d0c",
+      "title": "I am lost \nMidjourney 9 (4/4)",
+      "image": "/p/i-am-lost-midjourney-9-4-4-b00d0c.webp",
+      "thumb": "/p/i-am-lost-midjourney-9-4-4-b00d0c-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": [
+        "#2c3330",
+        "#304750",
+        "#181614",
+        "#4b514f",
+        "#2b5369"
+      ],
+      "tags": [
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134733074290422227",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 48,
+        "resolution": 68,
+        "sharpness": 52,
+        "color": 34,
+        "vintage": 23,
+        "pattern": 80
+      },
+      "collectedAt": "2026-12-21T08:08:15.358Z"
+    },
+    {
+      "id": "i-am-lost-midjourney-9-1-4-75cf49",
+      "title": "I am lost \nMidjourney 9 (1/4)",
+      "image": "/p/i-am-lost-midjourney-9-1-4-75cf49.webp",
+      "thumb": "/p/i-am-lost-midjourney-9-1-4-75cf49-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": [
+        "#29302d",
+        "#1b2f35",
+        "#1b3843",
+        "#1d1c18",
+        "#26241d"
+      ],
+      "tags": [
+        "teal",
+        "ochre",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2134733074290422227",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 46,
+        "resolution": 68,
+        "sharpness": 47,
+        "color": 39,
+        "vintage": 27,
+        "pattern": 63
+      },
+      "collectedAt": "2026-12-21T08:08:11.867Z"
     },
     {
       "id": "with-you-3-4-b40cdd",

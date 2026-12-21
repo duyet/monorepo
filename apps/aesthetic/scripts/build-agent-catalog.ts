@@ -51,7 +51,7 @@ function describe(pattern: Pattern): string {
 
 const images = catalog.patterns.map((pattern) => ({
   id: pattern.id,
-  title: pattern.title,
+  title: pattern.title.replace(/\s+/g, " ").trim(),
   description: describe(pattern),
   tags: pattern.tags,
   palette: pattern.palette,
