@@ -282,6 +282,11 @@ export const GLOBAL_NAV: GlobalNavItem[] = [
     ],
   },
   {
+    label: "Aesthetic",
+    href: "https://aesthetic.duyet.net",
+    match: { app: "aesthetic" },
+  },
+  {
     label: "Tip",
     href: "https://ko-fi.com/duyet",
     match: { app: "tip" },
