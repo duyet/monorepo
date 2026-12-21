@@ -26,7 +26,7 @@ export const PatternCard = memo(function PatternCard({
     <button
       type="button"
       onClick={() => onOpen(pattern)}
-      className="mb-3 block w-full break-inside-avoid overflow-hidden rounded-md bg-card text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="mb-1 block w-full break-inside-avoid overflow-hidden bg-card text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <span
         className={`relative block ${

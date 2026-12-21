@@ -53,19 +53,19 @@ function Page() {
         </p>
       </header>
 
-      <section className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6">
+      <section className="mx-auto w-full max-w-[1800px] flex-1 px-1 py-3">
         {patterns.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
+          <p className="px-3 text-sm text-muted-foreground">
             Nothing collected yet.
           </p>
         ) : (
-          <div className="columns-1 gap-3 sm:columns-2 lg:columns-3 xl:columns-4">
+          <div className="columns-2 gap-1 sm:columns-3 md:columns-4 lg:columns-5 2xl:columns-6">
             {patterns.map((pattern, index) => (
               <PatternCard
                 key={pattern.id}
                 pattern={pattern}
                 onOpen={open}
-                priority={index < 4}
+                priority={index < 6}
               />
             ))}
           </div>
