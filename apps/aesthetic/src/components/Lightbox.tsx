@@ -1,17 +1,60 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { formatDimensions, type Pattern } from "../lib/patterns";
-import { PaletteDots } from "./PatternCard";
-
-const AXES = [
-  ["vintage", "Vintage"],
-  ["pattern", "Repeat"],
-  ["color", "Color"],
-  ["sharpness", "Sharpness"],
-  ["resolution", "Resolution"],
-] as const;
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+const LIKE_KEY = "aesthetic:likes";
+
+function readLikes(): string[] {
+  try {
+    const raw = localStorage.getItem(LIKE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed)
+      ? parsed.filter((value): value is string => typeof value === "string")
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Local-only like; the site is static, so there is no server to count it. */
+function LikeButton({ id }: { id: string }) {
+  const [liked, setLiked] = useState(false);
+
+  useEffect(() => {
+    setLiked(readLikes().includes(id));
+  }, [id]);
+
+  const toggle = useCallback(() => {
+    setLiked((current) => {
+      const next = !current;
+      const ids = new Set(readLikes());
+      if (next) ids.add(id);
+      else ids.delete(id);
+      try {
+        localStorage.setItem(LIKE_KEY, JSON.stringify([...ids]));
+      } catch {
+        // Storage can be unavailable (private mode); the toggle still works.
+      }
+      return next;
+    });
+  }, [id]);
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={liked}
+      aria-label={liked ? "Unlike" : "Like"}
+      className={`flex size-9 shrink-0 items-center justify-center rounded-full text-lg transition hover:bg-white/10 ${
+        liked ? "text-accent" : "text-white/70 hover:text-white"
+      }`}
+    >
+      <span aria-hidden="true">{liked ? "♥" : "♡"}</span>
+    </button>
+  );
+}
 
 export function Lightbox({
   pattern,
@@ -32,6 +75,7 @@ export function Lightbox({
   const closeRef = useRef<HTMLButtonElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const [failedId, setFailedId] = useState<string | null>(null);
+  const [loadedIds, setLoadedIds] = useState<Set<string>>(() => new Set());
 
   const handleKey = useCallback(
     (event: KeyboardEvent) => {
@@ -50,7 +94,6 @@ export function Lightbox({
       if (event.key === "Tab") {
         const panel = panelRef.current;
         if (!panel) return;
-        // Hidden breakpoint variants stay in the DOM; only trap visible ones.
         const focusable = [
           ...panel.querySelectorAll<HTMLElement>(FOCUSABLE),
         ].filter((el) => el.getClientRects().length > 0);
@@ -84,7 +127,6 @@ export function Lightbox({
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
-      // The card may be gone if a filter changed while the lightbox was open.
       const target = returnFocusRef.current;
       if (target && document.contains(target)) target.focus();
     };
@@ -98,24 +140,26 @@ export function Lightbox({
 
   if (!pattern) return null;
 
+  const fullLoaded = loadedIds.has(pattern.id);
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="lightbox-title"
-      className="fixed inset-0 z-[1000] bg-black md:flex md:items-center md:justify-center md:bg-black/60 md:p-6 md:backdrop-blur-sm"
+      className="fixed inset-0 z-[1000] flex bg-black/90 backdrop-blur-sm md:items-center md:justify-center md:p-6"
       onClick={onClose}
     >
       <div
         ref={panelRef}
-        className="relative flex h-dvh w-full flex-col bg-black md:h-auto md:max-h-[92dvh] md:max-w-6xl md:flex-row md:overflow-hidden md:rounded-lg md:border md:border-border md:bg-card md:shadow-2xl"
+        className="relative flex h-dvh w-full flex-col bg-black md:h-[92dvh] md:max-w-6xl md:overflow-hidden md:rounded-lg"
         onClick={(event) => event.stopPropagation()}
       >
         <p aria-live="polite" className="sr-only">
           {`${index + 1} of ${total}: ${pattern.title}`}
         </p>
 
-        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-black md:bg-black/5 md:p-3 md:dark:bg-black/40">
+        <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden md:p-3">
           <button
             ref={closeRef}
             type="button"
@@ -148,144 +192,88 @@ export function Lightbox({
             </>
           )}
 
-          {failedId === pattern.id ? (
-            <div className="flex flex-col items-center gap-2 p-6 text-center text-sm text-white/70 md:text-muted-foreground">
-              <p>This image could not be loaded.</p>
-              <a
-                href={pattern.source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-2 hover:text-white md:hover:text-foreground"
-              >
-                Original ↗
-              </a>
-            </div>
-          ) : (
+          {/* The thumb is already in cache from the grid, so it paints at once
+              and fixes the box; the full image fades in over it. */}
+          <div className="relative flex max-h-full max-w-full items-center justify-center">
             <img
-              key={pattern.id}
-              src={pattern.image}
-              alt={pattern.title}
+              src={pattern.thumb}
+              alt=""
+              aria-hidden="true"
               width={pattern.width}
               height={pattern.height}
-              decoding="async"
-              onError={() => setFailedId(pattern.id)}
               className="max-h-full w-auto max-w-full object-contain"
             />
-          )}
-
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
-            <span className="min-w-0 truncate rounded-full bg-black/50 px-3 py-1.5 text-xs text-white backdrop-blur">
-              {pattern.title} · {pattern.rating.score}
-            </span>
-            <span className="shrink-0 rounded-full bg-black/50 px-2.5 py-1.5 font-mono text-[11px] tabular-nums text-white backdrop-blur">
-              {index + 1}/{total}
-            </span>
-          </div>
-        </div>
-
-        <aside className="hidden w-full shrink-0 flex-col overflow-y-auto overscroll-contain bg-card p-5 md:flex md:w-[340px]">
-          <div className="min-w-0">
-            <h2
-              id="lightbox-title"
-              className="font-display text-2xl leading-tight"
-            >
-              {pattern.title}
-            </h2>
-            <p className="mt-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              {formatDimensions(pattern)} · {pattern.source.name}
-            </p>
-          </div>
-
-          <div className="mt-5 flex items-baseline gap-3">
-            <span className="font-display text-5xl tabular-nums">
-              {pattern.rating.score}
-            </span>
-            <span className="text-xs text-muted-foreground">/ 100</span>
-          </div>
-
-          <dl className="mt-4 space-y-2">
-            {AXES.map(([key, label]) => (
-              <div
-                key={key}
-                className="grid grid-cols-[110px_1fr_28px] items-center gap-2"
-              >
-                <dt className="text-xs text-muted-foreground">{label}</dt>
-                <dd className="h-1.5 overflow-hidden rounded-full bg-muted">
-                  <span
-                    className="block h-full rounded-full bg-accent"
-                    style={{ width: `${pattern.rating[key]}%` }}
-                  />
-                </dd>
-                <dd className="text-right font-mono text-[11px] tabular-nums text-muted-foreground">
-                  {pattern.rating[key]}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-5 border-t border-border pt-4">
-            <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-              Palette
-            </p>
-            <div className="mt-2 flex items-center gap-2">
-              <PaletteDots palette={pattern.palette} size="size-5" />
-            </div>
-          </div>
-
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {pattern.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-5 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">
-            {pattern.source.creator && (
-              <p>
-                By{" "}
-                <span className="text-foreground">
-                  {pattern.source.creator}
-                </span>
-              </p>
+            {failedId !== pattern.id && (
+              <img
+                key={pattern.id}
+                src={pattern.image}
+                alt={pattern.title}
+                width={pattern.width}
+                height={pattern.height}
+                decoding="async"
+                onLoad={() =>
+                  setLoadedIds((ids) => new Set(ids).add(pattern.id))
+                }
+                onError={() => setFailedId(pattern.id)}
+                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-200 ${
+                  fullLoaded ? "opacity-100" : "opacity-0"
+                }`}
+              />
             )}
-            {pattern.source.license && (
-              <p>
-                License:{" "}
-                {pattern.source.licenseUrl ? (
-                  <a
-                    href={pattern.source.licenseUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-2 hover:text-foreground"
-                  >
-                    {pattern.source.license}
-                  </a>
-                ) : (
-                  pattern.source.license
-                )}
-              </p>
-            )}
+          </div>
+
+          {failedId === pattern.id && (
             <a
               href={pattern.source.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block underline underline-offset-2 hover:text-foreground"
+              className="absolute inset-x-0 bottom-0 flex justify-center p-4 text-xs text-white/80 underline underline-offset-2"
+            >
+              Full image failed · Original ↗
+            </a>
+          )}
+        </div>
+
+        <div className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 text-white md:px-5">
+          <div className="flex items-center gap-3">
+            <h2
+              id="lightbox-title"
+              className="font-display min-w-0 flex-1 truncate text-lg leading-tight sm:text-xl"
+            >
+              {pattern.title}
+            </h2>
+            <span className="flex shrink-0 items-baseline gap-1">
+              <span className="font-display text-2xl tabular-nums">
+                {pattern.rating.score}
+              </span>
+              <span className="text-[10px] text-white/50">/ 100</span>
+            </span>
+          </div>
+          <div className="mt-1 flex items-center gap-2">
+            <p className="min-w-0 flex-1 truncate text-[11px] text-white/50">
+              {index + 1}/{total} · {formatDimensions(pattern)} ·{" "}
+              {pattern.source.name}
+              {pattern.source.creator ? ` · ${pattern.source.creator}` : ""}
+              {pattern.source.license ? ` · ${pattern.source.license}` : ""}
+            </p>
+            <LikeButton id={pattern.id} />
+            <a
+              href={pattern.source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full px-3 py-2 text-xs text-white/70 transition hover:bg-white/10 hover:text-white"
             >
               Original ↗
             </a>
             <a
               href={pattern.image}
               download={`${pattern.id}.webp`}
-              className="mt-1 inline-block underline underline-offset-2 hover:text-foreground"
+              className="rounded-full px-3 py-2 text-xs text-white/70 transition hover:bg-white/10 hover:text-white"
             >
               Download ↓
             </a>
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   );
