@@ -162,7 +162,7 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground />
+          <ArtBackground art="dunes" />
           <SiteHeader
             currentApp="home"
             localNav={homeLocalNav}
@@ -173,7 +173,7 @@ function RootComponent() {
               <Outlet />
             </ClerkAuthProvider>
           </main>
-          <SiteFooter referralSource="duyet.net" />
+          <SiteFooter art="dunes" referralSource="duyet.net" />
         </ThemeProvider>
         <Scripts />
       </body>

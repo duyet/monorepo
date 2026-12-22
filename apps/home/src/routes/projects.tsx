@@ -33,7 +33,7 @@ function ProjectsPage() {
   return (
     <div className="min-h-screen">
       <PageHero
-        word="projects"
+        title="Projects"
         lead={`${apps.length} products, tools, and open source repos. Most of them are live.`}
         meta={`Built ${formatBuiltTime(BUILT_AT)}`}
       />

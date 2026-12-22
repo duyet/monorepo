@@ -35,7 +35,7 @@ function List({
   items: Item[];
 }) {
   return (
-    <section className={`${tw.wrap} mt-16`}>
+    <section className={`${tw.wrap} mt-12`}>
       <Reveal>
         <div className={tw.secHead}>
           <h2 className={tw.secTitle}>{title}</h2>
@@ -63,8 +63,8 @@ export function BlogTeaser({ posts, notes }: BlogTeaserProps) {
   return (
     <>
       <List
-        title="Blog"
-        label="All posts"
+        title="From the blog"
+        label="blog.duyet.net"
         href={BLOG}
         items={posts.map((post) => ({ ...post, href: `${BLOG}${post.slug}` }))}
       />

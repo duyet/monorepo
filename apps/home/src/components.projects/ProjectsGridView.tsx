@@ -1,4 +1,3 @@
-import { Blocks } from "@duyet/components/editorial/Block";
 import { CategoryHeader } from "../components/urls/CategoryHeader";
 import type { AppItem } from "../data/projects";
 import { ProjectCardRow } from "./ProjectCardRow";
@@ -11,13 +10,13 @@ export function ProjectsGridView({
   return (
     <div>
       {Array.from(grouped.entries()).map(([category, entries]) => (
-        <section key={category} className="mt-10 first:mt-0">
+        <section key={category} className="mt-12 first:mt-6">
           <CategoryHeader category={category} count={entries.length} />
-          <Blocks>
+          <div className="grid gap-x-5 gap-y-8 pt-2 sm:grid-cols-2">
             {entries.map((item) => (
               <ProjectCardRow key={item.name} item={item} />
             ))}
-          </Blocks>
+          </div>
         </section>
       ))}
     </div>

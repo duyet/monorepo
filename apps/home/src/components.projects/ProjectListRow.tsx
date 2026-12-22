@@ -2,6 +2,7 @@ import { Row } from "@duyet/components/editorial/Row";
 import type { AppItem } from "../data/projects";
 import { tw } from "../lib/tw";
 import { listingPath } from "./filter-utils";
+import { ProjectThumb } from "./ProjectThumb";
 import { isExternalHref, projectHref } from "./project-href";
 
 export function ProjectListRow({ item }: { item: AppItem }) {
@@ -12,8 +13,9 @@ export function ProjectListRow({ item }: { item: AppItem }) {
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
+      className={`${tw.row} grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 py-1.5`}
     >
+      <ProjectThumb item={item} small className="h-12 w-[4.5rem]" />
       <Row
         title={listingPath(item)}
         desc={item.description}

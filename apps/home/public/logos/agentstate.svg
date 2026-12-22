@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="AgentState">
+  <title>AgentState</title>
+  <rect width="32" height="32" rx="7" fill="#09090b" />
+  <g transform="translate(4 4)">
+    <rect x="3" y="4" width="18" height="4" rx="2" fill="#fafafa" fill-opacity="0.35" />
+    <rect x="3" y="10" width="18" height="4" rx="2" fill="#fafafa" fill-opacity="0.65" />
+    <rect x="3" y="16" width="18" height="4" rx="2" fill="#fafafa" />
+  </g>
+</svg>

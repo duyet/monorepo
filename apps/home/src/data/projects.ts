@@ -30,10 +30,6 @@ export interface AppItem {
    * to give visitors a quick sense of what each thing is about.
    */
   tags?: string[];
-  /** Optional logo URL. Rendered as a small image next to the domain. */
-  logo?: string;
-  /** Optional dark-mode logo URL. If provided, used when user prefers dark mode. */
-  logoDark?: string;
   /** GitHub (or other) source URL when the primary `href` is a live demo. */
   repo?: string;
   /** SPDX-style license label, shown in the projects list when set. */
@@ -72,8 +68,6 @@ export const apps: AppItem[] = [
     tone: "bg-[#536f91]",
     domain: "anyrouter.dev",
     iconName: "Cloud",
-    logo: "https://anyrouter.dev/brand/anyrouter-logo-black.svg",
-    logoDark: "https://anyrouter.dev/brand/anyrouter-logo-white.svg",
     extraLinks: [
       { label: "x.com/anyrouterdev", href: "https://x.com/anyrouterdev" },
     ],
@@ -89,7 +83,6 @@ export const apps: AppItem[] = [
     tone: "bg-[#536f91]",
     domain: "aidr.today",
     iconName: "Rss",
-    logo: "https://aidr.today/logo.svg",
     extraLinks: [
       {
         label: "Chrome",
@@ -109,7 +102,6 @@ export const apps: AppItem[] = [
     tone: "bg-[#5f6257]",
     domain: "templatebot.lol",
     iconName: "Bot",
-    logo: "https://templatebot.lol/logo.svg",
     tags: ["AI", "Tool"],
   },
   {
@@ -123,7 +115,6 @@ export const apps: AppItem[] = [
     tone: "bg-[#8b633f]",
     domain: "chmonitor.dev",
     iconName: "Database",
-    logo: "https://chmonitor.dev/brand/logo-chmonitor-avatar-solid.svg",
     repo: "https://github.com/chmonitor/chmonitor",
     license: "MIT",
     extraLinks: [
@@ -166,8 +157,6 @@ export const apps: AppItem[] = [
     tone: "bg-[#536f91]",
     domain: "agentstate.app",
     iconName: "Bot",
-    logo: "https://agentstate.app/brand/agentstate-logo.svg",
-    logoDark: "https://agentstate.app/brand/agentstate-logo-dark.svg",
     tags: ["AI"],
   },
   {
@@ -180,8 +169,6 @@ export const apps: AppItem[] = [
     tone: "bg-[#5f6257]",
     domain: "mcp.duyet.net",
     iconName: "Plug",
-    logo: "https://cdn.simpleicons.org/modelcontextprotocol",
-    logoDark: "https://cdn.simpleicons.org/modelcontextprotocol/ffffff",
     tags: ["AI", "Tool"],
   },
   {
@@ -244,8 +231,6 @@ export const apps: AppItem[] = [
     description: "Rust programming language documentation in Vietnamese",
     tone: "bg-[#6a5578]",
     iconName: "BookOpen",
-    logo: "https://rust-lang.org/logos/rust-logo-blk.svg",
-    logoDark: "https://cdn.simpleicons.org/rust/ffffff",
     repo: "https://github.com/duyet/rust-tieng-viet",
     tags: ["Rust"],
   },
@@ -270,7 +255,6 @@ export const apps: AppItem[] = [
       "Query an LLM directly via DNS TXT records — `dig @llm.duyet.net 'explain quantum computing' TXT +short`",
     domain: "duyet.github.io/llm-over-dns",
     iconName: "Terminal",
-    logo: "https://cdn.simpleicons.org/cloudflare",
     tags: ["AI", "Infra"],
   },
   {
@@ -294,8 +278,6 @@ export const apps: AppItem[] = [
     screenshot: "/screenshots/codex-claude-plugins.webp",
     domain: "github.com/duyet/codex-claude-plugins",
     iconName: "Puzzle",
-    logo: "https://cdn.simpleicons.org/anthropic",
-    logoDark: "https://cdn.simpleicons.org/anthropic/ffffff",
     tags: ["AI", "TypeScript"],
   },
   {
@@ -329,8 +311,6 @@ export const apps: AppItem[] = [
       "Collection of useful Helm Charts, well-tested with KinD and Kubeconform.",
     domain: "github.com/duyet/charts",
     iconName: "Package",
-    logo: "https://helm.sh/img/helm.svg",
-    logoDark: "https://cdn.simpleicons.org/helm/ffffff",
     tags: ["Infra"],
   },
   {
@@ -486,7 +466,6 @@ export const apps: AppItem[] = [
     youtubeId: "lOLI8W-CBDA",
     domain: "github.com/duyet/build-agent",
     iconName: "Cpu",
-    logo: "https://raw.githubusercontent.com/duyet/build-agent/refs/heads/main/assets/logo.svg",
     extraLinks: [
       {
         label: "skills.sh",
@@ -506,7 +485,6 @@ export const apps: AppItem[] = [
     repo: "https://github.com/duyet/oma",
     license: "MIT",
     iconName: "Cpu",
-    logo: "https://oma.duyet.net/logo.svg",
     tags: ["AI", "Infra"],
   },
   {
