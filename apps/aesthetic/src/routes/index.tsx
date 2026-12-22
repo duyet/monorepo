@@ -131,7 +131,7 @@ function Page() {
           </p>
         ) : (
           <>
-            <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-2 px-2 text-xs text-muted-foreground">
+            <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-2 bg-background px-2 py-1 text-xs text-muted-foreground">
               <label className="flex items-center gap-2">
                 Grain
                 <input
