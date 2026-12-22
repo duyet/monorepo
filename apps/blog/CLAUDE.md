@@ -97,9 +97,10 @@ Two optional fields link posts together:
 
 - `parent: /yyyy/mm/slug` nests a post under another one. The parent lists its
   children in order with `parts: [first, second]`.
-- `quote: /yyyy/mm/slug` marks a follow-up. The earlier post shows as a line
-  in the listing and a text card on the page, and links forward to the
-  follow-up. The build fails if the slug does not exist.
+- `quote: /yyyy/mm/slug` marks a follow-up. The follow-up quotes the
+  `description` of the earlier post, in the listing and at the top of the page.
+  The earlier post ends with a card that links to the follow-up. The build
+  fails if the slug does not exist.
 
 ### Adding a New Post
 

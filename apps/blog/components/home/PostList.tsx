@@ -3,6 +3,7 @@ import type { Post } from "@duyet/interfaces";
 import { dateFormat } from "@duyet/libs/date";
 import { getSlug } from "@duyet/libs/getSlug";
 import { Link } from "@tanstack/react-router";
+import { PostQuote } from "@/components/post/PostQuote";
 import { useCommentCounts } from "@/lib/hooks/use-comment-counts";
 import { childParams, postParams } from "@/lib/post-params";
 import { tw } from "@/lib/tw";
@@ -144,17 +145,7 @@ function PostList({
             {quote || children.length > 0 ? (
               <div className={lead ? "mt-2" : "mb-2 pl-[5.375rem]"}>
                 {quote ? (
-                  <Link
-                    data-slot="post-quote"
-                    to="/$year/$month/$slug/"
-                    params={postParams(quote)}
-                    className={SUB_ROW}
-                  >
-                    <span className="shrink-0 text-[var(--rd-text-3)]">
-                      Follows up on
-                    </span>
-                    <span className={SUB_TITLE}>{quote.title}</span>
-                  </Link>
+                  <PostQuote post={quote} by={post} small className="my-1" />
                 ) : null}
                 <Parts parts={children} />
               </div>
