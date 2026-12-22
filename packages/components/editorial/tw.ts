@@ -24,6 +24,10 @@ export const tw = {
   secHead: "mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1",
   eyebrow: "m-0 mb-2 text-[0.8125rem] text-[var(--rd-text-3)]",
   card: "bg-[var(--rd-surface)]",
+  /** Space inside a card. */
+  cardPad: "p-5 sm:p-6",
+  /** Space inside a small card: a list item, a menu, half a phone wide. */
+  cardPadSm: "p-4",
   time: `${MONO} text-[0.75rem] text-[var(--rd-text-3)]`,
   close: "mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12",
   closeTitle:

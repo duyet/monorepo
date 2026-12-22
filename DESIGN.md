@@ -41,8 +41,9 @@ Keep the product content, routes, data loading, auth, and app workflows intact.
   is the post's own; art drawn from its slug fills in when there is none.
 - A project shows its own logo on art in the colors of its own site.
 - Blocks are for a few things of one kind, such as topics or notes. A block has
-  a drawing, a name and a number or date. Give blocks 20 to 24px of padding and
-  8px between them.
+  a drawing, a name and a number or date. Keep 12px between them.
+- Space inside a card comes from two steps: `tw.cardPad` (20px, 24px from `sm`)
+  and `tw.cardPadSm` (16px) for list items, menus and cards half a phone wide.
 - Sections are 48 to 64px apart.
 - No walls of text. If a page has three paragraphs in a row before anything to
   look at, cut them or move them to a page of their own.

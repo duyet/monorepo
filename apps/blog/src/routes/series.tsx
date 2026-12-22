@@ -84,7 +84,7 @@ function SeriesPage(): ReactElement {
     <div>
       <PageHero title="Series" lead="Posts to read in order." />
 
-      <div className={`${tw.wrap} grid gap-2 pt-10`} aria-label="All series">
+      <div className={`${tw.wrap} grid gap-3 pt-10`} aria-label="All series">
         {cards.map(({ series, count, firstYear, lastYear }, i) => {
           const style: CSSProperties = {
             animationDelay: `${Math.min(i, 12) * 40}ms`,
@@ -99,8 +99,8 @@ function SeriesPage(): ReactElement {
               className="editorial-enter group relative grid bg-[var(--rd-surface)] sm:grid-cols-[200px_minmax(0,1fr)]"
               style={style}
             >
-              <ArtCanvas art={artAt(i)} play="hover" className="h-28" />
-              <div className="min-w-0 self-center p-5">
+              <ArtCanvas art={artAt(i)} play="hover" className="h-32" />
+              <div className={`min-w-0 self-center ${tw.cardPad}`}>
                 <BlockText
                   as="h2"
                   label={`${count} ${count === 1 ? "post" : "posts"} · ${span}`}

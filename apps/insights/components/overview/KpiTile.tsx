@@ -16,7 +16,7 @@ function KpiTile({ t }: { t: KpiTileData }) {
   const goodTrend = t.good ? !up : up;
   const hasSpark = t.spark.filter(Number.isFinite).length >= 2;
   return (
-    <div className="rd-card p-[18px] flex flex-col gap-3">
+    <div className="rd-card p-5 flex flex-col gap-3">
       <div className="flex justify-between items-center">
         <span className="rd-eyebrow text-[10.5px]">{t.k}</span>
         <span
