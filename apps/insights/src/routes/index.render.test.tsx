@@ -23,10 +23,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Pinned before anything renders. `formatGeneratedAt` calls `toLocaleDateString`
-// without a `timeZone` — the page's existing behaviour — so a golden recorded
-// on a machine in one zone would fail on a machine in another. Fixing the
-// zone here makes the snapshot reproducible without changing the page.
+// Pinned before anything renders, so a date formatted in local time can never
+// make a golden from one machine fail on a machine in another zone.
 process.env.TZ = "UTC";
 
 import type { ComponentType } from "react";
