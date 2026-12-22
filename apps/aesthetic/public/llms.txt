@@ -6,7 +6,7 @@ Agents can list, read and download every image. All URLs are absolute.
 
 ## Catalog
 
-- [catalog.json](https://aesthetic.duyet.net/data/catalog.json): machine-readable list of all 227 images - id, title, description, tags, palette, dimensions, score, source, license, image and thumbnail URLs.
+- [catalog.json](https://aesthetic.duyet.net/data/catalog.json): machine-readable list of all 237 images - id, title, description, tags, palette, dimensions, score, source, license, image and thumbnail URLs.
 - [llms-full.txt](https://aesthetic.duyet.net/llms-full.txt): the same catalog as markdown, one section per image.
 
 ## Reading images

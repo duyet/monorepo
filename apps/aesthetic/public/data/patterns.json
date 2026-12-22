@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T10:52:41.526Z",
+  "generatedAt": "2026-12-22T16:29:39.187Z",
   "patterns": [
     {
       "id": "intricate-vintage-textile-pattern-5516e6",
@@ -2625,6 +2625,80 @@
       "collectedAt": "2026-12-21T13:42:14.868Z"
     },
     {
+      "id": "floral-kaleidoscope-with-midjourney-9-1--eb5c40",
+      "title": "Floral kaleidoscope with Midjourney 9 (1/4)",
+      "image": "/p/floral-kaleidoscope-with-midjourney-9-1--eb5c40.webp",
+      "thumb": "/p/floral-kaleidoscope-with-midjourney-9-1--eb5c40-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": [
+        "#4f6a6e",
+        "#8d9371",
+        "#d26e1c",
+        "#d27526",
+        "#d88a2e"
+      ],
+      "tags": [
+        "floral",
+        "ochre",
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2135321951279444474",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 71,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 100,
+        "vintage": 56,
+        "pattern": 21
+      },
+      "collectedAt": "2026-12-22T16:29:22.119Z"
+    },
+    {
+      "id": "floral-kaleidoscope-with-midjourney-9-4--3af19c",
+      "title": "Floral kaleidoscope with Midjourney 9 (4/4)",
+      "image": "/p/floral-kaleidoscope-with-midjourney-9-4--3af19c.webp",
+      "thumb": "/p/floral-kaleidoscope-with-midjourney-9-4--3af19c-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": [
+        "#2b2c32",
+        "#343a49",
+        "#384751",
+        "#8e9073",
+        "#707070"
+      ],
+      "tags": [
+        "floral",
+        "teal",
+        "indigo",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2135321951279444474",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 71,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 88,
+        "vintage": 45,
+        "pattern": 58
+      },
+      "collectedAt": "2026-12-22T16:29:25.230Z"
+    },
+    {
       "id": "vintage-textile-pattern-illustration-fa653f",
       "title": "Vintage textile pattern illustration",
       "image": "/p/vintage-textile-pattern-illustration-fa653f.webp",
@@ -3449,6 +3523,43 @@
         "pattern": 60
       },
       "collectedAt": "2026-12-21T08:28:15.395Z"
+    },
+    {
+      "id": "floral-kaleidoscope-with-midjourney-9-3--a89695",
+      "title": "Floral kaleidoscope with Midjourney 9 (3/4)",
+      "image": "/p/floral-kaleidoscope-with-midjourney-9-3--a89695.webp",
+      "thumb": "/p/floral-kaleidoscope-with-midjourney-9-3--a89695-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": [
+        "#51758a",
+        "#ad9173",
+        "#938774",
+        "#506974",
+        "#6e7475"
+      ],
+      "tags": [
+        "floral",
+        "teal",
+        "ochre",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2135321951279444474",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 69,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 87,
+        "vintage": 46,
+        "pattern": 45
+      },
+      "collectedAt": "2026-12-22T16:29:24.356Z"
     },
     {
       "id": "tile-a53d5d",
@@ -6249,6 +6360,41 @@
       "collectedAt": "2026-12-21T16:23:32.650Z"
     },
     {
+      "id": "unseenai-photo-5-29907a",
+      "title": "@unseenai · photo 5",
+      "image": "/p/unseenai-photo-5-29907a.webp",
+      "thumb": "/p/unseenai-photo-5-29907a-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#34100e",
+        "#15100f",
+        "#6e1611",
+        "#4f130f",
+        "#8c1b13"
+      ],
+      "tags": [
+        "rose",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135387322673742253",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 59,
+        "resolution": 96,
+        "sharpness": 38,
+        "color": 78,
+        "vintage": 19,
+        "pattern": 88
+      },
+      "collectedAt": "2026-12-22T16:29:36.272Z"
+    },
+    {
       "id": "rank-badge-with-diaper-pattern-and-wave--0abb88",
       "title": "Rank Badge with Diaper Pattern and Wave Design",
       "image": "/p/rank-badge-with-diaper-pattern-and-wave--0abb88.webp",
@@ -6565,6 +6711,42 @@
         "pattern": 72
       },
       "collectedAt": "2026-12-21T16:23:35.832Z"
+    },
+    {
+      "id": "floral-kaleidoscope-with-midjourney-9-2--a82aa4",
+      "title": "Floral kaleidoscope with Midjourney 9 (2/4)",
+      "image": "/p/floral-kaleidoscope-with-midjourney-9-2--a82aa4.webp",
+      "thumb": "/p/floral-kaleidoscope-with-midjourney-9-2--a82aa4-thumb.webp",
+      "width": 816,
+      "height": 1456,
+      "palette": [
+        "#2c4e54",
+        "#192834",
+        "#183647",
+        "#506b69",
+        "#2f5a64"
+      ],
+      "tags": [
+        "floral",
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @KsunnyWazowski",
+        "url": "https://x.com/KsunnyWazowski/status/2135321951279444474",
+        "creator": "Ksunny_Wazowski",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 58,
+        "resolution": 68,
+        "sharpness": 100,
+        "color": 54,
+        "vintage": 33,
+        "pattern": 37
+      },
+      "collectedAt": "2026-12-22T16:29:23.128Z"
     },
     {
       "id": "folk-embroidery-from-kalotaszeg-2-fba615",
@@ -7211,6 +7393,42 @@
       "collectedAt": "2026-12-22T10:52:33.866Z"
     },
     {
+      "id": "unseenai-photo-6-9300aa",
+      "title": "@unseenai · photo 6",
+      "image": "/p/unseenai-photo-6-9300aa.webp",
+      "thumb": "/p/unseenai-photo-6-9300aa-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#194695",
+        "#122354",
+        "#112b6d",
+        "#161112",
+        "#143c8a"
+      ],
+      "tags": [
+        "teal",
+        "indigo",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135387322673742253",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 54,
+        "resolution": 96,
+        "sharpness": 27,
+        "color": 71,
+        "vintage": 15,
+        "pattern": 89
+      },
+      "collectedAt": "2026-12-22T16:29:37.837Z"
+    },
+    {
       "id": "tile-e74f9e",
       "title": "Tile",
       "image": "/p/tile-e74f9e.webp",
@@ -7281,6 +7499,40 @@
         "pattern": 50
       },
       "collectedAt": "2026-12-21T08:17:47.402Z"
+    },
+    {
+      "id": "unseenai-photo-1-ad3cd8",
+      "title": "@unseenai · photo 1",
+      "image": "/p/unseenai-photo-1-ad3cd8.webp",
+      "thumb": "/p/unseenai-photo-1-ad3cd8-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#141719",
+        "#e3d9c8",
+        "#2d2d29",
+        "#524f48"
+      ],
+      "tags": [
+        "ochre",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135387322673742253",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 53,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 12,
+        "vintage": 23,
+        "pattern": 50
+      },
+      "collectedAt": "2026-12-22T16:29:30.528Z"
     },
     {
       "id": "the-unaccounted-for-midjourney-v9-4-9-c89ba2",
@@ -7850,6 +8102,76 @@
       "collectedAt": "2026-12-21T08:08:15.358Z"
     },
     {
+      "id": "unseenai-photo-3-fbd5ce",
+      "title": "@unseenai · photo 3",
+      "image": "/p/unseenai-photo-3-fbd5ce.webp",
+      "thumb": "/p/unseenai-photo-3-fbd5ce-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#131418",
+        "#141a27",
+        "#d6d6da",
+        "#182237",
+        "#192b4a"
+      ],
+      "tags": [
+        "indigo",
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135387322673742253",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 48,
+        "resolution": 96,
+        "sharpness": 42,
+        "color": 20,
+        "vintage": 26,
+        "pattern": 74
+      },
+      "collectedAt": "2026-12-22T16:29:33.292Z"
+    },
+    {
+      "id": "unseenai-photo-4-9cac4c",
+      "title": "@unseenai · photo 4",
+      "image": "/p/unseenai-photo-4-9cac4c.webp",
+      "thumb": "/p/unseenai-photo-4-9cac4c-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#123071",
+        "#12234f",
+        "#111e44",
+        "#101c3c"
+      ],
+      "tags": [
+        "indigo",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135387322673742253",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 47,
+        "resolution": 96,
+        "sharpness": 27,
+        "color": 48,
+        "vintage": 11,
+        "pattern": 77
+      },
+      "collectedAt": "2026-12-22T16:29:34.956Z"
+    },
+    {
       "id": "i-am-lost-midjourney-9-1-4-75cf49",
       "title": "I am lost \nMidjourney 9 (1/4)",
       "image": "/p/i-am-lost-midjourney-9-1-4-75cf49.webp",
@@ -8089,6 +8411,42 @@
         "pattern": 81
       },
       "collectedAt": "2026-12-21T16:23:30.140Z"
+    },
+    {
+      "id": "unseenai-photo-2-310ddb",
+      "title": "@unseenai · photo 2",
+      "image": "/p/unseenai-photo-2-310ddb.webp",
+      "thumb": "/p/unseenai-photo-2-310ddb-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": [
+        "#1a271b",
+        "#212f1d",
+        "#263323",
+        "#cec6b5",
+        "#161e1a"
+      ],
+      "tags": [
+        "emerald",
+        "ochre",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135387322673742253",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 43,
+        "resolution": 85,
+        "sharpness": 79,
+        "color": 12,
+        "vintage": 23,
+        "pattern": 23
+      },
+      "collectedAt": "2026-12-22T16:29:32.151Z"
     },
     {
       "id": "with-you-3-4-b40cdd",
