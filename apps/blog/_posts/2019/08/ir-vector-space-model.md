@@ -35,7 +35,7 @@ Trong các bài biết về IR mình chủ yếu sẽ nói về cách tổ chứ
 Kiến trúc của một hệ thống IR
 
 <figure>
-  <img src="../../media/2019/ir-vector-space-model/IR-infra.png" />
+  <img src="/media/2019/ir-vector-space-model/IR-infra.png" />
   <figcaption>Nguồn: https://www.cl.cam.ac.uk/teaching/1415/InfoRtrv/lecture5.pdf</figcaption>
 </figure>
 

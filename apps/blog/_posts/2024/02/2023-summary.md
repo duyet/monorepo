@@ -20,45 +20,21 @@ In the first part of the year, I had busy with so many trips. I was in Kuala Lum
 
 I met friends and new people, and took many photos for our upcoming wedding that we have been planning for several years. My fiancé and I prefer a relaxed style of travel. Instead of rushing to popular tourist spots for photos, we like to spend time getting to know a place without feeling rushed. That's why some trips can be a bit boring with certain people.
 
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-    <div>
-        <img class="h-auto max-w-full rounded-lg mt-0" src="/media/2024/02/2023-summary/petronas.jpeg" alt="Petronas Towers illuminated at night in Kuala Lumpur" />
-        <img class="h-auto max-w-full rounded-lg mt-0" src="/media/2024/02/2023-summary/food-1.jpeg" alt="Malaysian street food scene" />
-    </div>
-    <div>
-        <img class="h-auto max-w-full rounded-lg mt-0" src="/media/2024/02/2023-summary/street.jpeg" alt="Street scene in Southeast Asia" />
-        <img class="h-auto max-w-full rounded-lg mt-0" src="/media/2024/02/2023-summary/foodstreet.jpeg" alt="Bustling food street with vendors and customers" />
-    </div>
-</div>
-
-<div><img class="h-auto max-w-full rounded-lg mt-0" src="/media/2024/02/2023-summary/melaka.jpeg" alt="Historic buildings in Melaka (Malacca)" /></div>
-
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-    <div class="">
-        <img class="h-auto max-w-full rounded-lg" src="/media/2024/02/2023-summary/hagiang-1.jpeg" alt="Mountain scenery in Ha Giang region" />
-        <img class="h-auto max-w-full rounded-lg" src="/media/2024/02/2023-summary/hagiang-3.jpg" alt="Rice terraces in Ha Giang" />
-    </div>
-    <div class="grid gap-2">
-        <img class="h-auto max-w-full rounded-lg" src="/media/2024/02/2023-summary/hagiang-nini.jpg" alt="Nini wedding photoshoot in scenic Ha Giang location" />
-    </div>
-</div>
-
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-    <img class="h-auto max-w-full rounded-lg grow" src="/media/2024/02/2023-summary/dalat-1.jpeg" alt="Flower fields in Dalat" />
-    <div class="grid gap-2">
-        <img class="h-auto max-w-full rounded-lg " src="/media/2024/02/2023-summary/dalat-2.jpg" alt="French colonial architecture in Dalat" />
-        <img class="h-auto max-w-full rounded-lg " src="/media/2024/02/2023-summary/kiengiang-2.jpg" alt="Coastal scenery in Kien Giang" />
-    </div>
-</div>
-
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-    <div class="grid gap-2">
-        <div><img class="h-auto max-w-full rounded-lg" src="/media/2024/02/2023-summary/kiengiang-1.jpeg" alt="Beach scenery in Kien Giang province" /></div>
-        <div><img class="h-auto max-w-full rounded-lg" src="/media/2024/02/2023-summary/kiengiang-nini.jpg" alt="Nini at beach in Kien Giang" /></div>
-    </div>
-    <div class="grid gap-2">
-        <div><img class="h-auto max-w-full rounded-lg" src="/media/2024/02/2023-summary/cantho-1.jpg" alt="Canal network in Can Tho Mekong Delta" /></div>
-    </div>
+<div class="img-bento">
+<img src="/media/2024/02/2023-summary/melaka.jpeg" alt="Historic buildings in Melaka (Malacca)" loading="lazy" />
+<img src="/media/2024/02/2023-summary/petronas.jpeg" alt="Petronas Towers illuminated at night in Kuala Lumpur" loading="lazy" />
+<img src="/media/2024/02/2023-summary/food-1.jpeg" alt="A bowl of noodles in Kuala Lumpur" loading="lazy" />
+<img src="/media/2024/02/2023-summary/foodstreet.jpeg" alt="Restaurants on a food street at night in Kuala Lumpur" loading="lazy" />
+<img src="/media/2024/02/2023-summary/hagiang-1.jpeg" alt="Pine trees on a hill in Ha Giang" loading="lazy" />
+<img src="/media/2024/02/2023-summary/hagiang-nini.jpg" alt="Nini under blossom trees in Ha Giang" loading="lazy" />
+<img src="/media/2024/02/2023-summary/hagiang-3.jpg" alt="Misty hills and a tiled roof in Ha Giang" loading="lazy" />
+<img src="/media/2024/02/2023-summary/dalat-2.jpg" alt="Buffaloes in a pine forest in Dalat" loading="lazy" />
+<img src="/media/2024/02/2023-summary/street.jpeg" alt="Highway junction seen from above in Kuala Lumpur" loading="lazy" />
+<img src="/media/2024/02/2023-summary/dalat-1.jpeg" alt="Watercolor paints and a sketch of pine trees in Dalat" loading="lazy" />
+<img src="/media/2024/02/2023-summary/kiengiang-1.jpeg" alt="A rock painted as a turtle by the sea in Kien Giang" loading="lazy" />
+<img src="/media/2024/02/2023-summary/kiengiang-2.jpg" alt="A handwritten sign in Kien Giang asking people not to litter the sea" loading="lazy" />
+<img src="/media/2024/02/2023-summary/kiengiang-nini.jpg" alt="Nini at the beach in Kien Giang" loading="lazy" />
+<img src="/media/2024/02/2023-summary/cantho-1.jpg" alt="Ninh Kieu night market in Can Tho" loading="lazy" />
 </div>
 
 # The second half of the year
@@ -95,7 +71,7 @@ Well, it's not entirely clear yet. I'm here enjoying my low-key lifestyle, at le
 
 ![](/media/2024/02/2023-summary/working-in-kl.jpeg)
 
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-    <img class="h-auto max-w-full rounded-lg" src="/media/2024/02/2023-summary/drink-2.jpeg" alt="Relaxing with drinks at a cafe in Kuala Lumpur" />
-    <img class="h-auto max-w-full rounded-lg" src="/media/2024/02/2023-summary/drink-3.jpeg" alt="Evening drinks with city lights in the background" />
+<div class="img-row">
+<img src="/media/2024/02/2023-summary/drink-2.jpeg" alt="A glass of whisky on ice" loading="lazy" />
+<img src="/media/2024/02/2023-summary/drink-3.jpeg" alt="A sour cocktail with a dried lemon slice" loading="lazy" />
 </div>
