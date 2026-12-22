@@ -112,7 +112,8 @@ describe("site header units", () => {
         ]}
       />
     );
-    expect(getByText("Chat").className).toContain("font-medium");
+    expect(getByText("Chat").getAttribute("aria-current")).toBe("page");
+    expect(getByText("API").getAttribute("aria-current")).toBeNull();
     expect(getByText("API")).toBeDefined();
   });
 

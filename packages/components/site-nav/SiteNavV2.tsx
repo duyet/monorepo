@@ -71,23 +71,23 @@ export function SiteNavV2({
     <>
       <header
         className={cn(
-          "relative z-40 h-12 w-full border-b transition-all duration-200",
+          "relative z-40 h-16 w-full border-b transition-colors duration-200",
           scrolled
-            ? "border-neutral-200/50 bg-white/70 backdrop-blur-md dark:border-white/5 dark:bg-[#0a0a0a]/70"
+            ? "border-border bg-background/90 backdrop-blur-md"
             : "border-transparent bg-transparent",
           className
         )}
       >
-        <div className="mx-auto flex h-full max-w-[1040px] items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-full max-w-[var(--rd-maxw)] items-center justify-between px-[var(--rd-pad)]">
           {/* Brand & Left Links */}
           <div className="flex items-center gap-8 h-full">
             <a
               href={brandHref}
-              className="flex items-center gap-1.5 text-sm font-bold tracking-tight text-neutral-900 dark:text-white animate-fade-in"
+              className="flex items-center gap-1.5 text-[0.9375rem] font-medium tracking-[-0.01em] text-foreground"
             >
               <span>{brandText}</span>
               <span
-                className="h-[6px] w-[6px] rounded-full bg-[var(--cf-orange)]"
+                className="h-[6px] w-[6px] bg-[var(--rd-accent)]"
                 aria-hidden="true"
               />
             </a>
@@ -104,11 +104,11 @@ export function SiteNavV2({
                     href={link.href}
                     aria-current={link.active ? "page" : undefined}
                     className={cn(
-                      "relative flex h-full items-center text-xs font-semibold tracking-tight transition-colors py-1.5 cursor-pointer",
-                      "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white",
-                      "after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-[var(--cf-orange)] after:transition-all after:duration-200",
+                      "relative flex h-full items-center py-1.5 font-mono text-[0.75rem] tracking-[0.04em] uppercase transition-colors cursor-pointer",
+                      "text-[var(--rd-text-3)] hover:text-foreground",
+                      "after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-[var(--rd-accent)]",
                       link.active
-                        ? "text-neutral-900 dark:text-white after:scale-x-100 after:opacity-100"
+                        ? "text-foreground after:scale-x-100 after:opacity-100"
                         : "after:scale-x-0 after:opacity-0"
                     )}
                   >
@@ -163,7 +163,7 @@ function AppsButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="hidden md:flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200/50 bg-neutral-50/50 text-neutral-600 hover:border-neutral-300 hover:bg-neutral-50 hover:text-neutral-900 dark:border-white/5 dark:bg-white/[0.02] dark:text-neutral-400 dark:hover:border-white/10 dark:hover:bg-white/[0.04] dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cf-orange)]"
+      className="hidden md:flex h-8 w-8 items-center justify-center border border-border text-muted-foreground hover:border-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rd-accent)]"
       aria-label="Open applications drawer"
     >
       <LayoutGrid className="size-4" />
@@ -176,11 +176,11 @@ function CommandPaletteButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex h-8 items-center gap-1.5 rounded-full border border-[var(--cf-orange)]/25 bg-[var(--cf-orange)]/[0.06] px-3 text-xs font-semibold text-[var(--cf-orange)] hover:bg-[var(--cf-orange)]/[0.12] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cf-orange)]"
+      className="inline-flex h-8 items-center gap-1.5 border border-border px-3 text-xs font-medium text-muted-foreground hover:border-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rd-accent)]"
       aria-label="Open command palette"
     >
-      <span className="opacity-90">Search</span>
-      <kbd className="hidden sm:inline-block font-mono text-[9px] bg-[var(--cf-orange)]/15 px-1 py-0.5 rounded opacity-90">
+      <span>Search</span>
+      <kbd className="hidden sm:inline-block font-mono text-[9px] bg-muted px-1 py-0.5">
         ⌘K
       </kbd>
     </button>
@@ -192,7 +192,7 @@ function MobileMenuButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="flex md:hidden h-8 w-8 items-center justify-center rounded-lg border border-neutral-200/50 bg-neutral-50/50 text-neutral-600 hover:border-neutral-300 hover:bg-neutral-50 hover:text-neutral-900 dark:border-white/5 dark:bg-white/[0.02] dark:text-neutral-400 dark:hover:border-white/10 dark:hover:bg-white/[0.04] dark:hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--cf-orange)]"
+      className="flex md:hidden h-8 w-8 items-center justify-center border border-border text-muted-foreground hover:border-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rd-accent)]"
       aria-label="Open navigation menu"
     >
       <Menu className="size-4" />

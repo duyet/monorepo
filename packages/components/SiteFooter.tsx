@@ -107,17 +107,7 @@ function footerGroups(source: string): FooterGroup[] {
 function FooterCol({ group }: { group: FooterGroup }) {
   return (
     <div>
-      <h4
-        style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: 11,
-          letterSpacing: "0.14em",
-          textTransform: "uppercase" as const,
-          color: "var(--rd-accent-ink)",
-          margin: "0 0 13px",
-          fontWeight: 500,
-        }}
-      >
+      <h4 className="m-0 mb-3 font-[family-name:var(--font-mono)] text-[0.75rem] font-normal tracking-[0.04em] text-[var(--rd-text-3)] uppercase">
         {group.heading}
       </h4>
       {group.items.map((item) => (
@@ -126,20 +116,7 @@ function FooterCol({ group }: { group: FooterGroup }) {
           href={item.href}
           target={referralTarget(item.href)}
           rel={referralRel(item.href)}
-          style={{
-            display: "block",
-            fontSize: 14,
-            color: "var(--rd-text-2)",
-            padding: "4px 0",
-            transition: "color .15s",
-            textDecoration: "none",
-          }}
-          onMouseEnter={(e) => {
-            (e.target as HTMLElement).style.color = "var(--rd-accent-ink)";
-          }}
-          onMouseLeave={(e) => {
-            (e.target as HTMLElement).style.color = "var(--rd-text-2)";
-          }}
+          className="block py-1 text-[0.9375rem] text-[var(--rd-text-2)] no-underline transition-colors hover:text-[var(--rd-text)]"
         >
           {item.label}
         </a>
@@ -161,55 +138,22 @@ export function SiteFooter({
       : base;
 
   return (
-    <footer
-      className={cn("border-t", className)}
-      style={{
-        background: "var(--rd-bg-sub)",
-        borderColor: "var(--rd-border)",
-      }}
-    >
-      <div
-        style={{
-          maxWidth: "var(--rd-maxw)",
-          margin: "0 auto",
-          padding: "54px var(--rd-pad) 40px",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            gap: "40px 64px",
-            flexWrap: "wrap",
-          }}
-        >
-          <div style={{ maxWidth: 300 }}>
-            <SocialHandles className="mb-3" />
-            <div
-              style={{
-                fontSize: 22,
-                fontWeight: 600,
-                letterSpacing: "-0.03em",
-              }}
-            >
-              duyet<span style={{ color: "var(--rd-accent)" }}>.net</span>
-            </div>
+    <footer className={cn("border-t border-[var(--rd-line)]", className)}>
+      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-14 pb-12">
+        <div className="flex flex-wrap justify-between gap-x-16 gap-y-10">
+          <div>
+            <p className="m-0 mb-3 font-[family-name:var(--font-mono)] text-[1.25rem] tracking-[-0.03em] text-[var(--rd-text)]">
+              duyet.net
+            </p>
+            <SocialHandles />
           </div>
-          <div
-            style={{
-              display: "flex",
-              gap: 56,
-              flexWrap: "wrap",
-            }}
-          >
+          <div className="grid grid-cols-2 gap-x-14 gap-y-10 sm:grid-cols-4">
             {groups.map((group) => (
               <FooterCol key={group.heading} group={group} />
             ))}
           </div>
         </div>
-        {children ? (
-          <div style={{ marginTop: 32 }}>{children}</div>
-        ) : null}
+        {children ? <div className="mt-8">{children}</div> : null}
       </div>
     </footer>
   );

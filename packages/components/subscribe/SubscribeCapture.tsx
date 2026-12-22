@@ -116,12 +116,12 @@ function SubscribeForm({
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="you@example.com"
-        className="h-9 w-full rounded-[8px] border border-[var(--rd-border)] bg-[var(--rd-bg)] px-3 text-[13px] text-[var(--rd-text)] outline-none focus:border-[var(--rd-text)]"
+        className="h-9 w-full border border-[var(--rd-border)] bg-[var(--rd-bg)] px-3 text-[13px] text-[var(--rd-text)] outline-none focus:border-[var(--rd-text)]"
       />
       <button
         type="submit"
         disabled={status === "loading"}
-        className="h-9 rounded-[8px] bg-[var(--rd-text)] px-3 text-[13px] font-medium text-[var(--rd-bg)] disabled:opacity-50"
+        className="h-9 bg-[var(--rd-text)] px-3 text-[13px] font-medium text-[var(--rd-bg)] disabled:opacity-50"
       >
         {status === "loading" ? "Subscribing…" : "Subscribe"}
       </button>
@@ -142,10 +142,10 @@ function SubscribeDitherPanel(): JSX.Element {
       style={{ "--subscribe-dither": SUBSCRIBE_DITHER } as CSSProperties}
     >
       <div className="relative z-10 mt-auto flex min-h-[13.5rem] flex-col justify-end gap-1 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--rd-accent-bg,#fbeee7)_92%,transparent)_0%,transparent_58%)] p-5">
-        <p className="font-[family-name:var(--font-display)] text-[11px] tracking-[0.16em] text-[var(--rd-accent-ink,#b54a1f)] uppercase">
+        <p className="font-mono text-[11px] tracking-[0.04em] text-[var(--rd-accent-ink,#b54a1f)] uppercase">
           duyet.net
         </p>
-        <p className="font-[family-name:var(--font-display)] text-[1.35rem] leading-[1.05] tracking-[-0.03em] text-[var(--rd-accent-ink,#b54a1f)]">
+        <p className="text-[1.35rem] leading-[1.05] tracking-[-0.03em] text-[var(--rd-accent-ink,#b54a1f)]">
           Get updates
         </p>
       </div>
@@ -180,7 +180,7 @@ export function SubscribeCapture({
 
   if (subscribed && variant === "button") return null;
 
-  const triggerClass = `rounded-[8px] border border-[var(--rd-border)] bg-[var(--rd-bg)] px-2.5 py-1 text-[12px] font-medium text-[var(--rd-text)] hover:border-[color-mix(in_srgb,var(--rd-text)_40%,var(--rd-border))] ${className ?? ""}`;
+  const triggerClass = `border border-[var(--rd-border)] bg-[var(--rd-bg)] px-2.5 py-1 text-[12px] font-medium text-[var(--rd-text)] hover:border-[color-mix(in_srgb,var(--rd-text)_40%,var(--rd-border))] ${className ?? ""}`;
 
   // Radix Dialog crashes SSR here (useRef of null) and Start then paints
   // an empty <main>. Same markup on server and first client paint.
@@ -197,7 +197,7 @@ export function SubscribeCapture({
 
     return (
       <div className={className}>
-        <p className="font-[var(--font-mono)] text-xl font-semibold tracking-tight text-[var(--rd-text,#1a1a1a)] mb-4">
+        <p className="mb-4 text-[1.125rem] font-medium tracking-[-0.01em] text-[var(--rd-text)]">
           Get updates
         </p>
         <p className="mb-3 max-w-sm text-[13.5px] leading-snug text-[var(--rd-text-2,#525252)]">
@@ -225,7 +225,7 @@ export function SubscribeCapture({
         </button>
       </DialogTrigger>
       <DialogContent
-        className="grid w-[min(540px,calc(100vw-2rem))] gap-0 overflow-hidden rounded-[8px] border border-[var(--rd-border)] bg-[var(--rd-bg)] p-0 shadow-none sm:max-w-[540px] sm:grid-cols-[minmax(140px,0.42fr)_1fr]"
+        className="grid w-[min(540px,calc(100vw-2rem))] gap-0 overflow-hidden border border-[var(--rd-border)] bg-[var(--rd-bg)] p-0 shadow-none sm:max-w-[540px] sm:grid-cols-[minmax(140px,0.42fr)_1fr]"
         showCloseButton
       >
         <SubscribeDitherPanel />

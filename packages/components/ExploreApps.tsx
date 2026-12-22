@@ -10,6 +10,7 @@
  *
  * Pass `currentApp` to drop the app the visitor is already on.
  */
+import { cn } from "@duyet/libs/utils";
 import type { ReactNode } from "react";
 
 export type ExploreAppKey =
@@ -264,37 +265,32 @@ export function ExploreApps({
   const apps = APPS.filter((a) => a.key !== currentApp);
 
   return (
-    <section
-      className={className}
-      style={{ borderTop: "1px solid var(--rd-border)" }}
-    >
-      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-4">
+    <section className={cn("border-t border-[var(--rd-line)]", className)}>
+      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-12">
         {eyebrow && (
-          <p className="mb-1 font-mono text-[10.5px] font-medium tracking-[0.14em] text-[var(--rd-text-3)] uppercase">
+          <p className="m-0 mb-2 font-[family-name:var(--font-mono)] text-[0.75rem] tracking-[0.04em] text-[var(--rd-text-3)] uppercase">
             {eyebrow}
           </p>
         )}
-        <h2 className="mb-1.5 text-[12px] font-medium tracking-tight text-[var(--rd-text-3)]">
+        <h2 className="m-0 mb-4 text-[1.125rem] font-medium text-[var(--rd-text)]">
           {title}
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-14 sm:grid-cols-2">
           {apps.map((app) => (
             <a
               key={app.key}
               href={app.href}
-              className="rd-explore-row group flex min-w-0 items-center gap-2 py-1 no-underline text-inherit"
+              className="group flex min-w-0 items-center gap-3 border-b border-[var(--rd-line)] py-3 text-inherit no-underline"
               title={app.blurb}
             >
-              <span className="rd-explore-glyph shrink-0 text-[var(--rd-text-4)] [&_svg]:w-[13px] [&_svg]:h-[13px]">
+              <span className="shrink-0 text-[var(--rd-text-3)] [&_svg]:h-[18px] [&_svg]:w-[18px]">
                 {app.glyph}
               </span>
-
-              <span className="text-[13px] text-[var(--rd-text)] truncate group-hover:text-[var(--rd-accent-ink)] transition-colors duration-150">
+              <span className="truncate text-[0.9375rem] text-[var(--rd-text)] transition-colors group-hover:text-[var(--rd-accent-ink)]">
                 {app.name}
               </span>
-
-              <span className="ml-auto font-[var(--font-mono)] text-[10.5px] text-[var(--rd-text-4)] truncate">
+              <span className="ml-auto truncate font-[family-name:var(--font-mono)] text-[0.8125rem] text-[var(--rd-text-3)]">
                 {app.domain}
               </span>
             </a>
