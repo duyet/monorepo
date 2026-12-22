@@ -6,7 +6,6 @@ export const COLLECTOR_WORKFLOWS = [
   "data-sync-wakatime.yml",
   "data-sync-cloudflare.yml",
   "data-sync-posthog.yml",
-  "data-sync-llm-timeline.yml",
   "data-sync-github.yml",
   "data-sync-unsplash.yml",
   "data-sync-unsplash-photos.yml",
