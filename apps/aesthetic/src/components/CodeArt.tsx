@@ -60,11 +60,9 @@ export function CodeArt({
   return (
     <figure className="min-w-0">
       <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-muted">
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          className="block h-full w-full"
-        />
+        <span aria-hidden="true">
+          <canvas ref={canvasRef} className="block h-full w-full" />
+        </span>
         {failed && (
           <span className="absolute inset-0 flex items-center justify-center p-4 text-center text-xs text-muted-foreground">
             Art unavailable
