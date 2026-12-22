@@ -10,17 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as CodeRouteImport } from './routes/code'
 import { Route as ContributeRouteImport } from './routes/contribute'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CodeRoute = CodeRouteImport.update({
-  id: '/code',
-  path: '/code',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContributeRoute = ContributeRouteImport.update({
@@ -31,31 +25,27 @@ const ContributeRoute = ContributeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/code': typeof CodeRoute
   '/contribute': typeof ContributeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/code': typeof CodeRoute
   '/contribute': typeof ContributeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/code': typeof CodeRoute
   '/contribute': typeof ContributeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/code' | '/contribute'
+  fullPaths: '/' | '/contribute'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/code' | '/contribute'
-  id: '__root__' | '/' | '/code' | '/contribute'
+  to: '/' | '/contribute'
+  id: '__root__' | '/' | '/contribute'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  CodeRoute: typeof CodeRoute
   ContributeRoute: typeof ContributeRoute
 }
 
@@ -66,13 +56,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/code': {
-      id: '/code'
-      path: '/code'
-      fullPath: '/code'
-      preLoaderRoute: typeof CodeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contribute': {
@@ -87,7 +70,6 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  CodeRoute: CodeRoute,
   ContributeRoute: ContributeRoute,
 }
 export const routeTree = rootRouteImport

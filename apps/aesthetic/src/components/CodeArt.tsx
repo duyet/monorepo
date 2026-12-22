@@ -29,11 +29,14 @@ export function CodeArt({
   seed,
   grain,
   label,
+  aspect = "aspect-[4/5]",
 }: {
   pattern: string;
   seed: number;
   grain: number;
   label: string;
+  /** Tailwind aspect class; varies the card's height in the masonry. */
+  aspect?: string;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [failed, setFailed] = useState(false);
@@ -58,9 +61,9 @@ export function CodeArt({
   }, [pattern, seed, grain]);
 
   return (
-    <figure className="min-w-0">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-md bg-muted">
-        <span aria-hidden="true">
+    <figure className="mb-1 min-w-0 break-inside-avoid">
+      <div className={`relative ${aspect} overflow-hidden bg-muted`}>
+        <span aria-hidden="true" className="block h-full">
           <canvas ref={canvasRef} className="block h-full w-full" />
         </span>
         {failed && (
@@ -69,7 +72,7 @@ export function CodeArt({
           </span>
         )}
       </div>
-      <figcaption className="mt-1.5 flex items-baseline justify-between gap-2 text-xs">
+      <figcaption className="mt-1 flex items-baseline justify-between gap-2 px-0.5 text-[11px]">
         <span>{label}</span>
         <span className="font-mono text-[10px] text-muted-foreground">
           seed {seed}

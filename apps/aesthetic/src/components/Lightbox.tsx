@@ -56,6 +56,112 @@ function LikeButton({ id }: { id: string }) {
   );
 }
 
+/**
+ * Download the image at a chosen long edge. Sizes at or above the stored file
+ * just link to it; smaller ones are re-encoded in the browser.
+ */
+function DownloadControl({ pattern }: { pattern: Pattern }) {
+  const max = Math.min(1600, Math.max(pattern.width, pattern.height));
+  const presets = [...new Set([480, 800, 1200, max])]
+    .filter((size) => size <= max)
+    .sort((a, b) => a - b);
+  const [choice, setChoice] = useState(
+    String(presets[presets.length - 1] ?? max)
+  );
+  const [custom, setCustom] = useState(presets[presets.length - 1] ?? max);
+  const [busy, setBusy] = useState(false);
+
+  const saveOriginal = useCallback(() => {
+    const link = document.createElement("a");
+    link.href = pattern.image;
+    link.download = `${pattern.id}.webp`;
+    link.click();
+  }, [pattern.id, pattern.image]);
+
+  const download = useCallback(async () => {
+    const target = Math.max(
+      64,
+      Math.min(max, choice === "custom" ? custom : Number(choice))
+    );
+    if (target >= max) {
+      saveOriginal();
+      return;
+    }
+    setBusy(true);
+    try {
+      const image = new Image();
+      image.src = pattern.image;
+      await image.decode();
+      const scale = target / Math.max(image.naturalWidth, image.naturalHeight);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(image.naturalWidth * scale);
+      canvas.height = Math.round(image.naturalHeight * scale);
+      const context = canvas.getContext("2d");
+      if (!context) return;
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const blob =
+        (await new Promise<Blob | null>((resolve) =>
+          canvas.toBlob(resolve, "image/webp", 0.9)
+        )) ??
+        (await new Promise<Blob | null>((resolve) =>
+          canvas.toBlob(resolve, "image/jpeg", 0.92)
+        ));
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${pattern.id}-${target}px.${blob.type === "image/jpeg" ? "jpg" : "webp"}`;
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      // A failed resize should not cost the download entirely.
+      saveOriginal();
+    } finally {
+      setBusy(false);
+    }
+  }, [choice, custom, max, pattern.id, pattern.image, saveOriginal]);
+
+  return (
+    <span className="flex items-center gap-1">
+      <select
+        value={choice}
+        onChange={(event) => setChoice(event.target.value)}
+        aria-label="Download size (long edge)"
+        className="rounded-full bg-white/10 px-2 py-1.5 text-xs text-white outline-none transition focus:bg-white/20"
+      >
+        {presets.map((size) => (
+          <option key={size} value={size} className="text-foreground">
+            {size >= max ? "Full" : `${size}px`}
+          </option>
+        ))}
+        <option value="custom" className="text-foreground">
+          Custom
+        </option>
+      </select>
+      {choice === "custom" && (
+        <input
+          type="number"
+          min={64}
+          max={max}
+          step={16}
+          value={custom}
+          onChange={(event) => setCustom(Number(event.target.value))}
+          aria-label="Custom size in pixels (long edge)"
+          className="w-16 rounded-full bg-white/10 px-2 py-1.5 text-right text-xs tabular-nums text-white outline-none focus:bg-white/20"
+        />
+      )}
+      <button
+        type="button"
+        onClick={download}
+        disabled={busy}
+        className="rounded-full px-2 py-1.5 text-xs text-white/70 transition hover:bg-white/10 hover:text-white disabled:opacity-50"
+      >
+        {busy ? "…" : "Download ↓"}
+      </button>
+    </span>
+  );
+}
+
 export function Lightbox({
   pattern,
   index,
@@ -249,8 +355,8 @@ export function Lightbox({
               <span className="text-[10px] text-white/50">/ 100</span>
             </span>
           </div>
-          <div className="mt-1 flex items-center gap-2">
-            <p className="min-w-0 flex-1 truncate text-[11px] text-white/50">
+          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <p className="min-w-0 basis-full truncate text-[11px] text-white/50 md:basis-auto md:flex-1">
               {index + 1}/{total} · {formatDimensions(pattern)} ·{" "}
               {pattern.source.name}
               {pattern.source.creator ? ` · ${pattern.source.creator}` : ""}
@@ -265,13 +371,7 @@ export function Lightbox({
             >
               Original ↗
             </a>
-            <a
-              href={pattern.image}
-              download={`${pattern.id}.webp`}
-              className="rounded-full px-3 py-2 text-xs text-white/70 transition hover:bg-white/10 hover:text-white"
-            >
-              Download ↓
-            </a>
+            <DownloadControl pattern={pattern} />
           </div>
         </div>
       </div>
