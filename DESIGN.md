@@ -24,8 +24,10 @@ Keep the product content, routes, data loading, auth, and app workflows intact.
 - One font: Geist, with Geist Mono for dates and numbers. No serif, no uppercase
   labels. The CV document is the only exception.
 - Square corners, no shadows. Round is for status dots only.
-- No lines. Separate with space, then with a grey fill (`--rd-surface`). Only a
-  form field on the page background has a border (`--rd-border-2`).
+- No lines. Separate with space, then with a grey fill (`--rd-surface`). Two
+  exceptions: a form field on the page background has a border
+  (`--rd-border-2`), and a table has a dark line under its header and faint
+  lines between rows. A table has no box, no vertical lines and no zebra fill.
 - Hover is an underline on a row title, or one step darker on a fill.
 
 ## Layout
@@ -33,7 +35,8 @@ Keep the product content, routes, data loading, auth, and app workflows intact.
 - Start with the real app content, not a marketing landing page.
 - Use left-aligned page headers with clear hierarchy.
 - One column, 640px of content (`--rd-maxw`, `--rd-pad`), on every screen size.
-  No side rails. Do not place cards inside cards.
+  No side rails. Do not place cards inside cards. In a blog post, tables and
+  pictures may be wider than the text (see App Notes).
 - Keep it simple: the art is the decoration, the text is short. An index page
   on the home site and the blog opens with a small mono title (`PageHero`) and
   one short sentence, then the content.
@@ -63,7 +66,9 @@ Keep the product content, routes, data loading, auth, and app workflows intact.
   story is on `/about`.
 - `apps/blog`: the listing nests child posts under their parent (`parent:`) and
   quotes the post a follow-up continues (`quote:`), under quote marks cut out
-  of art.
+  of art. Text and code keep the 640px column. A table with three columns grows
+  to 52rem, one with four or more to 70rem, so it does not scroll on a desktop.
+  Pictures grow to 70rem but never past their own size.
 - `apps/homelab`: always dark.
 - `apps/burns`: a full-screen app that keeps its own look. No footer, no site links, no art.
 - `apps/photos`, `apps/aesthetic`: the images are the page, so the gallery is

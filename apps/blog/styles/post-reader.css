@@ -3,7 +3,7 @@
  *
  * Typography + rhythm (size / leading / flow, fonts, colors, radius) come from
  * typeset.css (`.typeset .typeset-blog`). This file owns only the editorial
- * *layout*: the 68ch measure grid and the full-bleed media breakout. The two
+ * *layout*: the text column and the wide content that can leave it. The two
  * compose — Typeset styles the elements, this file places them on the grid.
  */
 
@@ -17,6 +17,18 @@
   --reader-muted: var(--muted-foreground);
   --reader-ink: var(--foreground);
   --reader-accent: var(--rd-accent);
+  /* Edges inside content. --border is transparent in this design. */
+  --reader-line: color-mix(in srgb, var(--rd-text) 14%, transparent);
+
+  /* How wide a table or a picture can get. 100vw includes the scrollbar, so
+   * leave room for it. */
+  --post-wide: min(70rem, 100vw - 2 * var(--rd-pad) - 16px);
+}
+
+@media (max-width: 760px) {
+  .post-reader {
+    --post-wide: 100%;
+  }
 }
 
 .dark .post-reader {
@@ -55,10 +67,6 @@
 
 /* ----------- Typeset: narrow measure, generous leading ------------ */
 
-/* The body wrapper spans the wider track; text stays at ~68ch through
- * the CSS-grid below, while figures/images/tables can break out to fill
- * the full available width. Keeps a reading-friendly column without
- * starving wide media of space. */
 .post-reader .post-body {
   width: 100%;
   margin-left: auto;
@@ -75,39 +83,45 @@
   text-rendering: optimizeLegibility;
 
   display: grid;
-  grid-template-columns: [full-start main-start] minmax(0, 1fr) [main-end
-      full-end];
-  column-gap: 0;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-/* Every typeset child defaults to the narrow text track. */
 .post-reader .typeset > * {
-  grid-column: main;
   min-width: 0;
 }
 
-/* Wide media take the full track and center within it. Code blocks stay in the
- * main track so they share the body-text measure (long lines scroll). */
-.post-reader .typeset > :where(figure, table, img, video, iframe, .full-bleed),
-.post-reader .typeset > p:has(> img:only-child):not(:has(> img.inline-icon)),
-.post-reader .typeset > p:has(> a > img:only-child):not(:has(img.inline-icon)),
-.post-reader .typeset > p:has(> .full-bleed),
-.post-reader .typeset > div:has(> table) {
-  grid-column: full;
-  width: 100%;
-  max-width: none;
-  margin-left: 0;
-  margin-right: 0;
+/* ----------- Wide content ------------------------------------------ */
+
+/* Text and code keep the column. Pictures and big tables may grow to
+ * --post-wide, centered on the column: `justify-self` lets a grid child be
+ * wider than its track. lib/post-media.ts adds the classes. */
+.post-reader
+  .typeset
+  > :is(
+    .post-media,
+    .img-row,
+    .img-grid,
+    .img-bento,
+    .tweet-row,
+    .full-bleed,
+    figure:has(img, video, iframe),
+    iframe
+  ),
+.post-reader .typeset > p:has(> .full-bleed) {
+  justify-self: center;
+  width: var(--post-wide);
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
 }
 
-/* Notes are short-form. Collapse the 68ch editorial grid so title and body
+/* Notes are short-form. Collapse the editorial grid so title and body
  * share one left edge. These rules sit after `.post-reader .typeset` so they
  * win (same two-class specificity, later source). */
+.post-reader.post-reader--note {
+  --post-wide: 100%;
+}
 .post-reader.post-reader--note .typeset {
   display: block;
-}
-.post-reader.post-reader--note .typeset > * {
-  grid-column: unset;
 }
 .post-reader.post-reader--note .typeset > .not-typeset,
 .post-reader.post-reader--note .typeset > .not-prose {
@@ -115,42 +129,23 @@
   margin-right: 0;
 }
 
-.post-reader .typeset > :is(figure, table, img, video, iframe) {
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-}
-
+/* A picture keeps its own size up to the space it has, so small ones are not
+ * blown up and big screenshots stay readable. Nothing is taller than the
+ * screen. */
 .post-reader .typeset img,
 .post-reader .typeset video {
   display: block;
-  width: 100%;
+  width: auto;
   height: auto;
   max-width: 100%;
-  /* Cap image height to the viewport so nothing is taller than the screen,
-   * even as the container widens. object-fit keeps the aspect ratio and
-   * centers the image within the capped box (tall portrait shots letterbox
-   * horizontally; wide shots fill the width up to the cap). */
-  max-height: 88vh;
-  object-fit: contain;
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
+  max-height: 85vh;
+  margin: 0 auto !important;
+  padding: 0 !important;
 }
-
-/* Images are wrapped in <p> by the renderer; the <img> itself is zeroed
- * above, so this wrapper carries the vertical rhythm — keep breathing room
- * between an image and the surrounding text. Side-by-side groups use
- * `.img-row` (a <div>, not a <p>) and set their own margin below. */
-.post-reader .typeset > p:has(> img:only-child),
-.post-reader .typeset > p:has(> a > img:only-child) {
-  margin-top: 2rem;
-  margin-bottom: 2rem;
-}
-
-.post-reader .typeset figure > img,
-.post-reader .typeset figure > video {
-  margin: 0 auto;
+.post-reader .typeset > :is(img, video) {
+  justify-self: center;
+  max-width: var(--post-wide);
+  margin: 2.5rem 0 !important;
 }
 
 /* Small inline icon inside a line of text (e.g. a favicon before a link).
@@ -359,20 +354,6 @@
   color: var(--reader-muted);
 }
 
-/* A single image / code block / table shouldn't span the full wide media
- * track — that reads too big. Keep them to a comfortable measure and center.
- * Side-by-side groups (.img-row) still use the full width. */
-.post-reader .typeset > p:has(> img:only-child) > img,
-.post-reader .typeset > p:has(> a > img:only-child) img,
-.post-reader .typeset > img,
-.post-reader .typeset > figure > img,
-.post-reader .typeset > table,
-.post-reader .typeset > div:has(> table) {
-  max-width: 1100px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
 /* Code blocks fill the main text track so they span the exact same measure as
    body paragraphs; long lines scroll horizontally (overflow-x-auto). */
 .post-reader .typeset > pre {
@@ -380,101 +361,56 @@
   max-width: 100%;
 }
 
-.post-reader .typeset > table,
-.post-reader .typeset > div:has(> table) {
-  width: fit-content;
-  min-width: 0;
-  max-width: min(1100px, 100%);
-}
-
-/* Side-by-side image row: <div class="img-row"> wrapping multiple <img>.
- * Takes the full track and lays the images out as flex columns. `width: auto`
- * overrides the global typeset img sizing so flex sizing controls the layout
- * instead.
- *
- * `nowrap` is deliberate: with `flex-wrap: wrap`, flexbox decides line breaks
- * from each image's intrinsic width *before* shrinking, so a row of wide
- * screenshots (e.g. 2000px shots in a ~1300px track) wraps to a vertical
- * stack and never shrinks back. `nowrap` keeps them on one line and lets
- * `flex-shrink` size them down to fit. The mobile query below restores
- * stacking so the shrunk images don't become unreadable slivers. */
+/* Side by side: <div class="img-row">. `nowrap` keeps wide screenshots on one
+ * line; with `wrap` they would stack before they shrink. */
 .post-reader .typeset .img-row {
-  grid-column: full;
   display: flex;
-  flex-wrap: nowrap;
   justify-content: center;
   align-items: flex-start;
   gap: 1rem;
-  width: 100%;
-  margin: 2rem 0;
+}
+.post-reader .typeset .img-row > * {
+  flex: 0 1 auto;
+  min-width: 0;
 }
 .post-reader .typeset .img-row img {
-  /* Size each box to its image, don't stretch it to a fixed fraction. A
-   * stretched box + object-fit centered portrait shots with big side gaps
-   * (two images shoved to opposite ends). With flex 0 1 auto + height:auto,
-   * wide images shrink to fill the row while portrait ones keep their
-   * natural width and sit close together (justify-content centers the set). */
-  flex: 0 1 auto;
-  width: auto;
-  height: auto;
-  min-width: 0;
-  max-height: 78vh;
-  max-width: 100%;
   margin: 0 !important;
 }
 
-/* Bento image grid: <div class="img-bento"> wrapping multiple <img>.
- * Six-column grid on the full track; the first image is the hero (4 cols,
- * 2 rows), the next two stack beside it, and the rest flow three per row.
- * Fixed rows + object-fit: cover give every tile a known size regardless of
- * each screenshot's intrinsic width; object-position: top keeps app headers
- * visible when tall shots crop. */
-.post-reader .typeset .img-bento {
-  grid-column: full;
+/* A long run of images: two per row, in reading order. */
+.post-reader .typeset .img-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  grid-auto-rows: clamp(90px, 14vw, 130px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 1rem;
-  width: 100%;
-  margin: 2rem 0;
+}
+
+/* A gallery: <div class="img-bento">. The first image fills the row. The rest
+ * fall into two columns, whole and not cropped, so details stay readable. */
+.post-reader .typeset .img-bento {
+  columns: 2;
+  column-gap: 1rem;
 }
 .post-reader .typeset .img-bento img {
-  grid-column: span 2;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  margin: 0 !important;
-  border: 1px solid var(--reader-hairline);
+  max-height: none;
+  margin-bottom: 1rem !important;
+  break-inside: avoid;
 }
 .post-reader .typeset .img-bento img:first-child {
-  grid-column: span 4;
-  grid-row: span 2;
+  column-span: all;
 }
 
-@media (max-width: 640px) {
-  .post-reader .typeset .img-bento {
-    grid-template-columns: 1fr;
-    grid-auto-rows: auto;
-  }
-  .post-reader .typeset .img-bento img,
-  .post-reader .typeset .img-bento img:first-child {
-    grid-column: auto;
-    grid-row: auto;
-    height: auto;
-  }
-}
-
-/* On phones a single row of two wide screenshots shrinks to unreadable
- * slivers, so fall back to a vertical stack. */
 @media (max-width: 640px) {
   .post-reader .typeset .img-row {
     flex-direction: column;
     align-items: center;
   }
-  .post-reader .typeset .img-row img {
-    width: 100%;
-    max-width: 1024px;
+  .post-reader .typeset .img-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .post-reader .typeset .img-bento {
+    columns: 1;
   }
 }
 
@@ -486,33 +422,86 @@
   text-align: center;
 }
 
-/* Tables fit the content; cells use compact rhythm. */
-.post-reader .typeset table {
-  display: block;
+/* Tables have no box and no vertical lines: one dark line under the header,
+ * a faint one between rows. The text starts on the same edge as the post. */
+.post-reader .typeset .post-table {
   overflow-x: auto;
-  width: fit-content;
-  max-width: 100%;
-  margin-left: auto;
-  margin-right: auto;
+  scrollbar-width: thin;
+  margin: 2rem 0;
+}
+
+/* Three columns get some more room, four and more as much as they need. */
+.post-reader .typeset > .post-table:has(tr > :nth-child(3)) {
+  justify-self: center;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(52rem, var(--post-wide));
+}
+.post-reader .typeset > .post-table:has(tr > :nth-child(4)) {
+  max-width: var(--post-wide);
+}
+
+.post-reader .typeset .post-table table {
+  width: 100%;
+  margin: 0;
   border-collapse: collapse;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   line-height: 1.55;
+  font-variant-numeric: tabular-nums;
 }
 
-.post-reader .typeset table thead {
-  border-bottom: 1px solid var(--reader-hairline);
+.post-reader .typeset .post-table :is(th, td) {
+  padding: 0.75rem 1.5rem 0.75rem 0;
+  border-bottom: 1px solid var(--reader-line);
+  vertical-align: top;
+}
+.post-reader .typeset .post-table :is(th, td):last-child {
+  padding-right: 0;
+}
+.post-reader .typeset .post-table tbody tr:last-child td {
+  border-bottom: 0;
 }
 
-.post-reader .typeset table th,
-.post-reader .typeset table td {
-  padding: 0.625rem 0.875rem;
-  text-align: left;
-  border-bottom: 1px solid var(--reader-hairline);
-}
-
-.post-reader .typeset table th {
-  font-weight: 600;
+.post-reader .typeset .post-table th {
+  padding-top: 0;
+  border-bottom-color: var(--reader-ink);
+  font-weight: 500;
   color: var(--reader-ink);
+  white-space: nowrap;
+}
+.post-reader .typeset .post-table strong {
+  font-weight: 500;
+}
+
+/* A header row with no text is only there because markdown needs one. */
+.post-reader .typeset .post-table thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+
+/* A phone can not fit many columns. Cells keep a readable width, the table
+ * scrolls, and the first column stays to say what the row is. */
+@media (max-width: 760px) {
+  .post-reader .typeset .post-table :is(th, td) {
+    padding-right: 1rem;
+    white-space: normal;
+  }
+  .post-reader .typeset .post-table:has(tr > :nth-child(4)) :is(th, td) {
+    min-width: 8.5rem;
+  }
+  /* Narrow enough that the next column shows, so it is clear it scrolls. */
+  .post-reader .typeset .post-table:has(tr > :nth-child(5)) :is(th, td) {
+    min-width: 6.75rem;
+  }
+  .post-reader
+    .typeset
+    .post-table:has(tr > :nth-child(4))
+    tr
+    > :first-child {
+    position: sticky;
+    left: 0;
+    min-width: 0;
+    background: var(--rd-bg);
+  }
 }
 
 /* ```prompt blocks: agent prompts, not code. Wrap long lines instead of
@@ -527,12 +516,12 @@
 }
 
 /* The loop diagram is small and reads best at the body-text measure, not the
- * wide media track every other image uses. Keep it in the main column. */
+ * wide measure every other image uses. Keep it in the main column. */
 .post-reader .typeset > p:has(> img[src$="loop.svg"]) {
-  grid-column: main;
+  width: 100%;
 }
 .post-reader .typeset > p:has(> img[src$="loop.svg"]) > img {
-  max-width: 100%;
+  width: 100%;
 }
 
 .post-reader .typeset p {
@@ -681,14 +670,11 @@
  * centered in the text column. Wrap on small screens so live iframes don't
  * shrink into unreadable slivers. */
 .post-reader .typeset .tweet-row {
-  grid-column: full;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
   gap: 1rem;
-  width: 100%;
-  margin: 2rem 0;
 }
 .post-reader .typeset .tweet-row > .x-embed,
 .post-reader .typeset .img-row > .x-embed {

@@ -1,5 +1,6 @@
 import { cn } from "@duyet/libs/utils";
 import type { MDXComponents } from "mdx/types";
+import { TABLE_CLASS } from "@/lib/post-media";
 import { AnnotatedDiff, SideBySideDiff } from "./blog/AnnotatedDiff";
 import { Callout } from "./blog/Callout";
 import { CardGrid } from "./blog/CardGrid";
@@ -26,13 +27,13 @@ import { Tweet, XPost } from "./blog/XPost";
 
 // Custom Image component for MDX.
 //
-// Images break out to the full content width by default. Width is tuned
+// Images can be wider than the text by default. Width is tuned
 // per-image through the markdown title — the quoted string after the URL:
 // `![alt](/img.png "narrow")`.
-//   (no title)         → full content width (default)
+//   (no title)         → up to the wide measure (default)
 //   "narrow" / "text"  → stay in the body-text column
-//   "wide"             → full-bleed but capped (~900px), centered
-//   a number (px)      → full-bleed capped at that width, centered (e.g. "640")
+//   "wide"             → capped at 900px, centered
+//   a number (px)      → capped at that width, centered (e.g. "640")
 function Image({
   src,
   alt,
@@ -49,7 +50,7 @@ function Image({
     ? `/attachments/${src.replace(/^\[\[|\]\]$/g, "")}`
     : src;
 
-  // Interpret the title as a width directive; default is full breakout.
+  // Interpret the title as a width directive; default is the wide measure.
   const directive = title?.trim().toLowerCase();
   const inColumn =
     directive === "narrow" || directive === "text" || directive === "inline";
@@ -107,20 +108,9 @@ export const mdxComponents: MDXComponents = {
   pre: LazyCodeBlock,
   Image,
   img: Image,
-  table: ({ children, ...props }) => (
-    <div className="my-8 overflow-x-auto sm:-mx-4 sm:-mx-8 lg:-mx-16 xl:-mx-24">
-      <table
-        {...props}
-        className={cn(
-          "text-sm leading-7 w-full table-auto text-left",
-          "[&_thead_tr]:border-b [&_thead_tr]:border-border",
-          "[&_th]:py-3 [&_th]:pr-4 [&_th]:font-semibold [&_th]:text-foreground [&_th]:align-bottom",
-          "[&_td]:py-3 [&_td]:pr-4 [&_td]:text-foreground [&_td]:align-baseline",
-          "[&_th:last-child]:pr-0 [&_td:last-child]:pr-0"
-        )}
-      >
-        {children}
-      </table>
+  table: (props) => (
+    <div className={TABLE_CLASS}>
+      <table {...props} />
     </div>
   ),
 };
