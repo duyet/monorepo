@@ -4,5 +4,5 @@ Home (`apps/home`) and blog (`apps/blog`) share `@duyet/components/editorial/*`.
 
 ## Features
 
-- [Featured hero](./featured-hero.md) — blog index featured card: image cover + title + Read the post.
-- [Dither contrast](./dither-contrast.md) — app switcher / subscribe dither must not sit on text.
+- [Featured hero](./featured-hero.md) — blog index featured post: image cover + title.
+- [Dither contrast](./dither-contrast.md) — subscribe dither must not sit on text.

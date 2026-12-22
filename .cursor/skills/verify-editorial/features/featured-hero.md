@@ -1,12 +1,11 @@
 # Featured hero
 
-The blog index shows a two-column featured post under the “Notes, mostly on data & agents” heading: cover image on the left, title and excerpt on the right, “Read the post”.
+The blog index shows a featured post beside the “Notes, mostly on data & agents” heading: cover image, title and excerpt. The whole block is one link.
 
 ## Sub-features
 
 - `hero-heading` is the display title on `/`.
-- `featured-card` is a grid card with `object-cover` media.
-- `featured-cta` includes “Read the post”.
+- `featured-card` is `data-slot="featured-post"` with `object-cover` media.
 
 ## How to get to it (user POV)
 
@@ -19,7 +18,7 @@ Preconditions:
 
 - Blog Vite is answering `BLOG_URL` (default `http://127.0.0.1:3000`).
 
-- **HTML.** `.cursor/skills/verify-editorial/bin/verify-editorial drive featured-hero`. JSON `ok: true`, `status: 200`, `hasHeading` and `hasCta` true.
+- **HTML.** `.cursor/skills/verify-editorial/bin/verify-editorial drive featured-hero`. JSON `ok: true`, `status: 200`, `hasHeading` and `hasFeatured` true.
 - **Cover.** Source of `apps/blog/components/home/FeaturedPost.tsx` contains `object-cover`.
 
 ## Gotchas

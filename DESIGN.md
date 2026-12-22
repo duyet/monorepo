@@ -10,21 +10,16 @@ Keep the product content, routes, data loading, auth, and app workflows intact.
 
 ## Direction
 
-- Keep the interface simple, editorial, and quiet.
-- Prefer white backgrounds with near-black text for most apps; `apps/home` is
-  an exception (Slashy-inspired dark-first matte canvas — see App Notes).
-- Use one primary sans font stack for most apps: Geist (already loaded) or
-  `Inter, ui-sans-serif, system-ui, sans-serif`.
-- Avoid serif/display font pairings unless the app opts in (home does).
-- Avoid Anthropic-style cream surfaces, oversized bento blocks, and decorative
-  warm palettes.
-- Avoid shadcn-looking UI: no generic rounded cards, soft shadows, heavy
-  component chrome, or nested card layouts.
-- Use restrained borders and line-based grouping before boxed panels.
-- Use compact controls with 8px radius where a bordered control is needed;
-  home uses pill CTAs and ~16px card radii instead.
-- Keep accent color rare. Primary actions should usually be black or near-black
-  (inverted on dark canvases: white pill on near-black).
+- One theme for every app: warm paper, near-black ink, one clay accent. It lives
+  in `packages/components/styles.css` as `--rd-*`. Apps do not redefine it.
+- `<ArtBackground />` (slow drifting pixels) sits behind every page. Leave page
+  wrappers without a background so it shows. It is our own pixel "D" motif: do
+  not copy the logos, mascots or fonts of other sites.
+- One font: Geist, with Geist Mono for labels, dates and numbers. No serif. The
+  CV document is the only exception.
+- Square corners, no shadows, no gradients. Round is for status dots only.
+- Group with hairlines and space before boxed panels.
+- Accent is rare: hover, focus, one mark per view. Primary actions are ink.
 
 ## Layout
 
@@ -49,10 +44,9 @@ Keep the product content, routes, data loading, auth, and app workflows intact.
 
 ## App Notes
 
-- `apps/home`: Slashy-inspired dark-first homepage — Libertinus/Noto serif
-  display + Geist UI, matte `#0a0a0a` canvas, soft `#141414` cards (~16–24px
-  radius), white/black pill CTAs, muted plum/pine/slate labels, left-aligned
-  brand + serif hero, generous breathing room. Scoped via
-  `apps/home/src/globals.css` so other apps keep the shared `--rd-*` tokens.
-- `apps/blog`: white page, single sans typography, line-based post lists,
-  bordered topic/category tiles, and no card-heavy archive/search surfaces.
+- `apps/home`, `apps/blog`: a narrow rail on the left, rows on the right
+  (`editorial/Split`). Blog rows carry a pixel glyph per category.
+- `apps/homelab`: always dark.
+- `apps/burns`: no shared header; the total is the page title.
+- `apps/photos`, `apps/aesthetic`: the images are the page; lightboxes stay dark.
+- `apps/cv`: Computer Modern for the document, Geist for the header and footer.

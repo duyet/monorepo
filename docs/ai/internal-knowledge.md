@@ -17,7 +17,7 @@ GitHub repo metadata (description + topics) must match the current stack. When m
 - Public marketing/content routes stay **fully static**: HTML is produced at build/prerender time. Do not add runtime-required data fetches to those routes. Chat widgets may hydrate, but they must not turn the host page into a client-only shell.
 - Shared chrome lives in `packages/components/site-header/` as small units (`AppSwitcher`, `GlobalNav`, `LocalNav`, `MobileNav`, `ThemeButton`) composed by `SiteHeader`. Do not grow `SiteHeader.tsx` back into a 800-line file.
 - **UI styling:** layout and chrome use **Tailwind classes in TSX**. Shared editorial strings live in `packages/components/editorial/tw.ts` (home/blog re-export as `lib/tw`). Do not add new CSS selectors (`.home-*`, `.rd-*`, `.site-header-*`) for layout. CSS files keep **tokens only**: `:root` is light; **`.dark` is the only theme override**; no `.light` class and do not toggle `html.light`.
-- **One CSS graph per app:** the app stylesheet `@import "@duyet/components/styles.css"` once. Home and blog then `@import "@duyet/components/editorial/tokens.css"` for `--rd-*`. `__root` imports that one app file — never a second `@import "tailwindcss"` or a second `styles.css` from JS. Fonts go in `<link>` (`duyetFontHeadLinks()`), not `@import url(...)` in CSS.
+- **One CSS graph per app:** the app stylesheet `@import "@duyet/components/styles.css"` once. That file holds the whole theme (`--rd-*`, the shadcn names mapped onto it, and the background art). Do not redefine those tokens in an app. `__root` imports that one app file — never a second `@import "tailwindcss"` or a second `styles.css` from JS. Fonts go in `<link>` (`duyetFontHeadLinks()`), not `@import url(...)` in CSS.
 - **First paint:** default theme is **light**. Dark only if `localStorage.theme === "dark"`. Header/footer are not wrapped in `ClerkAuthProvider` (Clerk remounts children). App roots import chrome from **deep paths** (`site-header/SiteHeader`, `SiteFooter`, `ThemeProvider`), not the `@duyet/components` barrel. `html { scrollbar-gutter: stable }`. Brand mark/favicons come from `packages/components/brand/` (`DuyetLogo`, `duyetFaviconHeadLinks`).
 - UI primitives come from **latest shadcn/ui** under `packages/components/ui/` (registry style `new-york-v4`). Chat conversations use the official June 2026 set: `MessageScroller`, `Message`, `Bubble`, `Attachment`, `Marker`. Compose them via `ChatTranscript` / `ChatMessageList` in `packages/components/chat/`. Do not invent a parallel chat kit.
 - Ignore generated Next dumps: `.next/`, `out/`, `next-env.d.ts`. Do not commit `apps/agents/` scratch or leftover agent worktrees.
@@ -279,30 +279,29 @@ For Claude Cowork / desktop-agent sessions (non-terminal use), see [`docs/ai/cow
 
 This section is the source of truth for public-app UI. Root [`DESIGN.md`](../../DESIGN.md) is a shorter companion note for the same direction; if the two disagree, follow this section.
 
-The current public-app visual direction is a Websmith-inspired Duyet system, not a literal clone. Keep Duyet content, routes, data loading, auth, keyboard behavior, and app-specific workflows intact. Copy the design language only: quiet editorial layout, warm surfaces, compact cards, restrained borders, and mobile-safe wrapping.
+Since 2026-12 every public app shares one look, asked for by the owner: the calm of claude.dev and the Claude blog (art background, simple layout, one simple font), in Duyet's own identity. Take the feel only, never their logos, mascot, fonts or copy. Keep Duyet content, routes, data loading, auth, keyboard behavior, and app-specific workflows intact. This replaces the earlier Slashy dark home and Websmith card directions.
 
 ### Design Tokens
 
-- Use a white or warm off-white page background for most apps. Preferred warm base: `#f8f8f2`; white is acceptable for dense data or photo-heavy apps where the user explicitly prefers it. **`apps/home` exception:** Slashy-inspired dark-first matte canvas (`#0a0a0a` / `#141414` surfaces), scoped in `apps/home/src/globals.css`.
-- Use near-black foreground text, usually `#1a1a1a` or `#1f1f1f`, never low-contrast gray for primary content (on dark home: `#f5f5f4` primary, `#a1a1aa` secondary).
-- Use Inter/Geist-first typography for refreshed apps. **`apps/home` exception:** Libertinus Serif / Noto Serif for display headlines + Geist for UI/body (Slashy pairing).
-- Keep headings tight but not oversized. Desktop heroes should feel confident, not billboard-sized. Use around `text-4xl` to `text-5xl` for primary app heroes, smaller for utility dashboards.
-- Keep body text relaxed and readable: mostly `text-sm` and `text-base`; avoid giant feature-card copy.
-- Use a compact radius system: `8px` to `12px` for buttons, panels, cards, inputs, and screenshots in most apps. **`apps/home`:** cards ~16–24px; primary/secondary CTAs are pills (`rounded-full`); soft plum/pine/slate label badges.
-- Primary controls should usually be black or near-black rounded rectangles with white text. On dark home: white pill / black text primary, bordered dark ghost secondary.
-- Accent/status orange can use `oklch(70.5% .213 47.604)` or a close orange. Use it sparingly for status dots, highlights, or active marks, not as a full-page theme. Home keeps orange quiet and leans on hierarchy via gray opacity.
-- Pastel panels should be soft and varied, not a one-hue palette: light blue, emerald, red/coral, stone, and pale orange panels are preferred. Avoid purple-blue gradients as the main theme.
+- All tokens live in `packages/components/styles.css`: paper `#faf9f5`, ink `#141413`, clay `#c45a2d` (dark: swapped, clay `#e07b4f`). `.dark` is the only override. An app may add its own data colors (burns series, insights charts) but not page colors.
+- Use `--rd-*` or the shadcn names (`bg-card`, `text-muted-foreground`, `border-border`). No hex, `neutral-*`, `gray-*` or `zinc-*` in TSX, except on dark overlays above photos.
+- `accent` and `muted` are the shadcn **surface** colors. The clay accent is `var(--rd-accent)` (fills, marks) and `var(--rd-accent-ink)` (text).
+- Geist for everything, Geist Mono (`font-mono`) for labels, dates and numbers. In Tailwind v4 `font-[var(--font-mono)]` sets the weight, not the family.
+- Radius tokens are `0`. `rounded-full` is for status dots and switches.
+- Shared class strings are in `editorial/tw.ts`: `tw.pageTitle`, `tw.lead`, `tw.eyebrow`, `tw.secTitle`, `tw.row`. Use them before writing new title styles.
+
+### Background Art
+
+- `<ArtBackground />` mounts once in each app root, inside `ThemeProvider`. It is fixed at `-z-10`, so an opaque page wrapper or `body` background hides it. Only `html` has a background.
+- It is CSS only: three pixel tiles (`--rd-art-far`, `--rd-art-near`, `--rd-art-spark`) used as masks. It fades behind the text column, stops for reduced motion, and does not print.
 
 ### Layout Pattern
 
-- Prefer sticky, minimal headers with identity, a small route group, and a status indicator.
-- Use left-aligned editorial heroes. The first viewport should clearly identify the app or topic without a marketing splash page.
-- On laptop and larger screens, use 3+ columns where content naturally supports it. Keep the cards smaller and more relaxed than the original bento refresh.
-- Use two-column grids only for large screenshots, long-form editorial sections, or when card content needs width.
-- Keep section rhythm simple: full-width bands or unframed constrained sections. Do not nest cards inside cards.
-- Cards should be compact: small title, short supporting text, one metadata/status row, and modest padding (`p-4` or `p-5`; rarely `p-6`).
-- Use simple borders (`border-black/10`, `border-stone-200`, or tokenized equivalents), very light shadows if any, and no decorative gradient blobs/orbs.
-- For visual app showcases, use existing local screenshots/assets. Do not copy Websmith logo, copy, or imagery.
+- `SiteHeader` and `SiteFooter` on every app, content at `max-w-[var(--rd-maxw)] px-[var(--rd-pad)]`. Set that padding once per page.
+- Left-aligned page header: mono eyebrow, title, one lead sentence, hairline (`editorial/PageHero`).
+- Lists are rows between hairlines. Home and blog use `editorial/Split`: a rail with the section name, rows beside it.
+- Keep section rhythm simple. Do not nest cards inside cards.
+- For visual app showcases, use existing local screenshots/assets.
 
 ### Mobile Rules
 
@@ -315,13 +314,16 @@ The current public-app visual direction is a Websmith-inspired Duyet system, not
 
 ### App-Specific Notes
 
-- `apps/home`: Slashy-inspired dark-first editorial homepage — lowercase brand mark, Libertinus/Noto serif hero, Geist UI, matte near-black canvas, soft rounded cards, white/ghost pill CTAs, muted label badges, sticky minimal header, capability bento, interactive process steps + expertise split, platform cards, SuperGrok-style apps feature panel, searchable apps directory, closing CTA band, ASCII art backgrounds under `public/art/`. Tokens overridden only in `apps/home/src/globals.css`.
+- `apps/home`: rail and rows on the shared theme. Keep the searchable apps directory, process steps, expertise and selected work.
+- `apps/homelab`: forced dark theme.
+- `apps/burns`: own CSS on the shared tokens. Its text color is `--soft-fg`, because `--muted` is a shared surface color.
+- `apps/cv`: the document keeps Computer Modern. Header and footer use `font-sans`.
 - `apps/agent-ui`: keep this a small signed-in chat surface for `agents.duyet.net`; it should call `apps/agent-api` and not duplicate agent logic.
 - `apps/agent-api`: keep this surface API-only for `agents-api.duyet.net`. Preserve `/api/v1/chat`, `/agents/ChatAgent/:sessionId`, Clerk bearer auth, and `AGENT_API_TOKEN` support.
-- `apps/blog`: keep white background preference. Use compact home cards and mobile-safe archive rows; avoid the old large shared-card padding in 3-column contexts. Newsletter capture hydrates as a small Subscribe button in the post hero plus an inline `Get updates` column in the post footer grid (series / related / changelog). Hide that footer column when the row already has 3 cells. It POSTs to `https://aidr.today/api/subscribe` and must not turn the host page into a client-only shell.
-- `apps/insights`: keep dashboard density. Use the shared warm/near-black tokens and compact operational panels rather than a landing-page composition.
+- `apps/blog`: post lists are rows with a pixel glyph per category (`editorial/PixelGlyph`), grouped by year on archive, category and tag pages. Newsletter capture hydrates as a small Subscribe button in the post hero plus an inline `Get updates` column in the post footer grid (series / related / changelog). Hide that footer column when the row already has 3 cells. It POSTs to `https://aidr.today/api/subscribe` and must not turn the host page into a client-only shell.
+- `apps/insights`: keep dashboard density. Use compact operational panels rather than a landing-page composition.
 - `apps/insights`: architecture is static HTML frontend plus backend Worker API calls. Do not use TanStack Start server functions for runtime data loading; client-side data refreshes should call `apps/api` Worker endpoints.
-- `apps/photos`: keep the photo-first white background. Text metadata such as location must truncate or wrap safely.
+- `apps/photos`: photo-first. Text metadata such as location must truncate or wrap safely.
 
 ## Agent Discovery and AI Readiness
 
