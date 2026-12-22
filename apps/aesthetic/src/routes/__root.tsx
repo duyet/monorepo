@@ -41,6 +41,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1.0" },
+      { name: "color-scheme", content: "light dark" },
       { name: "robots", content: "follow, index" },
       { title: `${SITE_TITLE} | duyet.net` },
       { name: "description", content: SITE_DESCRIPTION },

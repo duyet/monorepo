@@ -12,11 +12,13 @@ let artModule: Promise<ArtModule> | null = null;
 /**
  * The seeded canvas engine is vendored as a plain ES module in public/art, so
  * it stays framework-free and is only fetched when a card is on screen.
+ * Bump the version whenever the engine changes: the file's URL is stable.
  */
+const ART_URL = "/art/art-patterns.js?v=2";
+
 function loadArt(): Promise<ArtModule> {
   if (!artModule) {
-    const url = "/art/art-patterns.js";
-    artModule = import(/* @vite-ignore */ url) as Promise<ArtModule>;
+    artModule = import(/* @vite-ignore */ ART_URL) as Promise<ArtModule>;
     artModule.catch(() => {
       artModule = null;
     });
