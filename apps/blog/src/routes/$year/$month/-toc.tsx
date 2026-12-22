@@ -3,7 +3,7 @@ import { List, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const TOC_TOP = 80; // matches `top-20` (5rem)
-const TOC_GAP = 24; // breathing room before the TOC yields to the footer
+const TOC_GAP = 24; // breathing room before the TOC yields to other content
 
 // Persist the reader's "hide the table of contents" choice for a year so the
 // sidebar stays dismissed across visits. The floating button still lets them
@@ -27,6 +27,8 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
   const [isOverlayOpen, setIsOverlayOpen] = useState(false);
   const [isSidebarDismissed, setIsSidebarDismissed] = useState(false);
   const asideRef = useRef<HTMLElement>(null);
+  // Kept while the sidebar is hidden, or it would come back at once.
+  const asideHeight = useRef(0);
 
   // Restore the persisted "dismissed" choice on mount (client-only, so SSR and
   // the first render agree on `false` and there's no hydration mismatch).
@@ -41,13 +43,6 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
     setIsOverlayOpen(false);
     writeTocDismissed(true);
   };
-
-  // Auto-open the overlay only when the sidebar can't show because it would
-  // overlap or collide with the footer — NOT when the reader chose to hide it.
-  useEffect(() => {
-    const shouldOpenOverlay = !isSidebarDismissed && (hidden || isOverlapping);
-    setIsOverlayOpen(shouldOpenOverlay);
-  }, [isSidebarDismissed, hidden, isOverlapping]);
 
   useEffect(() => {
     const ids = headings.map((h) => h.id);
@@ -71,55 +66,53 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
       }
       setActiveId(current);
 
+      if (asideRef.current) asideHeight.current = asideRef.current.offsetHeight;
+      const tocBottom = TOC_TOP + asideHeight.current + TOC_GAP;
+      checkOverlap(tocBottom);
+
       // Hide the floating TOC once the footer (series/related/changelog)
       // scrolls up into the vertical band the fixed TOC occupies, so the two
       // never visually collide.
       const footer = document.getElementById("post-footer");
       if (footer) {
-        const tocBottom = TOC_TOP + (asideRef.current?.offsetHeight ?? 0);
-        setHidden(footer.getBoundingClientRect().top <= tocBottom + TOC_GAP);
+        setHidden(footer.getBoundingClientRect().top <= tocBottom);
       }
     };
 
-    const checkOverlap = () => {
+    // Wide tables and pictures reach under the sidebar. It steps aside only
+    // while one of them passes.
+    const checkOverlap = (tocBottom: number) => {
       const prose = document.querySelector(".typeset");
       if (!prose) return;
 
-      const children = Array.from(prose.children);
-      let maxRight = 0;
-      for (const child of children) {
-        if (child.tagName === "ASIDE" || child.classList.contains("toc-aside"))
-          continue;
-
-        const rect = child.getBoundingClientRect();
-        if (rect.width > 0 && rect.right > maxRight) {
-          maxRight = rect.right;
-        }
-      }
-
       const sidebarWidth = 220;
       const sidebarMargin = 24;
-      const gap = 24; // buffer gap
-      const overlapLimit =
-        window.innerWidth - sidebarWidth - sidebarMargin - gap;
+      const limit =
+        window.innerWidth - sidebarWidth - sidebarMargin - TOC_GAP;
 
-      const overlaps = maxRight > overlapLimit || window.innerWidth < 1280;
-      setIsOverlapping(overlaps);
+      setIsOverlapping(
+        window.innerWidth < 1280 ||
+          Array.from(prose.children).some((child) => {
+            // The box round one picture is wide even when the picture is not.
+            const content = child.matches(".post-media")
+              ? child.querySelector("img")
+              : child;
+            const rect = (content ?? child).getBoundingClientRect();
+            return (
+              rect.right > limit &&
+              rect.bottom > TOC_TOP - TOC_GAP &&
+              rect.top < tocBottom
+            );
+          })
+      );
     };
 
     onScroll();
-    checkOverlap();
 
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
 
-    const handleResize = () => {
-      onScroll();
-      checkOverlap();
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    const observer = new MutationObserver(checkOverlap);
+    const observer = new MutationObserver(onScroll);
     const prose = document.querySelector(".typeset");
     if (prose) {
       observer.observe(prose, { childList: true, subtree: true });
@@ -127,7 +120,7 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
 
     return () => {
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("resize", onScroll);
       observer.disconnect();
     };
   }, [headings]);

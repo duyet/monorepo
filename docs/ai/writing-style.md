@@ -20,7 +20,8 @@ First-person, pragmatic engineer writing from real experience. Grounded and hype
 - **Opening line**: a one-sentence tl;dr that usually mirrors the `description` frontmatter. No throat-clearing.
 - **Headings**: older guides use `#`/`##` with numbered sections (`# 1. Built-in dashboard`); newer narrative posts use plain `##`. Match the mode.
 - **Code**: lots of inline `code` and fenced blocks with the actual commands/config, not pseudocode. Show real flags, paths, and output.
-- **Screenshots**: stored under `/media/<YYYY>/<MM>/<slug>/...`; multiple images grouped in `<div class="img-row">...<img/></div>`. Alt text describes what's shown.
+- **Screenshots**: stored under `/media/<YYYY>/<MM>/<slug>/...`; multiple images grouped in `<div class="img-row">...<img/></div>`. (side by side, two to four) or `<div class="img-bento">` (a gallery: the first fills the row, the rest fall into two columns). Five or more images with no text between them become a two-column grid on their own. Do not add Tailwind sizes: pictures already grow past the text column up to their own size. Alt text describes what's shown.
+- **Tables**: plain markdown tables. They get no box and grow wider than the text when they have three or more columns, so keep cells short instead of dropping columns.
 - **Links**: link generously — to references (ClickHouse blog, docs, YouTube), to the author's own past posts, and to tools/repos.
 - **Tone markers**: casual asides, occasional emoji (🗿), the odd punchy closer ("Coolest thing ever."), light self-deprecation ("I never looked at the code"). Confident but not salesy.
 - **Endings**: narrative posts end on a reflection that reframes the takeaway ("The interesting question is no longer 'can it write the code' but how it manages itself…"). Guides end with references or a short "Kết" — not a generic "Conclusion."

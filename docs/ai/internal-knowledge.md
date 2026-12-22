@@ -301,6 +301,8 @@ Since 2026-12 every public app shares one look, asked for by the owner: the calm
 - `WordArt` keeps the word as real text under the canvas, so it works for search engines and without scripts. It needs Geist 800, which `brand/fonts.ts` loads.
 - `<Glyph name seed n>` is plain SVG and is in the prerendered HTML. Round every coordinate it prints: the server and the browser must agree.
 - `SiteFooter` takes the `art` of the app (`dunes`, `library`, `garden`, `leaf`, `weather`, `loom`); dark mode always shows `night`.
+- Project links in `SiteFooter` load their logo from `https://duyet.net/logos/`. An app with a Content-Security-Policy needs that host in `img-src`.
+- Blog post media: `apps/blog/lib/post-media.ts` marks tables and image paragraphs in the post HTML, and "Wide content" in `apps/blog/styles/post-reader.css` sizes them.
 
 ### Layout Pattern
 

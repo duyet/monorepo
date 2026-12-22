@@ -110,11 +110,10 @@ async function compileMDX(
 // Shared editorial typeset classes — narrow measure, generous leading, and
 // token-driven theming are handled by typeset.css (`.typeset .typeset-blog`)
 // plus the `.post-reader` layout grid in styles/post-reader.css. Here we only
-// keep table/pre overflow behaviour and let the renderer pick up the rest.
+// keep pre overflow behaviour and let the renderer pick up the rest.
 const typesetClassName = cn(
   "typeset typeset-blog",
   "max-w-none",
-  "[&>table]:overflow-x-auto [&>table]:sm:-mx-4 [&>table]:lg:-mx-8",
   "[&>pre]:overflow-x-auto"
 );
 

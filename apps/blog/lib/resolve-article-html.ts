@@ -1,4 +1,5 @@
 import type { Post } from "@duyet/interfaces";
+import { layoutPostMedia } from "./post-media";
 import { embedXPosts } from "./x-embed";
 
 type ArticleSource = Post & {
@@ -34,7 +35,7 @@ export async function resolveArticleHtml(
   }
 
   return {
-    htmlContent: html ? embedXPosts(html) : "",
+    htmlContent: html ? layoutPostMedia(embedXPosts(html)) : "",
     mdxSource,
   };
 }
