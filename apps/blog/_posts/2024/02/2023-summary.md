@@ -26,15 +26,15 @@ I met friends and new people, and took many photos for our upcoming wedding that
 <img src="/media/2024/02/2023-summary/food-1.jpeg" alt="A bowl of noodles in Kuala Lumpur" loading="lazy" />
 <img src="/media/2024/02/2023-summary/foodstreet.jpeg" alt="Restaurants on a food street at night in Kuala Lumpur" loading="lazy" />
 <img src="/media/2024/02/2023-summary/hagiang-1.jpeg" alt="Pine trees on a hill in Ha Giang" loading="lazy" />
-<img src="/media/2024/02/2023-summary/hagiang-nini.jpg" alt="Nini under blossom trees in Ha Giang" loading="lazy" />
-<img src="/media/2024/02/2023-summary/hagiang-3.jpg" alt="Misty hills and a tiled roof in Ha Giang" loading="lazy" />
-<img src="/media/2024/02/2023-summary/dalat-2.jpg" alt="Buffaloes in a pine forest in Dalat" loading="lazy" />
+<img src="/media/2024/02/2023-summary/hagiang-nini.jpeg" alt="Nini under blossom trees in Ha Giang" loading="lazy" />
+<img src="/media/2024/02/2023-summary/hagiang-3.jpeg" alt="Misty hills and a tiled roof in Ha Giang" loading="lazy" />
+<img src="/media/2024/02/2023-summary/dalat-2.jpeg" alt="Buffaloes in a pine forest in Dalat" loading="lazy" />
 <img src="/media/2024/02/2023-summary/street.jpeg" alt="Highway junction seen from above in Kuala Lumpur" loading="lazy" />
 <img src="/media/2024/02/2023-summary/dalat-1.jpeg" alt="Watercolor paints and a sketch of pine trees in Dalat" loading="lazy" />
 <img src="/media/2024/02/2023-summary/kiengiang-1.jpeg" alt="A rock painted as a turtle by the sea in Kien Giang" loading="lazy" />
-<img src="/media/2024/02/2023-summary/kiengiang-2.jpg" alt="A handwritten sign in Kien Giang asking people not to litter the sea" loading="lazy" />
-<img src="/media/2024/02/2023-summary/kiengiang-nini.jpg" alt="Nini at the beach in Kien Giang" loading="lazy" />
-<img src="/media/2024/02/2023-summary/cantho-1.jpg" alt="Ninh Kieu night market in Can Tho" loading="lazy" />
+<img src="/media/2024/02/2023-summary/kiengiang-2.jpeg" alt="A handwritten sign in Kien Giang asking people not to litter the sea" loading="lazy" />
+<img src="/media/2024/02/2023-summary/kiengiang-nini.jpeg" alt="Nini at the beach in Kien Giang" loading="lazy" />
+<img src="/media/2024/02/2023-summary/cantho-1.jpeg" alt="Ninh Kieu night market in Can Tho" loading="lazy" />
 </div>
 
 # The second half of the year
