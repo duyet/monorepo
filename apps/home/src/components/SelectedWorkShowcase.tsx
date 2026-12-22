@@ -4,6 +4,7 @@ import { addUtmParams } from "../../app/lib/utm";
 import { ProjectThumb } from "../components.projects/ProjectThumb";
 import { PROJECT_ART } from "../data/project-art";
 import type { AppItem } from "../data/projects";
+import { stillUrl } from "../lib/stills";
 import { tw } from "../lib/tw";
 
 interface SelectedWorkShowcaseProps {
@@ -35,7 +36,11 @@ export function SelectedWorkShowcase({
         aria-label={lead.name}
         className="mb-3 block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rd-ring)]"
       >
-        <ArtCanvas art={art} className="aspect-[5/2]">
+        <ArtCanvas
+          art={art}
+          still={stillUrl(art, "panel")}
+          className="aspect-[5/2]"
+        >
           <span className="absolute inset-0 grid place-items-center">
             <img
               src={`/logos/${logo}`}

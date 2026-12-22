@@ -194,7 +194,7 @@ export function SubscribeCapture({
     if (subscribed) return null;
 
     return (
-      <div className={`bg-[var(--rd-surface)] p-[18px] ${className ?? ""}`}>
+      <div className={`bg-[var(--rd-surface)] p-5 sm:p-6 ${className ?? ""}`}>
         <p className="m-0 mb-1 text-[0.9375rem] font-medium text-[var(--rd-text)]">
           Get updates
         </p>

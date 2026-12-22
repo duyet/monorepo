@@ -76,7 +76,7 @@ export function PostQuote({
       data-slot="post-quote"
       to="/$year/$month/$slug/"
       params={postParams(post)}
-      className={cn(CARD, small ? "flex gap-3 px-3.5 py-3" : "p-5", className)}
+      className={cn(CARD, small ? `flex gap-3 ${tw.cardPadSm}` : tw.cardPad, className)}
     >
       <QuoteMark slug={post.slug} small={small} />
       <span className="block min-w-0">
@@ -137,7 +137,7 @@ export function PostFollowUp({
         loading="lazy"
         className="aspect-[2/1] w-full sm:aspect-auto sm:h-full sm:min-h-44"
       />
-      <span className="flex min-w-0 flex-col justify-center p-5">
+      <span className={cn("flex min-w-0 flex-col justify-center", tw.cardPad)}>
         <span className={tw.time}>
           Follow-up, {timeBetween(post.date, after.date)}
         </span>

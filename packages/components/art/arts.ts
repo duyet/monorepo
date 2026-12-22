@@ -39,8 +39,6 @@ export const baseOf = ({ base, palette }: ArtSpec): string | undefined =>
 
 export interface SiteArt extends ArtSpec {
   title: string;
-  /** Colors of the loose pixels in the page margins. */
-  mist: readonly [string, string, string];
 }
 
 /** One picture per app, for the footer and the page margins. */
@@ -51,7 +49,6 @@ export const SITE_ARTS = {
     palette: "Lagoon",
     seed: 12,
     title: "Dunes",
-    mist: ["#e38a4f", "#2f7f78", "#c9b67c"],
   },
   library: {
     pattern: "collage",
@@ -59,7 +56,6 @@ export const SITE_ARTS = {
     palette: "Harbour",
     seed: 9,
     title: "Library",
-    mist: ["#3f6f8f", "#e0a03c", "#7f9fb0"],
   },
   garden: {
     pattern: "collage",
@@ -67,7 +63,6 @@ export const SITE_ARTS = {
     palette: "Quarry",
     seed: 7,
     title: "Garden",
-    mist: ["#6b9a63", "#7393bd", "#c95f36"],
   },
   leaf: {
     pattern: "cells",
@@ -75,7 +70,6 @@ export const SITE_ARTS = {
     palette: "Kelp",
     seed: 7,
     title: "Leaf skin",
-    mist: ["#5c9276", "#a6c49a", "#e07a3a"],
   },
   weather: {
     pattern: "collage",
@@ -83,7 +77,6 @@ export const SITE_ARTS = {
     palette: "Orchard",
     seed: 7,
     title: "Weather",
-    mist: ["#c4522b", "#e7c66b", "#9db08a"],
   },
   loom: {
     pattern: "collage",
@@ -91,7 +84,6 @@ export const SITE_ARTS = {
     palette: "Harbour",
     seed: 4,
     title: "Loom",
-    mist: ["#3f6f8f", "#b8c7cf", "#e0a03c"],
   },
   night: {
     pattern: "cells",
@@ -99,7 +91,6 @@ export const SITE_ARTS = {
     palette: "Ink",
     seed: 4,
     title: "Diatoms",
-    mist: ["#34517f", "#6282ab", "#e8a13c"],
   },
 } as const satisfies Record<string, SiteArt>;
 

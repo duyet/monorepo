@@ -8,7 +8,6 @@ import {
   THEME_BOOT_SCRIPT,
 } from "@duyet/components";
 import Analytics from "@duyet/components/Analytics";
-import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import ThemeProvider from "@duyet/components/ThemeProvider";
 import { ogHeadLinks, ogMeta } from "@duyet/config/og";
 import {
@@ -82,7 +81,6 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground />
           <div className="flex min-h-dvh flex-col text-foreground">
             <SiteHeader currentApp="tip" />
             <main className="relative z-10 flex flex-1 flex-col">

@@ -145,7 +145,7 @@ function PostList({
             {quote || children.length > 0 ? (
               <div className={lead ? "mt-2" : "mb-2 pl-[5.375rem]"}>
                 {quote ? (
-                  <PostQuote post={quote} by={post} small className="my-1" />
+                  <PostQuote post={quote} by={post} small className="my-2" />
                 ) : null}
                 <Parts parts={children} />
               </div>

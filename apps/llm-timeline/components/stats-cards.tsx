@@ -29,7 +29,7 @@ function StatTileDiv({
   return (
     <div
       className={cn(
-        "signal-tile flex min-w-0 cursor-pointer flex-col gap-2 border-none bg-[var(--rd-surface)] p-[18px_20px] text-left text-inherit no-underline",
+        "signal-tile flex min-w-0 cursor-pointer flex-col gap-2 border-none bg-[var(--rd-surface)] p-5 text-left text-inherit no-underline",
         active && "bg-[var(--rd-surface-2)]"
       )}
     >
@@ -57,7 +57,7 @@ function StatTileLink({
     <Link
       to={to}
       className={cn(
-        "signal-tile flex min-w-0 cursor-pointer flex-col gap-2 border-none bg-[var(--rd-surface)] p-[18px_20px] text-left text-inherit no-underline",
+        "signal-tile flex min-w-0 cursor-pointer flex-col gap-2 border-none bg-[var(--rd-surface)] p-5 text-left text-inherit no-underline",
         active && "bg-[var(--rd-surface-2)]"
       )}
     >

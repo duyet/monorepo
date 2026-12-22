@@ -43,12 +43,12 @@ function Categories() {
           {sorted.map(([name, count], i) => (
             <Link
               key={name}
-              {...block({ span: i < 3 ? 6 : 3, className: "gap-0 p-0" })}
+              {...block({ span: i < 3 ? 6 : 3, className: "gap-0 p-0 sm:p-0" })}
               to="/category/$category/"
               params={{ category: getSlug(name) }}
             >
               <ArtCanvas art={artAt(i)} play="hover" className="h-32" />
-              <span className="flex items-end justify-between gap-4 p-5">
+              <span className={`flex items-baseline justify-between gap-4 ${tw.cardPad}`}>
                 <BlockText size={i < 3 ? "lg" : "md"} title={name} />
                 <span className="font-mono text-[0.8125rem] text-[var(--rd-text-3)]">
                   {count}

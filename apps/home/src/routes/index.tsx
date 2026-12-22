@@ -116,6 +116,12 @@ const FEATURED: {
     line: "Token and usage analytics for AI agents",
   },
   {
+    name: "Aesthetic",
+    tag: "Design",
+    label: "aesthetic",
+    line: "Archive of patterns, textures and code art",
+  },
+  {
     name: "Agent State",
     tag: "AI",
     label: "agentstate.app",

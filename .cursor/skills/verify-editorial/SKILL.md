@@ -27,7 +27,7 @@ Override bases with `BLOG_URL` / `HOME_URL` (defaults `http://127.0.0.1:3000` an
 Pass requires:
 
 - `apps/home/src/globals.css` and `apps/blog/app/globals.css` import `@duyet/components/styles.css` and do not redefine `--rd-bg`.
-- Both app roots mount `<ArtBackground />`.
+- Both app roots mount `<SiteFooter />`.
 - Subscribe dialog still has a dither panel and a heading “Get updates”.
 
 ## Drive

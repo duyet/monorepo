@@ -9,7 +9,6 @@ import {
   THEME_BOOT_SCRIPT,
 } from "@duyet/components";
 import Analytics from "@duyet/components/Analytics";
-import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import ThemeProvider from "@duyet/components/ThemeProvider";
 import { ogMeta } from "@duyet/config/og";
 import {
@@ -138,7 +137,6 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground art="weather" />
           <div className="min-h-screen text-foreground">
             <SiteHeader
               currentApp="kb"

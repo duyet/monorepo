@@ -3,7 +3,6 @@ import "../globals.css";
 import { duyetFaviconHeadLinks } from "@duyet/components/brand/duyet-logo";
 import { duyetFontHeadLinks } from "@duyet/components/brand/fonts";
 import ClerkAuthProvider from "@duyet/components/ClerkAuthProvider";
-import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import { SiteFooter } from "@duyet/components/SiteFooter";
 import { SiteHeader } from "@duyet/components/site-header/SiteHeader";
 import ThemeProvider, {
@@ -150,7 +149,10 @@ function RootComponent() {
 
   const homeLocalNav = [
     { label: "Home", href: "/" },
+    { label: "Blog", href: "https://blog.duyet.net" },
     { label: "Projects", href: "/projects" },
+    { label: "CV", href: "https://cv.duyet.net" },
+    { label: "Photos", href: "https://photos.duyet.net" },
     { label: "About", href: "/about" },
   ];
 
@@ -162,7 +164,6 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground art="dunes" />
           <SiteHeader
             currentApp="home"
             localNav={homeLocalNav}

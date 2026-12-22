@@ -1,6 +1,5 @@
 import { ClerkProvider } from "@clerk/clerk-react";
 import { SiteHeader } from "@duyet/components";
-import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ChatConversation } from "~/components/chatbot/chat";
@@ -64,7 +63,6 @@ if (!alreadyBooted) {
   createRoot(rootElement).render(
     <StrictMode>
       <ThemeProvider>
-        <ArtBackground art="weather" />
         {canUseClerk ? (
           <ClerkProvider publishableKey={publishableKey}>
             <App />

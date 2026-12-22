@@ -22,7 +22,7 @@ export function NoteBlock({
 }) {
   return (
     <Link
-      {...block({ tone: toneAt(index), span, className: "sm:p-6" })}
+      {...block({ tone: toneAt(index), span })}
       to="/note/$id/"
       params={{ id: note.id }}
     >

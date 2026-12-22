@@ -22,7 +22,7 @@ export function StaticCard({
   extra,
 }: StaticCardProps) {
   return (
-    <div className={cn("rounded-lg border bg-card p-3", className)}>
+    <div className={cn("rounded-lg border bg-card p-4", className)}>
       {title ? <div className="mb-5 font-semibold">{title}</div> : null}
 
       <div className="block flex flex-col items-stretch dark:hidden">

@@ -68,6 +68,8 @@ interface ArtCanvasProps {
   play?: Play;
   /** Draws a picture this many times larger than shown, for thumbnails. */
   zoom?: number;
+  /** A ready picture of the same art, shown until the canvas has drawn. */
+  still?: string;
   className?: string;
   children?: ReactNode;
 }
@@ -78,6 +80,7 @@ export function ArtCanvas({
   look = "picture",
   play = "always",
   zoom = 1,
+  still,
   className,
   children,
 }: ArtCanvasProps) {
@@ -105,6 +108,14 @@ export function ArtCanvas({
       className={cn("relative overflow-hidden", className)}
       style={look === "picture" ? { backgroundColor: baseOf(art) } : undefined}
     >
+      {still ? (
+        <img
+          src={still}
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 size-full object-cover"
+        />
+      ) : null}
       <span aria-hidden="true" className="absolute inset-0">
         <canvas
           ref={canvas}
@@ -196,41 +207,5 @@ export function WordArt({
     <TextArt art={WORD_ARTS[word]} className={className}>
       {word}
     </TextArt>
-  );
-}
-
-/** Loose pixels in the page margins, drifting in the colors of `colors`. */
-export function Mist({
-  colors,
-  className,
-}: {
-  colors: readonly string[];
-  className?: string;
-}) {
-  const box = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  useLive(
-    box,
-    canvas,
-    (live) => live.mist(colors, 760),
-    { every: 120 },
-    colors.join()
-  );
-  return (
-    <div
-      ref={box}
-      aria-hidden="true"
-      data-slot="art-background"
-      className={cn(
-        // Narrow pages have no margins, so nothing is loaded for them.
-        "pointer-events-none fixed inset-0 -z-10 overflow-hidden max-[832px]:hidden print:hidden",
-        className
-      )}
-    >
-      <canvas
-        ref={canvas}
-        className="block max-w-none [image-rendering:pixelated]"
-      />
-    </div>
   );
 }

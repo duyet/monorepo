@@ -9,7 +9,6 @@ import {
   THEME_BOOT_SCRIPT,
 } from "@duyet/components";
 import Analytics from "@duyet/components/Analytics";
-import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import ThemeProvider from "@duyet/components/ThemeProvider";
 import { ogHeadLinks, ogMeta } from "@duyet/config/og";
 import {
@@ -77,7 +76,6 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground art="loom" />
           <div className="min-h-screen text-foreground overflow-x-hidden flex flex-col">
             <SiteHeader currentApp="insights" />
 

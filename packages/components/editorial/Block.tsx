@@ -1,5 +1,6 @@
 import { cn } from "@duyet/libs/utils";
 import type { CSSProperties, ReactNode } from "react";
+import { tw } from "./tw";
 
 /**
  * Surfaces of a block. The colors come from the art, and stay the same in dark
@@ -77,7 +78,7 @@ export function Blocks({
   return (
     <div
       className={cn(
-        "grid grid-flow-row-dense grid-cols-2 gap-2 sm:grid-cols-6",
+        "grid grid-flow-row-dense grid-cols-2 gap-3 sm:grid-cols-6",
         className
       )}
       {...rest}
@@ -103,7 +104,9 @@ export function block({
   return {
     "data-slot": "block",
     className: cn(
-      "group relative flex min-h-40 min-w-0 flex-col justify-between gap-6 overflow-hidden p-5 no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rd-ring)]",
+      "group relative flex min-h-40 min-w-0 flex-col justify-between gap-8 overflow-hidden no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rd-ring)]",
+      // Two of the narrow ones share a phone, so they get less.
+      span === 2 ? `${tw.cardPadSm} sm:p-6` : tw.cardPad,
       SPANS[span],
       className
     ),

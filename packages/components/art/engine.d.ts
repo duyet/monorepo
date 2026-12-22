@@ -48,11 +48,6 @@ export interface Picture {
 
 export function create(options: CreateOptions): Picture;
 
-/** Seeded gradient noise in three dimensions, about -1 to 1. */
-export function noise(
-  seed: number
-): (x: number, y: number, z?: number) => number;
-
 export const PATTERNS: Record<
   ArtFamily,
   {

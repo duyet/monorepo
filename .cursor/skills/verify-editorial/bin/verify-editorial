@@ -49,8 +49,8 @@ ok = True
 checks = {
   "homeTheme": "@duyet/components/styles.css" in home_css and "--rd-bg:" not in home_css,
   "blogTheme": "@duyet/components/styles.css" in blog_css and "--rd-bg:" not in blog_css,
-  "homeArt": "<ArtBackground" in home_root,
-  "blogArt": "<ArtBackground" in blog_root,
+  "homeFooter": "<SiteFooter" in home_root,
+  "blogFooter": "<SiteFooter" in blog_root,
   "subscribePanel": "SubscribeDitherPanel" in sub,
 }
 ok = all(checks.values())

@@ -3,7 +3,6 @@ import "../../app/globals.css";
 import Analytics from "@duyet/components/Analytics";
 import { duyetFaviconHeadLinks } from "@duyet/components/brand/duyet-logo";
 import { duyetFontHeadLinks } from "@duyet/components/brand/fonts";
-import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import { SiteFooter } from "@duyet/components/SiteFooter";
 import { SiteHeader } from "@duyet/components/site-header/SiteHeader";
 import ThemeProvider, {
@@ -111,7 +110,6 @@ function RootComponent() {
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider>
-          <ArtBackground art="library" />
           <SiteHeader currentApp="blog" />
           <main className="min-h-[70vh]">
             <Outlet />

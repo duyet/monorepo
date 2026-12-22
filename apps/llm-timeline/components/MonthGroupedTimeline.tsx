@@ -63,7 +63,7 @@ export function MonthGroupedTimeline({
           <div key={year} className="col-span-full">
             <button
               onClick={() => toggleYear(year)}
-              className="w-full flex items-end gap-4 p-3 bg-[var(--rd-surface)] rounded-[var(--rd-r)] border border-[var(--rd-border)] hover:bg-[var(--rd-surface-2)] transition-colors text-left"
+              className="w-full flex items-end gap-4 p-4 bg-[var(--rd-surface)] rounded-[var(--rd-r)] border border-[var(--rd-border)] hover:bg-[var(--rd-surface-2)] transition-colors text-left"
               aria-expanded={isExpanded}
             >
               <span

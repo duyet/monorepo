@@ -4,7 +4,6 @@ import { ArtCanvas, TextArt } from "../art/ArtCanvas";
 import { type ArtSpec, artAt, artFor, baseOf, SITE_ARTS } from "../art/arts";
 import { PATTERNS } from "../art/engine";
 import { GLYPH_NAMES, Glyph } from "../art/Glyph";
-import { ArtBackground } from "../editorial/ArtBackground";
 import { block, toneAt } from "../editorial/Block";
 import { SiteFooter } from "../SiteFooter";
 
@@ -54,18 +53,6 @@ describe("art choices", () => {
     expect(artFor("/2026/07/anyrouter")).not.toEqual(
       artFor("/2026/08/grok-bot")
     );
-  });
-});
-
-describe("ArtBackground", () => {
-  it("is decorative, and never catches clicks or prints", () => {
-    const { container } = render(<ArtBackground />);
-    expect(container.children).toHaveLength(2);
-    for (const layer of container.children) {
-      expect(layer.getAttribute("aria-hidden")).toBe("true");
-      expect(layer.className).toContain("pointer-events-none");
-      expect(layer.className).toContain("print:hidden");
-    }
   });
 });
 

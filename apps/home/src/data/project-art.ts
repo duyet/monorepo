@@ -134,6 +134,66 @@ export const PROJECT_ART: Record<string, ProjectArt> = {
       accent: "#4ade80",
     }),
   },
+  Aesthetic: {
+    logo: DUYET,
+    art: collage("loom", 6, {
+      flat: ["#a8492a", "#efe2c8", "#3f6f8f", "#e0a03c", "#7d9a6a"],
+      dark: "#2a211a",
+      graph: "#efe2c8",
+      stone: "#ddd0b8",
+      shell: "#fbf5e8",
+      ink: "#2a211a",
+      accent: "#a8492a",
+    }),
+  },
+  // Notes that link to each other.
+  "Knowledge Base": {
+    logo: DUYET,
+    art: cells("neuron", 11, {
+      tissue: ["#16302b", "#25544a", "#3f8071", "#86b8a8", "#cfe5dc"],
+      wall: "#e6f2ec",
+      stain: "#0f231f",
+      spot: "#e8a13c",
+    }),
+  },
+  // Black and white, like X.
+  "X Algo": {
+    logo: DUYET,
+    art: dial("gauge", 9, {
+      left: "#f2f2f2",
+      right: "#c4c4c4",
+      ink: "#0a0a0a",
+      face: "#ffffff",
+      accent: "#1d9bf0",
+    }),
+  },
+  Insights: {
+    logo: DUYET,
+    art: grain("dunes", 8, ["#1f4f6f", "#4f8aa8", "#e8b46a"], "#f4ede0"),
+  },
+  "AI Percentage": {
+    logo: DUYET,
+    art: dial("tide", 9, {
+      left: "#e9f1ea",
+      right: "#a5c6ae",
+      ink: "#1d3a2a",
+      face: "#f6faf6",
+      accent: "#d97757",
+    }),
+  },
+  // Dark, with the lights of the machines, like the site.
+  Homelab: {
+    logo: DUYET,
+    art: collage("circuit", 12, {
+      flat: ["#17181b", "#22252b", "#0c0d0f", "#2c333d", "#1b2a33"],
+      dark: "#08090a",
+      graph: "#1a1c20",
+      stone: "#262a30",
+      shell: "#dfe3e8",
+      ink: "#9fb3c4",
+      accent: "#f0a93c",
+    }),
+  },
   "MCP Tools": {
     logo: "modelcontextprotocol.svg",
     plate: "#f6f0dc",

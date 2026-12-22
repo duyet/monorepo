@@ -4,6 +4,7 @@ import { PATTERNS } from "@duyet/components/art/engine";
 import { describe, expect, it } from "vitest";
 import { PROJECT_ART } from "../src/data/project-art";
 import { apps } from "../src/data/projects";
+import { stillUrl } from "../src/lib/stills";
 
 describe("project art", () => {
   it("has a thumbnail for every project, and none left over", () => {
@@ -21,5 +22,14 @@ describe("project art", () => {
       );
       expect(art.base, name).toMatch(/^#[0-9a-f]{6}$/);
     }
+  });
+
+  it("has a ready picture of every thumbnail: run `pnpm run art:stills`", () => {
+    const has = (url: string) =>
+      existsSync(join(import.meta.dirname, "../public", url));
+    for (const [name, { art }] of Object.entries(PROJECT_ART)) {
+      expect(has(stillUrl(art, "row")), name).toBe(true);
+    }
+    expect(has(stillUrl(PROJECT_ART.AnyRouter.art, "panel"))).toBe(true);
   });
 });

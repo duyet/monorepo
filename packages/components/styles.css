@@ -190,7 +190,6 @@
     color-scheme: dark;
   }
 
-  /* No body background: <ArtBackground> sits between it and the html canvas. */
   body {
     color: var(--rd-text);
     line-height: 1.55;

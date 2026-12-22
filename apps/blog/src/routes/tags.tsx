@@ -57,7 +57,7 @@ function Tags(): ReactElement {
               return (
                 <Link
                   key={tag}
-                  {...block({ tone: toneAt(i), span, className: "sm:p-6" })}
+                  {...block({ tone: toneAt(i), span })}
                   to="/tag/$tag/"
                   params={{ tag: getSlug(tag) }}
                 >
