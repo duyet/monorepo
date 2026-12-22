@@ -1,8 +1,8 @@
 import { PageHero } from "@duyet/components/editorial/PageHero";
-import { PostsByYear } from "@/components/home/PostsByYear";
 import type { Post } from "@duyet/interfaces";
-import { createFileRoute, } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import type { ReactElement } from "react";
+import { PostsByYear } from "@/components/home/PostsByYear";
 import { buildListHead } from "@/lib/head";
 import { getPostsByAllYear } from "@/lib/posts";
 
@@ -42,15 +42,12 @@ function Archives(): ReactElement {
     ])
   );
 
-  const totalPosts = years.reduce(
-    (sum, y) => sum + postsByYear[y].length,
-    0
-  );
+  const totalPosts = years.reduce((sum, y) => sum + postsByYear[y].length, 0);
 
   return (
     <div>
       <PageHero
-        title="Archive"
+        word="archive"
         lead={`${totalPosts} posts across ${years.length} years.`}
       />
       <PostsByYear postsByYear={sorted} />

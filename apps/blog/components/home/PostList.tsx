@@ -1,50 +1,69 @@
-import { Row } from "@duyet/components/editorial/Row";
 import type { Post } from "@duyet/interfaces";
 import { formatNumber } from "@duyet/libs";
 import { dateFormat } from "@duyet/libs/date";
 import { getSlug } from "@duyet/libs/getSlug";
 import { Link } from "@tanstack/react-router";
+import { PostCover } from "@/components/post/PostCover";
+import { PostQuote } from "@/components/post/PostQuote";
 import { useCommentCounts } from "@/lib/hooks/use-comment-counts";
-import { postParams } from "@/lib/post-params";
+import { childParams, postParams } from "@/lib/post-params";
 import { tw } from "@/lib/tw";
 import { CatChip } from "./CatChip";
 import { CommentCount } from "./CommentCount";
 
-export const RECENT_LIMIT = 10;
+export const RECENT_LIMIT = 12;
 
-interface ChildParamsResult {
-  year: string;
-  month: string;
-  slug: string;
-  child: string;
-}
-
-function childParams(post: Post): ChildParamsResult {
-  // child slug e.g. "/2026/01/coding-agent/claude-code"
-  const parts = post.slug.replace(/^\//, "").split("/");
-  return {
-    year: parts[0],
-    month: parts[1],
-    // Everything between the month and the last segment is the parent path.
-    // The router's `/$year/$month/$slug/$child` only has room for one parent
-    // segment, so this collapses deeper nesting rather than dropping it.
-    slug: parts.slice(2, -1).join("/"),
-    child: parts[parts.length - 1],
-  };
-}
+/** Parts shown under a post before the rest folds away. */
+export const PARTS_SHOWN = 4;
 
 interface PostListProps {
   filteredPosts: Post[];
   childrenByParent: Record<string, Post[]>;
+  /** Posts that another post quotes, by slug. */
+  quoted?: Record<string, Post>;
   activeCategory: string;
   categories: { name: string; count: number }[];
   setActiveCategory: (cat: string) => void;
   totalPosts: number;
 }
 
+/** Posts nested under another one: numbered, the first few in view. */
+function Parts({ parts }: { parts: Post[] }) {
+  const row = (part: Post, index: number) => (
+    <Link
+      key={part.slug}
+      to="/$year/$month/$slug/$child/"
+      params={childParams(part)}
+      className="group flex items-baseline gap-3 py-1 text-[0.875rem] leading-[1.45] no-underline max-sm:py-2"
+    >
+      <span className="w-5 shrink-0 font-mono text-[0.75rem] text-[var(--rd-text-3)]">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+      <span className="text-[var(--rd-text)] decoration-[var(--rd-text-4)] underline-offset-[3px] group-hover:underline">
+        {part.title}
+      </span>
+    </Link>
+  );
+  const rest = parts.slice(PARTS_SHOWN);
+  return (
+    <div className="mt-3 bg-[var(--rd-surface)] px-4 py-3">
+      {parts.slice(0, PARTS_SHOWN).map(row)}
+      {rest.length > 0 ? (
+        <details>
+          <summary className="cursor-pointer py-1 text-[0.8125rem] text-[var(--rd-text-3)] hover:text-[var(--rd-text)] max-sm:py-2">
+            {rest.length} more {rest.length === 1 ? "part" : "parts"}
+          </summary>
+          {rest.map((part, i) => row(part, i + PARTS_SHOWN))}
+        </details>
+      ) : null}
+    </div>
+  );
+}
+
 function PostList({
   filteredPosts,
   childrenByParent,
+  quoted = {},
   activeCategory,
   categories,
   setActiveCategory,
@@ -60,7 +79,7 @@ function PostList({
 
   return (
     <section id="latest" aria-label="Latest posts" className={tw.section}>
-      <div className="mb-3 flex gap-4 overflow-x-auto pr-12 [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] whitespace-nowrap [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="mb-6 flex gap-4 overflow-x-auto pr-12 [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] whitespace-nowrap [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <CatChip
           name="All"
           active={allCategory}
@@ -86,11 +105,12 @@ function PostList({
         const tokens =
           post.tokenCount || Math.round((post.readingTime ?? 1) * 200);
         const children = childrenByParent[post.slug];
+        const quote = post.quote ? quoted[post.quote] : undefined;
         return (
-          <div key={post.slug}>
+          <article key={post.slug} className="mb-7">
             {newYear ? (
               <h2
-                className={`${tw.secTitle} ${index === 0 ? "" : "mt-6"} mb-1`}
+                className={`m-0 mb-4 text-[2rem] leading-none font-medium tracking-[-0.04em] text-[var(--rd-text-4)] ${index === 0 ? "" : "mt-12"}`}
               >
                 {year}
               </h2>
@@ -98,41 +118,35 @@ function PostList({
             <Link
               to="/$year/$month/$slug/"
               params={postParams(post)}
-              className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
+              className="group grid grid-cols-[88px_minmax(0,1fr)] items-center gap-x-4 text-inherit no-underline sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-x-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rd-ring)]"
             >
-              <Row
-                title={post.title}
-                desc={
-                  <span className="inline-flex items-baseline gap-2">
-                    <span>{post.category}</span>
-                    <span>{formatNumber(tokens)} tok</span>
-                    <CommentCount count={commentCounts[post.slug]} />
-                  </span>
-                }
-                meta={dateFormat(date, "dd MMM")}
-              />
+              <PostCover post={post} className="h-16 w-full sm:h-20" />
+              <span className="min-w-0">
+                <span className="line-clamp-2 text-[1.125rem] leading-[1.3] font-medium tracking-[-0.015em] text-[var(--rd-text)] decoration-[var(--rd-text-4)] underline-offset-[3px] group-hover:underline">
+                  {post.title}
+                </span>
+                <span className="mt-1 flex flex-wrap items-baseline gap-x-3 text-[0.8125rem] text-[var(--rd-text-3)]">
+                  <span>{dateFormat(date, "dd MMM")}</span>
+                  <span>{post.category}</span>
+                  <span>{formatNumber(tokens)} tok</span>
+                  <CommentCount count={commentCounts[post.slug]} />
+                </span>
+              </span>
             </Link>
 
-            {children && children.length > 0 ? (
-              <details className="pl-4">
-                <summary className="cursor-pointer py-1 text-[0.8125rem] text-[var(--rd-text-3)] hover:text-[var(--rd-text)] max-sm:py-2">
-                  {children.length} parts
-                </summary>
-                <div className="flex flex-col pb-1 pl-4">
-                  {children.map((child) => (
-                    <Link
-                      key={child.slug}
-                      to="/$year/$month/$slug/$child/"
-                      params={childParams(child)}
-                      className="truncate py-0.5 text-[0.8125rem] text-[var(--rd-text-2)] no-underline hover:text-[var(--rd-text)] max-sm:py-2"
-                    >
-                      {child.title}
-                    </Link>
-                  ))}
-                </div>
-              </details>
+            {quote || children?.length ? (
+              <div className="sm:pl-[140px]">
+                {quote ? (
+                  <PostQuote
+                    post={quote}
+                    label="Follows up on"
+                    className="mt-3"
+                  />
+                ) : null}
+                {children?.length ? <Parts parts={children} /> : null}
+              </div>
             ) : null}
-          </div>
+          </article>
         );
       })}
 

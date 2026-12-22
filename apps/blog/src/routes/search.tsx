@@ -1,11 +1,11 @@
 import { PageHero } from "@duyet/components/editorial/PageHero";
-import { tw } from "@/lib/tw";
 import type { CategoryCount, Post, TagCount } from "@duyet/interfaces";
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactElement } from "react";
 import { SearchClient } from "@/components/blog/search-client";
 import { buildListHead } from "@/lib/head";
 import { getTopLevelPosts } from "@/lib/posts";
+import { tw } from "@/lib/tw";
 
 type SearchParams = {
   q?: string;
@@ -26,7 +26,8 @@ export const Route = createFileRoute("/search")({
   head: () =>
     buildListHead({
       title: "Search",
-      description: "Search blog posts by title, category, tags, and date range.",
+      description:
+        "Search blog posts by title, category, tags, and date range.",
       path: "/search",
     }),
   loader: async () => {
@@ -56,9 +57,12 @@ function SearchPage(): ReactElement {
   return (
     <div>
       <PageHero
-        eyebrow="Find"
-        title="Search"
-        lead={<>{allPosts.length} posts. Search by title, category, tags, or date.</>}
+        word="search"
+        lead={
+          <>
+            {allPosts.length} posts. Search by title, category, tags, or date.
+          </>
+        }
       />
 
       <div className={`${tw.wrap} pt-8 pb-20`}>

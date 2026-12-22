@@ -158,6 +158,12 @@ const trimmedString = (value: unknown): string | undefined =>
     ? value.trim()
     : undefined;
 
+/** The slug of another post, without its file extension or trailing slash. */
+const slugOf = (value: unknown): string | undefined =>
+  trimmedString(value)
+    ?.replace(MARKDOWN_EXTENSION_REGEX, "")
+    .replace(/\/+$/, "") || undefined;
+
 /**
  * One handler per projectable field, replacing what used to be a 21-branch
  * `if (field === …)` chain.
@@ -246,15 +252,11 @@ const FIELD_HANDLERS = defineFieldHandlers({
   },
 
   parent(post, data) {
-    if (typeof data.parent === "string") {
-      const normalizedParent = data.parent
-        .trim()
-        .replace(MARKDOWN_EXTENSION_REGEX, "")
-        .replace(/\/+$/, "");
-      post.parent = normalizedParent.length > 0 ? normalizedParent : undefined;
-    } else {
-      post.parent = undefined;
-    }
+    post.parent = slugOf(data.parent);
+  },
+
+  quote(post, data) {
+    post.quote = slugOf(data.quote);
   },
 
   parts(post, data) {

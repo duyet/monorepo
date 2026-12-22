@@ -1,6 +1,7 @@
-import { Row } from "@duyet/components/editorial/Row";
-import { Split } from "@duyet/components/editorial/Split";
-import { dateFormat } from "@duyet/libs/date";
+import { WordArt } from "@duyet/components/art/ArtCanvas";
+import { Glyph } from "@duyet/components/art/Glyph";
+import { Blocks, BlockText, block } from "@duyet/components/editorial/Block";
+import type { Post } from "@duyet/interfaces";
 import {
   PROJECT_BACKLINKS,
   referralRel,
@@ -9,6 +10,7 @@ import {
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type ReactElement, useMemo, useState } from "react";
 import { FeaturedPost } from "@/components/home/FeaturedPost";
+import { NoteBlock } from "@/components/home/NoteBlock";
 import { PostList } from "@/components/home/PostList";
 import { buildListHead } from "@/lib/head";
 import { getPostsByAllYear } from "@/lib/posts";
@@ -49,7 +51,7 @@ export const Route = createFileRoute("/")({
   loader: async () => {
     const [postsByYear, shortforms] = await Promise.all([
       getPostsByAllYear(),
-      Promise.resolve(getShortforms(5)),
+      Promise.resolve(getShortforms(4)),
     ]);
     return { postsByYear, shortforms };
   },
@@ -61,7 +63,7 @@ export const Route = createFileRoute("/")({
 // ---------------------------------------------------------------------------
 function HomePage(): ReactElement {
   const { postsByYear, shortforms } = Route.useLoaderData() as {
-    postsByYear: Record<string, any[]>;
+    postsByYear: Record<string, Post[]>;
     shortforms: Shortform[];
   };
 
@@ -125,6 +127,22 @@ function HomePage(): ReactElement {
     };
   }, [allPosts]);
 
+  const quoted = useMemo(() => {
+    const slugs = new Set(allPosts.map((p) => p.quote));
+    return Object.fromEntries(
+      allPosts.filter((p) => slugs.has(p.slug)).map((p) => [p.slug, p])
+    );
+  }, [allPosts]);
+
+  const topicCount = useMemo(
+    () => new Set(allPosts.flatMap((p) => p.tags)).size,
+    [allPosts]
+  );
+  const seriesCount = useMemo(
+    () => new Set(allPosts.map((p) => p.series).filter(Boolean)).size,
+    [allPosts]
+  );
+
   const featured = topLevel[0];
 
   // Derive categories + counts dynamically from the loaded posts
@@ -153,29 +171,41 @@ function HomePage(): ReactElement {
 
   return (
     <>
-      <header className={`${tw.wrap} pt-12`}>
-        <h1 className={tw.display}>Notes, mostly on data &amp; agents</h1>
-        <p className={tw.lead}>{BLOG_INTRO}</p>
-        <nav
-          aria-label="Blog"
-          className="mt-3 flex flex-wrap gap-x-4 gap-y-1 max-sm:gap-y-3"
-        >
+      <header className={`${tw.wrap} pt-10 sm:pt-16`}>
+        <h1 className="m-0">
+          <WordArt word="blog" />
+          <span className="mt-4 block text-[1.75rem] leading-[1.15] font-medium tracking-[-0.03em] text-balance text-[var(--rd-text)] sm:text-[2rem]">
+            Notes, mostly on data &amp; agents
+          </span>
+        </h1>
+        <nav aria-label="Blog" className="mt-5 flex flex-wrap gap-2">
           {BLOG_LINKS.map(({ to, label }) => (
-            <Link key={to} to={to} className={tw.link}>
+            <Link key={to} to={to} className={tw.btnGhost}>
               {label}
             </Link>
           ))}
-          <a href="/rss.xml" className={tw.link}>
+          <a href="/rss.xml" className={tw.btnGhost}>
             RSS
           </a>
         </nav>
       </header>
 
-      <div className={`${tw.wrap} pt-8`}>
-        {featured ? <FeaturedPost post={featured} /> : null}
+      <div className={`${tw.wrap} pt-10`}>
+        <Blocks aria-label="Start here">
+          {featured ? <FeaturedPost post={featured} /> : null}
+          <Link {...block({ tone: "straw", span: 2 })} to="/tags/">
+            <Glyph name="spiral" n={topicCount} className="size-20" />
+            <BlockText size="lg" title={topicCount} note="topics" />
+          </Link>
+          <Link {...block({ tone: "pine", span: 2 })} to="/series/">
+            <Glyph name="rings" n={seriesCount} seed={4} className="size-20" />
+            <BlockText size="lg" title={seriesCount} note="series" />
+          </Link>
+        </Blocks>
         <PostList
           filteredPosts={filteredPosts}
           childrenByParent={childrenByParent}
+          quoted={quoted}
           activeCategory={activeCategory}
           categories={categories}
           setActiveCategory={setActiveCategory}
@@ -184,37 +214,23 @@ function HomePage(): ReactElement {
       </div>
 
       {shortforms.length > 0 ? (
-        <section aria-label="Notes">
-          <Split
-            className={tw.section}
-            rail={
-              <div className={tw.secHead}>
-                <h2 className={tw.secTitle}>Notes</h2>
-                <Link to="/notes/" className={tw.link}>
-                  All notes <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            }
-          >
-            {shortforms.map((note) => (
-              <Link
+        <section aria-label="Notes" className={`${tw.wrap} mt-16`}>
+          <div className={tw.secHead}>
+            <h2 className={tw.secTitle}>Notes</h2>
+            <Link to="/notes/" className={tw.link}>
+              All notes <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <Blocks>
+            {shortforms.map((note, i) => (
+              <NoteBlock
                 key={note.id}
-                to="/note/$id/"
-                params={{ id: note.id }}
-                className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
-              >
-                <Row
-                  title={note.title || note.excerpt}
-                  desc={
-                    note.title && note.excerpt !== note.title
-                      ? note.excerpt
-                      : undefined
-                  }
-                  meta={dateFormat(new Date(note.date), "dd MMM")}
-                />
-              </Link>
+                note={note}
+                index={i}
+                span={i % 3 === 0 ? 4 : 2}
+              />
             ))}
-          </Split>
+          </Blocks>
         </section>
       ) : null}
 

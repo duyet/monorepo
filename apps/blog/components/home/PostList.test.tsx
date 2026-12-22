@@ -1,7 +1,7 @@
 import type { Post } from "@duyet/interfaces";
 import { render } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
-import { PostList, RECENT_LIMIT } from "./PostList";
+import { PARTS_SHOWN, PostList, RECENT_LIMIT } from "./PostList";
 
 function post(tokenCount: number): Post {
   return {
@@ -19,12 +19,17 @@ function post(tokenCount: number): Post {
 
 function renderList(
   posts: Post[],
-  extra: { childrenByParent?: Record<string, Post[]>; totalPosts?: number } = {}
+  extra: {
+    childrenByParent?: Record<string, Post[]>;
+    quoted?: Record<string, Post>;
+    totalPosts?: number;
+  } = {}
 ) {
   return render(
     <PostList
       filteredPosts={posts}
       childrenByParent={extra.childrenByParent ?? {}}
+      quoted={extra.quoted}
       activeCategory="All"
       categories={[{ name: "All", count: posts.length }]}
       setActiveCategory={() => {}}
@@ -83,21 +88,59 @@ describe("PostList recent window", () => {
     const { getByText } = renderList(many, { totalPosts: 309 });
     expect(getByText(/All 309 posts/)).toBeTruthy();
   });
+});
 
-  test("series children sit inside a closed details", () => {
-    const parent = { ...post(1000), slug: "/2026/01/series-parent" } as Post;
-    const child = {
+describe("PostList nested posts", () => {
+  const parent = { ...post(1000), slug: "/2026/01/series-parent" } as Post;
+  const part = (n: number) =>
+    ({
       ...post(1000),
-      slug: "/2026/01/series-parent/part-one",
-      title: "Part one",
-    } as Post;
-    const { container } = renderList([parent], {
-      childrenByParent: { [parent.slug]: [child] },
+      slug: `/2026/01/series-parent/part-${n}`,
+      title: `Part ${n}`,
+    }) as Post;
+  const renderParts = (count: number) =>
+    renderList([parent], {
+      childrenByParent: {
+        [parent.slug]: Array.from({ length: count }, (_, i) => part(i + 1)),
+      },
     });
+
+  test("shows the first parts in view and folds the rest", () => {
+    const { container, getByText } = renderParts(PARTS_SHOWN + 2);
     const details = container.querySelector("details");
-    expect(details).not.toBeNull();
+    expect(getByText("Part 1").closest("details")).toBeNull();
     expect(details?.open).toBe(false);
-    expect(details?.textContent).toContain("Part one");
-    expect(details?.textContent).toContain("1 parts");
+    expect(details?.textContent).toContain("2 more parts");
+    expect(details?.textContent).toContain(`Part ${PARTS_SHOWN + 1}`);
+  });
+
+  test("has nothing to fold when every part fits", () => {
+    const { container } = renderParts(PARTS_SHOWN);
+    expect(container.querySelector("details")).toBeNull();
+  });
+});
+
+describe("PostList quote posts", () => {
+  const earlier = {
+    ...post(1000),
+    slug: "/2025/12/earlier",
+    title: "The earlier post",
+  } as Post;
+  const later = { ...post(1000), quote: earlier.slug } as Post;
+
+  test("embeds the post it follows up on", () => {
+    const { container } = renderList([later], {
+      quoted: { [earlier.slug]: earlier },
+    });
+    const card = container.querySelector("[data-slot=post-quote]");
+    expect(card?.textContent).toContain("Follows up on");
+    expect(card?.textContent).toContain("The earlier post");
+  });
+
+  test("shows no card for a post that quotes nothing", () => {
+    const { container } = renderList([post(1000)], {
+      quoted: { [earlier.slug]: earlier },
+    });
+    expect(container.querySelector("[data-slot=post-quote]")).toBeNull();
   });
 });

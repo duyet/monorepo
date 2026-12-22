@@ -1,8 +1,8 @@
+import { Blocks, type Span } from "@duyet/components/editorial/Block";
 import { PageHero } from "@duyet/components/editorial/PageHero";
-import { Row } from "@duyet/components/editorial/Row";
-import { dateFormat, distanceToNow } from "@duyet/libs/date";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Fragment, type ReactElement } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import type { ReactElement } from "react";
+import { NoteBlock } from "@/components/home/NoteBlock";
 import { buildListHead } from "@/lib/head";
 import type { Shortform } from "@/lib/shortforms";
 import { getShortforms } from "@/lib/shortforms";
@@ -22,64 +22,51 @@ export const Route = createFileRoute("/notes")({
   component: NotesPage,
 });
 
+/** Rhythm of the wall, in sixths of a row. */
+const SPANS: readonly Span[] = [6, 4, 2, 3, 3, 2, 4];
+
 function NotesPage(): ReactElement {
   const { shortforms } = Route.useLoaderData() as { shortforms: Shortform[] };
-  const years = new Set(
-    shortforms.map((note) => new Date(note.date).getFullYear())
-  );
+  const years = [
+    ...new Set(shortforms.map((note) => new Date(note.date).getFullYear())),
+  ];
 
   return (
-    <div className="">
+    <div>
       <PageHero
-        title="Quick Notes"
-        lead="A stream of short-form updates, software learnings, code snippets, and daily thoughts."
+        word="notes"
+        lead="Short updates, things I learned, and code snippets."
       />
 
-      <div className={`${tw.wrap} pt-6`}>
+      <div className={`${tw.wrap} pt-10`}>
         {shortforms.length === 0 ? (
           <p className="py-20 text-center text-sm text-[var(--rd-text-3)]">
             No notes log found.
           </p>
         ) : (
-          <ul className="m-0 list-none p-0">
-            {shortforms.map((note, index) => {
-              const year = new Date(note.date).getFullYear();
-              const newYear =
-                years.size > 1 &&
-                (index === 0 ||
-                  new Date(shortforms[index - 1].date).getFullYear() !== year);
-              return (
-                <Fragment key={note.id}>
-                  {newYear ? (
-                    <li>
-                      <p className={`${tw.secTitle} mt-6 mb-1`}>{year}</p>
-                    </li>
-                  ) : null}
-                  <li>
-                    <Link
-                      to="/note/$id/"
-                      params={{ id: note.id }}
-                      className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
-                    >
-                      <Row
-                        layout="stacked"
-                        meta={
-                          <time
-                            dateTime={new Date(note.date).toISOString()}
-                            title={distanceToNow(note.date)}
-                          >
-                            {dateFormat(note.date, "dd MMM")}
-                          </time>
-                        }
-                        title={note.title ?? "Note"}
-                        desc={note.excerpt}
-                      />
-                    </Link>
-                  </li>
-                </Fragment>
-              );
-            })}
-          </ul>
+          years.map((year) => (
+            <section
+              key={year}
+              aria-label={`Notes from ${year}`}
+              className="mb-12"
+            >
+              {years.length > 1 ? (
+                <h2 className={`${tw.secTitle} mb-3`}>{year}</h2>
+              ) : null}
+              <Blocks>
+                {shortforms
+                  .filter((note) => new Date(note.date).getFullYear() === year)
+                  .map((note, i) => (
+                    <NoteBlock
+                      key={note.id}
+                      note={note}
+                      index={i}
+                      span={SPANS[i % SPANS.length]}
+                    />
+                  ))}
+              </Blocks>
+            </section>
+          ))
         )}
       </div>
     </div>

@@ -149,10 +149,19 @@ const metaFields = [
   "changelog",
   "parent",
   "parts",
+  "quote",
   "commentCount",
 ];
 
 const allPosts = getAllPosts(metaFields, 0) as Post[];
+
+// A quote that points nowhere would silently drop its card.
+const slugs = new Set(allPosts.map((p) => p.slug.replace(/\.html$/, "")));
+for (const post of allPosts) {
+  if (post.quote && !slugs.has(post.quote)) {
+    throw new Error(`${post.slug} quotes an unknown post: ${post.quote}`);
+  }
+}
 
 // Serialize dates to ISO strings (Date objects are not JSON-serializable)
 const postsData = allPosts.map((post) => ({

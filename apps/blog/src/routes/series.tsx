@@ -1,3 +1,6 @@
+import { ArtCanvas } from "@duyet/components/art/ArtCanvas";
+import { artAt } from "@duyet/components/art/arts";
+import { BlockText } from "@duyet/components/editorial/Block";
 import { PageHero } from "@duyet/components/editorial/PageHero";
 import type { Series } from "@duyet/interfaces";
 import {
@@ -65,7 +68,7 @@ function toCard(series: Series): SeriesCard {
     lastYear: latest ? new Date(latest.date).getFullYear() : 0,
     latest,
     cover: byDate.find((post) => post.thumbnail?.trim())?.thumbnail?.trim(),
-    firstTitles: tree.slice(0, 7).map((node) => node.post.title),
+    firstTitles: tree.slice(0, 5).map((node) => node.post.title),
   };
 }
 
@@ -84,14 +87,13 @@ function SeriesPage(): ReactElement {
   const postCount = cards.reduce((sum, card) => sum + card.count, 0);
 
   return (
-    <div className="">
+    <div>
       <PageHero
-        eyebrow="Series"
-        title="One subject, start to finish"
-        lead={`${cards.length} series and ${postCount} posts. Pick one and read it in order.`}
+        word="series"
+        lead={`${cards.length} subjects, start to finish. ${postCount} posts to read in order.`}
       />
 
-      <div className={`${tw.wrap} grid gap-y-7 pt-8`} aria-label="All series">
+      <div className={`${tw.wrap} grid gap-2 pt-10`} aria-label="All series">
         {cards.map(
           (
             { series, count, firstYear, lastYear, latest, cover, firstTitles },
@@ -100,7 +102,7 @@ function SeriesPage(): ReactElement {
             const style: CSSProperties = {
               animationDelay: `${Math.min(i, 12) * 40}ms`,
             };
-            const titles = i === 0 ? firstTitles : firstTitles.slice(0, 3);
+            const titles = firstTitles.slice(0, i === 0 ? 5 : 3);
             const span =
               firstYear === lastYear
                 ? `${lastYear}`
@@ -108,27 +110,45 @@ function SeriesPage(): ReactElement {
             return (
               <article
                 key={series.slug}
-                className="editorial-enter group relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-4"
+                className="editorial-enter group relative grid bg-[var(--rd-surface)] sm:grid-cols-[200px_minmax(0,1fr)]"
                 style={style}
               >
-                <div className="min-w-0">
-                  <p className={`${tw.rowLead} m-0`}>
-                    {count} {count === 1 ? "post" : "posts"} · {span}
-                  </p>
-                  <h2 className={`${tw.secTitle} mt-1 mb-0`}>
-                    <Link
-                      to="/series/$slug/"
-                      params={{ slug: series.slug }}
-                      className="text-inherit no-underline decoration-[var(--rd-text-4)] underline-offset-[3px] after:absolute after:inset-0 group-hover:underline focus-visible:outline-2 focus-visible:outline-[var(--rd-ring)]"
-                    >
-                      {series.name}
-                    </Link>
-                  </h2>
+                {cover ? (
+                  <img
+                    src={cover}
+                    alt=""
+                    loading="lazy"
+                    className="h-36 w-full object-cover sm:h-full"
+                  />
+                ) : (
+                  <ArtCanvas
+                    art={artAt(i)}
+                    play="hover"
+                    className="h-36 sm:h-full"
+                  />
+                )}
+                <div className="min-w-0 p-5 sm:p-6">
+                  <BlockText
+                    as="h2"
+                    label={`${count} ${count === 1 ? "post" : "posts"} · ${span}`}
+                    title={
+                      <Link
+                        to="/series/$slug/"
+                        params={{ slug: series.slug }}
+                        className="text-inherit no-underline decoration-[var(--rd-text-4)] decoration-1 underline-offset-[4px] after:absolute after:inset-0 group-hover:underline focus-visible:outline-2 focus-visible:outline-[var(--rd-ring)]"
+                      >
+                        {series.name}
+                      </Link>
+                    }
+                  />
                   {titles.length > 0 ? (
-                    <ol className="m-0 mt-2 list-none p-0 text-[0.8125rem] leading-[1.7] text-[var(--rd-text-2)]">
-                      {titles.map((title) => (
-                        <li key={title} className="truncate">
-                          {title}
+                    <ol className="m-0 mt-4 list-none p-0 text-[0.8125rem] leading-[1.8] text-[var(--rd-text-2)]">
+                      {titles.map((title, n) => (
+                        <li key={title} className="flex gap-2.5">
+                          <span className="font-mono text-[0.75rem] text-[var(--rd-text-3)]">
+                            {String(n + 1).padStart(2, "0")}
+                          </span>
+                          <span className="truncate">{title}</span>
                         </li>
                       ))}
                       {count > titles.length ? (
@@ -138,19 +158,11 @@ function SeriesPage(): ReactElement {
                       ) : null}
                     </ol>
                   ) : latest ? (
-                    <p className="m-0 mt-2 text-[0.8125rem] text-[var(--rd-text-2)]">
+                    <p className="m-0 mt-4 text-[0.8125rem] text-[var(--rd-text-2)]">
                       {latest.title}
                     </p>
                   ) : null}
                 </div>
-                {cover ? (
-                  <img
-                    src={cover}
-                    alt=""
-                    loading="lazy"
-                    className="h-[72px] w-[72px] object-cover"
-                  />
-                ) : null}
               </article>
             );
           }

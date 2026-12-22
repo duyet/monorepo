@@ -93,6 +93,14 @@ series: "series-name"
 ---
 ```
 
+Two optional fields link posts together:
+
+- `parent: /yyyy/mm/slug` nests a post under another one. The parent lists its
+  children in order with `parts: [first, second]`.
+- `quote: /yyyy/mm/slug` marks a follow-up. The earlier post shows as a quoted
+  card in the listing and on the page, and links forward to the follow-up. The
+  build fails if the slug does not exist.
+
 ### Adding a New Post
 
 1. Create file in `_posts/YYYY-MM-DD-slug.md`
