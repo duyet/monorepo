@@ -89,7 +89,7 @@ export function ProjectMark({
       viewBox="0 0 32 32"
       aria-hidden="true"
     >
-      <rect width="32" height="32" rx="7" fill={bg} />
+      <rect width="32" height="32" fill={bg} />
       <text
         x="16"
         y="21"
@@ -97,7 +97,7 @@ export function ProjectMark({
         fill="#fff"
         fontSize={letters.length > 1 ? 12 : 14}
         fontWeight="600"
-        fontFamily="ui-sans-serif, system-ui, sans-serif"
+        fontFamily="var(--font-mono)"
       >
         {letters}
       </text>

@@ -1,13 +1,13 @@
 import { Reveal } from "@duyet/components";
 import { ogMeta } from "@duyet/config/og";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Suspense } from "react";
 import rawNotes from "../../../blog/public/notes-data.json";
 import rawBlogPosts from "../../../blog/public/posts-data.json";
 import { BlogTeaser } from "../components/BlogTeaser";
 import { HomeHero } from "../components/HomeHero";
 import { KeyboardFeatures } from "../components/KeyboardFeatures";
-import { SectionHead } from "@duyet/components/editorial/SectionHead";
+import { Split } from "@duyet/components/editorial/Split";
 import { SelectedWorkShowcase } from "../components/SelectedWorkShowcase";
 import { tw } from "../lib/tw";
 import { type AppItem, apps } from "../data/projects";
@@ -127,37 +127,54 @@ function HomePage() {
         <KeyboardFeatures />
       </Suspense>
 
-      <div className="bg-[var(--rd-bg)] text-[var(--rd-text)]">
+      <div>
         <HomeHero />
 
-        <section className={`${tw.wrap} pt-[clamp(1.5rem,3vw,2rem)]`}>
+        <section className={tw.section}>
           <Reveal>
-            <SelectedWorkShowcase
-              featured={featuredProjects}
-              more={moreProjects}
-            />
+            <Split
+              rail={
+                <>
+                  <h2 className={tw.secTitle}>Selected work</h2>
+                  <Link to="/projects" className={`${tw.link} mt-1`}>
+                    All projects
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </>
+              }
+            >
+              <SelectedWorkShowcase
+                featured={featuredProjects}
+                more={moreProjects}
+              />
+            </Split>
           </Reveal>
         </section>
 
-        <section
-          className={`${tw.wrap} ${tw.section} pb-[clamp(2.5rem,5vw,4rem)]`}
-        >
+        <section className={`${tw.section} pb-[clamp(3rem,6vw,5rem)]`}>
           <Reveal>
-            <SectionHead
-              rule
-              title="From the blog"
-              links={[
-                {
-                  label: "blog.duyet.net",
-                  href: "https://blog.duyet.net",
-                },
-              ]}
-            />
-            <BlogTeaser
-              featuredPost={featuredPost}
-              recentPosts={recentPosts}
-              notes={recentNotes}
-            />
+            <Split
+              rail={
+                <>
+                  <h2 className={tw.secTitle}>From the blog</h2>
+                  <a
+                    href="https://blog.duyet.net"
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`${tw.link} mt-1`}
+                  >
+                    blog.duyet.net
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </>
+              }
+            >
+              <BlogTeaser
+                featuredPost={featuredPost}
+                recentPosts={recentPosts}
+                notes={recentNotes}
+              />
+            </Split>
           </Reveal>
         </section>
       </div>

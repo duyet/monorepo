@@ -1,3 +1,4 @@
+import { tw } from "../lib/tw";
 import {
   DUYET_LOGO_ASSETS,
   DUYET_LOGO_VARIANTS,
@@ -42,7 +43,7 @@ function CopyButton({ url }: { url: string }) {
   return (
     <button
       type="button"
-      className="shrink-0 rounded-md border border-[var(--rd-border)] px-2.5 py-1 font-[var(--font-mono)] text-[11.5px] text-[var(--rd-text-2)] hover:bg-[var(--rd-bg-2)]"
+      className="shrink-0 border border-[var(--rd-border)] px-2.5 py-1 font-mono text-[11.5px] text-[var(--rd-text-2)] hover:bg-[var(--rd-bg-2)]"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(url);
@@ -60,11 +61,11 @@ function CopyButton({ url }: { url: string }) {
 
 function BrandPage() {
   return (
-    <div className="bg-[var(--rd-bg)] text-[var(--rd-text)]">
+    <div>
       <div className="mx-auto max-w-[720px] px-[var(--rd-pad)] pt-[clamp(40px,5vw,64px)] pb-[clamp(56px,8vw,96px)]">
         <Reveal>
           <Eyebrow>Brand</Eyebrow>
-          <h1 className="font-[family-name:var(--font-display)] font-normal tracking-[-0.025em] leading-[1.05] mt-[13px] text-[clamp(2rem,4.2vw,3.2rem)] leading-[1.04]">
+          <h1 className={tw.pageTitle}>
             Logo
           </h1>
           <p className="text-[1.05rem] leading-[1.65] text-[var(--rd-text-2)] mt-6 max-w-[56ch]">
@@ -82,7 +83,7 @@ function BrandPage() {
             {DUYET_LOGO_VARIANTS.map((variant) => (
               <figure
                 key={variant.tone}
-                className="overflow-hidden rounded-lg border border-[var(--rd-border)]"
+                className="overflow-hidden border border-[var(--rd-border)]"
               >
                 <div
                   className="flex aspect-square items-center justify-center p-6"
@@ -131,7 +132,7 @@ function BrandPage() {
                   <div className="min-w-0">
                     <a
                       href={url}
-                      className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)] font-[var(--font-mono)] text-[12.5px] break-all"
+                      className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)] font-mono text-[12.5px] break-all"
                     >
                       {url}
                     </a>

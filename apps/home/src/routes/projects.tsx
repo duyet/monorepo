@@ -31,7 +31,7 @@ export const Route = createFileRoute("/projects")({
 
 function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-[var(--rd-bg)] text-[var(--rd-text)]">
+    <div className="min-h-screen">
       <PageHero
         title={
           <>

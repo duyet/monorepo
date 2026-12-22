@@ -14,7 +14,7 @@ function VibeCodingBento({ techStack }: { techStack: TechStackGroup[] }) {
   return (
     <div>
       <header className="mb-[0.85rem] flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
-        <h2 className="m-0 font-[family-name:var(--font-display)] text-[clamp(1.65rem,3vw,2.15rem)] font-normal tracking-[-0.035em] leading-[1.1]">
+        <h2 className={tw.secTitle}>
           Agentic Engineering
         </h2>
         <a
@@ -40,7 +40,7 @@ function VibeCodingBento({ techStack }: { techStack: TechStackGroup[] }) {
           {agents.items.map((name, i) => (
             <li
               key={name}
-              className="font-[family-name:var(--font-display)] text-[clamp(1.2rem,2.2vw,1.55rem)] font-normal tracking-[-0.03em] leading-[1.25] text-[var(--rd-text)]"
+              className="text-[1.25rem] tracking-[-0.015em] leading-[1.4] text-[var(--rd-text)]"
             >
               {i > 0 ? (
                 <span className="mx-[0.7rem] font-sans text-[0.9rem] text-[var(--rd-text-4)]">
@@ -55,7 +55,7 @@ function VibeCodingBento({ techStack }: { techStack: TechStackGroup[] }) {
       <div className="mt-6 grid grid-cols-1 gap-x-8 gap-y-[1.1rem] border-t border-[var(--rd-line)] pt-[1.35rem] sm:grid-cols-2">
         {kit.map((group) => (
           <div key={group.g}>
-            <p className="m-0 text-[0.68rem] font-medium tracking-[0.08em] text-[var(--rd-text-3)] uppercase">
+            <p className="m-0 font-mono text-[0.75rem] tracking-[0.04em] text-[var(--rd-text-3)] uppercase">
               {group.g}
             </p>
             <p className="mt-[0.35rem] mb-0 text-[0.9rem] leading-[1.5] tracking-[-0.015em] text-[var(--rd-text)]">

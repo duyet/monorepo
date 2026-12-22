@@ -1,3 +1,4 @@
+import { tw } from "../lib/tw";
 import { Eyebrow, Reveal } from "@duyet/components";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute } from "@tanstack/react-router";
@@ -53,11 +54,11 @@ export const Route = createFileRoute("/contact")({
 
 function ContactPage() {
   return (
-    <div className="bg-[var(--rd-bg)] text-[var(--rd-text)]">
+    <div>
       <div className="mx-auto max-w-[640px] px-[var(--rd-pad)] pt-[clamp(40px,5vw,64px)] pb-[clamp(56px,8vw,96px)]">
         <Reveal>
           <Eyebrow>Contact</Eyebrow>
-          <h1 className="font-[family-name:var(--font-display)] font-normal tracking-[-0.025em] leading-[1.05] mt-[13px] text-[clamp(2rem,4.2vw,3.2rem)] leading-[1.04]">
+          <h1 className={tw.pageTitle}>
             Say hello.
           </h1>
           <p className="text-[1.05rem] leading-[1.65] text-[var(--rd-text-2)] mt-6 max-w-[56ch]">
@@ -121,7 +122,7 @@ function ContactPage() {
                 https://mcp.duyet.net/mcp
               </a>{" "}
               with a{" "}
-              <code className="font-[var(--font-mono)] text-[12.5px]">
+              <code className="font-mono text-[12.5px]">
                 send_message
               </code>{" "}
               tool — it's a fully agent-friendly contact channel, no browser

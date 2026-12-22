@@ -105,18 +105,16 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
   return (
-    <div className="bg-[var(--rd-bg)] text-[var(--rd-text)]">
-      {/* Intro — HomeHero pattern, no art */}
+    <div>
+      {/* Intro */}
       <section>
-        <div className="mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-[clamp(3.5rem,8vw,6.5rem)] pb-[clamp(2.5rem,5vw,4rem)]">
+        <div className={`${tw.wrap} pt-[clamp(2.5rem,6vw,4.5rem)] pb-[clamp(2.5rem,5vw,4rem)]`}>
           <Reveal>
             <div className="min-w-0 max-w-[46rem]">
-              <h1 className="m-0 flex flex-col gap-3">
-                <span className={tw.display}>About</span>
-                <span className={tw.title}>
-                  I build data platforms, and the AI agents that run on top of
-                  them.
-                </span>
+              <p className={tw.eyebrow}>About</p>
+              <h1 className={`${tw.pageTitle} mb-7`}>
+                I build data platforms, and the AI agents that run on top of
+                them.
               </h1>
               <HeroStory />
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -141,14 +139,14 @@ function AboutPage() {
       <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(40px,5vw,64px)]">
         <Reveal>
           <div className="grid gap-4 min-[720px]:grid-cols-2">
-            <article className="rounded-[var(--rd-r-lg)] border border-[var(--rd-border)] bg-[var(--rd-surface)] p-5">
-              <SoftLabel tone="pine">Focus</SoftLabel>
+            <article className="border border-[var(--rd-border)] bg-[var(--rd-surface)] p-5">
+              <SoftLabel>Focus</SoftLabel>
               <p className="mt-3 m-0 text-[0.95rem] leading-[1.6] text-[var(--rd-text-2)]">
                 {focus}
               </p>
             </article>
-            <article className="rounded-[var(--rd-r-lg)] border border-[var(--rd-border)] bg-[var(--rd-surface)] p-5">
-              <SoftLabel tone="slate">Stack</SoftLabel>
+            <article className="border border-[var(--rd-border)] bg-[var(--rd-surface)] p-5">
+              <SoftLabel>Stack</SoftLabel>
               <p className="mt-3 m-0 text-[0.95rem] leading-[1.6] text-[var(--rd-text-2)]">
                 {stack}
               </p>

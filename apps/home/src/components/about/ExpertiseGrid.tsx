@@ -1,5 +1,5 @@
 import { Reveal } from "@duyet/components";
-import { SoftLabel, toneFrom } from "../SoftLabel";
+import { SoftLabel } from "../SoftLabel";
 import { SectionHead } from "@duyet/components/editorial/SectionHead";
 
 interface ExpertiseItem {
@@ -27,13 +27,13 @@ function ExpertiseGrid({ expertise, experienceYears }: ExpertiseGridProps) {
           <Reveal
             key={e.area}
             delay={i * 50}
-            className="flex flex-col rounded-[var(--rd-r-lg)] border border-[var(--rd-border)] bg-[var(--rd-surface)] p-5"
+            className="flex flex-col border border-[var(--rd-border)] bg-[var(--rd-surface)] p-5"
           >
             <div className="flex items-baseline justify-between gap-3">
-              <h3 className="m-0 font-[family-name:var(--font-display)] text-[clamp(1.2rem,2vw,1.45rem)] font-normal tracking-[-0.03em]">
+              <h3 className="m-0 text-[1.0625rem] font-medium tracking-[-0.01em]">
                 {e.area}
               </h3>
-              <span className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[12.5px] shrink-0">
+              <span className="font-mono text-[var(--rd-text-3)] text-[12.5px] shrink-0">
                 {e.yr}
               </span>
             </div>
@@ -42,7 +42,7 @@ function ExpertiseGrid({ expertise, experienceYears }: ExpertiseGridProps) {
             </p>
             <div className="mt-4 flex flex-wrap gap-1.5">
               {e.tools.map((t) => (
-                <SoftLabel key={t} tone={toneFrom(t)}>
+                <SoftLabel key={t}>
                   {t}
                 </SoftLabel>
               ))}

@@ -6,7 +6,7 @@ export function ProjectBlogLinks({
   limit,
   heading,
   className,
-  headingClassName = "text-[11px] font-[var(--font-mono)] text-[var(--rd-text-3)] mb-1.5 uppercase tracking-wider",
+  headingClassName = "text-[11px] font-mono text-[var(--rd-text-3)] mb-1.5 uppercase tracking-wider",
   linkClassName,
   iconSize = 10,
 }: {

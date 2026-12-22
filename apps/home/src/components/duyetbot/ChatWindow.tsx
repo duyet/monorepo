@@ -45,14 +45,14 @@ function ChatWindow() {
     <div className="flex min-h-0 flex-col">
       {/* header */}
       <div className="flex items-center gap-2 border-b border-[var(--rd-border)] px-3 py-2">
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--rd-bg-sub)]">
+        <span className="grid h-8 w-8 place-items-center bg-[var(--rd-bg-sub)]">
           <Bot size={22} />
           <span className="sr-only">live</span>
         </span>
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 text-[0.9rem] font-medium">
             duyetbot{" "}
-            <span className="rounded-full border border-[var(--rd-border)] px-2 py-0.5 font-[var(--font-mono)] text-[9.5px]">
+            <span className="border border-[var(--rd-border)] px-2 py-0.5 font-mono text-[9.5px]">
               beta
             </span>
           </div>
@@ -60,8 +60,8 @@ function ChatWindow() {
             claude-sonnet · via AnyRouter
           </div>
         </div>
-        <span className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[11.5px] ml-auto inline-flex items-center gap-[6px]">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" /> online
+        <span className="font-mono text-[var(--rd-text-3)] text-[11.5px] ml-auto inline-flex items-center gap-[6px]">
+          <span className="inline-block h-1.5 w-1.5 bg-[var(--rd-accent)] animate-pulse" /> online
         </span>
       </div>
 
@@ -72,7 +72,7 @@ function ChatWindow() {
             key={i}
             className={`mb-3 flex gap-2 ${m.role === "bot" ? "" : "flex-row-reverse"}`}
           >
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--rd-bg-sub)] text-[0.7rem]">
+            <span className="grid h-7 w-7 shrink-0 place-items-center bg-[var(--rd-bg-sub)] text-[0.7rem]">
               {m.role === "bot" ? (
                 <Bot size={16} />
               ) : (
@@ -80,7 +80,7 @@ function ChatWindow() {
               )}
             </span>
             <div className="min-w-0">
-              <div className="rounded-2xl bg-[var(--rd-bg-sub)] px-3 py-2 text-[0.875rem] leading-[1.5]">
+              <div className="bg-[var(--rd-bg-sub)] px-3 py-2 text-[0.875rem] leading-[1.5]">
                 {"tool" in m && m.tool && (
                   <div className="mb-1 inline-flex items-center gap-1 font-[family-name:var(--font-mono)] text-[0.7rem] text-[var(--rd-text-3)]">
                     <Plug size={12} /> {m.tool.name}
@@ -97,7 +97,7 @@ function ChatWindow() {
                     <button
                       key={f}
                       type="button"
-                      className="inline-flex items-center gap-1 rounded-full border border-[var(--rd-border)] px-2.5 py-1 text-[0.75rem]"
+                      className="inline-flex items-center gap-1 border border-[var(--rd-border)] px-2.5 py-1 text-[0.75rem]"
                       onClick={() => send(f)}
                     >
                       {f}{" "}
@@ -115,10 +115,10 @@ function ChatWindow() {
         {/* typing indicator */}
         {busy && (
           <div className="mb-3 flex gap-2">
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[var(--rd-bg-sub)]">
+            <span className="grid h-7 w-7 shrink-0 place-items-center bg-[var(--rd-bg-sub)]">
               <Bot size={16} />
             </span>
-            <div className="rounded-2xl bg-[var(--rd-bg-sub)] px-3 py-2 text-[0.875rem]">
+            <div className="bg-[var(--rd-bg-sub)] px-3 py-2 text-[0.875rem]">
               {pending && (
                 <div className="mb-1 font-[family-name:var(--font-mono)] text-[0.7rem] text-[var(--rd-text-3)]">
                   {pending.name}
@@ -126,9 +126,9 @@ function ChatWindow() {
                 </div>
               )}
               <div className="flex gap-1">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--rd-text-3)]" />
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--rd-text-3)]" />
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--rd-text-3)]" />
+                <span className="h-1.5 w-1.5 animate-pulse bg-[var(--rd-text-3)]" />
+                <span className="h-1.5 w-1.5 animate-pulse bg-[var(--rd-text-3)]" />
+                <span className="h-1.5 w-1.5 animate-pulse bg-[var(--rd-text-3)]" />
               </div>
             </div>
           </div>
@@ -144,7 +144,7 @@ function ChatWindow() {
           placeholder="Ask about Duyet's work, writing, or stack…"
         />
         <button
-          className="grid h-10 w-10 place-items-center rounded-full bg-[var(--rd-text)] text-[var(--rd-bg)]"
+          className="grid h-10 w-10 place-items-center bg-[var(--rd-text)] text-[var(--rd-bg)]"
           onClick={() => send(input)}
           aria-label="Send"
         >

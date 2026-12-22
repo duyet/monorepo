@@ -1,6 +1,7 @@
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { addUtmParams } from "../../../app/lib/utm";
+import { tw } from "../../lib/tw";
 import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../../lib/og";
 
 const FALLBACK_SUMMARY = "A Duyet Le project surface for data, AI, and developer tools.";
@@ -119,8 +120,8 @@ function ProductPage() {
   const related = products.filter((item) => item.slug !== product.slug);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <main className="mx-auto max-w-2xl px-6 pt-24 pb-20 md:px-8 md:pt-32 md:pb-32">
+    <div className="min-h-screen">
+      <main className="mx-auto max-w-2xl px-[var(--rd-pad)] pt-[clamp(2.5rem,6vw,4.5rem)] pb-20">
         <Link
           to="/projects"
           className="text-sm text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors"
@@ -129,10 +130,10 @@ function ProductPage() {
         </Link>
 
         <header className="mt-10">
-          <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
+          <p className="mb-2 font-mono text-xs uppercase tracking-[0.04em] text-muted-foreground">
             {product.eyebrow}
           </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
+          <h1 className={tw.pageTitle}>
             {product.name}
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
@@ -150,7 +151,7 @@ function ProductPage() {
         </dl>
 
         <section className="mt-14">
-          <h2 className="text-2xl font-semibold tracking-tight">Highlights</h2>
+          <h2 className="text-lg font-medium tracking-tight">Highlights</h2>
           <ul className="mt-4 flex flex-col gap-3 text-base leading-relaxed">
             {product.highlights.map((highlight) => (
               <li key={highlight} className="flex gap-3">

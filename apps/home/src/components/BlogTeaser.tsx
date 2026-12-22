@@ -1,3 +1,8 @@
+import {
+  categoryGlyph,
+  PixelGlyph,
+  PixelTile,
+} from "@duyet/components/editorial/PixelGlyph";
 import { Row } from "@duyet/components/editorial/Row";
 import { tw } from "../lib/tw";
 
@@ -62,76 +67,89 @@ export function BlogTeaser({
 
   const thumb = mediaUrl(featuredPost.thumbnail);
   const more = recentPosts.slice(0, 4);
-  const rowCols = `${tw.row} grid-cols-[3.5rem_minmax(0,1fr)]`;
+  const postCols = `${tw.row} grid-cols-[1.5rem_4rem_minmax(0,1fr)]`;
+  const noteCols = `${tw.row} grid-cols-[4rem_minmax(0,1fr)]`;
 
   return (
-    <div className="grid items-start gap-x-12 gap-y-8 min-[900px]:grid-cols-[minmax(0,1.2fr)_minmax(0,0.9fr)]">
-      <article className="min-w-0">
-        {thumb ? (
-          <div className="overflow-hidden rounded-[var(--rd-r)] bg-[var(--rd-bg-sub)]">
-            <img src={thumb} alt="" loading="lazy" className="aspect-[2/1] w-full object-cover object-top" />
-          </div>
-        ) : null}
-        <p className={`${tw.time} mt-4 mb-0 uppercase`}>
-          {featuredPost.category} · {metaLine(featuredPost)}
-        </p>
-        <h3 className="m-0 mt-1.5 font-[family-name:var(--font-display)] text-[clamp(1.25rem,2vw,1.55rem)] font-normal tracking-[-0.03em] leading-[1.2]">
-          <a
-            href={`https://blog.duyet.net${featuredPost.slug}`}
-            target="_blank"
-            rel="noreferrer"
-            className="text-inherit no-underline hover:text-[var(--rd-accent-ink)]"
-          >
-            {featuredPost.title}
-          </a>
-        </h3>
-        {featuredPost.excerpt ? (
-          <p className="m-0 mt-2 line-clamp-2 text-[0.9rem] leading-[1.55] text-[var(--rd-text-2)]">
-            {featuredPost.excerpt}
+    <div>
+      <article className="grid items-start gap-6 border-y border-[var(--rd-line)] py-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,17rem)]">
+        <div className="min-w-0">
+          <p className={`${tw.time} m-0`}>
+            {featuredPost.category} · {metaLine(featuredPost)}
           </p>
-        ) : null}
+          <h3 className="m-0 mt-2 text-[1.375rem] font-medium tracking-[-0.015em] leading-[1.25] text-balance">
+            <a
+              href={`https://blog.duyet.net${featuredPost.slug}`}
+              target="_blank"
+              rel="noreferrer"
+              className="text-inherit no-underline hover:text-[var(--rd-accent-ink)]"
+            >
+              {featuredPost.title}
+            </a>
+          </h3>
+          {featuredPost.excerpt ? (
+            <p className={`${tw.rowDesc} m-0 mt-2 line-clamp-3`}>
+              {featuredPost.excerpt}
+            </p>
+          ) : null}
+        </div>
+        {thumb ? (
+          <img
+            src={thumb}
+            alt=""
+            loading="lazy"
+            className="aspect-[3/2] w-full border border-[var(--rd-border)] object-cover object-top max-sm:order-first"
+          />
+        ) : (
+          <PixelTile
+            name={categoryGlyph(featuredPost.category)}
+            className="max-sm:order-first sm:h-28 sm:w-28 sm:justify-self-end"
+          />
+        )}
       </article>
 
-      <div className="min-w-0">
-        {more.map((post) => (
-          <a
-            key={post.slug}
-            href={`https://blog.duyet.net${post.slug}`}
-            target="_blank"
-            rel="noreferrer"
-            className={rowCols}
-          >
-            <Row lead={shortDate(post.date)} title={post.title} />
-          </a>
-        ))}
+      {more.map((post) => (
+        <a
+          key={post.slug}
+          href={`https://blog.duyet.net${post.slug}`}
+          target="_blank"
+          rel="noreferrer"
+          className={postCols}
+        >
+          <PixelGlyph
+            name={categoryGlyph(post.category)}
+            className="text-[var(--rd-text-3)] transition-colors group-hover:text-[var(--rd-accent)]"
+          />
+          <Row lead={shortDate(post.date)} title={post.title} />
+        </a>
+      ))}
 
-        {notes && notes.length > 0 ? (
-          <>
-            <div className="mt-7 mb-1 flex items-center justify-between">
-              <p className={`${tw.eyebrow} mb-0`}>Quick notes</p>
-              <a
-                href="https://blog.duyet.net/notes/"
-                target="_blank"
-                rel="noreferrer"
-                className={tw.link}
-              >
-                All notes →
-              </a>
-            </div>
-            {notes.slice(0, 3).map((note) => (
-              <a
-                key={`${note.id}-${note.date}`}
-                href={`https://blog.duyet.net/note/${note.id}/`}
-                target="_blank"
-                rel="noreferrer"
-                className={rowCols}
-              >
-                <Row lead={shortDate(note.date)} title={note.title} />
-              </a>
-            ))}
-          </>
-        ) : null}
-      </div>
+      {notes && notes.length > 0 ? (
+        <>
+          <div className="mt-10 mb-1 flex items-center justify-between">
+            <p className={`${tw.eyebrow} mb-0`}>Quick notes</p>
+            <a
+              href="https://blog.duyet.net/notes/"
+              target="_blank"
+              rel="noreferrer"
+              className={tw.link}
+            >
+              All notes →
+            </a>
+          </div>
+          {notes.slice(0, 3).map((note) => (
+            <a
+              key={`${note.id}-${note.date}`}
+              href={`https://blog.duyet.net/note/${note.id}/`}
+              target="_blank"
+              rel="noreferrer"
+              className={noteCols}
+            >
+              <Row lead={shortDate(note.date)} title={note.title} />
+            </a>
+          ))}
+        </>
+      ) : null}
     </div>
   );
 }

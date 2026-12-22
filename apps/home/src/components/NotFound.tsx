@@ -2,10 +2,10 @@ import { Link } from "@tanstack/react-router";
 
 export function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 bg-background">
+    <div className="flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <h1 className="mb-4 text-6xl font-semibold">404</h1>
-        <h2 className="mb-4 text-xl font-semibold text-foreground/85">
+        <h1 className="mb-4 font-mono text-5xl font-normal">404</h1>
+        <h2 className="mb-4 text-xl font-medium">
           Page not found
         </h2>
         <p className="mb-8 text-muted-foreground">
@@ -13,7 +13,7 @@ export function NotFound() {
         </p>
         <Link
           to="/"
-          className="inline-block rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/85"
+          className="inline-block bg-foreground px-5 py-3 text-sm font-medium text-background transition-colors hover:bg-foreground/85"
         >
           Go back home
         </Link>

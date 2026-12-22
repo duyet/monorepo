@@ -1,5 +1,6 @@
 import "../globals.css";
 
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import ClerkAuthProvider from "@duyet/components/ClerkAuthProvider";
 import { SiteFooter } from "@duyet/components/SiteFooter";
 import ThemeProvider, { THEME_BOOT_SCRIPT } from "@duyet/components/ThemeProvider";
@@ -41,12 +42,12 @@ export const Route = createRootRoute({
       }),
       {
         name: "theme-color",
-        content: "#ffffff",
+        content: "#faf9f5",
         media: "(prefers-color-scheme: light)",
       },
       {
         name: "theme-color",
-        content: "#0a0a0a",
+        content: "#141413",
         media: "(prefers-color-scheme: dark)",
       },
       {
@@ -54,7 +55,7 @@ export const Route = createRootRoute({
         content: "light dark",
       },
     ],
-    links: [...duyetFontHeadLinks({ display: true }), ...duyetFaviconHeadLinks()],
+    links: [...duyetFontHeadLinks(), ...duyetFaviconHeadLinks()],
   }),
   notFoundComponent: NotFound,
   component: RootComponent,
@@ -160,9 +161,9 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
+          <ArtBackground />
           <SiteHeader
             currentApp="home"
-            variant="slashy"
             cta={{ label: "View projects", href: "/projects" }}
             localNav={homeLocalNav}
             activeHref={pathname}

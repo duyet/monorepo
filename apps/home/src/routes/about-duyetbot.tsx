@@ -1,3 +1,4 @@
+import { tw } from "../lib/tw";
 import { Eyebrow, Reveal } from "@duyet/components";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -32,11 +33,11 @@ export const Route = createFileRoute("/about-duyetbot")({
 
 function DuyetbotPage() {
   return (
-    <div className="bg-[var(--rd-bg)] text-[var(--rd-text)]">
+    <div>
       <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-[clamp(22px,3.2vw,40px)] pb-[clamp(32px,5vw,64px)]">
         <Reveal>
           <Eyebrow>Agent · duyetbot</Eyebrow>
-          <h1 className="font-[family-name:var(--font-display)] font-normal tracking-[-0.025em] leading-[1.05] mt-[12px] text-[clamp(1.9rem,3.8vw,3rem)] max-w-[24ch] leading-[1.06]">
+          <h1 className={tw.pageTitle}>
             The agent that{" "}
             <span className="text-[var(--rd-accent)]">runs this site.</span>
           </h1>
@@ -54,8 +55,8 @@ function DuyetbotPage() {
 
         {/* demo banner */}
         <Reveal delay={60} className="mt-[14px]">
-          <div className="inline-flex items-center gap-[8px] px-[12px] py-[6px] border border-[var(--rd-border)] rounded-[var(--rd-r)] text-[12.5px] text-[var(--rd-text-3)] font-[var(--font-mono)]">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="inline-flex items-center gap-[8px] px-[12px] py-[6px] border border-[var(--rd-border)] text-[12.5px] text-[var(--rd-text-3)] font-mono">
+            <span className="inline-block h-1.5 w-1.5 bg-[var(--rd-accent)] animate-pulse" />
             Demo conversation — connect the real MCP server at{" "}
             <a
               href="https://mcp.duyet.net"
@@ -71,7 +72,7 @@ function DuyetbotPage() {
 
         {/* chat shell */}
         <Reveal delay={100} className="mt-[28px]">
-          <div className="overflow-hidden rounded-[var(--rd-r-lg)] border border-[var(--rd-border)] bg-[var(--rd-surface)]">
+          <div className="overflow-hidden border border-[var(--rd-border)] bg-[var(--rd-surface)]">
             <ChatWindow />
             <ChatSidebar />
           </div>
