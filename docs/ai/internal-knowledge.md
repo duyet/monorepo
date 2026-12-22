@@ -303,6 +303,7 @@ Since 2026-12 every public app shares one look, asked for by the owner: the calm
 - `SiteFooter` takes the `art` of the app (`dunes`, `library`, `garden`, `leaf`, `weather`, `loom`); dark mode always shows `night`.
 - Project links in `SiteFooter` load their logo from `https://duyet.net/logos/`. An app with a Content-Security-Policy needs that host in `img-src`.
 - Blog post media: `apps/blog/lib/post-media.ts` marks tables and image paragraphs in the post HTML, and "Wide content" in `apps/blog/styles/post-reader.css` sizes them.
+- A media URL with no file answers with the HTML page and status 200, and the edge keeps that for 31 days, also after a deploy. When you bring back a missing file, give it a new name.
 
 ### Layout Pattern
 
