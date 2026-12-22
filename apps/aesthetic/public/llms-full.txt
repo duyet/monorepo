@@ -1,6 +1,6 @@
 # Aesthetic - full catalog
 
-222 images from https://aesthetic.duyet.net. Each section has a description, tags, palette, size, score, source and download links.
+227 images from https://aesthetic.duyet.net. Each section has a description, tags, palette, size, score, source and download links.
 
 ## Intricate vintage textile pattern
 
@@ -2080,6 +2080,21 @@
 - image: https://aesthetic.duyet.net/p/floral-patterns-midjourney-9-1-4-bbb50f.webp
 - thumbnail: https://aesthetic.duyet.net/p/floral-patterns-midjourney-9-1-4-bbb50f-thumb.webp
 
+## @unseenai · photo 3
+
+- id: `unseenai-photo-3-bab0ca`
+- description: Seagull flying over a rainbow-lit shoreline under a blue sky.
+- tags: teal, x
+- palette: #4b87bc, #6c99c3, #8aabc6, #568ec2, #79a6c8
+- size: 1146 x 2047
+- score: 64/100 (resolution 96, sharpness 37, color 78, vintage 39, pattern 90)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135290631740113067
+- image: https://aesthetic.duyet.net/p/unseenai-photo-3-bab0ca.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-3-bab0ca-thumb.webp
+
 ## Jupiter Midjourney 9 (3/4)
 
 - id: `jupiter-midjourney-9-3-4-62c69b`
@@ -2169,6 +2184,21 @@
 - source URL: https://x.com/KsunnyWazowski/status/2134959563518697655
 - image: https://aesthetic.duyet.net/p/silk-flower-patterns-with-midjourney-9-1-de149f.webp
 - thumbnail: https://aesthetic.duyet.net/p/silk-flower-patterns-with-midjourney-9-1-de149f-thumb.webp
+
+## @unseenai · photo 5
+
+- id: `unseenai-photo-5-ab24ad`
+- description: Figure in white standing on shimmering iridescent water.
+- tags: teal, x
+- palette: #345792, #2b2d2b, #4e6891, #25251e, #2d3949
+- size: 1146 x 2047
+- score: 63/100 (resolution 96, sharpness 71, color 63, vintage 32, pattern 71)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135290631740113067
+- image: https://aesthetic.duyet.net/p/unseenai-photo-5-ab24ad.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-5-ab24ad-thumb.webp
 
 ## Vintage Wallpaper
 
@@ -2767,6 +2797,21 @@
 - image: https://aesthetic.duyet.net/p/midjourney-v8-2-is-still-beautiful-7-7-d152b2.webp
 - thumbnail: https://aesthetic.duyet.net/p/midjourney-v8-2-is-still-beautiful-7-7-d152b2-thumb.webp
 
+## @unseenai · photo 2
+
+- id: `unseenai-photo-2-770d9a`
+- description: Figure walking along iridescent ribbons of light under a starry sky.
+- tags: indigo, ochre, x
+- palette: #1c1917, #1d1e22, #26272b, #211d19, #1e2129
+- size: 1146 x 2047
+- score: 57/100 (resolution 96, sharpness 64, color 37, vintage 26, pattern 84)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135290631740113067
+- image: https://aesthetic.duyet.net/p/unseenai-photo-2-770d9a.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-2-770d9a-thumb.webp
+
 ## I am lost Midjourney 9 (3/4)
 
 - id: `i-am-lost-midjourney-9-3-4-c80255`
@@ -2946,6 +2991,21 @@
 - source URL: https://x.com/unseenai/status/2135039308989890936
 - image: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-1d9fc3.webp
 - thumbnail: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-1d9fc3-thumb.webp
+
+## @unseenai · photo 1
+
+- id: `unseenai-photo-1-69442d`
+- description: Tiny figure on a dark ridge beside a prismatic rainbow light.
+- tags: indigo, ochre, x
+- palette: #191c23, #1a1b1b, #29282a, #1d212a, #211d18
+- size: 1146 x 2047
+- score: 54/100 (resolution 96, sharpness 48, color 32, vintage 27, pattern 90)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135290631740113067
+- image: https://aesthetic.duyet.net/p/unseenai-photo-1-69442d.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-1-69442d-thumb.webp
 
 ## Tile
 
@@ -3156,6 +3216,21 @@
 - source URL: https://x.com/unseenai/status/2135035970839892456
 - image: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-a7f8fd.webp
 - thumbnail: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-a7f8fd-thumb.webp
+
+## @unseenai · photo 4
+
+- id: `unseenai-photo-4-5027c4`
+- description: Silhouette on a dark hill beneath a sweeping rainbow streak.
+- tags: teal, indigo, x
+- palette: #181615, #2b2a2c, #7396cf, #221d1a, #1b1d24
+- size: 1146 x 2047
+- score: 50/100 (resolution 96, sharpness 33, color 34, vintage 23, pattern 89)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135290631740113067
+- image: https://aesthetic.duyet.net/p/unseenai-photo-4-5027c4.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-4-5027c4-thumb.webp
 
 ## survivor.. Who controls his negative thoughts.. (3/5)
 
