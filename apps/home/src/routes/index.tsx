@@ -61,28 +61,13 @@ interface RawPost {
   slug: string;
   title: string;
   date: string;
-  thumbnail?: string;
   parent?: string;
 }
 
-const topLevelPosts = (rawBlogPosts as RawPost[]).filter((p) => !p.parent);
-const recentPosts = topLevelPosts
+const recentPosts = (rawBlogPosts as RawPost[])
+  .filter((p) => !p.parent)
   .slice(0, 6)
-  .map(({ slug, title, date, thumbnail }) => ({
-    slug,
-    title,
-    date,
-    thumbnail,
-  }));
-
-const postsPerYear = topLevelPosts.reduce<Record<string, number>>(
-  (years, { date }) => {
-    const year = date.slice(0, 4);
-    years[year] = (years[year] ?? 0) + 1;
-    return years;
-  },
-  {}
-);
+  .map(({ slug, title, date }) => ({ slug, title, date }));
 
 const recentNotes = (
   rawNotes as { id: string; title: string; date: string }[]
@@ -108,28 +93,12 @@ const FEATURED: { name: string; tag: string; label: string }[] = [
   },
 ];
 
-const MORE_NAMES = [
-  "LLM over DNS",
-  "ShareHTML",
-  "Stamps",
-  "Codex & Claude Plugins",
-  "ccusage → ClickHouse",
-  "Clauduck",
-  "AI Agents",
-  "MCP Tools",
-];
-
 const byName = new Map(apps.map((a) => [a.name, a]));
 const featuredProjects = FEATURED.map(({ name, tag, label }) => {
   const item = byName.get(name);
   return item ? { item, tag, label } : null;
 }).filter(
   (x): x is { item: AppItem; tag: string; label: string } => x !== null
-);
-
-const featuredNames = new Set(featuredProjects.map((p) => p.item.name));
-const moreProjects = MORE_NAMES.map((name) => byName.get(name)).filter(
-  (item): item is AppItem => !!item && !featuredNames.has(item.name)
 );
 
 function HomePage() {
@@ -153,19 +122,12 @@ function HomePage() {
               </div>
             }
           >
-            <SelectedWorkShowcase
-              featured={featuredProjects}
-              more={moreProjects}
-            />
+            <SelectedWorkShowcase featured={featuredProjects} />
           </Split>
         </Reveal>
       </section>
 
-      <BlogTeaser
-        posts={recentPosts}
-        postsPerYear={postsPerYear}
-        notes={recentNotes}
-      />
+      <BlogTeaser posts={recentPosts} notes={recentNotes} />
     </>
   );
 }

@@ -34,19 +34,10 @@ export interface AppItem {
   logo?: string;
   /** Optional dark-mode logo URL. If provided, used when user prefers dark mode. */
   logoDark?: string;
-  /**
-   * Blog post slugs to link from this project card. Each slug is a path like
-   * "/2026/06/goal-and-loop" — rendered as a link to https://blog.duyet.net{slug}.
-   */
-  blogPosts?: string[];
   /** GitHub (or other) source URL when the primary `href` is a live demo. */
   repo?: string;
   /** SPDX-style license label, shown in the projects list when set. */
   license?: string;
-  /** Logo on the selected-work art panel. Defaults to logoDark || logo. */
-  showcaseLogo?: string;
-  /** Wide wordmark on the selected-work art panel (e.g. "summa"). */
-  showcaseWordmark?: boolean;
   /** Extra outbound links shown inline with the primary domain (GitHub, Chrome, …). */
   extraLinks?: { label: string; href: string }[];
 }
@@ -83,12 +74,10 @@ export const apps: AppItem[] = [
     iconName: "Cloud",
     logo: "https://anyrouter.dev/brand/anyrouter-logo-black.svg",
     logoDark: "https://anyrouter.dev/brand/anyrouter-logo-white.svg",
-    showcaseLogo: "https://anyrouter.dev/brand/anyrouter-logo-white.svg",
     extraLinks: [
       { label: "x.com/anyrouterdev", href: "https://x.com/anyrouterdev" },
     ],
     tags: ["AI", "Infra"],
-    blogPosts: ["/2026/07/anyrouter"],
   },
   {
     name: "AI;DR",
@@ -141,7 +130,6 @@ export const apps: AppItem[] = [
       { label: "x.com/_chmonitor", href: "https://x.com/_chmonitor" },
     ],
     tags: ["Data", "AI"],
-    blogPosts: ["/2024/03/clickhouse-monitoring"],
   },
   {
     name: "ShareHTML",
@@ -195,7 +183,6 @@ export const apps: AppItem[] = [
     logo: "https://cdn.simpleicons.org/modelcontextprotocol",
     logoDark: "https://cdn.simpleicons.org/modelcontextprotocol/ffffff",
     tags: ["AI", "Tool"],
-    blogPosts: ["/2026/01/coding-agent"],
   },
   {
     name: "Claude Codex Plugins",
@@ -207,7 +194,6 @@ export const apps: AppItem[] = [
     tone: "bg-[#4f6f62]",
     iconName: "Puzzle",
     tags: ["AI", "TypeScript"],
-    blogPosts: ["/2026/01/coding-agent/duyet-claude-plugins"],
   },
   {
     name: "Stamps",
@@ -260,7 +246,6 @@ export const apps: AppItem[] = [
     iconName: "BookOpen",
     logo: "https://rust-lang.org/logos/rust-logo-blk.svg",
     logoDark: "https://cdn.simpleicons.org/rust/ffffff",
-    showcaseLogo: "https://cdn.simpleicons.org/rust/ffffff",
     repo: "https://github.com/duyet/rust-tieng-viet",
     tags: ["Rust"],
   },
@@ -298,7 +283,6 @@ export const apps: AppItem[] = [
     domain: "github.com/duyet/ccr",
     iconName: "Bot",
     tags: ["AI", "TypeScript"],
-    blogPosts: ["/2026/01/coding-agent/claude-code"],
   },
   {
     name: "Codex & Claude Plugins",
@@ -313,10 +297,6 @@ export const apps: AppItem[] = [
     logo: "https://cdn.simpleicons.org/anthropic",
     logoDark: "https://cdn.simpleicons.org/anthropic/ffffff",
     tags: ["AI", "TypeScript"],
-    blogPosts: [
-      "/2026/01/coding-agent/duyet-claude-plugins",
-      "/2026/01/coding-agent/opencode",
-    ],
   },
   {
     name: "duyet MCP Server",
@@ -514,7 +494,6 @@ export const apps: AppItem[] = [
       },
     ],
     tags: ["AI", "Tool"],
-    blogPosts: ["/2026/06/goal-and-loop", "/2026/07/open-managed-agents"],
   },
   {
     name: "OMA",
@@ -528,13 +507,7 @@ export const apps: AppItem[] = [
     license: "MIT",
     iconName: "Cpu",
     logo: "https://oma.duyet.net/logo.svg",
-    showcaseLogo:
-      "data:image/svg+xml," +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="9" y="9" width="46" height="46" rx="13" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M18 18 29 29" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><circle cx="32" cy="32" r="7" fill="#fff"/></svg>`
-      ),
     tags: ["AI", "Infra"],
-    blogPosts: ["/2026/07/open-managed-agents"],
   },
   {
     name: "Summa",
@@ -549,12 +522,6 @@ export const apps: AppItem[] = [
     extraLinks: [{ label: "burn.duyet.net", href: "https://burn.duyet.net" }],
     license: "MIT",
     iconName: "Flame",
-    showcaseWordmark: true,
-    showcaseLogo:
-      "data:image/svg+xml," +
-      encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 90"><text x="210" y="68" text-anchor="middle" fill="#fff" font-size="72" font-family="ui-serif, Georgia, 'Times New Roman', serif" font-weight="400" letter-spacing="-0.04em">summa</text></svg>`
-      ),
     tags: ["AI", "Data"],
   },
 ];
