@@ -68,7 +68,7 @@ function Comment({ comment }: { comment: HnComment }) {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Collapse comment" : "Expand comment"}
-          className="font-[var(--font-mono)] hover:text-[var(--rd-text)]"
+          className="font-mono hover:text-[var(--rd-text)]"
         >
           [{open ? "–" : "+"}]
         </button>
@@ -96,7 +96,7 @@ function Comment({ comment }: { comment: HnComment }) {
       </div>
       {open && (
         <>
-          <div className="mt-1 text-[13.5px] leading-relaxed text-[var(--rd-text-2)] [&_a]:text-[var(--rd-accent)] [&_p]:mt-2 [&_pre]:mt-2 [&_pre]:overflow-x-auto [&_pre]:text-[12px] [&_code]:font-[var(--font-mono)]">
+          <div className="mt-1 text-[13.5px] leading-relaxed text-[var(--rd-text-2)] [&_a]:text-[var(--rd-accent)] [&_p]:mt-2 [&_pre]:mt-2 [&_pre]:overflow-x-auto [&_pre]:text-[12px] [&_code]:font-mono">
             <CommentBody html={comment.html} />
           </div>
           {comment.children.length > 0 && (
@@ -183,7 +183,7 @@ export function Discussion({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="discussion-panel"
-        className="flex w-full items-center justify-between font-[var(--font-mono)] text-xl font-semibold tracking-tight text-[var(--rd-text)]"
+        className="flex w-full items-center justify-between border-t border-[var(--rd-line)] pt-5 text-[1.125rem] font-medium tracking-[-0.01em] text-[var(--rd-text)]"
       >
         <span>Discussion</span>
         <span className="text-[13px] font-normal text-[var(--rd-text-3)]">

@@ -1,3 +1,5 @@
+import { PageHero } from "@duyet/components/editorial/PageHero";
+import { tw } from "@/lib/tw";
 import type { Post } from "@duyet/interfaces";
 import { getSlug } from "@duyet/libs/getSlug";
 import { createFileRoute } from "@tanstack/react-router";
@@ -19,7 +21,7 @@ export const Route = createFileRoute("/html-sitemap")({
 });
 
 const linkClass =
-  "text-[color:var(--em-foreground)] underline decoration-[color:var(--em-hairline)] decoration-1 underline-offset-4 transition-colors hover:decoration-[color:var(--em-accent)]";
+  "text-[color:var(--rd-text)] underline decoration-[color:var(--rd-border-2)] decoration-1 underline-offset-4 transition-colors hover:decoration-[color:var(--rd-accent)]";
 
 function HtmlSitemapPage(): ReactElement {
   const { posts, categories } = Route.useLoaderData() as {
@@ -29,21 +31,17 @@ function HtmlSitemapPage(): ReactElement {
   const HOME_URL = import.meta.env.VITE_DUYET_HOME_URL || "https://duyet.net";
 
   return (
-    <div className="px-6 md:px-8">
-      <header className="pt-24 md:pt-28 pb-10 mx-auto">
-        <span className="inline-block text-[0.6875rem] font-medium tracking-[0.16em] uppercase text-muted-foreground mb-3.5">
-          Index
-        </span>
-        <h1 className="text-[clamp(2.25rem,4.5vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.018em] text-foreground m-0">
-          HTML sitemap
-        </h1>
-      </header>
+    <div>
+      <PageHero
+        eyebrow="Index"
+        title="HTML sitemap"
+      />
 
-      <div className="mx-auto grid max-w-2xl gap-12 md:max-w-4xl md:grid-cols-2">
+      <div className={`${tw.wrap} grid gap-12 pt-8 pb-20 md:grid-cols-2`}>
         <section aria-label="Blog posts">
-          <h2 className="font-editorial-serif mb-4 text-xl font-medium text-[color:var(--em-foreground)]">
+          <h2 className="mb-4 text-xl font-medium text-[color:var(--rd-text)]">
             Posts{" "}
-            <span className="text-[color:var(--em-subtle)] text-base tabular-nums">
+            <span className="text-[color:var(--rd-text-3)] text-base tabular-nums">
               {posts.length}
             </span>
           </h2>
@@ -56,7 +54,7 @@ function HtmlSitemapPage(): ReactElement {
                 <a href={post.slug} className={linkClass}>
                   {post.title}
                 </a>
-                <span className="text-xs tabular-nums text-[color:var(--em-subtle)]">
+                <span className="text-xs tabular-nums text-[color:var(--rd-text-3)]">
                   {new Date(post.date).toLocaleDateString()}
                 </span>
               </li>
@@ -65,9 +63,9 @@ function HtmlSitemapPage(): ReactElement {
         </section>
 
         <section aria-label="Sections">
-          <h2 className="font-editorial-serif mb-4 text-xl font-medium text-[color:var(--em-foreground)]">
+          <h2 className="mb-4 text-xl font-medium text-[color:var(--rd-text)]">
             Categories{" "}
-            <span className="text-[color:var(--em-subtle)] text-base tabular-nums">
+            <span className="text-[color:var(--rd-text-3)] text-base tabular-nums">
               {categories.length}
             </span>
           </h2>
@@ -84,7 +82,7 @@ function HtmlSitemapPage(): ReactElement {
             ))}
           </ul>
 
-          <h2 className="font-editorial-serif mb-4 mt-10 text-xl font-medium text-[color:var(--em-foreground)]">
+          <h2 className="mb-4 mt-10 text-xl font-medium text-[color:var(--rd-text)]">
             Pages
           </h2>
           <ul className="space-y-2 text-[15px] leading-relaxed">
@@ -130,7 +128,7 @@ function HtmlSitemapPage(): ReactElement {
             </li>
           </ul>
 
-          <p className="mt-10 text-xs text-[color:var(--em-muted)]">
+          <p className="mt-10 text-xs text-[color:var(--rd-text-2)]">
             XML sitemap:{" "}
             <a href="/sitemap.xml" className={linkClass}>
               /sitemap.xml

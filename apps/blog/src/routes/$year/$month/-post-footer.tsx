@@ -1,10 +1,10 @@
+import { tw } from "@/lib/tw";
 import {
   readSubscribed,
   SubscribeCapture,
 } from "@duyet/components/subscribe/SubscribeCapture";
 import type { Post, Series } from "@duyet/interfaces";
 import { Link } from "@tanstack/react-router";
-import { yearColor } from "@/lib/colors";
 import type { LoadedPost } from "./-types";
 import { buildTree } from "@/lib/post-tree";
 import { childParams, postParams } from "@/lib/post-params";
@@ -50,13 +50,13 @@ export function PostFooter({
   return (
     <div
       id="post-footer"
-      className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 mt-16 mb-24"
+      className="mx-auto mt-16 mb-24 max-w-5xl px-[var(--rd-pad)]"
     >
-      <div className={`grid ${gridCols} gap-x-10 gap-y-12`}>
+      <div className={`grid ${gridCols} gap-x-10 gap-y-12 border-t border-[var(--rd-line)] pt-10`}>
         {/* Changelog */}
         {hasChangelog && post.changelog && (
           <div>
-            <p className="font-[var(--font-mono)] text-xl font-semibold tracking-tight text-[var(--rd-text)] mb-4">
+            <p className={`${tw.secTitle} mb-4`}>
               Changelog
             </p>
             <div>
@@ -65,7 +65,7 @@ export function PostFooter({
                   key={entry.date}
                   className="py-2"
                 >
-                  <span className="font-[var(--font-mono)] text-[12px] text-[var(--rd-text-3)] tabular-nums">
+                  <span className="font-mono text-[12px] text-[var(--rd-text-3)] tabular-nums">
                     {entry.date}
                   </span>
                   <p className="text-[13.5px] text-[var(--rd-text-2)] leading-snug mt-1">
@@ -106,7 +106,7 @@ export function PostFooter({
 
           return (
             <div>
-              <p className="font-[var(--font-mono)] text-xl font-semibold tracking-tight text-[var(--rd-text)] mb-4">
+              <p className={`${tw.secTitle} mb-4`}>
                 <Link
                   to="/series/$slug/"
                   params={{ slug: series.slug }}
@@ -131,13 +131,13 @@ export function PostFooter({
                           to="/$year/$month/$slug/"
                           params={postParams(node.post)}
                           className={cn(
-                            "no-underline text-inherit flex items-center gap-2 rounded px-1.5 py-1 transition-colors flex-1",
+                            "no-underline text-inherit flex items-center gap-2 px-1.5 py-1 transition-colors flex-1",
                             isCurrentParent
                               ? "bg-[var(--rd-accent)]/10 text-[var(--rd-accent)] font-medium"
                               : "hover:bg-[var(--rd-surface-2)]"
                           )}
                         >
-                          <span className="font-[var(--font-mono)] text-[13px] text-[var(--rd-text-3)] tabular-nums w-[22px] shrink-0">
+                          <span className="font-mono text-[13px] text-[var(--rd-text-3)] tabular-nums w-[22px] shrink-0">
                             {String(i + 1).padStart(2, "0")}.
                           </span>
                           <span className="text-[14px]">{node.post.title}</span>
@@ -145,7 +145,7 @@ export function PostFooter({
                         {hasChildren && (
                           <button
                             onClick={() => toggleNode(node.post.slug)}
-                            className="ml-1 p-1 hover:bg-[var(--rd-surface-2)] rounded transition-colors text-[var(--rd-text-3)] hover:text-[var(--rd-text)]"
+                            className="ml-1 p-1 hover:bg-[var(--rd-surface-2)] transition-colors text-[var(--rd-text-3)] hover:text-[var(--rd-text)]"
                             aria-label={isExpanded ? "Collapse" : "Expand"}
                           >
                             <svg
@@ -175,7 +175,7 @@ export function PostFooter({
                                   to="/$year/$month/$slug/$child/"
                                   params={childParams(child)}
                                   className={cn(
-                                    "no-underline text-inherit flex items-center gap-2 rounded px-1.5 py-0.5 transition-colors",
+                                    "no-underline text-inherit flex items-center gap-2 px-1.5 py-0.5 transition-colors",
                                     isCurrent
                                       ? "bg-[var(--rd-accent)]/10 text-[var(--rd-accent)] font-medium"
                                       : "hover:bg-[var(--rd-surface-2)] text-[var(--rd-text-2)]"
@@ -201,7 +201,7 @@ export function PostFooter({
         {/* Related */}
         {related.length > 0 && (
           <div>
-            <p className="font-[var(--font-mono)] text-xl font-semibold tracking-tight text-[var(--rd-text)] mb-4">
+            <p className={`${tw.secTitle} mb-4`}>
               Related
             </p>
             <div className="rd-rows">
@@ -216,18 +216,15 @@ export function PostFooter({
                     className="rd-row cursor-pointer no-underline text-inherit px-2"
                     style={{ gridTemplateColumns: "auto 1fr auto" }}
                   >
-                    <span
-                      className="font-[var(--font-mono)] text-base font-bold leading-none shrink-0"
-                      style={{ color: yearColor(yr) }}
-                    >
+                    <span className={`${tw.rowLead} shrink-0`}>
                       {yr}
                     </span>
                     <span className="truncate">
-                      <span className="font-[550] text-[clamp(14px,1.4vw,16px)] tracking-tight">
+                      <span className="text-[0.9375rem] tracking-tight">
                         {relPost.title}
                       </span>
                     </span>
-                    <span className="rd-tag-pill text-[10.5px] !py-[1px] !px-1.5 shrink-0 ml-2">
+                    <span className={`${tw.label} ml-2 shrink-0`}>
                       {relPost.category}
                     </span>
                   </Link>

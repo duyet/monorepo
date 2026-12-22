@@ -24,7 +24,7 @@ export function OldPostWarning({
     <aside
       role="note"
       className={cn(
-        "mx-auto mb-8 box-border w-full max-w-[68ch] rounded-md bg-muted px-4 py-3 text-sm leading-relaxed text-muted-foreground",
+        "mx-auto mb-8 box-border w-full max-w-[68ch] bg-muted px-4 py-3 text-sm leading-relaxed text-muted-foreground",
         className,
       )}
     >

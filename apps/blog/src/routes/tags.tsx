@@ -1,8 +1,9 @@
+import { PageHero } from "@duyet/components/editorial/PageHero";
+import { tw } from "@/lib/tw";
 import type { TagCount } from "@duyet/interfaces";
 import { getSlug } from "@duyet/libs/getSlug";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { CSSProperties, ReactElement } from "react";
-import { PALETTE } from "@/lib/colors";
 import { buildListHead } from "@/lib/head";
 import { getAllTags } from "@/lib/posts";
 import { getTagMetadata } from "@/lib/tag-metadata";
@@ -32,22 +33,17 @@ function Tags(): ReactElement {
   const maxCount = entries[0]?.[1] ?? 0;
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-      <header className="pt-24 md:pt-28 pb-10 mx-auto">
-        <span className="inline-block text-[0.8125rem] font-medium tracking-[0.16em] uppercase text-muted-foreground mb-3.5">
-          Index
-        </span>
-        <h1 className="text-[clamp(2.5rem,5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.018em] text-foreground m-0">
-          Topics
-        </h1>
-        <p className="mt-4 text-lg leading-[1.6] text-muted-foreground max-w-xl">
-          {entries.length} tags across {totalPosts} posts.
-        </p>
-      </header>
+    <div>
+      <PageHero
+        eyebrow="Index"
+        title="Topics"
+        lead={<>{entries.length} tags across {totalPosts} posts.</>}
+      />
 
       {entries.length === 0 ? (
-        <p className="font-mono text-sm text-muted-foreground">No tags yet.</p>
+        <p className={`${tw.wrap} ${tw.time} pt-8`}>No tags yet.</p>
       ) : (
+        <div className={`${tw.wrap} pt-8 pb-20`}>
         <div
           className="grid grid-flow-row-dense grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
           aria-label="All tags"
@@ -56,7 +52,6 @@ function Tags(): ReactElement {
             const isFeature =
               i < FEATURE_LIMIT && count >= maxCount * FEATURE_RATIO;
             const meta = isFeature ? getTagMetadata(tag, count, i) : null;
-            const color = PALETTE[i % PALETTE.length];
             const style: CSSProperties = {
               animationDelay: `${Math.min(i, 20) * 20}ms`,
             };
@@ -77,10 +72,6 @@ function Tags(): ReactElement {
                   <div className="flex h-full flex-col justify-between gap-3 p-5">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span
-                          className="h-2.5 w-2.5 rounded-full shrink-0"
-                          style={{ backgroundColor: color }}
-                        />
                         <span className="truncate text-xl font-medium tracking-tight text-foreground">
                           {tag}
                         </span>
@@ -101,10 +92,6 @@ function Tags(): ReactElement {
                 ) : (
                   <div className="flex h-full items-center justify-between gap-3 p-4">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        className="h-2 w-2 rounded-full shrink-0"
-                        style={{ backgroundColor: color }}
-                      />
                         <span className="truncate text-[15px] font-medium tracking-tight text-foreground">
                           {tag}
                         </span>
@@ -117,6 +104,7 @@ function Tags(): ReactElement {
               </Link>
             );
           })}
+        </div>
         </div>
       )}
     </div>

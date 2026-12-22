@@ -81,9 +81,9 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
             "px-2 py-0.5",
             "text-xs font-medium",
             "rounded-md",
-            "bg-[#f7f7f7] dark:bg-[#1a1a1a]",
-            "text-[#1a1a1a]/70 dark:text-[#f8f8f2]/55",
-            "border border-[#1a1a1a]/10 dark:border-white/10",
+            "bg-muted",
+            "text-muted-foreground",
+            "border border-border",
             "select-none"
           )}
         >
@@ -93,11 +93,11 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
       <pre
         ref={preRef}
         className={cn(
-          "bg-white dark:bg-[#1a1a1a]/50",
-          "border border-[#1a1a1a]/10 dark:border-white/10",
+          "bg-card",
+          "border border-border",
           "rounded-xl py-3 px-3 pr-12",
           "!my-0",
-          "text-[#1a1a1a]/70 dark:text-[#f8f8f2]/70",
+          "text-muted-foreground",
           "overflow-x-auto",
           "text-sm",
           language && "pt-10",
@@ -113,9 +113,9 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
           "absolute top-3 right-3",
           "p-1.5",
           "rounded-md",
-          "text-[#1a1a1a]/55 dark:text-[#f8f8f2]/55",
-          "hover:text-[#1a1a1a]/70 dark:hover:text-[#f8f8f2]/70",
-          "hover:bg-[#f7f7f7] dark:hover:bg-[#1a1a1a]",
+          "text-muted-foreground",
+          "hover:text-muted-foreground",
+          "hover:bg-muted",
           "transition-all duration-200",
           "opacity-0 group-hover:opacity-100",
           "focus:opacity-100"

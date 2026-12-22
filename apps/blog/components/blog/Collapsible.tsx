@@ -62,7 +62,7 @@ export function Collapsible({
         </span>
         <ChevronDown
           className={cn(
-            "w-4 h-4 text-[var(--muted)] transition-transform duration-200",
+            "w-4 h-4 text-muted-foreground transition-transform duration-200",
             isOpen && "rotate-180"
           )}
         />
@@ -75,7 +75,7 @@ export function Collapsible({
         )}
         style={{ height: isOpen ? height : 0 }}
       >
-        <div className="px-5 pb-4 text-[var(--body)] dark:text-[var(--muted)] leading-relaxed">
+        <div className="px-5 pb-4 text-[var(--body)] dark:text-muted-foreground leading-relaxed">
           {children}
         </div>
       </div>

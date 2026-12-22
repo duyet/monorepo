@@ -16,7 +16,7 @@
   --reader-hairline: var(--border);
   --reader-muted: var(--muted-foreground);
   --reader-ink: var(--foreground);
-  --reader-accent: var(--foreground);
+  --reader-accent: var(--rd-accent);
 }
 
 .dark .post-reader {
@@ -134,7 +134,6 @@
    * horizontally; wide shots fill the width up to the cap). */
   max-height: 88vh;
   object-fit: contain;
-  border-radius: 4px;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
   padding-top: 0 !important;
@@ -164,7 +163,6 @@
   height: 1em;
   vertical-align: -0.15em;
   margin: 0 0.25em 0 0 !important;
-  border-radius: 3px;
 }
 
 /* Highlighted / diff lines inside a code block
@@ -172,7 +170,6 @@
 .post-reader .typeset pre :is(.line-hl, .line-add, .line-del) {
   display: inline-block;
   width: 100%;
-  border-radius: 3px;
   position: relative;
 }
 
@@ -223,13 +220,11 @@
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border-radius: 10px;
   background: var(--muted);
 }
 
 .post-reader .typeset .code-tabs .tab-list label {
   padding: 0.3em 0.85em;
-  border-radius: 7px;
   border: 1px solid transparent;
   font-size: 0.8rem;
   font-weight: 550;
@@ -287,7 +282,6 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 6px;
   border: 1px solid var(--border, transparent);
   background: var(--background);
   color: var(--muted-foreground, var(--reader-muted));
@@ -390,7 +384,6 @@
   max-height: 78vh;
   max-width: 100%;
   margin: 0 !important;
-  border-radius: 0.5rem;
 }
 
 /* Bento image grid: <div class="img-bento"> wrapping multiple <img>.
@@ -415,7 +408,6 @@
   object-fit: cover;
   object-position: top;
   margin: 0 !important;
-  border-radius: 0.5rem;
   border: 1px solid var(--reader-hairline);
 }
 .post-reader .typeset .img-bento img:first-child {
@@ -526,7 +518,7 @@
 
 .post-reader .typeset h1 {
   font-size: 1.875rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   margin-top: 1em;
   margin-bottom: 1em;
@@ -534,7 +526,7 @@
 
 .post-reader .typeset h2 {
   font-size: 1.625rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
   margin-top: 1.2em;
   margin-bottom: 0.5em;
@@ -544,7 +536,7 @@
 
 .post-reader .typeset h3 {
   font-size: 1.3rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.3;
   margin-top: 1.0em;
   margin-bottom: 0.4em;
@@ -600,7 +592,7 @@
   color: var(--reader-ink);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: var(--reader-hairline);
+  text-decoration-color: var(--rd-text-4);
   text-underline-offset: 4px;
   transition: text-decoration-color 150ms ease-out;
 }
@@ -694,9 +686,8 @@
 
 .post-reader .typeset :where(pre),
 .post-reader article pre {
-  background-color: #ffffff !important;
-  border: 1px solid #e5e7eb !important;
-  border-radius: 10px !important;
+  background-color: var(--rd-surface) !important;
+  border: 1px solid var(--rd-border) !important;
   box-shadow: none !important;
   padding: 1.25em 1.5em !important;
   margin: 1.75em 0;
@@ -704,12 +695,6 @@
   font-size: 0.875em;
   line-height: 1.75;
   overflow-x: auto;
-}
-
-.dark .post-reader .typeset :where(pre),
-.dark .post-reader article pre {
-  background-color: #0d1117 !important;
-  border-color: #30363d !important;
 }
 
 /* Inner <code> carries no padding of its own; the <pre> owns all inset so
@@ -723,19 +708,13 @@
 
 /* Inline code */
 .post-reader .typeset :where(code):not(:where(pre code)) {
-  background-color: #f3f4f6 !important;
+  background-color: var(--rd-surface-2) !important;
   color: var(--reader-ink) !important;
-  border: 1px solid #e5e7eb !important;
-  border-radius: 4px !important;
+  border: 0 !important;
   padding: 0.15em 0.4em !important;
   font-family: var(--reader-mono);
   font-size: 0.85em;
   font-weight: 400;
-}
-
-.dark .post-reader .typeset :where(code):not(:where(pre code)) {
-  background-color: #1e2530 !important;
-  border-color: #30363d !important;
 }
 
 /* ----------- Meta strip ------------------------------------------- */

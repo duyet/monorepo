@@ -140,7 +140,7 @@ export function SearchClient({ posts, categories, tags }: SearchClientProps) {
 
         <div className="flex flex-col gap-4 border-y border-[var(--border-faint)] py-4 lg:py-5">
           {hasFilters && (
-            <p className="text-sm text-[#1a1a1a]/75 dark:text-[#f8f8f2]/75">
+            <p className="text-sm text-muted-foreground">
               Found {sortedPosts.length}{" "}
               {sortedPosts.length === 1 ? "result" : "results"}
               {query && ` for "${query}"`}
@@ -148,7 +148,7 @@ export function SearchClient({ posts, categories, tags }: SearchClientProps) {
           )}
 
           {sortedPosts.length === 0 ? (
-            <div className="py-12 text-center text-[#1a1a1a]/65 dark:text-[#f8f8f2]/65">
+            <div className="py-12 text-center text-muted-foreground">
               {hasFilters
                 ? "No posts found matching your filters. Try adjusting your search criteria."
                 : "Start typing to search posts, or use the filters to browse."}

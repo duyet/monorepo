@@ -68,7 +68,7 @@ function NeighborCard({
     <Link
       to="/note/$id/"
       params={{ id: note.id }}
-      className={`group flex flex-col gap-1.5 rounded-[var(--rd-r)] border p-4 no-underline transition-colors hover:bg-[var(--rd-surface-2)] ${older ? "sm:items-end sm:text-right" : ""}`}
+      className={`group flex flex-col gap-1.5 border bg-[var(--rd-surface)] p-4 no-underline transition-colors hover:bg-[var(--rd-surface-2)] ${older ? "sm:items-end sm:text-right" : ""}`}
     >
       <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--rd-text-3)]">
         {older ? "Older →" : "← Newer"}
@@ -84,17 +84,17 @@ function NotePage(): ReactElement {
   const { note, newer, older } = Route.useLoaderData() as NoteData;
 
   return (
-    <article className="post-reader post-reader--note mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+    <article className="post-reader post-reader--note mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-[clamp(2.5rem,6vw,4.5rem)] pb-20">
       <div className="mx-auto max-w-3xl">
         <Link
           to="/notes/"
-          className="text-xs font-mono uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
+          className="text-xs font-mono uppercase tracking-[0.04em] text-muted-foreground hover:text-foreground transition-colors"
         >
           ← Quick Notes
         </Link>
         <div className="mt-8 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="shrink-0 inline-flex h-10 w-10 items-center justify-center rounded-full bg-muted text-xs font-semibold">
+            <div className="shrink-0 inline-flex h-10 w-10 items-center justify-center bg-[var(--rd-text)] font-mono text-[var(--rd-bg)] text-xs font-semibold">
               DL
             </div>
             <div>
@@ -117,7 +117,7 @@ function NotePage(): ReactElement {
                 href={note.hackerNews}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-border)] hover:text-[var(--rd-text-1)] transition-colors"
+                className="font-mono text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-border)] hover:text-[var(--rd-text-1)] transition-colors"
               >
                 Comment on HN ↗
               </a>
@@ -127,7 +127,7 @@ function NotePage(): ReactElement {
                 href={note.x}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-border)] hover:text-[var(--rd-text-1)] transition-colors"
+                className="font-mono text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-border)] hover:text-[var(--rd-text-1)] transition-colors"
               >
                 Comment on X ↗
               </a>
@@ -135,7 +135,7 @@ function NotePage(): ReactElement {
           </div>
         ) : null}
         {note.title ? (
-          <h1 className="mt-8 text-2xl font-bold tracking-tight">
+          <h1 className="mt-8 text-[1.75rem] font-medium leading-[1.2] tracking-[-0.02em] text-balance">
             {note.title}
           </h1>
         ) : null}

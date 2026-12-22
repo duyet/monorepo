@@ -160,16 +160,16 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
         <aside
           ref={asideRef}
           style={tocBgStyle}
-          className="toc-aside hidden xl:block fixed right-6 top-24 w-[220px] rounded-xl border border-[var(--rd-border)] p-4 shadow-sm transition-all duration-200"
+          className="toc-aside hidden xl:block fixed right-6 top-24 w-[220px] border border-[var(--rd-border)] p-4 transition-all duration-200"
         >
           <div className="flex items-center justify-between mb-3">
-            <p className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[11px] uppercase tracking-[0.06em] flex items-center gap-1.5">
+            <p className="font-mono text-[var(--rd-text-3)] text-[11px] uppercase tracking-[0.06em] flex items-center gap-1.5">
               <List className="h-3.5 w-3.5" />
               On this page
             </p>
             <button
               onClick={hideTOC}
-              className="rounded p-1 hover:bg-[var(--rd-border)]/20 text-[var(--rd-text-3)] hover:text-[var(--rd-text)] transition-colors"
+              className="p-1 hover:bg-[var(--rd-border)]/20 text-[var(--rd-text-3)] hover:text-[var(--rd-text)] transition-colors"
               title="Dismiss TOC sidebar"
               aria-label="Dismiss TOC sidebar"
             >
@@ -186,7 +186,7 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
                   h.level === 3 ? "pl-6" : ""
                 } ${
                   activeId === h.id
-                    ? "text-[var(--rd-text)] border-l-2 border-[var(--rd-accent)] font-medium"
+                    ? "text-[var(--rd-text)] border-l border-[var(--rd-accent)] font-medium"
                     : "text-[var(--rd-text-3)] hover:text-[var(--rd-text)]"
                 }`}
               >
@@ -204,16 +204,16 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
           {isOverlayOpen && (
             <div
               style={tocBgStyle}
-              className="mb-2 w-72 max-h-[70vh] overflow-y-auto rounded-xl border border-[var(--rd-border)] p-4 shadow-xl animate-in fade-in slide-in-from-bottom-5 duration-200"
+              className="mb-2 w-72 max-h-[70vh] overflow-y-auto border border-[var(--rd-border)] p-4 animate-in fade-in slide-in-from-bottom-5 duration-200"
             >
               <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[var(--rd-text-3)]">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.04em] text-[var(--rd-text-3)]">
                   <List className="h-3.5 w-3.5" />
                   On this page
                 </div>
                 <button
                   onClick={hideTOC}
-                  className="rounded p-1 hover:bg-[var(--rd-border)]/20 text-[var(--rd-text-3)] hover:text-[var(--rd-text)] transition-colors"
+                  className="p-1 hover:bg-[var(--rd-border)]/20 text-[var(--rd-text-3)] hover:text-[var(--rd-text)] transition-colors"
                   aria-label="Close table of contents"
                 >
                   <X className="h-4 w-4" />
@@ -229,7 +229,7 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
                       h.level === 3 ? "pl-6" : ""
                     } ${
                       activeId === h.id
-                        ? "text-[var(--rd-text)] border-l-2 border-[var(--rd-accent)] font-medium"
+                        ? "text-[var(--rd-text)] border-l border-[var(--rd-accent)] font-medium"
                         : "text-[var(--rd-text-3)] hover:text-[var(--rd-text)]"
                     }`}
                   >
@@ -243,7 +243,7 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
           {/* Floating Action Button */}
           <button
             onClick={() => setIsOverlayOpen(!isOverlayOpen)}
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--rd-text)] text-[var(--background)] shadow-lg hover:scale-105 active:scale-95 transition-transform border border-[var(--rd-border)]"
+            className="flex h-12 w-12 items-center justify-center bg-[var(--rd-text)] text-[var(--rd-bg)] transition-colors hover:bg-[var(--rd-accent)]"
             aria-label="Toggle Table of Contents"
           >
             {isOverlayOpen ? <X className="h-5 w-5" /> : <List className="h-5 w-5" />}

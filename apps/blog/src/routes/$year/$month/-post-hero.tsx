@@ -1,11 +1,18 @@
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
+import { categoryGlyph, PixelTile } from "@duyet/components/editorial/PixelGlyph";
 import { SubscribeCapture } from "@duyet/components/subscribe/SubscribeCapture";
 import { formatReadingTime } from "@duyet/libs/date";
+import { getSlug } from "@duyet/libs/getSlug";
+import { Link } from "@tanstack/react-router";
+import { tw } from "@/lib/tw";
 import { MarkdownMenuWrapper } from "./-markdown-menu-wrapper";
 import type { LoadedPost } from "./-types";
 
 const commentLinkClass =
-  "font-[var(--font-mono)] text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-border)] hover:text-[var(--rd-text-1)] transition-colors";
+  "font-mono text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-border)] hover:text-[var(--rd-text)] transition-colors";
+
+const heroMediaClass =
+  "relative left-1/2 mt-10 block aspect-video max-h-[88vh] w-[92vw] max-w-[1024px] -translate-x-1/2 object-contain";
 
 function HackerNewsLink({ href }: { href: string }) {
   const id = href.match(/item\?id=(\d+)/)?.[1];
@@ -53,51 +60,57 @@ export function PostHero({ post }: { post: LoadedPost }) {
     : null;
 
   return (
-    <header className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pt-12 md:pt-16 pb-6 text-center">
-      <h1 className="rd-display text-center text-[clamp(2.4rem,6vw,4rem)] leading-[1.04] tracking-[-0.04em] font-semibold text-balance mb-10">
-        {post.title}
-      </h1>
+    <header className="px-[var(--rd-pad)] pt-[clamp(2.5rem,6vw,4.5rem)]">
+      <div className="mx-auto max-w-[68ch]">
+        <PixelTile name={categoryGlyph(post.category)} />
+        <h1 className={`${tw.pageTitle} mt-7`}>{post.title}</h1>
 
-      <div className="flex items-center justify-center gap-5 flex-wrap mb-6">
-        <span className="rd-chip font-[var(--font-mono)] text-[10.5px]">
-          {post.category}
-        </span>
-        <span className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[12.5px]">
-          {date}
-        </span>
-        {readingTime && (
-          <span className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[12.5px]">
-            {readingTime}
-          </span>
-        )}
-        {post.changelog && post.changelog.length > 0 && (
-          <span className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[12.5px]">
-            {post.changelog.length} updates · updated {post.changelog[0].date}
-          </span>
-        )}
-        {post.hackerNews && <HackerNewsLink href={post.hackerNews} />}
-        {post.x && (
-          <a
-            href={post.x}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={commentLinkClass}
-          >
-            Comment on X ↗
-          </a>
-        )}
-        {post.markdown_content && (
-          <MarkdownMenuWrapper
-            markdownUrl={`${post.slug.replace(/\.html$/, "")}.md`}
-            markdownContent={post.markdown_content}
-            dropUp={false}
-          />
-        )}
-        <SubscribeCapture source="blog" />
+        <dl className="mt-7 mb-0 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+          <MetaItem label="Category">
+            <Link
+              to="/category/$category/"
+              params={{ category: getSlug(post.category) }}
+              className="text-inherit no-underline hover:text-[var(--rd-accent-ink)]"
+            >
+              {post.category}
+            </Link>
+          </MetaItem>
+          <MetaItem label="Published">{date}</MetaItem>
+          {readingTime ? (
+            <MetaItem label="Read">{readingTime}</MetaItem>
+          ) : null}
+          {post.changelog && post.changelog.length > 0 ? (
+            <MetaItem label={`${post.changelog.length} updates`}>
+              updated {post.changelog[0].date}
+            </MetaItem>
+          ) : null}
+        </dl>
+
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-[var(--rd-line)] pb-6">
+          {post.markdown_content && (
+            <MarkdownMenuWrapper
+              markdownUrl={`${post.slug.replace(/\.html$/, "")}.md`}
+              markdownContent={post.markdown_content}
+              dropUp={false}
+            />
+          )}
+          <SubscribeCapture source="blog" />
+          {post.hackerNews && <HackerNewsLink href={post.hackerNews} />}
+          {post.x && (
+            <a
+              href={post.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={commentLinkClass}
+            >
+              Comment on X ↗
+            </a>
+          )}
+        </div>
       </div>
 
-      {/* Hero media — breaks out of the narrow header to the body media
-          width, capped to the viewport height like in-body images. */}
+      {/* Hero media: wider than the text column, capped to the viewport
+          height like in-body images. */}
       {post.video ? (
         <video
           src={post.video}
@@ -106,7 +119,7 @@ export function PostHero({ post }: { post: LoadedPost }) {
           loop
           playsInline
           poster={post.thumbnail}
-          className="relative left-1/2 -translate-x-1/2 block w-[92vw] max-w-[1024px] max-h-[88vh] aspect-video object-contain my-[30px] rounded-[var(--rd-r)]"
+          className={heroMediaClass}
         />
       ) : post.thumbnail ? (
         <img
@@ -115,9 +128,24 @@ export function PostHero({ post }: { post: LoadedPost }) {
           width={1024}
           height={576}
           loading="eager"
-          className="relative left-1/2 -translate-x-1/2 block w-[92vw] max-w-[1024px] max-h-[88vh] aspect-video object-contain my-[30px] rounded-[var(--rd-r)]"
+          className={heroMediaClass}
         />
       ) : null}
     </header>
+  );
+}
+
+function MetaItem({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="min-w-0">
+      <dt className={tw.eyebrow}>{label}</dt>
+      <dd className="m-0 text-[0.9375rem] text-[var(--rd-text)]">{children}</dd>
+    </div>
   );
 }

@@ -1,8 +1,9 @@
 import type { Post } from "@duyet/interfaces";
+import { categoryGlyph, PixelTile } from "@duyet/components/editorial/PixelGlyph";
 import { dateFormat } from "@duyet/libs/date";
-import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { postParams } from "@/lib/post-params";
+import { tw } from "@/lib/tw";
 
 function formatPostDate(date: Date | string): string {
   const d = date instanceof Date ? date : new Date(date);
@@ -14,47 +15,41 @@ function FeaturedPost({ post }: { post: Post }) {
 
   return (
     <Link
+      data-slot="featured-post"
       to="/$year/$month/$slug/"
       params={postParams(post)}
-      className={
-        thumbnail
-          ? "group grid overflow-hidden rounded-[var(--rd-r-lg)] bg-[var(--rd-surface)] text-inherit no-underline max-md:grid-cols-1 md:grid-cols-[1.15fr_minmax(0,1fr)]"
-          : "group grid overflow-hidden rounded-[var(--rd-r-lg)] bg-[var(--rd-surface)] text-inherit no-underline"
-      }
+      className="group grid items-start gap-6 border-y border-[var(--rd-line)] py-6 text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rd-ring)] sm:grid-cols-[minmax(0,1fr)_minmax(0,17rem)]"
     >
-      {thumbnail ? (
-        <div className="relative min-h-[220px] overflow-hidden bg-[var(--rd-surface-2)] md:min-h-[260px]">
-          <img
-            src={thumbnail}
-            alt=""
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={`${tw.label} text-[var(--rd-text)]`}>Featured</span>
+          <span className={tw.label}>{post.category}</span>
         </div>
-      ) : null}
-
-      <div className="flex flex-col justify-center px-[clamp(1.5rem,3vw,2.5rem)] py-[clamp(1.6rem,3vw,2.4rem)]">
-        <div className="mb-4 flex flex-wrap items-center gap-2.5">
-          <span className="font-[family-name:var(--font-mono)] text-[0.72rem] font-medium tracking-[0.06em] text-[var(--rd-text-2)] uppercase">
-            {post.category}
-          </span>
-          <span className="font-[family-name:var(--font-mono)] text-xs text-[var(--rd-text-3)]">
-            {formatPostDate(post.date)} ·{" "}
-            {Math.max(1, Math.round(post.readingTime ?? 1))} min
-          </span>
-        </div>
-        <h2 className="m-0 font-[family-name:var(--font-display)] text-[clamp(1.7rem,2.8vw,2.25rem)] font-normal leading-[1.08] tracking-[-0.035em] text-[var(--rd-text)]">
+        <h2 className="mt-4 mb-0 text-[1.625rem] font-medium leading-[1.2] tracking-[-0.02em] text-[var(--rd-text)] text-balance transition-colors group-hover:text-[var(--rd-accent-ink)]">
           {post.title}
         </h2>
         {post.excerpt ? (
-          <p className="mt-3.5 m-0 max-w-[44ch] text-[15.5px] leading-[1.55] text-[var(--rd-text-2)]">
+          <p className={`${tw.rowDesc} mt-2.5 mb-0 line-clamp-3 max-w-[52ch]`}>
             {post.excerpt}
           </p>
         ) : null}
-        <div className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[var(--rd-text)] group-hover:text-[var(--rd-accent-ink)]">
-          Read the post <ArrowRight size={16} aria-hidden />
-        </div>
+        <p className={`${tw.time} mt-5 mb-0`}>
+          {formatPostDate(post.date)} ·{" "}
+          {Math.max(1, Math.round(post.readingTime ?? 1))} min
+        </p>
       </div>
+      {thumbnail ? (
+        <img
+          src={thumbnail}
+          alt=""
+          className="aspect-[3/2] w-full border border-[var(--rd-border)] object-cover object-top max-sm:order-first"
+        />
+      ) : (
+        <PixelTile
+          name={categoryGlyph(post.category)}
+          className="max-sm:order-first sm:h-32 sm:w-32 sm:justify-self-end"
+        />
+      )}
     </Link>
   );
 }

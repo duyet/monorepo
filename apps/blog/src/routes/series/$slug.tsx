@@ -1,3 +1,5 @@
+import { PageHero } from "@duyet/components/editorial/PageHero";
+import { tw } from "@/lib/tw";
 import type { Series } from "@duyet/interfaces";
 import { dateFormat } from "@duyet/libs/date";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -30,19 +32,11 @@ function SeriesDetailPage(): ReactElement {
 
   if (!series) {
     return (
-      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-        <header className="pt-24 md:pt-28 pb-10 mx-auto">
-          <span className="inline-block text-[0.6875rem] font-medium tracking-[0.16em] uppercase text-muted-foreground mb-3.5">
-            Series
-          </span>
-          <h1 className="text-[clamp(2.25rem,4.5vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.018em] text-foreground m-0">
-            Not found
-          </h1>
-          <p className="mt-4 text-base leading-[1.6] text-muted-foreground max-w-xl">
-            This series doesn't exist (yet).
-          </p>
-        </header>
-      </div>
+      <PageHero
+        eyebrow="Series"
+        title="Not found"
+        lead="This series doesn't exist (yet)."
+      />
     );
   }
 
@@ -50,30 +44,32 @@ function SeriesDetailPage(): ReactElement {
   const childCount = tree.reduce((sum, n) => sum + n.children.length, 0);
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-      <header className="pt-24 md:pt-28 pb-10 mx-auto">
-        <Link
-          to="/series/"
-          className="inline-block text-[0.6875rem] font-medium tracking-[0.16em] uppercase text-muted-foreground mb-3.5 no-underline transition-colors hover:text-foreground"
-        >
-          Series
-        </Link>
-        <h1 className="text-[clamp(2.25rem,4.5vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.018em] text-foreground m-0">
-          {series.name}
-        </h1>
-        <p className="mt-4 font-mono text-xs text-muted-foreground tabular-nums">
-          {tree.length} {tree.length === 1 ? "post" : "posts"}
-          {childCount > 0 && (
-            <>
-              {" · "}
-              {childCount} {childCount === 1 ? "part" : "parts"}
-            </>
-          )}
-        </p>
-      </header>
+    <div>
+      <PageHero
+        eyebrow={
+          <Link to="/series/" className="text-inherit no-underline hover:text-[var(--rd-text)]">
+            Series
+          </Link>
+        }
+        title={series.name}
+        meta={
+          <>
+            <span>
+              {tree.length} {tree.length === 1 ? "post" : "posts"}
+            </span>
+            {childCount > 0 ? (
+              <span>
+                {childCount} {childCount === 1 ? "part" : "parts"}
+              </span>
+            ) : null}
+          </>
+        }
+      />
+
+      <div className={`${tw.wrap} pt-8 pb-20`}>
 
       <section
-        className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 mb-16"
+        className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2"
         aria-label="Series posts"
       >
         {tree.map((node, i) => {
@@ -155,6 +151,7 @@ function SeriesDetailPage(): ReactElement {
           </p>
         )}
       </section>
+      </div>
     </div>
   );
 }

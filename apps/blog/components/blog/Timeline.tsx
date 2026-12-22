@@ -63,7 +63,7 @@ export function Timeline({ items, className = "" }: TimelineProps) {
 
             {/* Content */}
             <div>
-              <div className="font-mono text-xs text-[var(--muted)] mb-1">
+              <div className="font-mono text-xs text-muted-foreground mb-1">
                 {item.date}
               </div>
               <h4
@@ -109,7 +109,7 @@ export function StatusBadge({
     planned:
       "bg-card text-muted-foreground border-border",
     cancelled:
-      "bg-[var(--background-secondary)] text-[var(--muted)] border-[var(--border-faint)] line-through",
+      "bg-[var(--background-secondary)] text-muted-foreground border-[var(--border-faint)] line-through",
   };
 
   return (

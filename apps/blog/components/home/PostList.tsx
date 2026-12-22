@@ -1,11 +1,10 @@
 import type { Post } from "@duyet/interfaces";
+import { categoryGlyph, PixelGlyph } from "@duyet/components/editorial/PixelGlyph";
 import { Row } from "@duyet/components/editorial/Row";
-import { SectionHead } from "@duyet/components/editorial/SectionHead";
 import { formatNumber } from "@duyet/libs";
 import { dateFormat } from "@duyet/libs/date";
 import { getSlug } from "@duyet/libs/getSlug";
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
 import { useCommentCounts } from "@/lib/hooks/use-comment-counts";
 import { postParams } from "@/lib/post-params";
 import { tw } from "@/lib/tw";
@@ -42,7 +41,6 @@ interface PostListProps {
   categories: { name: string; count: number }[];
   setActiveCategory: (cat: string) => void;
   totalPosts: number;
-  rail?: ReactNode;
 }
 
 function PostList({
@@ -52,7 +50,6 @@ function PostList({
   categories,
   setActiveCategory,
   totalPosts,
-  rail,
 }: PostListProps) {
   const recent = filteredPosts.slice(0, RECENT_LIMIT);
   // Discussion totals land after hydration; rows render without them first.
@@ -63,10 +60,8 @@ function PostList({
     filteredPosts.length;
 
   return (
-    <section id="latest" className={`${tw.wrap} ${tw.section}`}>
-      <SectionHead title="Latest" />
-
-      <div className="mb-3 flex gap-4 overflow-x-auto [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] whitespace-nowrap [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <section id="latest" aria-label="Latest posts" className="mt-6">
+      <div className="flex gap-5 overflow-x-auto border-b border-[var(--rd-line)] pr-12 [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] whitespace-nowrap [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <CatChip
           name="All"
           active={allCategory}
@@ -83,9 +78,6 @@ function PostList({
         ))}
       </div>
 
-      <div className="grid items-start gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className="min-w-0">
-          <div>
             {recent.map((post, index) => {
               const date = new Date(post.date);
               const year = date.getFullYear();
@@ -99,7 +91,7 @@ function PostList({
                 <div key={post.slug}>
                   {newYear ? (
                     <div
-                      className={`${index === 0 ? "mt-0" : "mt-4"} mb-1 font-[family-name:var(--font-mono)] text-[0.7rem] text-[var(--rd-text-4)]`}
+                      className={`${tw.time} ${index === 0 ? "mt-5" : "mt-8"} mb-1`}
                     >
                       {year}
                     </div>
@@ -107,15 +99,19 @@ function PostList({
                   <Link
                     to="/$year/$month/$slug/"
                     params={postParams(post)}
-                    className={`${tw.row} grid-cols-[3.5rem_minmax(0,1fr)] sm:grid-cols-[3.5rem_minmax(0,1fr)_auto]`}
+                    className={`${tw.row} grid-cols-[1.5rem_3.5rem_minmax(0,1fr)] sm:grid-cols-[1.5rem_3.5rem_minmax(0,1fr)_auto]`}
                   >
+                    <PixelGlyph
+                      name={categoryGlyph(post.category)}
+                      className="text-[var(--rd-text-3)] transition-colors group-hover:text-[var(--rd-accent)]"
+                    />
                     <Row
                       lead={dateFormat(date, "MMM d")}
                       title={post.title}
                       desc={post.excerpt}
                       meta={
                         <span className="inline-flex items-center gap-3">
-                          <span className="uppercase">{post.category}</span>
+                          <span>{post.category}</span>
                           <span className="max-xl:hidden">
                             {formatNumber(tokens)} tok
                           </span>
@@ -126,8 +122,8 @@ function PostList({
                   </Link>
 
                   {children && children.length > 0 ? (
-                    <details className="ml-[4.5rem]">
-                      <summary className="cursor-pointer py-1 font-[family-name:var(--font-mono)] text-[0.72rem] text-[var(--rd-text-3)] hover:text-[var(--rd-accent-ink)]">
+                    <details className="ml-[7rem]">
+                      <summary className="cursor-pointer py-2 font-[family-name:var(--font-mono)] text-[0.75rem] text-[var(--rd-text-3)] hover:text-[var(--rd-accent-ink)]">
                         {children.length} parts
                       </summary>
                       <div className="flex flex-col pb-1">
@@ -152,7 +148,6 @@ function PostList({
                 </div>
               );
             })}
-          </div>
 
           {allCategory ? (
             <Link to="/archives/" className={`${tw.link} mt-5`}>
@@ -168,10 +163,6 @@ function PostList({
               <span aria-hidden="true">→</span>
             </Link>
           )}
-        </div>
-
-        {rail}
-      </div>
     </section>
   );
 }

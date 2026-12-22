@@ -114,7 +114,7 @@ function SeriesPage(): ReactElement {
                 className={`editorial-enter group relative grid grid-cols-[2.5rem_minmax(0,1fr)_auto] gap-x-4${i === 0 ? " md:col-span-2" : ""}`}
                 style={style}
               >
-                <span className="font-[family-name:var(--font-display)] text-[1.5rem] leading-none text-[var(--rd-text-4)]">
+                <span className="font-mono text-[0.8125rem] leading-[1.7] text-[var(--rd-text-3)]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="min-w-0">
@@ -156,7 +156,7 @@ function SeriesPage(): ReactElement {
                     src={cover}
                     alt=""
                     loading="lazy"
-                    className="h-[72px] w-[72px] rounded-[var(--rd-r-sm)] object-cover"
+                    className="h-[72px] w-[72px] object-cover"
                   />
                 ) : null}
               </article>

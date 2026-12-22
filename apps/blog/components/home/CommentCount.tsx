@@ -13,7 +13,7 @@ function CommentCount({ count }: { count?: number }) {
   return (
     <span
       title={`${count} ${count === 1 ? "comment" : "comments"}`}
-      className="flex items-center gap-1 font-[var(--font-mono)] text-[var(--rd-text-3)] text-[11px] tabular-nums shrink-0"
+      className="flex items-center gap-1 font-mono text-[var(--rd-text-3)] text-[11px] tabular-nums shrink-0"
     >
       <MessageCircle size={11} aria-hidden="true" className="shrink-0" />
       {count}

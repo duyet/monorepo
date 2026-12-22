@@ -1,5 +1,6 @@
 import "../../app/globals.css";
 
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import Analytics from "@duyet/components/Analytics";
 import { SiteFooter } from "@duyet/components/SiteFooter";
 import ThemeProvider, {
@@ -26,12 +27,12 @@ import {
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-6 bg-background">
+    <div className="flex min-h-screen items-center justify-center px-6">
       <div className="max-w-md text-center">
-        <p className="mb-4 text-xs uppercase tracking-[0.16em] text-muted-foreground">
+        <p className="mb-4 font-mono text-xs uppercase tracking-[0.04em] text-muted-foreground">
           404
         </p>
-        <h1 className="mb-3 font-[family-name:var(--font-display)] text-4xl font-normal tracking-[-0.03em] text-foreground sm:text-5xl">
+        <h1 className="mb-3 text-3xl font-medium tracking-[-0.025em] text-foreground">
           Page not found
         </h1>
         <p className="mb-8 text-sm text-muted-foreground">
@@ -86,7 +87,7 @@ export const Route = createRootRoute({
       }),
     ],
     links: [
-      ...duyetFontHeadLinks({ display: true }),
+      ...duyetFontHeadLinks(),
       ...duyetFaviconHeadLinks(),
       // No canonical here on purpose: `links` are concatenated across all
       // matched routes with no dedup, so a root-level canonical would emit a
@@ -112,9 +113,9 @@ function RootComponent() {
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider>
+          <ArtBackground />
           <SiteHeader
             currentApp="blog"
-            variant="slashy"
             cta={{ label: "Archives", href: "/archives/" }}
           />
           <main className="min-h-[70vh]">

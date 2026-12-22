@@ -13,16 +13,16 @@ function CatChip({
     <button
       type="button"
       aria-pressed={active}
-      className={`shrink-0 cursor-pointer whitespace-nowrap bg-transparent px-0 max-md:py-2.5 text-[0.875rem] tracking-tight transition-colors ${
+      className={`-mb-px shrink-0 cursor-pointer whitespace-nowrap border-b bg-transparent px-0 py-3 font-[family-name:var(--font-mono)] text-[0.75rem] uppercase tracking-[0.02em] transition-colors ${
         active
-          ? "font-semibold text-[var(--rd-text)]"
-          : "font-normal text-[var(--rd-text-3)] hover:text-[var(--rd-text)]"
+          ? "border-[var(--rd-text)] text-[var(--rd-text)]"
+          : "border-transparent text-[var(--rd-text-3)] hover:text-[var(--rd-text)]"
       }`}
       onClick={onClick}
     >
       {name}
       {count != null && (
-        <span className="ml-[3px] text-[var(--rd-text-4)]">{count}</span>
+        <span className="ml-1 text-[var(--rd-text-4)]">{count}</span>
       )}
     </button>
   );

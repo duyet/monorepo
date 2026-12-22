@@ -40,7 +40,6 @@ describe("PostHero", () => {
     expect((video as HTMLVideoElement | null)?.muted).toBe(true);
     expect(video?.className).toContain("w-[92vw]");
     expect(video?.className).toContain("max-w-[1024px]");
-    expect(video?.className).toContain("rounded");
     expect(container.querySelector("img")).toBeNull();
   });
 

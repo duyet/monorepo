@@ -24,7 +24,7 @@ export function Tabs({ tabs, defaultTab, className = "" }: TabsProps) {
   if (!tabs || tabs.length === 0) {
     return (
       <div
-        className={`text-base text-[#1a1a1a]/55 dark:text-[#f8f8f2]/55 ${className}`}
+        className={`text-base text-muted-foreground ${className}`}
       >
         No tabs available
       </div>
@@ -67,7 +67,7 @@ export function Tabs({ tabs, defaultTab, className = "" }: TabsProps) {
       <div
         ref={tablistRef}
         role="tablist"
-        className="flex gap-4 border-b border-[#1a1a1a]/10 dark:border-white/10 mb-4"
+        className="flex gap-4 border-b border-border mb-4"
         onKeyDown={handleKeyDown}
       >
         {tabs.map((tab) => (
@@ -81,13 +81,13 @@ export function Tabs({ tabs, defaultTab, className = "" }: TabsProps) {
             onClick={() => setActiveTab(tab.id)}
             className={`pb-2 text-base font-medium transition-colors relative ${
               activeTab === tab.id
-                ? "text-[#1a1a1a] dark:text-[#f8f8f2]"
-                : "text-[#1a1a1a]/70 dark:text-[#f8f8f2]/55 hover:text-[#1a1a1a] dark:hover:text-[#f8f8f2]"
+                ? "text-foreground"
+                : "text-muted-foreground hover:text-foreground"
             }`}
           >
             {tab.label}
             {activeTab === tab.id && (
-              <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#1a1a1a] dark:bg-[#f8f8f2]" />
+              <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-foreground" />
             )}
           </button>
         ))}

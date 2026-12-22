@@ -1,3 +1,4 @@
+import { PageHero } from "@duyet/components/editorial/PageHero";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { buildListHead } from "@/lib/head";
 import { tw } from "@/lib/tw";
@@ -78,19 +79,15 @@ const skills = [
 
 function About(): ReactElement {
   return (
-    <div className={`${tw.wrap} pb-16`}>
-      <header className="pt-[clamp(3.5rem,8vw,6.5rem)] pb-10">
-        <span className="mb-3.5 inline-block text-[0.6875rem] font-medium tracking-[0.16em] text-[var(--rd-text-3)] uppercase">
-          Colophon
-        </span>
-        <h1 className={tw.display}>About</h1>
-        <p className={tw.lead}>
-          Data engineer with 6+ years of experience. Comfortable across data
-          engineering concepts, best practices, and modern cloud platforms.
-        </p>
-      </header>
+    <div>
+      <PageHero
+        eyebrow="Colophon"
+        title="About"
+        lead="Data engineer with 6+ years of experience. Comfortable across data engineering concepts, best practices, and modern cloud platforms."
+      />
 
-      <section className="mx-auto max-w-2xl" aria-label="Profile links">
+      <div className={`${tw.wrap} pt-8 pb-20`}>
+      <section className="max-w-2xl" aria-label="Profile links">
         {links.map((link, i) => {
           const Icon = link.icon;
           const isExternal = link.url.startsWith("http");
@@ -106,7 +103,7 @@ function About(): ReactElement {
                   {isExternal ? "External →" : "Open →"}
                 </span>
               </div>
-              <p className="mt-1 text-[13px] leading-relaxed text-[color:var(--em-muted)]">
+              <p className="mt-1 text-[13px] leading-relaxed text-[color:var(--rd-text-2)]">
                 {link.description}
               </p>
             </>
@@ -117,7 +114,7 @@ function About(): ReactElement {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-between gap-4 px-5 py-4 mb-3 bg-card border border-border rounded-[var(--radius)] no-underline text-inherit text-[0.9375rem] transition-colors hover:border-foreground hover:bg-muted focus-visible:outline-none focus-visible:border-foreground focus-visible:bg-muted editorial-enter"
+              className="block px-5 py-4 mb-3 bg-card border border-border rounded-[var(--radius)] no-underline text-inherit text-[0.9375rem] transition-colors hover:border-foreground hover:bg-muted focus-visible:outline-none focus-visible:border-foreground focus-visible:bg-muted editorial-enter"
               style={style}
             >
               {content}
@@ -126,7 +123,7 @@ function About(): ReactElement {
             <Link
               key={link.title}
               to={link.url as "/"}
-              className="flex items-center justify-between gap-4 px-5 py-4 mb-3 bg-card border border-border rounded-[var(--radius)] no-underline text-inherit text-[0.9375rem] transition-colors hover:border-foreground hover:bg-muted focus-visible:outline-none focus-visible:border-foreground focus-visible:bg-muted editorial-enter"
+              className="block px-5 py-4 mb-3 bg-card border border-border rounded-[var(--radius)] no-underline text-inherit text-[0.9375rem] transition-colors hover:border-foreground hover:bg-muted focus-visible:outline-none focus-visible:border-foreground focus-visible:bg-muted editorial-enter"
               style={style}
             >
               {content}
@@ -136,13 +133,13 @@ function About(): ReactElement {
       </section>
 
       <section
-        className="mx-auto mt-16 max-w-2xl"
+        className="mt-12 max-w-2xl"
         aria-label="Skills and stacks"
       >
-        <h2 className="font-editorial-serif mb-4 text-2xl font-medium text-[color:var(--em-foreground)]">
+        <h2 className="mb-4 text-lg font-medium text-[color:var(--rd-text)]">
           Skills &amp; stacks
         </h2>
-        <p className="text-sm leading-relaxed text-[color:var(--em-muted)]">
+        <p className="text-sm leading-relaxed text-[color:var(--rd-text-2)]">
           {skills.map((s, i) => (
             <span key={s.name}>
               {s.link ? (
@@ -150,22 +147,23 @@ function About(): ReactElement {
                   href={s.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[color:var(--em-foreground)] underline decoration-[color:var(--em-hairline)] decoration-1 underline-offset-4 transition-colors hover:decoration-[color:var(--em-accent)]"
+                  className="text-[color:var(--rd-text)] underline decoration-[color:var(--rd-border-2)] decoration-1 underline-offset-4 transition-colors hover:decoration-[color:var(--rd-accent)]"
                 >
                   {s.name}
                 </a>
               ) : (
-                <span className="text-[color:var(--em-foreground)]">
+                <span className="text-[color:var(--rd-text)]">
                   {s.name}
                 </span>
               )}
               {i < skills.length - 1 && (
-                <span className="text-[color:var(--em-subtle)]"> · </span>
+                <span className="text-[color:var(--rd-text-3)]"> · </span>
               )}
             </span>
           ))}
         </p>
       </section>
+      </div>
     </div>
   );
 }

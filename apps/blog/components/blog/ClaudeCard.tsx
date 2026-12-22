@@ -383,7 +383,7 @@ export function ClaudeCardGrid({ cards, className }: ClaudeCardGridProps) {
               {card.title}
             </h4>
             {card.description && (
-              <p className="text-sm text-[#1a1a1a]/70 dark:text-[#f8f8f2]/55 line-clamp-2">
+              <p className="text-sm text-muted-foreground line-clamp-2">
                 {card.description}
               </p>
             )}

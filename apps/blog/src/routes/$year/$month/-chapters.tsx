@@ -1,3 +1,4 @@
+import { tw } from "@/lib/tw";
 import type { Post } from "@duyet/interfaces";
 import { formatReadingTime } from "@duyet/libs/date";
 import { ArrowRight } from "lucide-react";
@@ -25,8 +26,8 @@ export function Chapters({
   if (!hasValidParent) return null;
 
   return (
-    <section className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 mt-16 mb-8">
-      <p className="font-[var(--font-mono)] text-xl font-semibold tracking-tight text-[var(--rd-text)] mb-4">
+    <section className="mx-auto mt-16 mb-8 max-w-[calc(68ch+2*var(--rd-pad))] px-[var(--rd-pad)]">
+      <p className={`${tw.secTitle} mb-4`}>
         Chapters
       </p>
       <div className="rd-rows">
@@ -41,7 +42,7 @@ export function Chapters({
               className="rd-row cursor-pointer no-underline text-inherit"
               style={{ gridTemplateColumns: "auto 1fr auto" }}
             >
-              <span className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-base leading-none tabular-nums w-[28px]">
+              <span className="font-mono text-[var(--rd-text-3)] text-base leading-none tabular-nums w-[28px]">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="min-w-0">
@@ -59,7 +60,7 @@ export function Chapters({
               </span>
               <span className="flex items-center gap-2 shrink-0 ml-2">
                 {child.readingTime && (
-                  <span className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[11px]">
+                  <span className="font-mono text-[var(--rd-text-3)] text-[11px]">
                     {formatReadingTime(child.readingTime)}
                   </span>
                 )}
