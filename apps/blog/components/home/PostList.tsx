@@ -1,17 +1,15 @@
+import { Row } from "@duyet/components/editorial/Row";
 import type { Post } from "@duyet/interfaces";
-import { formatNumber } from "@duyet/libs";
 import { dateFormat } from "@duyet/libs/date";
 import { getSlug } from "@duyet/libs/getSlug";
 import { Link } from "@tanstack/react-router";
-import { PostCover } from "@/components/post/PostCover";
-import { PostQuote } from "@/components/post/PostQuote";
 import { useCommentCounts } from "@/lib/hooks/use-comment-counts";
 import { childParams, postParams } from "@/lib/post-params";
 import { tw } from "@/lib/tw";
 import { CatChip } from "./CatChip";
 import { CommentCount } from "./CommentCount";
 
-export const RECENT_LIMIT = 12;
+export const RECENT_LIMIT = 30;
 
 /** Parts shown under a post before the rest folds away. */
 export const PARTS_SHOWN = 4;
@@ -27,6 +25,11 @@ interface PostListProps {
   totalPosts: number;
 }
 
+const SUB_ROW =
+  "group flex items-baseline gap-2.5 py-0.5 text-[0.875rem] leading-[1.5] no-underline max-sm:py-2";
+const SUB_TITLE =
+  "text-[var(--rd-text-2)] decoration-[var(--rd-text-4)] underline-offset-[3px] group-hover:underline";
+
 /** Posts nested under another one: numbered, the first few in view. */
 function Parts({ parts }: { parts: Post[] }) {
   const row = (part: Post, index: number) => (
@@ -34,29 +37,25 @@ function Parts({ parts }: { parts: Post[] }) {
       key={part.slug}
       to="/$year/$month/$slug/$child/"
       params={childParams(part)}
-      className="group flex items-baseline gap-3 py-1 text-[0.875rem] leading-[1.45] no-underline max-sm:py-2"
+      className={SUB_ROW}
     >
-      <span className="w-5 shrink-0 font-mono text-[0.75rem] text-[var(--rd-text-3)]">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-      <span className="text-[var(--rd-text)] decoration-[var(--rd-text-4)] underline-offset-[3px] group-hover:underline">
-        {part.title}
-      </span>
+      <span className={tw.time}>{String(index + 1).padStart(2, "0")}</span>
+      <span className={SUB_TITLE}>{part.title}</span>
     </Link>
   );
   const rest = parts.slice(PARTS_SHOWN);
   return (
-    <div className="mt-3 bg-[var(--rd-surface)] px-4 py-3">
+    <>
       {parts.slice(0, PARTS_SHOWN).map(row)}
       {rest.length > 0 ? (
         <details>
-          <summary className="cursor-pointer py-1 text-[0.8125rem] text-[var(--rd-text-3)] hover:text-[var(--rd-text)] max-sm:py-2">
+          <summary className="cursor-pointer py-0.5 text-[0.8125rem] text-[var(--rd-text-3)] hover:text-[var(--rd-text)] max-sm:py-2">
             {rest.length} more {rest.length === 1 ? "part" : "parts"}
           </summary>
           {rest.map((part, i) => row(part, i + PARTS_SHOWN))}
         </details>
       ) : null}
-    </div>
+    </>
   );
 }
 
@@ -102,15 +101,13 @@ function PostList({
         const newYear =
           index === 0 ||
           new Date(recent[index - 1].date).getFullYear() !== year;
-        const tokens =
-          post.tokenCount || Math.round((post.readingTime ?? 1) * 200);
-        const children = childrenByParent[post.slug];
+        const children = childrenByParent[post.slug] ?? [];
         const quote = post.quote ? quoted[post.quote] : undefined;
         return (
-          <article key={post.slug} className="mb-7">
+          <div key={post.slug}>
             {newYear ? (
               <h2
-                className={`m-0 mb-4 text-[2rem] leading-none font-medium tracking-[-0.04em] text-[var(--rd-text-4)] ${index === 0 ? "" : "mt-12"}`}
+                className={`${tw.secTitle} mb-1 ${index === 0 ? "" : "mt-8"}`}
               >
                 {year}
               </h2>
@@ -118,47 +115,50 @@ function PostList({
             <Link
               to="/$year/$month/$slug/"
               params={postParams(post)}
-              className="group grid grid-cols-[88px_minmax(0,1fr)] items-center gap-x-4 text-inherit no-underline sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-x-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rd-ring)]"
+              className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
             >
-              <PostCover post={post} className="h-16 w-full sm:h-20" />
-              <span className="min-w-0">
-                <span className="line-clamp-2 text-[1.125rem] leading-[1.3] font-medium tracking-[-0.015em] text-[var(--rd-text)] decoration-[var(--rd-text-4)] underline-offset-[3px] group-hover:underline">
-                  {post.title}
-                </span>
-                <span className="mt-1 flex flex-wrap items-baseline gap-x-3 text-[0.8125rem] text-[var(--rd-text-3)]">
-                  <span>{dateFormat(date, "dd MMM")}</span>
-                  <span>{post.category}</span>
-                  <span>{formatNumber(tokens)} tok</span>
-                  <CommentCount count={commentCounts[post.slug]} />
-                </span>
-              </span>
+              <Row
+                title={post.title}
+                desc={post.category}
+                meta={
+                  <span className="inline-flex items-center gap-3">
+                    <CommentCount count={commentCounts[post.slug]} />
+                    {dateFormat(date, "dd MMM")}
+                  </span>
+                }
+              />
             </Link>
-
-            {quote || children?.length ? (
-              <div className="sm:pl-[140px]">
+            {quote || children.length > 0 ? (
+              <div className="mb-2 pl-5">
                 {quote ? (
-                  <PostQuote
-                    post={quote}
-                    label="Follows up on"
-                    className="mt-3"
-                  />
+                  <Link
+                    data-slot="post-quote"
+                    to="/$year/$month/$slug/"
+                    params={postParams(quote)}
+                    className={SUB_ROW}
+                  >
+                    <span className="shrink-0 text-[var(--rd-text-3)]">
+                      Follows up on
+                    </span>
+                    <span className={SUB_TITLE}>{quote.title}</span>
+                  </Link>
                 ) : null}
-                {children?.length ? <Parts parts={children} /> : null}
+                <Parts parts={children} />
               </div>
             ) : null}
-          </article>
+          </div>
         );
       })}
 
       {allCategory ? (
-        <Link to="/archives/" className={`${tw.link} mt-3`}>
+        <Link to="/archives/" className={`${tw.link} mt-6`}>
           All {totalPosts} posts <span aria-hidden="true">→</span>
         </Link>
       ) : (
         <Link
           to="/category/$category/"
           params={{ category: getSlug(activeCategory) }}
-          className={`${tw.link} mt-3`}
+          className={`${tw.link} mt-6`}
         >
           All {activeCount} in {activeCategory}{" "}
           <span aria-hidden="true">→</span>

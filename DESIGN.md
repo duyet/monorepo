@@ -34,10 +34,12 @@ Keep the product content, routes, data loading, auth, and app workflows intact.
 - Use left-aligned page headers with clear hierarchy.
 - One column, 640px of content (`--rd-maxw`, `--rd-pad`), on every screen size.
   No side rails. Do not place cards inside cards.
-- Open an index page with its word in art, one short sentence, then a wall of
-  blocks. Mix the sizes: a wide block with big text beside a narrow one with a
-  number or a drawing. Give blocks 20 to 24px of padding and 8px between them.
-- Long lists are rows. A post row has a picture, a title and one meta line.
+- Keep it simple: the art is the decoration, the text is short. Open an index
+  page with its word in art and one short sentence, then the content.
+- Lists of posts are plain rows of text: title, category, date. No thumbnails.
+- Blocks are for a few things of one kind, such as topics or notes. A block has
+  a drawing, a name and a number or date. Give blocks 20 to 24px of padding and
+  8px between them.
 - Sections are 48 to 64px apart.
 - No walls of text. If a page has three paragraphs in a row before anything to
   look at, cut them or move them to a page of their own.
@@ -53,10 +55,10 @@ Keep the product content, routes, data loading, auth, and app workflows intact.
 
 ## App Notes
 
-- `apps/home`: the project panel, project tiles, then blog and note blocks. The
-  full story is on `/about`.
+- `apps/home`: project tiles, then the latest posts and notes as rows. The full
+  story is on `/about`.
 - `apps/blog`: the listing nests child posts under their parent (`parent:`) and
-  shows the post that a follow-up continues as a quoted card (`quote:`).
+  links a follow-up to the post it continues (`quote:`).
 - `apps/homelab`: always dark.
 - `apps/burns`: a full-screen app that keeps its own look. No footer, no site links, no art.
 - `apps/photos`, `apps/aesthetic`: the images are the page, so the gallery is

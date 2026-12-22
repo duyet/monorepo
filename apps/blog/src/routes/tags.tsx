@@ -1,4 +1,4 @@
-import { Glyph, type GlyphName } from "@duyet/components/art/Glyph";
+import { Glyph } from "@duyet/components/art/Glyph";
 import {
   Blocks,
   BlockText,
@@ -12,14 +12,11 @@ import { getSlug } from "@duyet/libs/getSlug";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactElement } from "react";
 import { buildListHead } from "@/lib/head";
-import { getAllPosts, getAllTags } from "@/lib/posts";
+import { getAllTags } from "@/lib/posts";
 import { tw } from "@/lib/tw";
 
 /** Blocks for the biggest topics, in sixths of a row. The rest are words. */
 const SPANS: readonly Span[] = [4, 2, 2, 4, 2, 2, 2, 3, 3, 2, 2, 2];
-
-/** Drawings that still read at the size of a word. */
-const SMALL_GLYPHS: readonly GlyphName[] = ["rays", "spiral", "rose", "rings"];
 
 export const Route = createFileRoute("/tags")({
   head: () =>
@@ -28,16 +25,7 @@ export const Route = createFileRoute("/tags")({
       description: "Browse posts by topics and tags.",
       path: "/tags",
     }),
-  loader: async () => {
-    const [tags, posts] = await Promise.all([getAllTags(), getAllPosts()]);
-    // Newest post of each big topic, for the small text of its block.
-    const latest: Record<string, string> = {};
-    for (const [tag] of byCount(tags).slice(0, SPANS.length)) {
-      const post = posts.find((p) => p.tags.includes(tag));
-      if (post) latest[tag] = post.title;
-    }
-    return { tags, latest };
-  },
+  loader: async () => ({ tags: await getAllTags() }),
   component: Tags,
 });
 
@@ -48,10 +36,7 @@ function byCount(tags: TagCount): [string, number][] {
 }
 
 function Tags(): ReactElement {
-  const { tags, latest } = Route.useLoaderData() as {
-    tags: TagCount;
-    latest: Record<string, string>;
-  };
+  const { tags } = Route.useLoaderData() as { tags: TagCount };
   const entries = byCount(tags);
   const big = entries.slice(0, SPANS.length);
   const rest = entries.slice(SPANS.length);
@@ -59,10 +44,7 @@ function Tags(): ReactElement {
 
   return (
     <div>
-      <PageHero
-        word="topics"
-        lead={`${entries.length} of them. Every dot in a sunflower is a post.`}
-      />
+      <PageHero word="topics" lead="Every dot is a post." />
 
       {entries.length === 0 ? (
         <p className={`${tw.wrap} ${tw.time} pt-8`}>No tags yet.</p>
@@ -92,13 +74,6 @@ function Tags(): ReactElement {
                   <BlockText
                     size={i === 0 ? "lg" : wide ? "md" : "sm"}
                     title={tag}
-                    note={
-                      wide && latest[tag] ? (
-                        <span className="line-clamp-1">
-                          Latest: {latest[tag]}
-                        </span>
-                      ) : undefined
-                    }
                   />
                 </Link>
               );
@@ -110,7 +85,7 @@ function Tags(): ReactElement {
             aria-label="More topics"
             className="flex flex-wrap items-baseline gap-x-5 gap-y-3 pt-12"
           >
-            {rest.map(([tag, count], i) => (
+            {rest.map(([tag, count]) => (
               <Link
                 key={tag}
                 to="/tag/$tag/"
@@ -120,13 +95,6 @@ function Tags(): ReactElement {
                   fontSize: `${(0.9375 + 1.3 * (count / most) ** 1.2).toFixed(3)}rem`,
                 }}
               >
-                {i % 6 === 0 && i < 24 ? (
-                  <Glyph
-                    name={SMALL_GLYPHS[i / 6]}
-                    seed={i}
-                    className="mr-1 size-[1em] self-center"
-                  />
-                ) : null}
                 <span className="decoration-[var(--rd-text-4)] decoration-1 underline-offset-[4px] group-hover:underline">
                   {tag}
                 </span>

@@ -305,7 +305,7 @@ Since 2026-12 every public app shares one look, asked for by the owner: the calm
 
 - `SiteHeader` and `SiteFooter` on every app, content at `max-w-[var(--rd-maxw)] px-[var(--rd-pad)]`. Set that padding once per page.
 - Left-aligned page header: title, one lead sentence, mono meta line (`editorial/PageHero`).
-- One column of 640px at every width. Index pages open with `PageHero word=…` and a `<Blocks>` wall. Spread `block({ tone, span })` on the link itself; spans are sixths of the row. Long lists are rows (`editorial/Row` inside `tw.row`); `editorial/Split` stacks a section head on its rows.
+- One column of 640px at every width. Index pages open with `PageHero word=…`. Post lists are plain rows without thumbnails; `<Blocks>` are for topics, notes and categories. Spread `block({ tone, span })` on the link itself; spans are sixths of the row. Long lists are rows (`editorial/Row` inside `tw.row`); `editorial/Split` stacks a section head on its rows.
 - Keep section rhythm simple. Do not nest cards inside cards.
 - For visual app showcases, use existing local screenshots/assets.
 

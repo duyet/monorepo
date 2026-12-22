@@ -1,8 +1,8 @@
 import { MessageCircle } from "lucide-react";
 
 /**
- * Total comments across a post's discussion threads, shown beside the
- * category and token pills.
+ * Total comments across a post's discussion threads, shown before the
+ * date.
  *
  * Renders nothing while the total is unknown or zero, so a post nobody
  * replied to keeps exactly the row it had before.

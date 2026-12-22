@@ -19,8 +19,8 @@ verify-editorial — prove home/blog editorial chrome
 
 Commands:
   doctor              Shared theme, background art and dither contracts in source
-  drive <feature>     featured-hero | dither-contrast | post-html
-  prove-dev           doctor + featured-hero + dither-contrast + post-html + home GET
+  drive <feature>     post-list | dither-contrast | post-html
+  prove-dev           doctor + post-list + dither-contrast + post-html + home GET
   --help              This text
 
 Env: BLOG_URL (default http://127.0.0.1:3000) HOME_URL (default http://127.0.0.1:3001)
@@ -45,7 +45,6 @@ blog_css = (root / "apps/blog/app/globals.css").read_text()
 home_root = (root / "apps/home/src/routes/__root.tsx").read_text()
 blog_root = (root / "apps/blog/src/routes/__root.tsx").read_text()
 sub = (root / "packages/components/subscribe/SubscribeCapture.tsx").read_text()
-featured = (root / "apps/blog/components/home/FeaturedPost.tsx").read_text()
 ok = True
 checks = {
   "homeTheme": "@duyet/components/styles.css" in home_css and "--rd-bg:" not in home_css,
@@ -53,7 +52,6 @@ checks = {
   "homeArt": "<ArtBackground" in home_root,
   "blogArt": "<ArtBackground" in blog_root,
   "subscribePanel": "SubscribeDitherPanel" in sub,
-  "featuredCover": "object-cover" in featured,
 }
 ok = all(checks.values())
 print(json.dumps({"ok": ok, "checks": checks}))
@@ -61,11 +59,11 @@ sys.exit(0 if ok else 1)
 PY
 }
 
-cmd_featured_hero() {
+cmd_post_list() {
   ensure_root
-  python3 - "$BLOG_URL" "$ROOT" <<'PY'
-import json, pathlib, sys, urllib.request
-base, root = sys.argv[1], pathlib.Path(sys.argv[2])
+  python3 - "$BLOG_URL" <<'PY'
+import json, sys, urllib.request
+base = sys.argv[1]
 url = base.rstrip("/") + "/"
 req = urllib.request.Request(url, headers={"User-Agent": "verify-editorial/1.0"})
 try:
@@ -75,15 +73,15 @@ try:
 except Exception as e:
     print(json.dumps({"ok": False, "error": str(e), "url": url}))
     sys.exit(1)
-src = (root / "apps/blog/components/home/FeaturedPost.tsx").read_text()
+latest = body.partition('id="latest"')[2].partition("</section>")[0]
 out = {
-  "ok": status == 200 and "Notes, mostly on" in body and 'data-slot="featured-post"' in body and "Cannot destructure" not in body and "object-cover" in src,
+  "ok": status == 200 and "Notes, mostly on" in body and latest.count("<a ") > 10 and "<img" not in latest and "Cannot destructure" not in body,
   "url": url,
   "status": status,
   "hasHeading": "Notes, mostly on" in body,
-  "hasFeatured": 'data-slot="featured-post"' in body,
+  "postLinks": latest.count("<a "),
+  "textOnly": "<img" not in latest,
   "noLoaderCrash": "Cannot destructure" not in body,
-  "featuredCover": "object-cover" in src,
 }
 print(json.dumps(out))
 sys.exit(0 if out["ok"] else 1)
@@ -167,7 +165,7 @@ case "${CMD}" in
   drive)
     feat="${1:-}"
     case "${feat}" in
-      featured-hero) cmd_featured_hero ;;
+      post-list) cmd_post_list ;;
       dither-contrast) cmd_dither ;;
       post-html) cmd_post_html ;;
       *) die "unknown feature: ${feat}" ;;
@@ -176,7 +174,7 @@ case "${CMD}" in
   prove-dev)
     cmd_doctor
     cmd_dither
-    cmd_featured_hero
+    cmd_post_list
     cmd_post_html
     cmd_prove
     ;;

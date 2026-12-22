@@ -9,7 +9,7 @@ import { dateFormat, distanceToNow } from "@duyet/libs/date";
 import { Link } from "@tanstack/react-router";
 import type { Shortform } from "@/lib/shortforms";
 
-/** One note as a colored card. Wide cards also show how the note starts. */
+/** One note as a colored card. */
 export function NoteBlock({
   note,
   index,
@@ -20,7 +20,6 @@ export function NoteBlock({
   index: number;
   span: Span;
 }) {
-  const wide = span >= 4;
   return (
     <Link
       {...block({ tone: toneAt(index), span, className: "sm:p-6" })}
@@ -43,13 +42,8 @@ export function NoteBlock({
         </time>
       </span>
       <BlockText
-        size={span === 6 ? "lg" : wide ? "md" : "sm"}
+        size={span === 6 ? "lg" : span === 4 ? "md" : "sm"}
         title={note.title || note.excerpt}
-        note={
-          wide && note.title && note.excerpt !== note.title ? (
-            <span className="line-clamp-2">{note.excerpt}</span>
-          ) : undefined
-        }
       />
     </Link>
   );

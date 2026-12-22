@@ -35,7 +35,7 @@ function Categories() {
     <div>
       <PageHero
         word="categories"
-        lead={`${sorted.length} categories and ${total} posts. The biggest come first.`}
+        lead={`${total} posts in ${sorted.length} categories.`}
       />
 
       <div className={`${tw.wrap} pt-10`}>

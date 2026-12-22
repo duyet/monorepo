@@ -1,16 +1,9 @@
 import { WordArt } from "@duyet/components/art/ArtCanvas";
-import { Glyph } from "@duyet/components/art/Glyph";
-import { Blocks, BlockText, block } from "@duyet/components/editorial/Block";
+import { Row } from "@duyet/components/editorial/Row";
 import type { Post } from "@duyet/interfaces";
-import {
-  PROJECT_BACKLINKS,
-  referralRel,
-  withReferral,
-} from "@duyet/urls/referral";
+import { dateFormat } from "@duyet/libs/date";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type ReactElement, useMemo, useState } from "react";
-import { FeaturedPost } from "@/components/home/FeaturedPost";
-import { NoteBlock } from "@/components/home/NoteBlock";
 import { PostList } from "@/components/home/PostList";
 import { buildListHead } from "@/lib/head";
 import { getPostsByAllYear } from "@/lib/posts";
@@ -23,15 +16,6 @@ import { tw } from "@/lib/tw";
 // ---------------------------------------------------------------------------
 const BLOG_INTRO =
   "Notes on data engineering, distributed systems, Rust, and — lately — AI agents. I've been writing here since 2015; some posts are reference docs I keep coming back to, others are thinking out loud.";
-
-const BLOG_LINKS = [
-  { to: "/notes/", label: "Notes" },
-  { to: "/series/", label: "Series" },
-  { to: "/tags/", label: "Tags" },
-  { to: "/categories/", label: "Categories" },
-  { to: "/archives/", label: "Archives" },
-  { to: "/search/", label: "Search" },
-] as const;
 
 // ---------------------------------------------------------------------------
 // Route & loader
@@ -134,17 +118,6 @@ function HomePage(): ReactElement {
     );
   }, [allPosts]);
 
-  const topicCount = useMemo(
-    () => new Set(allPosts.flatMap((p) => p.tags)).size,
-    [allPosts]
-  );
-  const seriesCount = useMemo(
-    () => new Set(allPosts.map((p) => p.series).filter(Boolean)).size,
-    [allPosts]
-  );
-
-  const featured = topLevel[0];
-
   // Derive categories + counts dynamically from the loaded posts
   const categories = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -157,51 +130,29 @@ function HomePage(): ReactElement {
       .map(([name, count]) => ({ name, count }));
   }, [topLevel]);
 
-  const totalPosts = topLevel.length;
-
   // Category filter state
   const [activeCategory, setActiveCategory] = useState("All");
 
-  // Filtered posts for the list
-  const filteredPosts = useMemo(() => {
-    return activeCategory === "All"
-      ? topLevel.slice(1) // topLevel[0] is the featured post
-      : topLevel.filter((p) => p.category === activeCategory);
-  }, [topLevel, activeCategory]);
+  const filteredPosts = useMemo(
+    () =>
+      activeCategory === "All"
+        ? topLevel
+        : topLevel.filter((p) => p.category === activeCategory),
+    [topLevel, activeCategory]
+  );
 
   return (
     <>
       <header className={`${tw.wrap} pt-10 sm:pt-16`}>
         <h1 className="m-0">
           <WordArt word="blog" />
-          <span className="mt-4 block text-[1.75rem] leading-[1.15] font-medium tracking-[-0.03em] text-balance text-[var(--rd-text)] sm:text-[2rem]">
-            Notes, mostly on data &amp; agents
+          <span className={`${tw.lead} block font-normal`}>
+            Notes, mostly on data &amp; agents.
           </span>
         </h1>
-        <nav aria-label="Blog" className="mt-5 flex flex-wrap gap-2">
-          {BLOG_LINKS.map(({ to, label }) => (
-            <Link key={to} to={to} className={tw.btnGhost}>
-              {label}
-            </Link>
-          ))}
-          <a href="/rss.xml" className={tw.btnGhost}>
-            RSS
-          </a>
-        </nav>
       </header>
 
-      <div className={`${tw.wrap} pt-10`}>
-        <Blocks aria-label="Start here">
-          {featured ? <FeaturedPost post={featured} /> : null}
-          <Link {...block({ tone: "straw", span: 2 })} to="/tags/">
-            <Glyph name="spiral" n={topicCount} className="size-20" />
-            <BlockText size="lg" title={topicCount} note="topics" />
-          </Link>
-          <Link {...block({ tone: "pine", span: 2 })} to="/series/">
-            <Glyph name="rings" n={seriesCount} seed={4} className="size-20" />
-            <BlockText size="lg" title={seriesCount} note="series" />
-          </Link>
-        </Blocks>
+      <div className={tw.wrap}>
         <PostList
           filteredPosts={filteredPosts}
           childrenByParent={childrenByParent}
@@ -209,53 +160,33 @@ function HomePage(): ReactElement {
           activeCategory={activeCategory}
           categories={categories}
           setActiveCategory={setActiveCategory}
-          totalPosts={totalPosts}
+          totalPosts={topLevel.length}
         />
-      </div>
 
-      {shortforms.length > 0 ? (
-        <section aria-label="Notes" className={`${tw.wrap} mt-16`}>
-          <div className={tw.secHead}>
-            <h2 className={tw.secTitle}>Notes</h2>
-            <Link to="/notes/" className={tw.link}>
-              All notes <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          <Blocks>
-            {shortforms.map((note, i) => (
-              <NoteBlock
+        {shortforms.length > 0 ? (
+          <section aria-label="Notes" className={tw.section}>
+            <div className={tw.secHead}>
+              <h2 className={tw.secTitle}>Notes</h2>
+              <Link to="/notes/" className={tw.link}>
+                All notes <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            {shortforms.map((note) => (
+              <Link
                 key={note.id}
-                note={note}
-                index={i}
-                span={i % 3 === 0 ? 4 : 2}
-              />
-            ))}
-          </Blocks>
-        </section>
-      ) : null}
-
-      <nav aria-label="Projects" className={`${tw.wrap} ${tw.section}`}>
-        <h2 className={`${tw.secTitle} mb-2`}>Also shipping</h2>
-        <div className="flex flex-wrap gap-x-4 gap-y-1 max-sm:gap-y-3">
-          {PROJECT_BACKLINKS.map((project) => {
-            const href = withReferral(project.href, {
-              source: "blog.duyet.net",
-              campaign: "blog-home",
-              content: project.label,
-            });
-            return (
-              <a
-                key={project.href}
-                href={href}
-                rel={referralRel(href)}
-                className={tw.link}
+                to="/note/$id/"
+                params={{ id: note.id }}
+                className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
               >
-                {project.label}
-              </a>
-            );
-          })}
-        </div>
-      </nav>
+                <Row
+                  title={note.title || note.excerpt}
+                  meta={dateFormat(note.date, "dd MMM")}
+                />
+              </Link>
+            ))}
+          </section>
+        ) : null}
+      </div>
     </>
   );
 }
