@@ -36,7 +36,7 @@ const rng = (a) => () => {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 /* gradient noise in 3D, about -1 to 1; leave z out for 2D */
-export function noise(seed) {
+function noise(seed) {
   const r = rng(seed * 7919 + 17),
     p = new Uint8Array(512),
     g = [];

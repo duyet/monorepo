@@ -15,10 +15,9 @@ Keep the product content, routes, data loading, auth, and app workflows intact.
   `--rd-*`. Apps do not redefine it.
 - Color comes from art that the page draws itself, with math, in
   `packages/components/art`. No photos of textiles, no image files. It shows up
-  as the band at the foot of the page (`SiteFooter`), loose pixels in the
-  margins (`ArtBackground`), covers and one panel per page (`ArtCanvas`), the
-  big word that opens a small app (`WordArt`), and small line drawings
-  (`Glyph`). It never sits behind text, and it always has visible grain.
+  as the band at the foot of the page (`SiteFooter`), covers and one panel per
+  page (`ArtCanvas`), the big word that opens a small app (`WordArt`), and small
+  line drawings (`Glyph`). The page margins stay empty. It never sits behind text, and it always has visible grain.
 - Blocks (`editorial/Block`) carry the same colors as flat surfaces. Text on a
   block uses the `--rd-text*` tokens; the block sets them for its own color.
 - Charts keep the colors that tell their series apart.

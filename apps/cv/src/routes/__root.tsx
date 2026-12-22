@@ -1,6 +1,5 @@
 import "../app.css";
 
-import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
@@ -8,7 +7,6 @@ import {
 } from "@duyet/components";
 import Analytics from "@duyet/components/Analytics";
 import Container from "@duyet/components/Container";
-import SiteFooter from "@duyet/components/SiteFooter";
 import Header from "@duyet/components/Header";
 import { ABOUT, BLOG, CV, HOME, INSIGHTS, PHOTOS } from "@duyet/components/Menu";
 import ThemeProvider from "@duyet/components/ThemeProvider";
@@ -130,7 +128,6 @@ function RootComponent() {
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider>
-          <ArtBackground />
           <main>
             <Container className="mb-20 mt-10 min-h-screen max-w-3xl md:mt-20">
               <Outlet />
@@ -145,7 +142,6 @@ function RootComponent() {
               shortText="CV"
             />
           </div>
-          <SiteFooter className="font-sans print:hidden" owner="Duyet Le" />
           <Analytics />
         </ThemeProvider>
         <Scripts />

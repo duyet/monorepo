@@ -1,3 +1,4 @@
+import { APP_REGISTRY } from "@duyet/urls/app-registry";
 import {
   Activity,
   BookOpen,
@@ -19,7 +20,6 @@ import {
   Sparkles,
   User,
 } from "lucide-react";
-import { APP_REGISTRY } from "@duyet/urls/app-registry";
 import { DuyetMark } from "./DuyetMark";
 import type { AppCategory, AppDef, GlobalNavItem } from "./types";
 
@@ -32,11 +32,7 @@ function appUrls(id: keyof typeof registryById) {
   return { href: entry.href, subdomain: entry.host };
 }
 
-export const CATEGORY_ORDER: AppCategory[] = [
-  "Personal",
-  "AI & Data",
-  "Infra",
-];
+export const CATEGORY_ORDER: AppCategory[] = ["Personal", "AI & Data", "Infra"];
 
 export const APPS: AppDef[] = [
   {
@@ -267,28 +263,18 @@ export const GLOBAL_NAV: GlobalNavItem[] = [
     label: "Photos",
     href: "https://photos.duyet.net",
     match: { app: "photos" },
-    children: [
-      {
-        label: "Gallery",
-        href: "https://photos.duyet.net",
-        match: { app: "photos", path: "/" },
-      },
-      {
-        label: "Feed",
-        href: "https://photos.duyet.net/feed",
-        match: { app: "photos", path: "/feed" },
-      },
-    ],
   },
   {
     label: "Aesthetic",
     href: "https://aesthetic.duyet.net",
     match: { app: "aesthetic" },
+    hideOnApps: ["home"],
   },
   {
     label: "Tip",
     href: "https://ko-fi.com/duyet",
     match: { app: "tip" },
+    hideOnApps: ["home"],
     external: true,
     Icon: Coffee,
   },

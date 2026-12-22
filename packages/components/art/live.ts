@@ -3,7 +3,7 @@
  * so the engine is never part of a page's first download.
  */
 import type { ArtSpec } from "./arts";
-import { create, noise } from "./engine";
+import { create } from "./engine";
 
 /** When a canvas moves: always, while its card is hovered, or never. */
 export type Play = "always" | "hover" | "never";
@@ -26,9 +26,10 @@ interface Scene {
 export type Build = (w: number, h: number) => Scene;
 
 /** Film grain on every picture. */
-const GRAIN = 0.75;
+export const GRAIN = 0.75;
 
-const FONT = 'Geist, ui-sans-serif, system-ui, "Helvetica Neue", sans-serif';
+export const FONT =
+  'Geist, ui-sans-serif, system-ui, "Helvetica Neue", sans-serif';
 
 function surface(w: number, h: number): Context {
   const canvas = document.createElement("canvas");
@@ -210,46 +211,6 @@ export function characters(art: ArtSpec): Build {
             if (mark === " ") continue;
             ctx.fillStyle = `rgb(${r} ${g} ${b})`;
             ctx.fillText(mark, x * cw, y * ch);
-          }
-        }
-      },
-    };
-  };
-}
-
-/**
- * Loose pixels that gather at the edges of the page: two noise fields, one for
- * where they are and one for their color. `clear` is the width of the text
- * column, which stays empty.
- */
-export function mist(colors: readonly string[], clear: number): Build {
-  const cell = 6;
-  const place = noise(11);
-  const tint = noise(29);
-  return (w, h) => {
-    const cols = Math.ceil(w / cell);
-    const rows = Math.ceil(h / cell);
-    const free = Math.max(0, (w - clear) / 2 / cell);
-    return {
-      width: cols,
-      height: rows,
-      cssWidth: cols * cell,
-      cssHeight: rows * cell,
-      still: 0,
-      paint(ctx, t) {
-        ctx.clearRect(0, 0, cols, rows);
-        if (free < 6) return;
-        for (let x = 0; x < cols; x++) {
-          const edge = Math.min(x, cols - 1 - x) / free;
-          if (edge >= 1) continue;
-          const reach = 0.5 * (1 - edge) ** 1.6;
-          for (let y = 0; y < rows; y++) {
-            const cloud = place(x * 0.028, y * 0.028 + t * 0.04, t * 0.05);
-            const amount = (cloud + 0.18) * reach;
-            if (amount <= threshold(x, y)) continue;
-            const c = tint(x * 0.02, y * 0.02, t * 0.03);
-            ctx.fillStyle = colors[c < -0.12 ? 0 : c < 0.22 ? 1 : 2];
-            ctx.fillRect(x, y, 1, 1);
           }
         }
       },

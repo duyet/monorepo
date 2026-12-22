@@ -50,6 +50,8 @@ const FOOTER_PROJECT_LABELS = new Set([
   "Templatebot",
   "Agent State",
   "OMA",
+  "Summa",
+  "Aesthetic",
 ]);
 
 function footerGroups(source: string): FooterGroup[] {
@@ -121,7 +123,7 @@ function FooterRow({
   return (
     <div className="flex items-baseline gap-3">
       <span className="w-[72px] shrink-0 text-[var(--rd-text-3)]">{label}</span>
-      <span className="flex flex-wrap items-center gap-x-3.5 gap-y-0.5">
+      <span className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
         {children}
       </span>
     </div>
@@ -145,7 +147,10 @@ function ArtBand({
     <ArtCanvas
       art={{ ...SITE_ARTS[art], seed: SITE_ARTS[art].seed + seed }}
       look="band"
-      className={cn("h-[255px] sm:h-[370px] print:hidden", className)}
+      className={cn(
+        "mt-12 h-[255px] sm:mt-16 sm:h-[370px] print:hidden",
+        className
+      )}
     />
   );
 }
@@ -167,7 +172,7 @@ export function SiteFooter({
 
   return (
     <footer className={cn("w-full", className)}>
-      <div className="mx-auto flex max-w-[var(--rd-maxw)] flex-col gap-1.5 px-[var(--rd-pad)] pt-14 text-[0.8125rem] leading-[1.6]">
+      <div className="mx-auto flex max-w-[var(--rd-maxw)] flex-col gap-3.5 px-[var(--rd-pad)] pt-14 text-[0.8125rem] leading-[1.6]">
         {groups.map((group) => (
           <FooterRow key={group.heading} label={group.heading}>
             {group.items.map((item) => (

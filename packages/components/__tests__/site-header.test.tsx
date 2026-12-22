@@ -141,6 +141,21 @@ describe("site header units", () => {
     expect(labels).not.toContain("About");
   });
 
+  it("keeps the home menu short, and Photos a plain link", () => {
+    const labels = filterGlobalNav(GLOBAL_NAV, "home").map((i) => i.label);
+    expect([...labels].sort()).toEqual([
+      "About",
+      "Blog",
+      "CV",
+      "Home",
+      "Photos",
+      "Projects",
+    ]);
+    expect(
+      GLOBAL_NAV.find((i) => i.label === "Photos")?.children
+    ).toBeUndefined();
+  });
+
   it("renders the home top-right cluster with theme, mobile menu, and global links", () => {
     const { getByLabelText, getByRole, getAllByRole, container } = render(
       <SiteHeader

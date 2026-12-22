@@ -1,5 +1,4 @@
 import "../globals.css";
-import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import "../animations.css";
 
 import {
@@ -103,7 +102,6 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground art="loom" />
           <div className="min-h-screen overflow-x-hidden text-foreground">
             <SiteHeader currentApp="llm-timeline" />
             <main className="relative z-10">

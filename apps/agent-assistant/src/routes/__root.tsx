@@ -7,7 +7,6 @@ import {
   THEME_BOOT_SCRIPT,
 } from "@duyet/components";
 import Analytics from "@duyet/components/Analytics";
-import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import { tw } from "@duyet/components/editorial/tw";
 import ThemeProvider from "@duyet/components/ThemeProvider";
 import { ogHeadLinks, ogMeta } from "@duyet/config/og";
@@ -89,7 +88,6 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground art="weather" />
           <div className="min-h-screen relative text-[color:var(--foreground)] overflow-x-hidden flex flex-col justify-between">
             <div className="w-full flex flex-col relative z-20">
               <SiteNavV2
