@@ -938,6 +938,361 @@ function culture(env) {
   };
 }
 
+/* onion skin: long cells in courses like brickwork, each with a nucleus pushed to its wall and grains streaming past it */
+function onion(env) {
+  const { w, h, seed, pal } = env,
+    r = rng(seed),
+    n = noise(seed + 1),
+    D = hypot(w, h) + 60,
+    H = clamp(h * 0.13, 17, 38),
+    tilt = (r() - 0.5) * 0.9,
+    bow = (x, k) => 9 * n(x * 0.004, k * 0.45),
+    C = [];
+  for (let k = 0, y = -D / 2; y < D / 2; k++) {
+    const e = H * (0.8 + r() * 0.5);
+    for (let x = -D / 2 - r() * H * 4; x < D / 2; ) {
+      const l = H * (2.4 + r() * 3.2);
+      C.push({
+        x,
+        y,
+        l,
+        e,
+        k,
+        a: (r() - 0.5) * H * 0.7,
+        b: (r() - 0.5) * H * 0.7,
+        t: 0.45 + r() * 0.5,
+        u: r(),
+        up: r() < 0.5,
+        spot: r() < 0.06,
+        ph: r() * 99,
+      });
+      x += l;
+    }
+    y += e;
+  }
+  /* neighbours in a course share a slanted end wall */
+  C.forEach((c, i) => {
+    const o = C[i + 1];
+    if (o && o.k === c.k) o.a = c.b;
+  });
+  const stain = dye(env, n, 0.55),
+    dust = film(env, shadeNoise(n, 0.005, 0.3));
+  return (ctx, t) => {
+    ctx.fillStyle = pal.wall;
+    ctx.fillRect(0, 0, w, h);
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(tilt);
+    for (const c of C) {
+      const g = 1.3,
+        p = Array.from({ length: 7 }, (_, i) => i / 6),
+        at = (i, s) =>
+          c.x + g + (c.l - 2 * g) * i + s * (c.a * (1 - i) + c.b * i) * 0.5;
+      const q = [
+        ...p.map((i) => [at(i, 1), c.y + g + bow(at(i, 1), c.k)]),
+        ...p
+          .reverse()
+          .map((i) => [at(i, -1), c.y + c.e - g + bow(at(i, -1), c.k + 1)]),
+      ];
+      if (!rounded(ctx, q, 6)) continue;
+      ctx.fillStyle = c.spot ? pal.spot : ramp(pal.tissue, c.t);
+      ctx.fill();
+      ctx.strokeStyle = alpha(ramp(pal.tissue, 0.98), 0.4);
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+      const y = (x) => c.y + bow(x, c.k + 0.5),
+        grain = alpha(pal.tissue[1], 0.5);
+      for (let i = 0; i < 7; i++) {
+        const x =
+          c.x +
+          H * 0.5 +
+          ((c.u * 7 + i / 7 + t * 0.012 * (c.up ? 1 : -1) + 99) % 1) *
+            (c.l - H);
+        disc(
+          ctx,
+          x,
+          y(x) + c.e * (0.3 + 0.4 * ((i * 0.618) % 1)),
+          H * 0.03 + (i % 3) * 0.4,
+          grain
+        );
+      }
+      const x = c.x + c.l * (0.25 + 0.5 * c.u) + 5 * n(c.ph, t * 0.05),
+        v = y(x) + c.e * (c.up ? 0.32 : 0.68);
+      ctx.beginPath();
+      ctx.ellipse(x, v, H * 0.22, H * 0.14, 0.1, 0, TAU);
+      ctx.fillStyle = pal.tissue[0];
+      ctx.fill();
+      disc(ctx, x + H * 0.06, v - H * 0.02, H * 0.05, ramp(pal.tissue, 0.75));
+    }
+    ctx.restore();
+    ctx.globalCompositeOperation = "multiply";
+    ctx.drawImage(stain, 0, 0, w, h);
+    ctx.globalCompositeOperation = "source-over";
+    dust(ctx);
+  };
+}
+/* nerve cells: branching arms that thin as they go, with signals running down them */
+function neuron(env) {
+  const { w, h, seed, pal } = env,
+    r = rng(seed),
+    n = noise(seed + 1),
+    z = clamp(sqrt(w * h) / 460, 0.42, 1.25),
+    ground = mix(pal.wall, pal.tissue[4], 0.35),
+    P = scatter(r, w, h, 20 * z, () => 128 * z, 260).slice(0, 26),
+    runs = [];
+  const grow = (x, y, a, q, len, out, d) => {
+    const p = [[x, y, q]];
+    for (let i = 0; i < len; i++) {
+      a += n((x * 0.012) / z, (y * 0.012) / z, d) * 0.34 + (r() - 0.5) * 0.22;
+      x += cos(a) * 6 * z;
+      y += sin(a) * 6 * z;
+      q *= 0.965;
+      p.push([x, y, q]);
+      if (d < 4 && i > 4 && r() < 0.1)
+        grow(
+          x,
+          y,
+          a + (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.5),
+          q * 0.8,
+          len * 0.62,
+          out,
+          d + 1
+        );
+    }
+    out.push(p);
+  };
+  const cells = P.map(([x, y], i) => {
+    const out = [],
+      N = 5 + floor(r() * 3),
+      o = r() * TAU,
+      R = (9 + r() * 6) * z;
+    for (let k = 0; k < N; k++) {
+      const a = o + ((k + r() * 0.5) / N) * TAU;
+      grow(
+        x + cos(a) * R * 0.6,
+        y + sin(a) * R * 0.6,
+        a,
+        (k ? 3 : 4.4) * z,
+        k ? 20 + r() * 18 : 46,
+        out,
+        0
+      );
+    }
+    const near = i % 3 !== 1;
+    if (near)
+      for (const p of out) if (p.length > 16 && r() < 0.6) runs.push([p, r()]);
+    return {
+      x,
+      y,
+      R,
+      out,
+      near,
+      N,
+      col: ramp(pal.tissue, near ? 0.1 + r() * 0.34 : 0.66 + r() * 0.2),
+      a: r() * TAU,
+      spot: r() < 0.2,
+    };
+  });
+  const body = layer(env, w, h, 2, (x) => {
+    x.lineCap = "round";
+    x.fillStyle = ground;
+    x.fillRect(0, 0, w, h);
+    for (const c of cells.sort((a, b) => a.near - b.near)) {
+      x.strokeStyle = c.col;
+      for (const p of c.out)
+        for (let i = 1; i < p.length; i++) {
+          const [a, b, q] = p[i],
+            [u, v] = p[i - 1];
+          x.lineWidth = max(0.5, q);
+          seg(x, u, v, a, b);
+          if (i % 3 === 0 && c.near) {
+            const s = i % 2 ? 0.6 : -0.6;
+            x.lineWidth = 0.7;
+            seg(x, a, b, a - (b - v) * s, b + (a - u) * s);
+          }
+        }
+      soft(
+        x,
+        Array.from({ length: c.N * 2 }, (_, i) => {
+          const a = c.a + (i / c.N / 2) * TAU,
+            q = c.R * (i % 2 ? 0.95 : 1.4);
+          return [c.x + cos(a) * q, c.y + sin(a) * q];
+        }),
+        true
+      );
+      x.fillStyle = c.col;
+      x.fill();
+      if (c.near) {
+        disc(
+          x,
+          c.x,
+          c.y,
+          c.R * 0.52,
+          c.spot ? pal.spot : ramp(pal.tissue, 0.8)
+        );
+        disc(x, c.x + c.R * 0.1, c.y - c.R * 0.08, c.R * 0.18, pal.tissue[0]);
+      }
+    }
+  });
+  const stain = dye(env, n, 0.35),
+    dust = film(env, shadeNoise(n, 0.004, 0.3));
+  return (ctx, t) => {
+    ctx.drawImage(body, 0, 0, w, h);
+    for (const [p, o] of runs) {
+      const u = ((t * 0.09 + o) % 1.6) * p.length,
+        i = floor(u);
+      if (i < p.length - 1) {
+        const [x, y, q] = p[i];
+        disc(
+          ctx,
+          x + (p[i + 1][0] - x) * (u - i),
+          y + (p[i + 1][1] - y) * (u - i),
+          1.2 + q * 0.75,
+          pal.spot
+        );
+      }
+    }
+    ctx.globalCompositeOperation = "multiply";
+    ctx.drawImage(stain, 0, 0, w, h);
+    ctx.globalCompositeOperation = "source-over";
+    dust(ctx);
+  };
+}
+/* diatoms: glass shells of single-celled algae, each pierced in its own regular order */
+function diatom(env) {
+  const { w, h, seed, pal } = env,
+    r = rng(seed),
+    n = noise(seed + 1),
+    z = clamp(sqrt(w * h) / 500, 0.4, 1.25),
+    C = [],
+    pale = ramp(pal.tissue, 0.97),
+    ground = mix(pal.tissue[0], pal.tissue[1], 0.6);
+  for (let i = 0; i < 1400 && C.length < 120; i++) {
+    const R = (i < 40 ? 66 : i < 320 ? 34 : 15) * z * (0.75 + r() * 0.5),
+      x = r() * (w + R) - R / 2,
+      y = r() * (h + R) - R / 2;
+    if (C.every((c) => hypot(c.x - x, c.y - y) > (c.R + R) * 1.02 + 2))
+      C.push({
+        x,
+        y,
+        R,
+        kind: floor(r() * 4),
+        m: 3 + floor(r() * 3),
+        a: r() * TAU,
+        v: (r() - 0.5) * 0.08,
+        ph: r() * 99,
+        col: r() < 0.12 ? pal.spot : ramp(pal.tissue, 0.3 + r() * 0.6),
+      });
+  }
+  for (const c of C)
+    c.pic = layer(env, c.R * 2.2, c.R * 2.2, 2, (x) => {
+      const { R, kind, m, col } = c;
+      x.translate(R * 1.1, R * 1.1);
+      x.lineCap = "round";
+      x.strokeStyle = pale;
+      /* the outline is a radius for every angle: disc, lobes, boat or star */
+      const e = (a) =>
+          kind === 0
+            ? 1
+            : kind === 1
+              ? 0.84 + 0.16 * cos(a * m)
+              : kind === 2
+                ? 0.34 / sqrt(sin(a) ** 2 + (0.34 * cos(a)) ** 2)
+                : 0.72 + 0.28 * abs(cos((a * (m + 2)) / 2)) ** 0.8,
+        shape = (k) =>
+          poly(
+            x,
+            Array.from({ length: 120 }, (_, i) => {
+              const a = (i / 120) * TAU,
+                q = R * k * e(a);
+              return [cos(a) * q, sin(a) * q];
+            })
+          );
+      shape(1);
+      x.fillStyle = mix(col, pal.tissue[0], 0.35);
+      x.fill();
+      x.lineWidth = max(1, R * 0.05);
+      x.stroke();
+      shape(0.88);
+      x.fillStyle = col;
+      x.fill();
+      x.lineWidth = 0.8;
+      x.stroke();
+      if (kind === 2) {
+        const N = max(8, round(R / 2.6));
+        x.lineWidth = max(0.6, R * 0.018);
+        for (let i = 1; i < N; i++) {
+          const u = ((i / N) * 2 - 1) * R * 0.86,
+            v = 0.34 * sqrt(max(0, R * R * 0.77 - u * u));
+          if (v > 1)
+            for (const s of [-1, 1])
+              seg(x, u, s * v * 0.24, u * 1.02, s * v * 0.96);
+        }
+        x.lineWidth = max(0.9, R * 0.03);
+        seg(x, -R * 0.8, 0, -R * 0.1, 0);
+        seg(x, R * 0.1, 0, R * 0.8, 0);
+        disc(x, 0, 0, R * 0.06, pale);
+        return;
+      }
+      const L = max(3, round(R / 7)),
+        s = kind === 0 ? 8 : kind === 1 ? m * 2 : m + 2;
+      for (let k = 1; k <= L; k++)
+        for (let i = 0; i < s * k; i++) {
+          const a = ((i + (k % 2) * 0.5 * (kind ? 0 : 1)) / (s * k)) * TAU,
+            q = R * 0.8 * (k / L) * e(a);
+          disc(
+            x,
+            cos(a) * q,
+            sin(a) * q,
+            max(0.6, R * (0.052 - 0.016 * (k / L)) * min(1.6, 5 / L + 0.5)),
+            k === L ? pale : mix(pal.tissue[0], col, 0.15)
+          );
+        }
+      disc(x, 0, 0, R * 0.09, pale);
+      x.globalAlpha = 0.5;
+      x.lineWidth = 0.6;
+      for (let i = 0; i < s; i++) {
+        const a = (i / s) * TAU,
+          q = R * 0.86 * e(a);
+        seg(x, cos(a) * R * 0.12, sin(a) * R * 0.12, cos(a) * q, sin(a) * q);
+      }
+      x.globalAlpha = 1;
+      x.lineWidth = 0.9;
+      const T = round(R * 1.5);
+      for (let i = 0; i < T; i++) {
+        const a = (i / T) * TAU,
+          q = R * e(a);
+        seg(
+          x,
+          cos(a) * q * 0.89,
+          sin(a) * q * 0.89,
+          cos(a) * q * 0.98,
+          sin(a) * q * 0.98
+        );
+      }
+    });
+  const stain = dye(env, n, 0.6),
+    dust = film(env, vignette(0.6));
+  return (ctx, t) => {
+    ctx.fillStyle = ground;
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "multiply";
+    ctx.drawImage(stain, 0, 0, w, h);
+    ctx.globalCompositeOperation = "source-over";
+    for (const c of C) {
+      ctx.save();
+      ctx.translate(
+        c.x + n(c.ph, 1, t * 0.06) * 6 * z,
+        c.y + n(c.ph, 9, t * 0.06) * 6 * z
+      );
+      ctx.rotate(c.a + t * c.v);
+      ctx.drawImage(c.pic, -c.R * 1.1, -c.R * 1.1, c.R * 2.2, c.R * 2.2);
+      ctx.restore();
+    }
+    dust(ctx);
+  };
+}
+
 /* ====================  DIALS  ==================== */
 /* an engraver's tools: lines of slightly uneven weight, drawn around the origin */
 function graver(n, ink) {
@@ -1619,6 +1974,66 @@ function orrery(env) {
     dust(ctx);
   };
 }
+/* armillary sphere: tilted hoops round a globe, each turning on its own axis. A palette may give the hoops their own colours in `hoops`. */
+function armillary(env) {
+  const { w, h, pal, r, R, plate, at, ring, ticks, ball, dust } = dialBase(
+      env,
+      { size: 0.9, y: 0.44 }
+    ),
+    colors = pal.hoops ?? [pal.ink, pal.accent, pal.ink, pal.face, pal.accent],
+    hoops = colors.map((color, i) => ({
+      color,
+      q: R * (0.62 + 0.07 * i + r() * 0.04),
+      a: (i / colors.length) * PI + r() * 0.4,
+      v: (i % 2 ? -1 : 1) * (0.05 + r() * 0.05),
+      f: r() * TAU,
+      bead: r() * TAU,
+    }));
+  const face = plate((x) => {
+    disc(x, 0, 0, R * 1.16, pal.right);
+    for (const [q, l] of [
+      [1.16, 1.4],
+      [1.145, 0.5],
+      [1.08, 0.6],
+    ])
+      ring(x, R * q, l);
+    ticks(x, R * 1.08, 0, TAU, 180, 15, R * 0.05, 0.6);
+  });
+  const globe = plate((x) => ball(x, R * 0.3, pal.face), R * 0.8);
+  /* half of each hoop passes behind the globe and half in front */
+  const half = (ctx, o, t, front) => {
+    const flat = 0.3 + 0.16 * sin(t * o.v * 3 + o.f),
+      from = front ? 0 : PI;
+    ctx.save();
+    ctx.rotate(o.a + t * o.v);
+    ctx.lineCap = "round";
+    for (const [l, color] of [
+      [R * 0.036, pal.ink],
+      [R * 0.036 - 1.6, o.color],
+    ]) {
+      ctx.beginPath();
+      ctx.ellipse(0, 0, o.q, o.q * flat, 0, from, from + PI);
+      ctx.lineWidth = max(1, l);
+      ctx.strokeStyle = color;
+      ctx.stroke();
+    }
+    const b = o.bead + t * o.v * 4;
+    if (sin(b) > 0 === front)
+      disc(ctx, cos(b) * o.q, sin(b) * o.q * flat, R * 0.034, pal.face, 1.2);
+    ctx.restore();
+  };
+  return (ctx, t) => {
+    ctx.fillStyle = pal.left;
+    ctx.fillRect(0, 0, w, h);
+    at(ctx, () => {
+      face(ctx);
+      for (const o of hoops) half(ctx, o, t, false);
+      globe(ctx);
+      for (const o of hoops) half(ctx, o, t, true);
+    });
+    dust(ctx);
+  };
+}
 /* sun dial: hour lines at their true angles for the latitude, and a shadow that sweeps them */
 function sundial(env) {
   const {
@@ -1780,7 +2195,7 @@ function sundial(env) {
 }
 /* tide chart: a month of high and low water wrapped round the moon's phases */
 function tide(env) {
-  const { w, h, seed, pal, r, R, dust, at, plate, ring, ticks, ball, spoke } =
+  const { w, h, pal, r, R, dust, at, plate, ring, ticks, ball, spoke } =
       dialBase(env, { y: 0.44, size: 0.8 }),
     days = 28,
     M = 720,
@@ -1896,6 +2311,373 @@ function tide(env) {
   };
 }
 
+/* clockwork: a train of wheels. Tooth counts set the speeds, and each wheel is turned so its teeth fall in its neighbour's gaps */
+function clockwork(env) {
+  const {
+      w,
+      h,
+      seed,
+      pal,
+      r,
+      R,
+      cx,
+      cy,
+      plate,
+      at,
+      ring,
+      spoke,
+      ticks,
+      shaded,
+      dust,
+    } = dialBase(env, { size: 0.9, y: 0.42 }),
+    m = R / 26,
+    G = [];
+  const add = (N, from, a) => {
+    const q = (m * N) / 2,
+      d = from ? from.q + q : 0,
+      g = {
+        N,
+        q,
+        from,
+        a,
+        x: from ? from.x + cos(a) * d : 0,
+        y: from ? from.y + sin(a) * d : 0,
+      };
+    if (
+      from &&
+      G.some(
+        (o) => o !== from && hypot(o.x - g.x, o.y - g.y) < o.q + q + m * 1.4
+      )
+    )
+      return;
+    G.push(g);
+  };
+  add(36);
+  for (let i = 0; i < 120 && G.length < 12; i++) {
+    const f = G[floor(r() * min(G.length, 5))],
+      a = r() * TAU,
+      N = [12, 16, 20, 24, 30, 44][floor(r() * 6)];
+    if (
+      abs(cx + f.x + cos(a) * f.q - w / 2) < w * 0.6 &&
+      abs(cy + f.y + sin(a) * f.q - h / 2) < h * 0.7
+    )
+      add(N, f, a);
+  }
+  for (const g of G) {
+    const { N, q } = g,
+      arms = N < 18 ? 0 : 4 + (N % 3),
+      kind = floor(r() * 3);
+    g.plate = plate(
+      (x) => {
+        x.beginPath();
+        for (let i = 0; i < N; i++)
+          for (const [u, k] of [
+            [-0.27, -1.15],
+            [-0.14, 1],
+            [0.14, 1],
+            [0.27, -1.15],
+          ]) {
+            const a = ((i + u) / N) * TAU,
+              e = q + m * k;
+            x.lineTo(cos(a) * e, sin(a) * e);
+          }
+        x.closePath();
+        x.fillStyle = N < 18 ? pal.accent : kind ? pal.face : pal.right;
+        x.fill();
+        x.lineWidth = 1.4;
+        x.stroke();
+        for (let i = 0; i < arms; i++) {
+          const a = (i / arms) * TAU,
+            b = TAU / arms;
+          x.beginPath();
+          x.arc(0, 0, q * 0.76, a + 0.13, a + b - 0.13);
+          x.arc(0, 0, q * 0.3, a + b - 0.32, a + 0.32, true);
+          x.closePath();
+          x.fillStyle = pal.left;
+          x.fill();
+          x.lineWidth = 1.2;
+          x.stroke();
+          x.save();
+          x.clip();
+          for (let k = 0; k < 9; k++)
+            ring(x, q * (0.75 - k * 0.012), 1.3 - k * 0.12, a, a + b);
+          x.restore();
+        }
+        if (arms) {
+          ring(x, q * 0.86, 1);
+          for (let i = 0; i < N * 3; i++)
+            spoke(
+              x,
+              (i / N / 3) * TAU,
+              q * 0.79,
+              q * (i % 3 ? 0.83 : 0.86),
+              0.6
+            );
+        }
+        shaded(x, q * 0.1, q * (arms ? 0.24 : 0.7), max(2, R * 0.011), 2.2);
+        ring(x, q * (arms ? 0.25 : 0.72), 1.2);
+        disc(x, 0, 0, max(3, q * 0.09), pal.ink);
+        disc(x, 0, 0, max(1.4, q * 0.04), pal.face);
+      },
+      q * 2 + m * 4
+    );
+  }
+  const back = plate((x) => {
+    ring(x, R * 1.24, 2);
+    ring(x, R * 1.22, 0.7);
+    ticks(x, R * 1.14, 0, TAU, 240, 20, R * 0.07, 0.7);
+    ring(x, R * 1.14, 0.8);
+    for (let q = 0.1; q < 1.12; q += 0.034) ring(x, R * q, 0.4);
+  });
+  return (ctx, t) => {
+    ctx.fillStyle = pal.left;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = pal.right;
+    ctx.fillRect(0, 0, cx, h);
+    at(ctx, () => {
+      back(ctx);
+      for (const g of G) {
+        const f = g.from;
+        g.turn = f
+          ? g.a + PI - (TAU * (0.5 - ((g.a - f.turn) * f.N) / TAU)) / g.N
+          : seed + t * 0.05;
+        ctx.save();
+        ctx.translate(g.x, g.y);
+        ctx.rotate(g.turn);
+        g.plate(ctx);
+        ctx.restore();
+      }
+    });
+    dust(ctx);
+  };
+}
+/* circular slide rule: two rings marked in logarithms. Turning one against the other multiplies */
+function sliderule(env) {
+  const { w, h, seed, pal, R, cx, n, plate, at, ring, spoke, shaded, dust } =
+      dialBase(env, { size: 1.04, y: 0.5 }),
+    log = (v) => Math.log10(v) * TAU - PI / 2;
+  const scale = (x, q, out, big) => {
+    for (let i = 100; i < 1000; i += i < 200 ? 2 : i < 500 ? 5 : 10) {
+      const k =
+        i % 100 === 0 ? 1 : i % 50 === 0 ? 0.76 : i % 10 === 0 ? 0.56 : 0.34;
+      spoke(
+        x,
+        log(i / 100),
+        q,
+        q + out * R * 0.075 * k,
+        k === 1 ? 1.9 : k > 0.5 ? 1 : 0.6
+      );
+    }
+    for (let v = 1; v < 10; v++)
+      label(x, String(v), log(v), q + out * R * 0.118, R * big, env);
+    if (big > 0.06)
+      for (let v = 1.5; v < 5; v++)
+        label(x, String(v), log(v), q + out * R * 0.108, R * 0.036, env);
+  };
+  const outer = plate((x) => {
+    disc(x, 0, 0, R * 1.12, pal.face);
+    ring(x, R * 1.12, 2.2);
+    ring(x, R * 1.1, 0.7);
+    scale(x, R * 0.86, 1, 0.075);
+    ring(x, R * 0.86, 1.4);
+  });
+  const inner = plate((x) => {
+    disc(x, 0, 0, R * 0.855, pal.right);
+    ring(x, R * 0.855, 1.2);
+    scale(x, R * 0.85, -1, 0.065);
+    ring(x, R * 0.68, 0.8);
+    scale(x, R * 0.52, 1, 0.045);
+    ring(x, R * 0.52, 1.2);
+    wedge(x, R * 0.42, R * 0.5, log(1), log(PI), pal.accent);
+    ring(x, R * 0.5, 0.7);
+    for (let i = 0; i < 90; i++)
+      spoke(x, log(1 + i / 10), R * 0.42, R * 0.5, 0.7);
+    disc(x, 0, 0, R * 0.42, pal.face, 1.2);
+    shaded(x, R * 0.12, R * 0.41, R * 0.0125, 2.4);
+    disc(x, 0, 0, R * 0.11, pal.accent, 1.6);
+    for (let q = 0.02; q < 0.1; q += 0.016) ring(x, R * q, 0.8);
+  });
+  const hair = plate((x) => {
+    poly(x, [
+      [R * 0.1, -R * 0.06],
+      [R * 1.16, -R * 0.1],
+      [R * 1.16, R * 0.1],
+      [R * 0.1, R * 0.06],
+    ]);
+    x.fillStyle = alpha(pal.left, 0.42);
+    x.fill();
+    x.lineWidth = 1.3;
+    x.stroke();
+    x.strokeStyle = pal.accent;
+    x.lineWidth = 2;
+    seg(x, R * 0.12, 0, R * 1.16, 0);
+  });
+  return (ctx, t) => {
+    ctx.fillStyle = pal.right;
+    ctx.fillRect(0, 0, w, h);
+    poly(ctx, [
+      [0, 0],
+      [cx + h * 0.35, 0],
+      [cx - h * 0.35, h],
+      [0, h],
+    ]);
+    ctx.fillStyle = pal.left;
+    ctx.fill();
+    at(ctx, () => {
+      outer(ctx);
+      ctx.save();
+      ctx.rotate(seed * 0.7 + 2.4 * n(t * 0.03, 0.5));
+      inner(ctx);
+      ctx.restore();
+      ctx.save();
+      ctx.rotate(seed * 1.3 + 1.6 * n(t * 0.04 + 9, 0.5));
+      hair(ctx);
+      ctx.restore();
+    });
+    dust(ctx);
+  };
+}
+/* star chart: an invented sky turning behind a window cut for one latitude */
+function starchart(env) {
+  const { w, h, seed, pal, r, R, cy, plate, at, ring, spoke, ticks, dust } =
+      dialBase(env, { size: 1.02, y: 0.48 }),
+    S = scatter(r, R * 2, R * 2, 0, () => R * 0.085, 900)
+      .map(([x, y]) => [x - R, y - R, r() ** 3])
+      .filter(([x, y]) => hypot(x, y) < R * 0.93),
+    lit = pal.face,
+    used = new Set();
+  /* a figure starts at a bright star and walks to near neighbours that no other figure has taken */
+  const figures = [];
+  S.forEach(([, , m], i) => {
+    if (m < 0.36 || used.has(i) || figures.length > 12) return;
+    const p = [i];
+    used.add(i);
+    for (let k = 3 + r() * 4, c = i; k > 0; k--) {
+      const o = S.map((s, j) => [hypot(s[0] - S[c][0], s[1] - S[c][1]), j])
+        .filter(([d, j]) => !used.has(j) && d < R * 0.27 && d > R * 0.1)
+        .sort((a, b) => a[0] - b[0]);
+      if (!o.length) break;
+      c = o[floor(r() * min(3, o.length))][1];
+      used.add(c);
+      p.push(c);
+    }
+    figures.push(p);
+  });
+  const sky = plate((x) => {
+    disc(x, 0, 0, R, pal.ink);
+    x.strokeStyle = alpha(lit, 0.4);
+    for (let q = 1; q < 5; q++) {
+      x.setLineDash(q === 3 ? [] : [2, 5]);
+      disc(x, 0, 0, R * q * 0.19, 0, q === 3 ? 1.2 : 0.8);
+    }
+    x.setLineDash([]);
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * TAU,
+        q = i % 6 ? R * 0.19 : 0;
+      x.lineWidth = i % 6 ? 0.5 : 1;
+      seg(x, cos(a) * q, sin(a) * q, cos(a) * R * 0.95, sin(a) * R * 0.95);
+    }
+    /* the band of the milky way, as dust */
+    const b = r() * TAU,
+      dusty = alpha(lit, 0.6);
+    for (let i = 0; i < 2600; i++) {
+      const u = (r() * 2 - 1) * R * 0.95,
+        v = (r() + r() + r() - 1.5) * R * 0.24 + R * 0.12 * sin((u / R) * 2.4);
+      if (hypot(u, v) < R * 0.94)
+        disc(
+          x,
+          u * cos(b) - v * sin(b),
+          u * sin(b) + v * cos(b),
+          0.35 + r() * 0.8,
+          dusty
+        );
+    }
+    x.strokeStyle = pal.accent;
+    x.lineWidth = 1.5;
+    for (const p of figures)
+      for (let i = 1; i < p.length; i++) {
+        const a = S[p[i - 1]],
+          c = S[p[i]],
+          X = c[0] - a[0],
+          Y = c[1] - a[1],
+          g = (R * 0.022) / hypot(X, Y);
+        seg(x, a[0] + X * g, a[1] + Y * g, c[0] - X * g, c[1] - Y * g);
+      }
+    S.forEach(([u, v, m], i) => {
+      const q = R * (0.0045 + 0.014 * m + (used.has(i) ? 0.005 : 0));
+      if (m < 0.5) {
+        disc(x, u, v, q, lit);
+        return;
+      }
+      poly(
+        x,
+        Array.from({ length: 16 }, (_, k) => {
+          const a = (k / 16) * TAU,
+            e = k % 2 ? q * 0.7 : k % 4 ? q * 1.3 : q * 2;
+          return [u + cos(a) * e, v + sin(a) * e];
+        })
+      );
+      x.fillStyle = lit;
+      x.fill();
+    });
+  });
+  const rim = plate((x) => {
+    wedge(x, R * 0.95, R * 1.18, 0, TAU, pal.face);
+    for (const [q, l] of [
+      [0.95, 2],
+      [0.97, 0.6],
+      [1.06, 0.8],
+      [1.16, 0.6],
+      [1.18, 2],
+    ])
+      ring(x, R * q, l);
+    ticks(x, R * 0.97, 0, TAU, 365, 73, R * 0.04, 0.6);
+    for (let i = 0; i < 12; i++) {
+      spoke(x, (i / 12) * TAU, R * 1.06, R * 1.16, 1);
+      label(
+        x,
+        "JFMAMJJASOND"[i],
+        ((i + 0.5) / 12) * TAU,
+        R * 1.11,
+        R * 0.066,
+        env
+      );
+    }
+  });
+  const mask = plate((x) => {
+    const e = R * 0.75,
+      o = R * 0.17,
+      oval = (k) => x.ellipse(0, o, e + k, e * 0.87 + k, 0, 0, TAU, true);
+    x.beginPath();
+    x.arc(0, 0, R * 0.95, 0, TAU);
+    oval(0);
+    x.fillStyle = alpha(pal.right, 0.86);
+    x.fill();
+    for (let k = 0; k < 4; k++) {
+      x.beginPath();
+      oval(k * 4);
+      x.lineWidth = k ? 0.7 : 2;
+      x.stroke();
+    }
+  });
+  return (ctx, t) => {
+    ctx.fillStyle = pal.right;
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = pal.left;
+    ctx.fillRect(0, 0, w, cy);
+    at(ctx, () => {
+      ctx.save();
+      ctx.rotate(seed + t * 0.02);
+      sky(ctx);
+      ctx.restore();
+      mask(ctx);
+      ctx.rotate(seed * 2 + t * 0.012);
+      rim(ctx);
+    });
+    dust(ctx);
+  };
+}
+
 /* ====================  GRAIN GRADIENTS  ==================== */
 /* Each composition gives a tone from 0 (first colour) to 1 (paper) for every point. The tone is broken up with noise
    before it picks a colour, so shapes dissolve into specks. x runs 0..aspect, y runs 0..1. coarse = sample every 6th pixel. */
@@ -1919,9 +2701,11 @@ const FIELDS = {
     },
   },
   eclipse: {
-    make: (r, n, A) => {
-      const cx = A * (0.3 + r() * 0.4),
-        cy = 0.44 + r() * 0.2,
+    make: (r, _n, A, mid) => {
+      const u = r(),
+        v = r(),
+        cx = A * (mid ? 0.5 : 0.3 + u * 0.4),
+        cy = mid ? 0.5 : 0.44 + v * 0.2,
         R = 0.3 + r() * 0.07,
         b = r() * TAU;
       return (t) => {
@@ -1945,7 +2729,7 @@ const FIELDS = {
   },
   dunes: {
     columns: true,
-    make: (r, n, A) => {
+    make: (r, n) => {
       const K = 6,
         L = Array.from({ length: K }, (_, k) => ({
           y: 0.2 + k * 0.145 + r() * 0.05,
@@ -2001,7 +2785,7 @@ const FIELDS = {
   },
   strata: {
     columns: true,
-    make: (r, n, A) => {
+    make: (r, n) => {
       const E = [0];
       while (E[E.length - 1] < 1.3) E.push(E[E.length - 1] + 0.09 + r() * 0.17);
       const o = r() * 40,
@@ -2051,6 +2835,82 @@ const FIELDS = {
       };
     },
   },
+  smoke: {
+    coarse: 6,
+    make: (r, n) => {
+      const o = r() * 60,
+        k = 1 + r() * 0.5,
+        s = 1.1 + r() * 0.6;
+      return (t) => (x, y) => {
+        const u = x + s * n(x * k + o, y * k, t * 0.04),
+          v = y + s * n(x * k, y * k + o, t * 0.04 + 7);
+        return (
+          0.5 +
+          0.62 * n(u * 1.5, v * 1.5 + o, t * 0.03) +
+          0.34 * n(u * 3.4 + 5, v * 3.4, 3) +
+          0.22 * (0.5 - y)
+        );
+      };
+    },
+  },
+  beams: {
+    coarse: 6,
+    make: (r, n, A) => {
+      const sx = A * (0.15 + r() * 0.7),
+        sy = -0.5 - r() * 0.3,
+        o = r() * 50,
+        f = 4.5 + r() * 2;
+      return (t) => (x, y) => {
+        const dx = x - sx,
+          dy = y - sy,
+          a = atan2(dx, dy),
+          d = sqrt(dx * dx + dy * dy),
+          e = smooth(
+            -0.3,
+            0.32,
+            n(a * f + o, 0.5, t * 0.05) +
+              0.45 * n(a * f * 3.1 + o, 4.5, t * 0.07)
+          );
+        return (
+          0.04 +
+          e * (1.25 - 0.62 * d) +
+          0.13 * n(x * 2.2, y * 2.2 - t * 0.03, 8)
+        );
+      };
+    },
+  },
+  petal: {
+    make: (r, _n, A) => {
+      const cx = A * (0.25 + r() * 0.5),
+        cy = 0.4 + r() * 0.3,
+        m = 5 + floor(r() * 4),
+        K = 6,
+        L = Array.from({ length: K }, (_, k) => [
+          0.13 + 0.155 * k ** 1.12,
+          r() * TAU,
+          (k % 2 ? 1 : -1) * (0.012 + r() * 0.02),
+        ]);
+      return (t) => (x, y) => {
+        const dx = x - cx,
+          dy = y - cy,
+          d = sqrt(dx * dx + dy * dy),
+          a = atan2(dy, dx);
+        for (let k = 0; k < K; k++) {
+          const [q, o, v] = L[k];
+          if (d > q * 1.06) continue;
+          const c = abs(cos(((a + o + t * v) * m) / 2)),
+            e = q * (0.74 + 0.32 * sqrt(c));
+          if (d < e)
+            return (
+              0.02 +
+              0.07 * k +
+              0.86 * Math.exp((d - e) * (9 - k * 0.7)) * (0.45 + 0.55 * c)
+            );
+        }
+        return 0.9 - 0.35 * smooth(0.6, 1.8, d);
+      };
+    },
+  },
 };
 const gradient = (kind) => (env) => {
   const { w, h, seed, pal } = env,
@@ -2060,7 +2920,7 @@ const gradient = (kind) => (env) => {
     H = ceil(h / s),
     r = rng(seed),
     A = w / h,
-    field = F.make(r, noise(seed + 1), A),
+    field = F.make(r, noise(seed + 1), A, Boolean(env.card)),
     c = env.canvas(W, H),
     x = c.getContext("2d"),
     d = x.createImageData(W, H),
@@ -2438,7 +3298,7 @@ const TILES = {
     on: "graph",
     move: (x, b, t) => {
       const q = hypot(b.w, b.h) * 0.66;
-      for (const [u, v, d, c] of [[0.36, 0.42, 3, pal.ink]])
+      for (const [u, v, c] of [[0.36, 0.42, pal.ink]])
         for (let k = 1; k < 15; k++) {
           const R = (k / 14) * q;
           soft(
@@ -2628,7 +3488,7 @@ const TILES = {
       }
     },
   }),
-  furrows: ({ pal, r }) => ({
+  furrows: ({ r }) => ({
     still: (x, b) => {
       const f = r() < 0.5,
         k = 7;
@@ -2805,6 +3665,514 @@ const TILES = {
         }
     },
   }),
+  /* harbour */
+  sails: ({ pal, r }) => {
+    const B = Array.from({ length: 9 }, () => [r() * 9, 0.7 + 0.3 * r()]);
+    return {
+      on: "graph",
+      move: (x, b, t) => {
+        const N = clamp(round(b.w / 62), 1, 9),
+          s = b.w / N,
+          H = min(b.h * 0.8, s * 1.7),
+          y0 = b.h * 0.9;
+        for (let i = 0; i < N; i++) {
+          const [p, k] = B[i],
+            L = s * 0.42,
+            T = H * k;
+          x.save();
+          x.translate((i + 0.5) * s, y0 + 1.6 * sin(t * 0.7 + p));
+          x.rotate(0.05 * sin(t * 0.5 + p));
+          x.lineWidth = 1.6;
+          seg(x, 0, -4, 0, -T);
+          for (const [d, l, f] of [
+            [1, 1, i % 3 ? pal.shell : pal.accent],
+            [-1, 0.68, pal.flat[(i + 1) % 4]],
+          ]) {
+            x.beginPath();
+            x.moveTo(d * 2, -T * (d > 0 ? 0.98 : 0.86));
+            x.quadraticCurveTo(
+              d * L * l * 0.85,
+              -T * 0.5,
+              d * L * l,
+              -H * 0.13
+            );
+            x.lineTo(d * 2, -H * 0.13);
+            x.closePath();
+            x.fillStyle = f;
+            x.fill();
+            x.lineWidth = 1.3;
+            x.stroke();
+            x.save();
+            x.clip();
+            x.lineWidth = 0.6;
+            for (let v = 0.2; v < 1; v += 0.13)
+              seg(x, 0, -T * v, d * L, 5 - T * v);
+            x.restore();
+          }
+          x.beginPath();
+          x.moveTo(-L * 0.9, -H * 0.06);
+          x.lineTo(L * 1.05, -H * 0.08);
+          x.quadraticCurveTo(L * 0.7, H * 0.06, -L * 0.6, H * 0.05);
+          x.closePath();
+          x.fillStyle = pal.dark;
+          x.fill();
+          x.restore();
+        }
+        x.lineWidth = 1;
+        for (let k = 0; k < 4; k++) {
+          x.beginPath();
+          for (let u = 0; u <= b.w + 5; u += 5)
+            x.lineTo(u, y0 + 4 + k * 4 + 1.6 * sin(u * 0.12 + k * 2 + t * 0.8));
+          x.stroke();
+        }
+      },
+    };
+  },
+  swell: ({ pal, seed }) => ({
+    on: "dark",
+    move: (x, b, t) => {
+      const s = 7;
+      for (let j = 0; j * s < b.h + 20; j++) {
+        const e = abs(sin(j * 0.4));
+        x.strokeStyle = j % 8 === 3 ? pal.accent : pal.shell;
+        x.globalAlpha = 0.4 + 0.6 * e;
+        x.lineWidth = 0.9 + 1.6 * e;
+        x.beginPath();
+        for (let u = -4; u <= b.w + 6; u += 6)
+          x.lineTo(
+            u,
+            j * s -
+              6 +
+              7 *
+                (0.35 + 0.65 * smooth(-1, 1, sin(u * 0.011 + seed + j * 0.1))) *
+                sin(u * 0.045 + j * 0.55 + t * 0.5)
+          );
+        x.stroke();
+      }
+      x.globalAlpha = 1;
+    },
+  }),
+  /* bunting in the plain shapes signal flags use, in no real order */
+  flags: ({ pal, r }) => ({
+    on: "stone",
+    still: (x, b) => {
+      const s = clamp(min(b.w, b.h) / 2.2, 26, 48),
+        H = s * 0.84,
+        N = max(1, floor(b.w / (s * 1.2))),
+        M = max(1, floor(b.h / (s * 1.24)));
+      for (let j = 0; j < M; j++) {
+        const y = ((j + 0.5) * b.h) / M - s * 0.42;
+        x.lineWidth = 1.1;
+        seg(x, 0, y - 3, b.w, y - 3);
+        for (let i = 0; i < N; i++) {
+          const p = floor(r() * 6),
+            c = [pal.accent, pal.dark, pal.flat[0], pal.flat[3]][
+              floor(r() * 4)
+            ];
+          x.save();
+          x.translate(((i + 0.5) * b.w) / N - s / 2, y);
+          x.save();
+          x.beginPath();
+          x.rect(0, 0, s, H);
+          x.fillStyle = pal.shell;
+          x.fill();
+          x.clip();
+          x.fillStyle = x.strokeStyle = c;
+          if (p === 0) x.fillRect(s * 0.33, 0, s * 0.34, H);
+          else if (p === 1) {
+            poly(x, [
+              [0, 0],
+              [s, H],
+              [0, H],
+            ]);
+            x.fill();
+          } else if (p === 2) {
+            x.fillRect(0, 0, s / 2, H / 2);
+            x.fillRect(s / 2, H / 2, s / 2, H / 2);
+          } else if (p === 3) {
+            x.fillRect(0, 0, s, H);
+            x.fillStyle = pal.shell;
+            x.fillRect(s * 0.28, H * 0.28, s * 0.44, H * 0.44);
+          } else if (p === 4)
+            for (let k = 0; k < 6; k += 2) x.fillRect((k * s) / 6, 0, s / 6, H);
+          else {
+            x.lineWidth = s * 0.2;
+            seg(x, 0, 0, s, H);
+            seg(x, s, 0, 0, H);
+          }
+          x.restore();
+          x.lineWidth = 1.2;
+          x.strokeRect(0, 0, s, H);
+          x.lineWidth = 0.5;
+          for (let k = 1; k < 6; k++)
+            seg(x, (k / 6) * s, H * 0.66, (k / 6) * s - 4, H);
+          x.restore();
+        }
+      }
+    },
+  }),
+  portholes: ({ pal, r }) => {
+    const F = r() * 9;
+    return {
+      move: (x, b, t) => {
+        const s = clamp(min(b.w, b.h) * 0.8, 40, 84),
+          q = s * 0.4,
+          N = max(1, floor(b.w / s)),
+          M = max(1, floor(b.h / s));
+        for (let j = 0; j < M; j++)
+          for (let i = 0; i < N; i++) {
+            x.save();
+            x.translate(((i + 0.5) / N) * b.w, ((j + 0.5) / M) * b.h);
+            disc(x, 0, 0, q, pal.shell, 1.6);
+            for (let k = 0; k < 8; k++)
+              disc(
+                x,
+                cos((k / 8) * TAU + 0.4) * q * 0.86,
+                sin((k / 8) * TAU + 0.4) * q * 0.86,
+                q * 0.055,
+                pal.ink
+              );
+            disc(x, 0, 0, q * 0.72, pal.dark, 1.4);
+            x.beginPath();
+            x.arc(0, 0, q * 0.7, 0, TAU);
+            x.clip();
+            x.beginPath();
+            x.moveTo(-q, q);
+            for (let k = -1; k <= 1.01; k += 0.1)
+              x.lineTo(
+                k * q,
+                q * (0.12 + 0.09 * sin(k * 5 + t * 0.6 + F + i + j))
+              );
+            x.lineTo(q, q);
+            x.closePath();
+            x.fillStyle = (i + j) % 3 === 1 ? pal.accent : pal.flat[0];
+            x.fill();
+            x.strokeStyle = pal.shell;
+            x.lineWidth = 1.4;
+            x.stroke();
+            x.globalAlpha = 0.55;
+            for (let k = 0; k < 4; k++)
+              seg(x, k * 5 - q * 0.5, -q * 0.05, k * 5 - q * 0.1, -q * 0.62);
+            x.restore();
+          }
+      },
+    };
+  },
+  /* circuit */
+  traces: ({ pal, r }) => {
+    const s = 11,
+      set = [],
+      go = [
+        [1, 0],
+        [1, 1],
+        [0, 1],
+        [-1, 1],
+        [-1, 0],
+        [-1, -1],
+        [0, -1],
+        [1, -1],
+      ];
+    return {
+      on: "dark",
+      still: (x, b) => {
+        const N = ceil(b.w / s),
+          M = ceil(b.h / s),
+          full = new Set(),
+          free = (i, j) =>
+            i >= 0 && j >= 0 && i <= N && j <= M && !full.has(i + j * 999);
+        x.lineJoin = "round";
+        for (let k = 0; k < (N * M) / 7; k++) {
+          let i = floor(r() * (N + 1)),
+            j = floor(r() * (M + 1)),
+            d = floor(r() * 4) * 2;
+          if (!free(i, j)) continue;
+          const p = [[i * s, j * s]];
+          full.add(i + j * 999);
+          for (let q = 0; q < 26; q++) {
+            if (r() < 0.2) d = (d + (r() < 0.5 ? 1 : 7)) % 8;
+            const a = i + go[d][0],
+              c = j + go[d][1];
+            if (!free(a, c)) break;
+            i = a;
+            j = c;
+            full.add(i + j * 999);
+            p.push([i * s, j * s]);
+          }
+          if (p.length < 3) continue;
+          poly(x, p, false);
+          x.strokeStyle = set.length % 7 === 2 ? pal.accent : pal.shell;
+          x.lineWidth = 1.7;
+          x.stroke();
+          for (const [u, v] of [p[0], p[p.length - 1]])
+            disc(x, u, v, 3.3, pal.dark, 1.7);
+          set.push(p);
+        }
+      },
+      move: (x, _b, t) =>
+        set.forEach((p, i) => {
+          if (i % 3) return;
+          const u = ((t * 0.11 + i * 0.37) % 1) * (p.length - 1),
+            k = floor(u),
+            [a, c] = [p[k], p[k + 1]];
+          disc(
+            x,
+            a[0] + (c[0] - a[0]) * (u - k),
+            a[1] + (c[1] - a[1]) * (u - k),
+            2.7,
+            pal.accent
+          );
+        }),
+    };
+  },
+  chip: ({ pal, r, rule }) => ({
+    on: "stone",
+    still: (x, b) => {
+      const q = min(b.w, b.h) * 0.56,
+        N = max(4, round(q / 13)),
+        g = q / N,
+        M = max(4, round(q / 15)),
+        s = (q * 0.6) / M;
+      x.translate(b.w / 2, b.h / 2);
+      for (let i = 0; i < N; i++)
+        for (let k = 0; k < 4; k++) {
+          const o = (i + 0.5) * g - q / 2;
+          x.save();
+          x.rotate((k * PI) / 2);
+          rule(x, o, q / 2 + 9, o * 1.25, q / 2 + max(b.w, b.h) * 0.5, 1.1);
+          x.fillStyle = pal.shell;
+          x.lineWidth = 1;
+          x.fillRect(o - g * 0.24, q / 2, g * 0.48, 10);
+          x.strokeRect(o - g * 0.24, q / 2, g * 0.48, 10);
+          x.restore();
+        }
+      x.fillStyle = pal.dark;
+      x.fillRect(-q / 2, -q / 2, q, q);
+      x.strokeStyle = pal.shell;
+      x.lineWidth = 0.8;
+      x.strokeRect(-q * 0.43, -q * 0.43, q * 0.86, q * 0.86);
+      for (let j = 0; j < M; j++)
+        for (let i = 0; i < M; i++) {
+          x.fillStyle =
+            r() < 0.15 ? pal.accent : r() < 0.55 ? pal.shell : pal.flat[i % 3];
+          x.fillRect(i * s + 1 - q * 0.3, j * s + 1 - q * 0.3, s - 2, s - 2);
+        }
+      disc(x, -q * 0.37, -q * 0.37, 2.4, pal.shell);
+    },
+  }),
+  rack: ({ pal, seed }) => ({
+    on: "graph",
+    move: (x, b, t) => {
+      const M = max(2, round(b.h / 21)),
+        s = b.h / M,
+        H = s - 4;
+      for (let j = 0; j < M; j++) {
+        const y = j * s + 2,
+          f = (j * 0.618 + seed * 0.37) % 1,
+          e = b.w * (0.35 + 0.35 * f);
+        x.strokeStyle = pal.ink;
+        x.lineWidth = 1;
+        x.fillStyle = f < 0.2 ? pal.flat[1] : pal.dark;
+        x.fillRect(6, y, b.w - 12, H);
+        x.strokeRect(6, y, b.w - 12, H);
+        x.strokeStyle = f < 0.2 ? alpha(pal.ink, 0.6) : alpha(pal.shell, 0.6);
+        x.lineWidth = 1.6;
+        for (let u = 14; u < e; u += 5)
+          seg(x, u, y + H * 0.28, u, y + H * 0.72);
+        for (let k = 0; e + 10 + k * 8 < b.w - 12; k++)
+          disc(
+            x,
+            e + 10 + k * 8,
+            y + H / 2,
+            2.1,
+            sin(t * (0.8 + ((k * 7 + j * 3) % 5) * 0.33) + k * 2.4 + j * 5.1) >
+              0.1
+              ? (k + j) % 5
+                ? pal.shell
+                : pal.accent
+              : alpha(pal.shell, 0.22)
+          );
+      }
+    },
+  }),
+  pulse: ({ pal, seed }) => ({
+    move: (x, b, t) => {
+      const M = max(2, round(b.h / 34)),
+        s = b.h / M;
+      for (let j = 0; j < M; j++) {
+        const y = (j + 0.76) * s,
+          g = 13 + (j % 3) * 7,
+          o = t * 5 * (j % 2 ? 1 : -1),
+          hot = j % 3 === 1;
+        let last = 0;
+        x.beginPath();
+        for (let i = -1; i * g < b.w + g * 2; i++) {
+          const k = i + floor(o / g),
+            z = sin(k * 12.9 + j * 78.2 + seed) * 43758.5,
+            up = z - floor(z) > 0.46 ? 1 : 0,
+            u = i * g - (((o % g) + g) % g);
+          x.lineTo(u, y - last * s * 0.5);
+          x.lineTo(u, y - up * s * 0.5);
+          last = up;
+        }
+        x.strokeStyle = hot ? pal.accent : pal.ink;
+        x.lineWidth = hot ? 2.6 : 1.5;
+        x.stroke();
+        x.strokeStyle = alpha(pal.ink, 0.35);
+        x.lineWidth = 0.6;
+        seg(x, 0, y + 4, b.w, y + 4);
+      }
+    },
+  }),
+  /* library */
+  spines: ({ pal, r }) => ({
+    on: "dark",
+    still: (x, b) => {
+      const M = max(1, round(b.h / 92)),
+        H = b.h / M;
+      for (let j = 0; j < M; j++) {
+        const y = (j + 1) * H - 6;
+        for (let u = 4; u < b.w; ) {
+          const l = 9 + r() * 17,
+            k = (H - 12) * (0.66 + r() * 0.32),
+            lean = r() < 0.09 ? 0.13 : 0,
+            p = floor(r() * 4);
+          x.save();
+          x.translate(u, y);
+          x.rotate(lean);
+          x.fillStyle =
+            r() < 0.16
+              ? pal.accent
+              : r() < 0.2
+                ? pal.shell
+                : pal.flat[floor(r() * 5)];
+          x.fillRect(0, -k, l, k);
+          x.lineWidth = 1.1;
+          x.strokeRect(0, -k, l, k);
+          if (p < 2)
+            for (const e of [0.12, 0.16, 0.84]) seg(x, 0, -k * e, l, -k * e);
+          if (p === 1) {
+            x.fillStyle = pal.ink;
+            x.fillRect(l * 0.28, -k * 0.7, l * 0.44, k * 0.34);
+          }
+          if (p === 2)
+            for (let v = 0.24; v < 0.8; v += 0.055)
+              seg(x, l * 0.32, -k * v, l * (0.55 + r() * 0.2), -k * v);
+          if (p === 3) {
+            disc(x, l / 2, -k * 0.74, l * 0.24, pal.shell, 1);
+            seg(x, l / 2, -k * 0.6, l / 2, -k * 0.2);
+          }
+          x.restore();
+          u += l + 1 + lean * k * 1.05;
+        }
+        x.fillStyle = pal.stone;
+        x.fillRect(0, y, b.w, 6);
+        x.lineWidth = 1;
+        seg(x, 0, y, b.w, y);
+      }
+    },
+  }),
+  pages: ({ pal, r, rule }) => ({
+    on: "graph",
+    still: (x, b) => {
+      const N = max(1, round(b.w / 76)),
+        W = min(84, (b.w / N) * 0.76),
+        H = W * 1.32,
+        k = W * 0.38,
+        M = max(1, ceil(b.h / (H + 12)));
+      for (let j = 0; j < M; j++)
+        for (let i = 0; i < N; i++) {
+          x.save();
+          x.translate(((i + 0.5) * b.w) / N, ((j + 0.5) * b.h) / M);
+          x.rotate((r() - 0.5) * 0.13);
+          for (const o of [5, 2.5, 0]) {
+            x.fillStyle = pal.shell;
+            x.lineWidth = 0.9;
+            x.fillRect(o - W / 2, o - H / 2, W, H);
+            x.strokeRect(o - W / 2, o - H / 2, W, H);
+          }
+          const p = r();
+          let v = -H * 0.4;
+          if (p < 0.45) {
+            x.fillStyle = p < 0.2 ? pal.accent : pal.flat[floor(r() * 4)];
+            x.fillRect(-k, v, k * 2, H * 0.3);
+            v += H * 0.37;
+          } else {
+            x.fillStyle = pal.ink;
+            x.fillRect(-k, v, k * 1.2, H * 0.045);
+            v += H * 0.12;
+          }
+          for (; v < H * 0.42; v += 5)
+            rule(x, -k, v, k * (r() < 0.18 ? r() : 0.97), v, 1);
+          x.restore();
+        }
+    },
+  }),
+  marbled: ({ pal, n, seed }) => ({
+    on: "stone",
+    still: (x, b) => {
+      for (let j = -2; j * 11 < b.h + 20; j++) {
+        x.beginPath();
+        for (let u = -4; u <= b.w + 5; u += 5)
+          x.lineTo(
+            u,
+            j * 11 +
+              15 * n(u * 0.013 + (seed % 97), j * 0.16) +
+              9 * abs(sin(u * 0.075 + 0.8 * n(j * 0.3, 5.5)))
+          );
+        x.strokeStyle =
+          j % 5 === 0
+            ? pal.accent
+            : j % 3 === 0
+              ? pal.dark
+              : pal.flat[(j + 4) % 4];
+        x.lineWidth = 2 + 4.5 * abs(sin(j * 1.7));
+        x.stroke();
+      }
+    },
+  }),
+  /* an invented planet: land is wherever the noise is high */
+  globe: ({ pal, n, seed }) => ({
+    move: (x, b, t) => {
+      const R = min(b.w, b.h) * 0.4,
+        o = t * 0.12,
+        s = seed % 97;
+      x.translate(b.w / 2, b.h * 0.48);
+      x.lineWidth = 2.4;
+      x.beginPath();
+      x.arc(0, 0, R * 1.13, -PI * 0.36, PI * 0.72);
+      x.stroke();
+      disc(x, 0, 0, R, pal.shell);
+      x.save();
+      x.beginPath();
+      x.arc(0, 0, R, 0, TAU);
+      x.clip();
+      x.rotate(0.38);
+      for (let j = -7; j < 8; j++)
+        for (let i = 0; i < 44; i++) {
+          const la = (j / 8) * 1.45,
+            lo = (i / 44) * TAU,
+            z = cos(la) * cos(lo + o);
+          if (z > 0.05 && n(cos(lo) * 1.5 + s, sin(lo) * 1.5, la * 1.6) > 0.03)
+            disc(
+              x,
+              cos(la) * sin(lo + o) * R,
+              -sin(la) * R,
+              R * 0.062 * (0.4 + 0.6 * z),
+              (i + j) % 9 ? pal.ink : pal.accent
+            );
+        }
+      x.lineWidth = 0.7;
+      for (let i = 0; i < 6; i++) {
+        x.beginPath();
+        x.ellipse(0, 0, R * abs(cos(((i / 6) * PI + o) % PI)), R, 0, 0, TAU);
+        x.stroke();
+      }
+      for (let j = -3; j < 4; j++)
+        seg(x, -R, R * sin(j * 0.36), R, R * sin(j * 0.36));
+      x.restore();
+      disc(x, 0, 0, R, 0, 1.6);
+    },
+  }),
 };
 const collage = (plan, kinds) => (env) => {
   const { w, h, seed, pal } = env,
@@ -2902,6 +4270,21 @@ export const PATTERNS = {
         make: culture,
         note: "Loose round cells in a dish, some of them dividing.",
       },
+      onion: {
+        name: "Onion skin",
+        make: onion,
+        note: "Long cells laid like bricks, with grains streaming through them.",
+      },
+      neuron: {
+        name: "Nerve",
+        make: neuron,
+        note: "Branching cells, with signals running down their arms.",
+      },
+      diatom: {
+        name: "Diatoms",
+        make: diatom,
+        note: "Glass shells of tiny algae, each pierced in its own order.",
+      },
     },
     palettes: {
       Madder: {
@@ -2963,6 +4346,26 @@ export const PATTERNS = {
         name: "Tide chart",
         make: tide,
         note: "A month of high and low water, ringed by the moon's phases.",
+      },
+      clockwork: {
+        name: "Clockwork",
+        make: clockwork,
+        note: "A train of wheels. The tooth counts set the speeds.",
+      },
+      sliderule: {
+        name: "Slide rule",
+        make: sliderule,
+        note: "Two rings marked in logarithms. Turning one multiplies.",
+      },
+      starchart: {
+        name: "Star chart",
+        make: starchart,
+        note: "An invented sky behind a window cut for one latitude.",
+      },
+      armillary: {
+        name: "Armillary",
+        make: armillary,
+        note: "Tilted hoops round a globe, each turning on its own axis.",
       },
     },
     palettes: {
@@ -3030,6 +4433,21 @@ export const PATTERNS = {
         make: gradient("bloom"),
         note: "Soft pools of light and dark that drift past each other.",
       },
+      smoke: {
+        name: "Smoke",
+        make: gradient("smoke"),
+        note: "Noise bent by more noise, so it curls.",
+      },
+      beams: {
+        name: "Beams",
+        make: gradient("beams"),
+        note: "Light falling in shafts from one point above.",
+      },
+      petal: {
+        name: "Petals",
+        make: gradient("petal"),
+        note: "Rings of petals, each lit along its rim.",
+      },
     },
     palettes: {
       Ember: { back: "#fdf3ec", colors: ["#b8492a", "#c65a2f", "#e9a65a"] },
@@ -3074,6 +4492,21 @@ export const PATTERNS = {
         name: "Façade",
         make: collage("split", ["arches", "stairs", "blinds", "bricks"]),
         note: "Arches, stairs, brick and windows that light up in turn.",
+      },
+      harbour: {
+        name: "Harbour",
+        make: collage("bands", ["sails", "swell", "flags", "portholes"]),
+        note: "Sails, swell, bunting and round windows.",
+      },
+      circuit: {
+        name: "Circuit",
+        make: collage("split", ["traces", "rack", "chip", "pulse"]),
+        note: "Copper traces, a server rack, a chip and its signals.",
+      },
+      library: {
+        name: "Library",
+        make: collage("columns", ["spines", "pages", "marbled", "globe"]),
+        note: "Book spines, printed pages, marbled paper and a turning globe.",
       },
     },
     palettes: {

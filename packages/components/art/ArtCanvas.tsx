@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { type ArtSpec, type ArtWord, BASE_COLOR, WORD_ARTS } from "./arts";
+import { type ArtSpec, type ArtWord, baseOf, WORD_ARTS } from "./arts";
 import type { Build, Play, RunOptions } from "./live";
 
 type Live = typeof import("./live");
@@ -38,6 +38,7 @@ function useLive(
         near.disconnect();
         const live = await import("./live");
         const build = await latest.current.scene(live);
+        await live.turn();
         if (gone) return;
         stop = live.run(target, host, build, {
           ...latest.current.options,
@@ -55,17 +56,18 @@ function useLive(
   }, [box, canvas, key]);
 }
 
-const keyOf = (art: ArtSpec) =>
-  `${art.pattern}/${art.variant}/${art.palette}/${art.seed}`;
+const keyOf = (art: ArtSpec) => JSON.stringify(art);
 
 interface ArtCanvasProps {
   art: ArtSpec;
   /**
-   * picture: full resolution. band: square pixels that dissolve into the page
-   * at the top. text: drawn in characters.
+   * picture: the plain rectangle. band: comes in through a dot screen at the
+   * top. text: drawn in characters.
    */
   look?: "picture" | "band" | "text";
   play?: Play;
+  /** Draws a picture this many times larger than shown, for thumbnails. */
+  zoom?: number;
   className?: string;
   children?: ReactNode;
 }
@@ -75,38 +77,40 @@ export function ArtCanvas({
   art,
   look = "picture",
   play = "always",
+  zoom = 1,
   className,
   children,
 }: ArtCanvasProps) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const [drawn, setDrawn] = useState(false);
   useLive(
     box,
     canvas,
     (live) => {
-      if (look === "band") return live.pixels(art, 3, live.fadeIn(0.46));
-      return look === "text" ? live.characters(art) : live.full(art);
+      if (look === "band") return live.band(art);
+      return look === "text" ? live.characters(art) : live.full(art, zoom);
     },
-    { play, every: look === "picture" ? 33 : 80 },
-    `${look}/${play}/${keyOf(art)}`
+    {
+      play,
+      every: look === "text" ? 80 : 33,
+      onReady: () => setDrawn(true),
+    },
+    `${look}/${play}/${zoom}/${keyOf(art)}`
   );
   return (
     <div
       ref={box}
       data-slot="art"
       className={cn("relative overflow-hidden", className)}
-      style={
-        look === "picture"
-          ? { backgroundColor: BASE_COLOR[art.palette] }
-          : undefined
-      }
+      style={look === "picture" ? { backgroundColor: baseOf(art) } : undefined}
     >
       <span aria-hidden="true" className="absolute inset-0">
         <canvas
           ref={canvas}
           className={cn(
-            "block max-w-none",
-            look === "band" && "[image-rendering:pixelated]"
+            "block max-w-none transition-opacity duration-500 motion-reduce:transition-none",
+            !drawn && "opacity-0"
           )}
         />
       </span>
@@ -162,7 +166,7 @@ export function TextArt({
         <span
           ref={word}
           className={cn("block", ready && "text-transparent")}
-          style={ready ? undefined : { color: BASE_COLOR[art.palette] }}
+          style={ready ? undefined : { color: baseOf(art) }}
         >
           {children}
         </span>
@@ -218,7 +222,8 @@ export function Mist({
       aria-hidden="true"
       data-slot="art-background"
       className={cn(
-        "pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden",
+        // Narrow pages have no margins, so nothing is loaded for them.
+        "pointer-events-none fixed inset-0 -z-10 overflow-hidden max-[832px]:hidden print:hidden",
         className
       )}
     >

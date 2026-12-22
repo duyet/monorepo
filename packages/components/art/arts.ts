@@ -1,14 +1,18 @@
-import type { ArtFamily } from "./engine";
+import type { ArtFamily, Palette } from "./engine";
 
 export interface ArtSpec {
   pattern: ArtFamily;
   variant: string;
-  palette: string;
+  palette: string | Palette;
   seed: number;
+  /** Plain color until the art is drawn. Needed when `palette` is an object. */
+  base?: string;
+  /** Centers a dial, for art with a logo in the middle. */
+  centered?: boolean;
 }
 
 /** Main color of each palette: the placeholder until the art is drawn. */
-export const BASE_COLOR: Record<string, string> = {
+const BASE_COLOR: Record<string, string> = {
   Madder: "#9c2430",
   Kelp: "#2a6654",
   Iodine: "#a45d17",
@@ -23,10 +27,15 @@ export const BASE_COLOR: Record<string, string> = {
   Dusk: "#a9577a",
   Coal: "#5b2116",
   Lagoon: "#2f7f78",
-  Quarry: "#7393bd",
-  Harbour: "#3f6f8f",
-  Orchard: "#c4522b",
+  Quarry: "#d9c7a0",
+  Harbour: "#7f9fb0",
+  Orchard: "#e7c66b",
+  Graphite: "#a19d94",
 };
+
+/** The plain color that holds the place of a picture. */
+export const baseOf = ({ base, palette }: ArtSpec): string | undefined =>
+  base ?? (typeof palette === "string" ? BASE_COLOR[palette] : undefined);
 
 export interface SiteArt extends ArtSpec {
   title: string;
@@ -36,6 +45,22 @@ export interface SiteArt extends ArtSpec {
 
 /** One picture per app, for the footer and the page margins. */
 export const SITE_ARTS = {
+  dunes: {
+    pattern: "grain",
+    variant: "dunes",
+    palette: "Lagoon",
+    seed: 12,
+    title: "Dunes",
+    mist: ["#e38a4f", "#2f7f78", "#c9b67c"],
+  },
+  library: {
+    pattern: "collage",
+    variant: "library",
+    palette: "Harbour",
+    seed: 9,
+    title: "Library",
+    mist: ["#3f6f8f", "#e0a03c", "#7f9fb0"],
+  },
   garden: {
     pattern: "collage",
     variant: "garden",
@@ -70,10 +95,10 @@ export const SITE_ARTS = {
   },
   night: {
     pattern: "cells",
-    variant: "fibre",
+    variant: "diatom",
     palette: "Ink",
-    seed: 7,
-    title: "Night water",
+    seed: 4,
+    title: "Diatoms",
     mist: ["#34517f", "#6282ab", "#e8a13c"],
   },
 } as const satisfies Record<string, SiteArt>;
@@ -83,17 +108,8 @@ export type ArtName = keyof typeof SITE_ARTS;
 /** Every app shows this one in dark mode. */
 export const DARK_ART: ArtName = "night";
 
-/** Art of the big words that open a page. */
+/** Art of the big words that open the small apps. */
 export const WORD_ARTS = {
-  duyet: { pattern: "cells", variant: "leaf", palette: "Kelp", seed: 7 },
-  blog: { pattern: "grain", variant: "dunes", palette: "Tide", seed: 7 },
-  notes: { pattern: "grain", variant: "dunes", palette: "Lagoon", seed: 7 },
-  topics: { pattern: "cells", variant: "stem", palette: "Iodine", seed: 7 },
-  projects: { pattern: "cells", variant: "tissue", palette: "Madder", seed: 5 },
-  series: { pattern: "collage", variant: "loom", palette: "Harbour", seed: 4 },
-  categories: { pattern: "grain", variant: "dunes", palette: "Fern", seed: 7 },
-  archive: { pattern: "grain", variant: "strata", palette: "Ember", seed: 7 },
-  search: { pattern: "grain", variant: "dunes", palette: "Dusk", seed: 5 },
   homelab: { pattern: "grain", variant: "dunes", palette: "Ember", seed: 7 },
   insights: { pattern: "grain", variant: "curtain", palette: "Tide", seed: 7 },
   timeline: { pattern: "grain", variant: "curtain", palette: "Dusk", seed: 7 },
@@ -149,17 +165,67 @@ export function artAt(index: number): ArtSpec {
   return { pattern, variant, palette, seed: 3 + index };
 }
 
-/** A small stable number for a string (FNV-1a). */
+/**
+ * A small stable number for a string: FNV-1a, then a mix so that names that
+ * differ by one letter land far apart.
+ */
 export function hashOf(key: string): number {
   let h = 2166136261;
   for (let i = 0; i < key.length; i++) {
     h = Math.imul(h ^ key.charCodeAt(i), 16777619);
   }
-  return h >>> 0;
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return (h ^ (h >>> 16)) >>> 0;
 }
+
+/**
+ * What a cover can be. The pick depends on the order and the length of these
+ * lists, so any change here redraws covers that readers already know.
+ */
+const COVERS: readonly {
+  pattern: ArtFamily;
+  variants: readonly string[];
+  palettes: readonly string[];
+}[] = [
+  {
+    pattern: "cells",
+    variants: "tissue leaf stem fibre culture onion neuron diatom".split(" "),
+    palettes: ["Madder", "Kelp", "Iodine", "Ink"],
+  },
+  {
+    pattern: "dial",
+    variants:
+      "compass astrolabe gauge orrery sundial tide clockwork sliderule starchart".split(
+        " "
+      ),
+    palettes: ["Straw", "Rust", "Slate", "Night"],
+  },
+  {
+    pattern: "grain",
+    variants: "wave eclipse dunes curtain strata bloom smoke beams petal".split(
+      " "
+    ),
+    palettes: ["Ember", "Tide", "Fern", "Dusk", "Coal", "Lagoon"],
+  },
+  {
+    pattern: "collage",
+    variants: "bench loom weather garden facade harbour circuit library".split(
+      " "
+    ),
+    palettes: ["Quarry", "Harbour", "Orchard", "Graphite"],
+  },
+];
 
 /** Art by name: a post or project keeps its picture wherever it is shown. */
 export function artFor(key: string): ArtSpec {
-  const h = hashOf(key);
-  return { ...artAt(h % CARDS.length), seed: 1 + (h % 89) };
+  const pick = <T>(list: readonly T[], salt: string): T =>
+    list[hashOf(`${salt}:${key}`) % list.length];
+  const { pattern, variants, palettes } = pick(COVERS, "family");
+  return {
+    pattern,
+    variant: pick(variants, "variant"),
+    palette: pick(palettes, "palette"),
+    seed: hashOf(key) % 100_000,
+  };
 }

@@ -1,16 +1,20 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ArtCanvas, TextArt } from "../art/ArtCanvas";
-import { artAt, artFor, SITE_ARTS } from "../art/arts";
+import { type ArtSpec, artAt, artFor, baseOf, SITE_ARTS } from "../art/arts";
 import { PATTERNS } from "../art/engine";
 import { GLYPH_NAMES, Glyph } from "../art/Glyph";
 import { ArtBackground } from "../editorial/ArtBackground";
 import { block, toneAt } from "../editorial/Block";
 import { SiteFooter } from "../SiteFooter";
 
-const known = (art: { pattern: string; variant: string; palette: string }) => {
-  const family = PATTERNS[art.pattern as keyof typeof PATTERNS];
-  return art.variant in family.variants && art.palette in family.palettes;
+const known = ({ pattern, variant, palette }: ArtSpec) => {
+  const family = PATTERNS[pattern];
+  return (
+    variant in family.variants &&
+    typeof palette === "string" &&
+    palette in family.palettes
+  );
 };
 
 describe("art choices", () => {
@@ -23,6 +27,26 @@ describe("art choices", () => {
     for (let i = 0; i < 40; i++) {
       expect(artAt(i).pattern).not.toBe(artAt(i + 1).pattern);
     }
+  });
+
+  it("draws covers from every family, each with a color to wait in", () => {
+    const covers = Array.from({ length: 400 }, (_, i) => artFor(`/post-${i}`));
+    for (const art of covers) {
+      expect(known(art)).toBe(true);
+      expect(baseOf(art)).toMatch(/^#/);
+    }
+    expect(new Set(covers.map((art) => art.pattern)).size).toBe(4);
+    expect(new Set(covers.map((art) => art.variant)).size).toBe(34);
+  });
+
+  // Readers know these covers. A failure means that every cover changed.
+  it("never changes the cover of a slug", () => {
+    expect(artFor("/2026/02/claws")).toEqual({
+      pattern: "cells",
+      variant: "stem",
+      palette: "Iodine",
+      seed: 4171,
+    });
   });
 
   it("keeps the picture of a post wherever it is shown", () => {

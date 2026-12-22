@@ -25,6 +25,9 @@ interface Scene {
 /** Builds a scene for a box of w x h CSS pixels. */
 export type Build = (w: number, h: number) => Scene;
 
+/** Film grain on every picture. */
+const GRAIN = 0.75;
+
 const FONT = 'Geist, ui-sans-serif, system-ui, "Helvetica Neue", sans-serif';
 
 function surface(w: number, h: number): Context {
@@ -46,14 +49,24 @@ const BAYER = [
 const threshold = (x: number, y: number) =>
   (BAYER[(y & 7) * 8 + (x & 7)] + 0.5) / 64;
 
-/** The picture at full resolution. */
-export function full(art: ArtSpec): Build {
+/**
+ * The picture at full resolution. `zoom` draws it that many times larger than
+ * it is shown, which gives a thumbnail room for a whole picture.
+ */
+export function full(art: ArtSpec, zoom = 1): Build {
   return (w, h) => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const picture = create({ ...art, w, h, grain: 0.5, font: FONT });
+    const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2) / zoom);
+    const picture = create({
+      ...art,
+      w: w * zoom,
+      h: h * zoom,
+      grain: GRAIN,
+      font: FONT,
+      card: art.centered ? {} : null,
+    });
     return {
-      width: Math.round(w * dpr),
-      height: Math.round(h * dpr),
+      width: Math.round(w * zoom * dpr),
+      height: Math.round(h * zoom * dpr),
       cssWidth: w,
       cssHeight: h,
       still: picture.still,
@@ -65,15 +78,34 @@ export function full(art: ArtSpec): Build {
   };
 }
 
+/** The picture at full resolution, coming in through a dot screen at the top. */
+export function band(art: ArtSpec): Build {
+  const cell = 4;
+  const rows = 32;
+  return (w, h) => {
+    const scene = full(art)(w, h);
+    const cols = Math.ceil(w / cell);
+    const holes = surface(cols, rows);
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        if ((y + 1) / rows <= threshold(x, y)) holes.fillRect(x, y, 1, 1);
+      }
+    }
+    return {
+      ...scene,
+      paint(ctx, t) {
+        ctx.globalCompositeOperation = "source-over";
+        scene.paint(ctx, t);
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(holes.canvas, 0, 0, cols * cell, rows * cell);
+      },
+    };
+  };
+}
+
 /** How much of a cell shows, 0 to 1, for a grid of cells. */
 type Cover = (cols: number, rows: number) => (x: number, y: number) => number;
-
-/** Dissolves into the page over the first `share` of the height. */
-export const fadeIn =
-  (share: number): Cover =>
-  (_cols, rows) =>
-  (_x, y) =>
-    (y / (rows * share)) ** 1.5;
 
 /** The picture as square pixels, cut out by a dithered mask. */
 export function pixels(art: ArtSpec, cell: number, cover: Cover): Build {
@@ -82,7 +114,7 @@ export function pixels(art: ArtSpec, cell: number, cover: Cover): Build {
     const rows = Math.ceil(h / cell);
     const width = cols * cell;
     const height = rows * cell;
-    const picture = create({ ...art, w: width, h: height, grain: 0.42 });
+    const picture = create({ ...art, w: width, h: height, grain: GRAIN });
     const big = surface(width, height);
 
     const mask = surface(cols, rows);
@@ -232,6 +264,14 @@ export interface RunOptions {
   /** The element whose hover starts the art, for `play: "hover"`. */
   hover?: Element | null;
   onReady?: () => void;
+}
+
+let queue: Promise<unknown> = Promise.resolve();
+
+/** Resolves when it is this picture's turn: one is drawn per frame. */
+export function turn(): Promise<unknown> {
+  queue = queue.then(() => new Promise(requestAnimationFrame));
+  return queue;
 }
 
 /** Canvases moving right now. Together they may use an eighth of the time. */

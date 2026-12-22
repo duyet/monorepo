@@ -28,7 +28,9 @@ export function Row({
       {lead !== undefined ? <span className={tw.rowLead}>{lead}</span> : null}
       {layout === "inline" ? (
         <span className="min-w-0 md:truncate">
-          <span className={`${titleClass} max-md:line-clamp-2`}>{title}</span>
+          <span className={`${titleClass} break-words max-md:line-clamp-2`}>
+            {title}
+          </span>
           {desc ? (
             <span className={`${tw.rowDesc} ml-3 max-md:hidden`}>{desc}</span>
           ) : null}
