@@ -28,6 +28,8 @@ import { cvData } from "../config/cv.data";
  */
 
 const APP_DIR = join(dirname(fileURLToPath(import.meta.url)), "..");
+/** Called directly: `pnpm exec` adds seconds to every one of the 18 runs. */
+const TSX = join(APP_DIR, "../../node_modules/.bin/tsx");
 
 /** Run `formatPeriod` in a fresh Node process with `TZ` set at launch. */
 function formatInZone(tz: string, iso: string, toIso?: string): string {
@@ -43,7 +45,7 @@ function formatInZone(tz: string, iso: string, toIso?: string): string {
         });`,
       ].join("\n"),
     );
-    return execFileSync("pnpm", ["exec", "tsx", file], {
+    return execFileSync(TSX, [file], {
       cwd: APP_DIR,
       encoding: "utf8",
       env: { ...process.env, TZ: tz },
