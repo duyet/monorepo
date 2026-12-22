@@ -118,6 +118,8 @@ describe("PostList quote posts", () => {
     ...post(),
     slug: "/2025/12/earlier",
     title: "The earlier post",
+    date: new Date("2025-12-01"),
+    excerpt: "What I said back then.",
   } as Post;
   const later = { ...post(), quote: earlier.slug } as Post;
 
@@ -127,7 +129,11 @@ describe("PostList quote posts", () => {
     });
     const card = container.querySelector("[data-slot=post-quote]");
     expect(card?.textContent).toContain("Follows up on");
-    expect(card?.textContent).toContain("The earlier post");
+    expect(card?.querySelector("cite")?.textContent).toBe("The earlier post");
+    expect(card?.querySelector("q")?.textContent).toBe(
+      "What I said back then."
+    );
+    expect(card?.textContent).toMatch(/earlier$/);
   });
 
   test("shows no link for a post that quotes nothing", () => {

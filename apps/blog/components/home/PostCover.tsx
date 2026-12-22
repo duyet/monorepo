@@ -12,10 +12,12 @@ import { useBrokenImage } from "@/lib/hooks/use-broken-image";
 export function PostCover({
   post,
   size,
+  loading = size === "row" ? "lazy" : "eager",
   className,
 }: {
   post: Pick<Post, "slug" | "thumbnail">;
   size: CoverSize;
+  loading?: "lazy" | "eager";
   className?: string;
 }) {
   const { broken, image } = useBrokenImage();
@@ -36,7 +38,7 @@ export function PostCover({
       {...image}
       src={coverUrl(thumbnail, size)}
       alt=""
-      loading={size === "row" ? "lazy" : "eager"}
+      loading={loading}
       className={cn("block bg-[var(--rd-surface)] object-cover", className)}
     />
   );

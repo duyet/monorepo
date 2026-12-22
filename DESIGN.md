@@ -62,7 +62,8 @@ Keep the product content, routes, data loading, auth, and app workflows intact.
 - `apps/home`: project tiles, then the latest posts and notes as rows. The full
   story is on `/about`.
 - `apps/blog`: the listing nests child posts under their parent (`parent:`) and
-  links a follow-up to the post it continues (`quote:`).
+  quotes the post a follow-up continues (`quote:`), under quote marks cut out
+  of art.
 - `apps/homelab`: always dark.
 - `apps/burns`: a full-screen app that keeps its own look. No footer, no site links, no art.
 - `apps/photos`, `apps/aesthetic`: the images are the page, so the gallery is

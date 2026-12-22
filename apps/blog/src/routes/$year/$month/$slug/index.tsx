@@ -1,7 +1,7 @@
 import type { Post, Series } from "@duyet/interfaces";
 import { extractHeadings } from "@duyet/libs/extractHeadings";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { PostQuote } from "@/components/post/PostQuote";
+import { PostFollowUp, PostQuote } from "@/components/post/PostQuote";
 import { ReadingProgress } from "@/components/post/ReadingProgress";
 import { buildArticleHead } from "@/lib/head";
 import { ogAbsolute, ogCardPath } from "@/lib/og";
@@ -123,17 +123,17 @@ function PostPage() {
       {/* Body + floating TOC */}
       <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-6">
         {quoted ? (
-          <PostQuote post={quoted} label="Follows up on" className="mb-6" />
+          <PostQuote post={quoted} by={post} className="mt-7 mb-8" />
         ) : null}
         <div className="post-body min-w-0">
           <Content post={post} />
         </div>
         {followUps.map((next) => (
-          <PostQuote
+          <PostFollowUp
             key={next.slug}
             post={next}
-            label="Follow-up"
-            className="mt-8"
+            after={post}
+            className="mt-10"
           />
         ))}
       </div>
