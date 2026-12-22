@@ -81,4 +81,24 @@ describe("useCommentCounts", () => {
 
     expect(signals[0]?.aborted).toBe(true);
   });
+
+  test("settles when the caller builds a new array on every render", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: true, json: async () => ({ descendants: 3 }) }))
+    );
+    let renders = 0;
+    const { result } = renderHook(() => {
+      renders++;
+      return useCommentCounts([
+        post("/2026/09/settle", "https://news.ycombinator.com/item?id=70004"),
+      ]);
+    });
+    await waitFor(() => {
+      expect(result.current["/2026/09/settle"]).toBe(3);
+    });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    // The first render, then one with the totals.
+    expect(renders).toBe(2);
+  });
 });
