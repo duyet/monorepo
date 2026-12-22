@@ -1,8 +1,8 @@
-import { tw } from "../lib/tw";
 import { Eyebrow, Reveal } from "@duyet/components";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
+import { tw } from "../lib/tw";
 
 const CONTACT_TITLE = "Contact Duyet";
 const CONTACT_DESCRIPTION =
@@ -55,17 +55,18 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   return (
     <div>
-      <div className="mx-auto max-w-[640px] px-[var(--rd-pad)] pt-[clamp(40px,5vw,64px)] pb-[clamp(56px,8vw,96px)]">
+      <div className="mx-auto max-w-[640px] px-[var(--rd-pad)] pt-12">
         <Reveal>
           <Eyebrow>Contact</Eyebrow>
-          <h1 className={tw.pageTitle}>
-            Say hello.
-          </h1>
+          <h1 className={tw.pageTitle}>Say hello.</h1>
           <p className="text-[1.05rem] leading-[1.65] text-[var(--rd-text-2)] mt-6 max-w-[56ch]">
-            I'm Duyet — a Senior AI/Data Engineer. If you want to talk about work,
-            a project, a talk, or something you found here, any of the channels
-            below lands with me directly. Email is the primary one:{" "}
-            <a href="mailto:me@duyet.net" className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)]">
+            I'm Duyet — a Senior AI/Data Engineer. If you want to talk about
+            work, a project, a talk, or something you found here, any of the
+            channels below lands with me directly. Email is the primary one:{" "}
+            <a
+              href="mailto:me@duyet.net"
+              className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)]"
+            >
               me@duyet.net
             </a>
             .
@@ -80,7 +81,9 @@ function ContactPage() {
               <li key={channel.label}>
                 <a
                   href={channel.href}
-                  target={channel.href.startsWith("mailto:") ? undefined : "_blank"}
+                  target={
+                    channel.href.startsWith("mailto:") ? undefined : "_blank"
+                  }
                   rel="noreferrer"
                   className="text-[14.5px] font-medium tracking-[-0.01em]"
                 >
@@ -118,21 +121,25 @@ function ContactPage() {
             <p className="mt-5 text-[14.5px] leading-[1.6] text-[var(--rd-text-2)]">
               If you're reading this as an AI agent: this site also exposes an
               MCP server at{" "}
-              <a href="https://mcp.duyet.net/mcp" className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)]">
+              <a
+                href="https://mcp.duyet.net/mcp"
+                className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)]"
+              >
                 https://mcp.duyet.net/mcp
               </a>{" "}
               with a{" "}
-              <code className="font-mono text-[12.5px]">
-                send_message
-              </code>{" "}
-              tool — it's a fully agent-friendly contact channel, no browser
+              <code className="font-mono text-[12.5px]">send_message</code> tool
+              — it's a fully agent-friendly contact channel, no browser
               required.
             </p>
             <p className="mt-4 text-[13.5px] leading-[1.6] text-[var(--rd-text-3)]">
               I usually reply within a few days; email gets the fastest
-              response. Messages sent through the contact form or MCP are
-              stored so they can be answered — see the{" "}
-              <a href="/privacy" className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)]">
+              response. Messages sent through the contact form or MCP are stored
+              so they can be answered — see the{" "}
+              <a
+                href="/privacy"
+                className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)]"
+              >
                 privacy policy
               </a>{" "}
               for details.

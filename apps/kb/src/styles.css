@@ -16,12 +16,15 @@ html[data-kb-cache-bust="2026-08-10"] {
  * above; typography, rhythm, links, code, and tables are owned there. Only the
  * highlight.js dark-mode palette is kept here (unrelated to the prose plugin). */
 
+/* The code block is one flat fill, owned by typeset.css. */
+pre code.hljs {
+  padding: 0;
+  background: transparent;
+}
+
 /* hljs dark mode — github-dark palette */
-.dark pre code.hljs,
-.dark code.hljs,
 .dark .hljs {
   color: #c9d1d9;
-  background: #161b22;
 }
 .dark .hljs-keyword,
 .dark .hljs-built_in,

@@ -1,9 +1,9 @@
-import { tw } from "../lib/tw";
 import { Eyebrow } from "@duyet/components";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute } from "@tanstack/react-router";
 import { addUtmParams } from "../../app/lib/utm";
 import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
+import { tw } from "../lib/tw";
 
 const PERIOD = "Nov 2018 — Aug 2023";
 const TENURE = "4 yrs 10 mos";
@@ -119,7 +119,7 @@ export const Route = createFileRoute("/fossil")({
 function FossilPage() {
   return (
     <div>
-      <div className="mx-auto max-w-[640px] px-[var(--rd-pad)] pt-[clamp(40px,5vw,64px)] pb-[clamp(56px,8vw,96px)]">
+      <div className="mx-auto max-w-[640px] px-[var(--rd-pad)] pt-12">
         <Eyebrow>
           {PERIOD} · {TENURE}
         </Eyebrow>

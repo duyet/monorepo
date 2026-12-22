@@ -4,8 +4,8 @@ import { GraphControls } from "./GraphControls";
 import { GraphDetailPanel } from "./GraphDetailPanel";
 import { GraphSearchBox } from "./GraphSearchBox";
 import type { ForceSettings } from "./graph-build";
+import { CAMERA_RESET_MS, FOCUS_FLY_MS, focusFlyTarget } from "./graph-motion";
 import { useGraphMount } from "./graph-mount";
-import { CAMERA_RESET_MS, focusFlyTarget, FOCUS_FLY_MS } from "./graph-motion";
 import { nodeColor } from "./graph-theme";
 import { useGraphState } from "./useGraphState";
 import { useNodeBody } from "./useNodeBody";
@@ -199,7 +199,7 @@ export function GraphViewer() {
         {/* Controls overlay */}
         <div className="absolute left-3 top-3 z-10 flex max-w-[min(100%,22rem)] flex-col gap-2 rounded-lg border border-border bg-card p-3 text-foreground">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+            <span className="text-[0.8125rem] text-muted-foreground">
               Graph{" "}
               {data ? `· ${data.nodes.length}n / ${data.edges.length}e` : ""}
             </span>

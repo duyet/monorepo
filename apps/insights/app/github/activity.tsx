@@ -28,7 +28,7 @@ export function GithubActivityView({
 
   return (
     <div className={cn("w-full", className)}>
-      <div className="mt-4 grid grid-cols-1 gap-2 md:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-2">
         {repos.map((repo: GithubRepo) => (
           <Activity key={repo.name} owner={owner} repo={repo} />
         ))}

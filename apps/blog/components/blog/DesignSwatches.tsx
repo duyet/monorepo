@@ -33,11 +33,9 @@ export function DesignSwatches({
       )}
     >
       {title && (
-        <h4 className="mb-4 font-serif text-lg text-foreground">
-          {title}
-        </h4>
+        <h4 className="mb-4 font-serif text-lg text-foreground">{title}</h4>
       )}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         {swatches.map((swatch) => (
           <div
             key={swatch.name}
@@ -112,9 +110,7 @@ export function ColorPalette({
         className
       )}
     >
-      <h4 className="mb-4 font-serif text-lg text-foreground">
-        {name}
-      </h4>
+      <h4 className="mb-4 font-serif text-lg text-foreground">{name}</h4>
       <div className="flex gap-1 rounded-lg overflow-hidden border border-border">
         {colors.map(({ shade, value }) => (
           <div

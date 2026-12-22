@@ -21,7 +21,7 @@ export function LocalNav({
   if (items.length === 0) return null;
 
   return (
-    <nav className="flex items-center" aria-label="App">
+    <nav className="flex flex-wrap items-center gap-x-3.5" aria-label="App">
       {items.map((item) => (
         <a
           key={item.href}

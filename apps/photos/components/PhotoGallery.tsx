@@ -23,24 +23,16 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
       {/* Skip to content link for accessibility */}
       <a
         href="#main-content"
-        className="bg-terracotta hover:bg-terracotta-medium sr-only z-50 rounded-lg px-4 py-2 text-white transition-all focus:not-sr-only focus:absolute focus:left-4 focus:top-20"
+        className="bg-terracotta hover:bg-terracotta-medium sr-only z-50 rounded-lg px-4 py-2 text-[var(--rd-bg)] transition-all focus:not-sr-only focus:absolute focus:left-4 focus:top-20"
       >
         Skip to main content
       </a>
 
       <div>
-        <div className="px-3 pt-10 pb-6 sm:px-4 sm:pt-12">
-          <section
-            className="max-w-3xl"
-            aria-labelledby="intro-heading"
-          >
-            <p className={tw.eyebrow}>
-              Photos
-            </p>
-            <h1
-              id="intro-heading"
-              className={tw.pageTitle}
-            >
+        <div className={`${tw.wrap} pt-12 pb-2`}>
+          <section aria-labelledby="intro-heading">
+            <p className={tw.eyebrow}>Photos</p>
+            <h1 id="intro-heading" className={tw.pageTitle}>
               Photography Collection
             </h1>
             <p className={`${tw.lead} !mb-6`}>
@@ -60,7 +52,7 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
                     href="https://unsplash.com/@_duyet"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
+                    className="text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
                   >
                     Unsplash
                   </a>{" "}
@@ -71,7 +63,7 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
               Prefer a narrative experience?{" "}
               <a
                 href="/feed"
-                className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
+                className="text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
               >
                 View the photo stream
               </a>

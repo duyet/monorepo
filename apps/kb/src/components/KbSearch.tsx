@@ -98,7 +98,7 @@ export function KbSearch({ docs }: { docs: SearchDoc[] }) {
         </p>
       ) : (
         <ul className="space-y-3">
-          <li className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+          <li className="text-[0.8125rem] text-muted-foreground">
             {hits.length} result{hits.length === 1 ? "" : "s"}
           </li>
           {hits.map((hit) => (
@@ -108,7 +108,7 @@ export function KbSearch({ docs }: { docs: SearchDoc[] }) {
                 className="block rounded-md border border-border px-3 py-2.5 hover:border-foreground/40 transition-colors"
               >
                 <div className="flex items-baseline gap-2">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                  <span className="text-xs r text-muted-foreground">
                     {kindLabel(hit.kind)}
                   </span>
                   <span className="text-sm font-medium">{hit.title}</span>

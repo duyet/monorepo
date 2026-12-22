@@ -17,7 +17,11 @@
 
   @keyframes art-drift {
     to {
-      transform: translate3d(calc(var(--art-tile) * -1), calc(var(--art-tile) * -1), 0);
+      transform: translate3d(
+        calc(var(--art-tile) * -1),
+        calc(var(--art-tile) * -1),
+        0
+      );
     }
   }
 }
@@ -66,41 +70,43 @@
   }
 
   /*
-   * The duyet.net theme. One palette for every app: warm paper, near-black ink,
-   * one clay accent, square corners, Geist + Geist Mono. Apps must not redefine
-   * these; `.dark` is the only override. Everything below the --rd-* block is an
-   * alias, so dark mode only has to restate --rd-*.
+   * The duyet.net theme. One palette for every app: white page, black ink, grey
+   * fills, square corners, Geist + Geist Mono. Color comes from the art, never
+   * from the chrome, so the accent is the ink itself. Spacing separates things:
+   * --rd-border and --rd-line are transparent, and only controls that need an
+   * edge (menus, inputs) use --rd-border-2. Apps must not redefine these;
+   * `.dark` is the only override. Everything below the --rd-* block is an alias,
+   * so dark mode only has to restate --rd-*.
    */
   :root {
-    --rd-bg: #faf9f5;
-    --rd-bg-sub: #f4f2eb;
-    --rd-surface: #fdfcf9;
-    --rd-surface-2: #f0eee6;
-    --rd-border: #e3e0d6;
-    --rd-border-2: #cfccc0;
-    --rd-line: #e3e0d6;
-    --rd-text: #141413;
-    --rd-text-2: #55544e;
-    --rd-text-3: #706f67;
-    --rd-text-4: #aeaca2;
-    --rd-accent: #c45a2d;
-    --rd-accent-ink: #a34820;
-    --rd-accent-bg: #f6e8e0;
+    --rd-bg: #ffffff;
+    --rd-bg-sub: #fafafa;
+    --rd-surface: #f5f5f5;
+    --rd-surface-2: #ebebeb;
+    --rd-border: transparent;
+    --rd-border-2: #d6d6d6;
+    --rd-line: transparent;
+    --rd-text: #0a0a0a;
+    --rd-text-2: #525252;
+    --rd-text-3: #6e6e6e;
+    --rd-text-4: #a3a3a3;
+    --rd-accent: #0a0a0a;
+    --rd-accent-ink: #0a0a0a;
+    --rd-accent-bg: #ebebeb;
     --rd-ok: #1f7a52;
     --rd-warn: #a8720f;
     --rd-down: #c23434;
-    --rd-ring: rgba(196, 90, 45, 0.4);
+    --rd-ring: rgb(10 10 10 / 0.35);
     --rd-shadow: none;
 
     --rd-r-sm: 0px;
     --rd-r: 0px;
     --rd-r-lg: 0px;
-    --rd-maxw: 1240px;
-    --rd-pad: clamp(20px, 4vw, 40px);
-    --rd-nav-h: 64px;
+    --rd-maxw: 680px;
+    --rd-pad: 20px;
+    --rd-nav-h: 52px;
 
-    /* Background art, drawn by <ArtBackground>. Masks, so color follows theme. */
-    --rd-art-ink: #c9c6ba;
+    /* Background art, drawn by <ArtBackground>. Masks; the color comes from the footer pattern. */
     --rd-art-far: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='720'%3E%3Cpath d='M154 404h2v2h-2zM74 548h2v2h-2zM374 596h2v2h-2zM519 219h2v2h-2zM88 444h2v2h-2zM71 246h2v2h-2zM564 434h2v2h-2zM579 126h2v2h-2zM645 642h2v2h-2zM590 599h2v2h-2zM50 226h2v2h-2zM570 136h2v2h-2zM429 147h2v2h-2zM584 315h2v2h-2zM105 595h2v2h-2zM381 99h2v2h-2zM577 61h2v2h-2zM508 696h2v2h-2zM321 476h2v2h-2zM370 306h2v2h-2zM184 715h2v2h-2zM83 588h2v2h-2zM537 506h2v2h-2zM459 294h2v2h-2zM120 524h2v2h-2zM168 350h2v2h-2zM500 431h2v2h-2zM684 79h2v2h-2zM348 711h2v2h-2zM608 508h2v2h-2zM70 95h2v2h-2zM485 713h2v2h-2zM62 317h2v2h-2zM291 395h2v2h-2zM23 472h2v2h-2zM172 625h2v2h-2zM505 60h2v2h-2zM294 132h2v2h-2zM407 400h2v2h-2zM82 170h2v2h-2zM411 562h2v2h-2zM140 440h2v2h-2zM425 367h2v2h-2zM236 154h2v2h-2zM180 154h2v2h-2zM674 238h2v2h-2z'/%3E%3C/svg%3E");
     --rd-art-near: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='960'%3E%3Cpath d='M428 706h3v3h-3zM650 288h4v4h-4zM863 221h4v4h-4zM827 524h4v4h-4zM517 540h3v3h-3zM807 3h3v3h-3zM379 955h3v3h-3zM70 148h4v4h-4zM943 238h3v3h-3zM447 756h3v3h-3zM630 452h4v4h-4zM336 553h3v3h-3zM710 118h4v4h-4zM23 158h4v4h-4zM127 828h3v3h-3zM464 164h3v3h-3zM410 496h4v4h-4zM191 681h3v3h-3zM481 886h3v3h-3zM76 798h3v3h-3zM213 689h3v3h-3zM125 573h3v3h-3zM572 846h4v4h-4zM205 349h4v4h-4zM908 548h3v3h-3zM298 373h4v4h-4zM513 395h4v4h-4zM496 395h4v4h-4zM27 854h4v4h-4zM162 735h3v3h-3z'/%3E%3C/svg%3E");
     --rd-art-spark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='1280'%3E%3Cpath d='M621 211h4v4h-4zM980 317h5v5h-5zM136 40h4v4h-4zM1125 592h5v5h-5zM454 1065h4v4h-4zM566 353h5v5h-5zM536 439h4v4h-4z'/%3E%3C/svg%3E");
@@ -142,11 +148,11 @@
     --surface-soft: var(--rd-bg-sub);
     --surface-card: var(--rd-surface-2);
     --surface-cream-strong: var(--rd-surface-2);
-    --surface-dark: #141413;
-    --surface-dark-elevated: #242421;
-    --surface-dark-soft: #1c1c1a;
-    --on-dark: #faf9f5;
-    --on-dark-soft: #b5b3a9;
+    --surface-dark: #0a0a0a;
+    --surface-dark-elevated: #242424;
+    --surface-dark-soft: #171717;
+    --on-dark: #fafafa;
+    --on-dark-soft: #b0b0b0;
     --primary-active: var(--rd-accent-ink);
     --primary-disabled: var(--rd-border);
     --on-primary: var(--rd-bg);
@@ -171,25 +177,22 @@
   }
 
   .dark {
-    --rd-bg: #141413;
-    --rd-bg-sub: #1a1a18;
-    --rd-surface: #1a1a18;
-    --rd-surface-2: #242421;
-    --rd-border: #2f2e2b;
-    --rd-border-2: #47463f;
-    --rd-line: #2f2e2b;
-    --rd-text: #faf9f5;
-    --rd-text-2: #b5b3a9;
-    --rd-text-3: #928f85;
-    --rd-text-4: #5a5952;
-    --rd-accent: #e07b4f;
-    --rd-accent-ink: #eb9a76;
-    --rd-accent-bg: #2c1d15;
+    --rd-bg: #0a0a0a;
+    --rd-bg-sub: #101010;
+    --rd-surface: #171717;
+    --rd-surface-2: #242424;
+    --rd-border-2: #3d3d3d;
+    --rd-text: #fafafa;
+    --rd-text-2: #b0b0b0;
+    --rd-text-3: #8f8f8f;
+    --rd-text-4: #5e5e5e;
+    --rd-accent: #fafafa;
+    --rd-accent-ink: #fafafa;
+    --rd-accent-bg: #242424;
     --rd-ok: #57b98a;
     --rd-warn: #dba83f;
     --rd-down: #ec6a6a;
-    --rd-ring: rgba(224, 123, 79, 0.45);
-    --rd-art-ink: #45443e;
+    --rd-ring: rgb(250 250 250 / 0.4);
   }
 
   html {
@@ -237,7 +240,7 @@
    * Near-black canvas, hairline cards, white-translucent pill outlines,
    * and a sans/mono pairing. Opt-in via --minimal-* tokens or the
    * .pill-outline / .eyebrow-mono / .display-tight utility classes;
-   * coexists with the Anthropic warm palette and editorial layer.
+   * coexists with the editorial layer.
    */
   :root {
     --minimal-canvas: #0a0a0a;
@@ -437,12 +440,9 @@ article pre {
 @layer components {
   /* ---------- typography ---------- */
   .rd-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 13px;
     color: var(--rd-text-3);
-    font-weight: 500;
+    font-weight: 400;
     display: inline-flex;
     align-items: center;
     gap: 9px;
@@ -460,8 +460,7 @@ article pre {
     text-wrap: balance;
   }
   .rd-h-sec {
-    font-size: 1.25rem;
-    letter-spacing: -0.015em;
+    font-size: 0.9375rem;
     font-weight: 500;
   }
   .rd-lead {
@@ -474,24 +473,20 @@ article pre {
   /* link with accent underline */
   .rd-ulink {
     color: var(--rd-text);
-    border-bottom: 1.5px solid var(--rd-border-2);
-    transition:
-      border-color 0.18s,
-      color 0.18s;
-    font-weight: 500;
+    text-decoration: underline var(--rd-text-4);
+    text-underline-offset: 3px;
   }
   .rd-ulink:hover {
-    border-color: var(--rd-accent);
-    color: var(--rd-accent-ink);
+    text-decoration-color: var(--rd-text);
   }
 
   /* ---------- layout ---------- */
   .rd-section {
-    @apply py-[clamp(56px,8vw,104px)];
+    @apply py-6;
   }
 
   .rd-sechead {
-    @apply flex items-end justify-between gap-6 flex-wrap mb-7;
+    @apply flex items-end justify-between gap-4 flex-wrap mb-3;
   }
   .rd-sechead .rd-links {
     @apply flex gap-[22px] text-sm;
@@ -555,11 +550,11 @@ article pre {
     @apply border-0;
   }
   .rd-row {
-    @apply grid items-center gap-[18px] py-[17px] px-1 relative;
+    @apply grid items-baseline gap-3 py-1.5 px-1 -mx-1 relative;
     transition: background 0.15s;
   }
   .rd-row:hover {
-    @apply bg-[var(--rd-surface-2)];
+    @apply bg-[var(--rd-surface)];
   }
   .rd-row .rd-rowarrow {
     @apply text-[var(--rd-text-4)];
@@ -580,7 +575,7 @@ article pre {
     @apply bg-[var(--rd-text)] text-[var(--rd-bg)];
   }
   .rd-btn-primary:hover {
-    @apply bg-[var(--rd-accent)] -translate-y-px;
+    @apply bg-[var(--rd-text-2)];
   }
   .rd-btn-ghost {
     @apply bg-transparent border-[var(--rd-border-2)] text-[var(--rd-text)];
@@ -617,7 +612,7 @@ article pre {
     background-size: 14px 14px;
   }
   .dark .rd-termblock {
-    background-color: #0f0d0b;
+    background-color: var(--rd-surface);
   }
   .rd-term-dots {
     @apply flex gap-[7px];
@@ -722,13 +717,13 @@ article pre {
 
   /* ---------- grids ---------- */
   .rd-g2 {
-    @apply grid grid-cols-2 gap-3;
+    @apply grid grid-cols-1 gap-3;
   }
   .rd-g3 {
     @apply grid grid-cols-3 gap-3;
   }
   .rd-g4 {
-    @apply grid grid-cols-4 gap-3;
+    @apply grid grid-cols-2 gap-3;
   }
 
   /* ---------- motion ---------- */
@@ -798,8 +793,7 @@ article pre {
 
   /* ---------- responsive ---------- */
   @media (max-width: 860px) {
-    .rd-g3,
-    .rd-g4 {
+    .rd-g3 {
       grid-template-columns: 1fr 1fr;
     }
     .rd-work-grid {
@@ -807,9 +801,7 @@ article pre {
     }
   }
   @media (max-width: 560px) {
-    .rd-g2,
-    .rd-g3,
-    .rd-g4 {
+    .rd-g3 {
       grid-template-columns: 1fr;
     }
     .rd-work-grid {
@@ -853,11 +845,7 @@ article pre {
   .signalbar {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 1px;
-    background: var(--rd-border);
-    border: 1px solid var(--rd-border);
-    border-radius: var(--rd-r);
-    overflow: hidden;
+    gap: 8px;
   }
   /* Opt-in for consumers with four tiles instead of home's five. The
      narrower breakpoints below still override this. */
@@ -868,10 +856,10 @@ article pre {
     text-align: left;
     background: var(--rd-surface);
     border: none;
-    padding: 18px 20px;
+    padding: 14px 16px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     min-width: 0;
     transition:
       background 0.16s,
@@ -911,7 +899,7 @@ article pre {
     width: 26px;
     height: 26px;
     background: var(--rd-accent);
-    color: #fff;
+    color: var(--rd-bg);
     flex-shrink: 0;
   }
   .vibe-flag .vf-arr {
@@ -1021,7 +1009,7 @@ article pre {
   }
   .rd-series-card:hover .rd-sc-ic {
     background: var(--rd-accent);
-    color: #fff;
+    color: var(--rd-bg);
   }
   .rd-series-card .rd-sc-meta {
     min-width: 0;
@@ -1201,7 +1189,7 @@ article pre {
     height: 42px;
     border-radius: 50%;
     background: var(--rd-accent);
-    color: #fff;
+    color: var(--rd-bg);
     flex-shrink: 0;
     position: relative;
   }
@@ -1256,7 +1244,7 @@ article pre {
   }
   .rd-msg.rd-bot .rd-msg-ic {
     background: var(--rd-accent);
-    color: #fff;
+    color: var(--rd-bg);
   }
   .rd-msg.rd-user .rd-msg-ic {
     background: var(--rd-surface-2);
@@ -1427,7 +1415,7 @@ article pre {
     transition: 0.15s;
   }
   .rd-chat-send:hover {
-    background: var(--rd-accent);
+    background: var(--rd-text-2);
     transform: scale(1.05);
   }
   .rd-chat-side {

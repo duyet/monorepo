@@ -155,9 +155,7 @@ function AirQualityRing({
             <p className="text-2xl font-bold text-foreground">
               {Math.round(temperature)}°
             </p>
-            <p className="text-[10px] text-muted-foreground">
-              Temperature
-            </p>
+            <p className="text-[10px] text-muted-foreground">Temperature</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -168,9 +166,7 @@ function AirQualityRing({
             <p className="text-2xl font-bold text-foreground">
               {Math.round(humidity)}%
             </p>
-            <p className="text-[10px] text-muted-foreground">
-              Humidity
-            </p>
+            <p className="text-[10px] text-muted-foreground">Humidity</p>
           </div>
         </div>
       </div>
@@ -194,9 +190,7 @@ function PollutantGrid() {
           <p className={`mt-1 text-xl font-bold ${AQ_STYLE[p.level].text}`}>
             {p.value}
           </p>
-          <p className="text-[9px] text-muted-foreground">
-            {p.unit}
-          </p>
+          <p className="text-[9px] text-muted-foreground">{p.unit}</p>
         </div>
       ))}
     </div>
@@ -217,16 +211,14 @@ function AirQualityChart() {
   const config = METRIC_CONFIG[activeMetric];
 
   return (
-    <div className={`${BENTO_CELL} md:col-span-2 lg:col-span-2`}>
+    <div className={`${BENTO_CELL} md:col-span-2`}>
       <div className="mb-4 space-y-2">
         <div className="flex items-center justify-between">
           <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <Gauge className="h-4 w-4 text-claude-lavender" />
             Air Quality History
           </h4>
-          <span className="text-xs text-muted-foreground">
-            Last 24h
-          </span>
+          <span className="text-xs text-muted-foreground">Last 24h</span>
         </div>
         <div className="flex flex-wrap gap-1">
           {(Object.keys(METRIC_CONFIG) as AqMetric[]).map((key) => (
@@ -271,16 +263,14 @@ function TemperatureHumidityChart() {
   const chartData = useRecentHistory();
 
   return (
-    <div className={`${BENTO_CELL} md:col-span-2 lg:col-span-2`}>
+    <div className={`${BENTO_CELL} md:col-span-2`}>
       <div className="mb-4">
         <div className="flex items-center justify-between">
           <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <Thermometer className="h-4 w-4 text-claude-orange" />
             Temperature & Humidity
           </h4>
-          <span className="text-xs text-muted-foreground">
-            Last 24h
-          </span>
+          <span className="text-xs text-muted-foreground">Last 24h</span>
         </div>
       </div>
       <div className="h-[200px] w-full min-w-0">
@@ -446,7 +436,7 @@ export function DysonAirPurifier() {
           <Wind className="h-5 w-5 text-claude-lavender" />
         </div>
         <div>
-          <h3 className="text-lg font-semibold text-foreground">
+          <h3 className="text-[0.9375rem] font-medium text-foreground">
             {data.model}
           </h3>
           <p className="text-xs text-muted-foreground">
@@ -464,7 +454,7 @@ export function DysonAirPurifier() {
       </div>
 
       {/* Bento Grid */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {/* Air Quality Status */}
         <div className={BENTO_CELL}>
           <p className="mb-3 text-xs font-medium text-muted-foreground">
@@ -478,7 +468,7 @@ export function DysonAirPurifier() {
         </div>
 
         {/* Pollutant Levels */}
-        <div className={`${BENTO_CELL} lg:col-span-2`}>
+        <div className={`${BENTO_CELL} md:col-span-2`}>
           <p className="mb-3 text-xs font-medium text-muted-foreground">
             Pollutant Levels
           </p>

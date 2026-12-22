@@ -15,13 +15,11 @@ function HourlyRhythm({
   hourly: Array<{ label: string; Tokens: number; key: number }>;
 }) {
   return (
-    <div className="rd-card p-[clamp(22px,2.6vw,30px)] mt-3">
+    <div className="rd-card p-[18px] mt-3">
       <div className="flex justify-between items-end mb-5">
         <div>
           <Eyebrow>AI · rhythm</Eyebrow>
-          <h3
-            className="text-[1.35rem] mt-[10px] tracking-[-0.03em]"
-          >
+          <h3 className="text-[1.35rem] mt-[10px] tracking-[-0.03em]">
             Activity by hour of day
           </h3>
         </div>

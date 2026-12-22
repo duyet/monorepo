@@ -21,7 +21,7 @@ export function Row({
   mono?: boolean;
 }) {
   const titleClass = mono
-    ? "font-[family-name:var(--font-mono)] text-[0.8125rem] font-semibold text-[var(--rd-text)] group-hover:text-[var(--rd-accent-ink)]"
+    ? "font-[family-name:var(--font-mono)] text-[0.8125rem] font-semibold text-[var(--rd-text)] decoration-[var(--rd-text-4)] underline-offset-[3px] group-hover:underline"
     : tw.rowTitle;
   return (
     <>
@@ -30,16 +30,7 @@ export function Row({
         <span className="min-w-0 md:truncate">
           <span className={`${titleClass} max-md:line-clamp-2`}>{title}</span>
           {desc ? (
-            <>
-              <span className="mx-1.5 text-[var(--rd-text-4)] max-md:hidden">
-                —
-              </span>
-              <span
-                className={`${tw.rowDesc} max-md:mt-0.5 max-md:block max-md:truncate`}
-              >
-                {desc}
-              </span>
-            </>
+            <span className={`${tw.rowDesc} ml-3 max-md:hidden`}>{desc}</span>
           ) : null}
         </span>
       ) : (
@@ -50,9 +41,7 @@ export function Row({
           ) : null}
         </span>
       )}
-      {meta !== undefined ? (
-        <span className={`${tw.rowMeta} max-sm:hidden`}>{meta}</span>
-      ) : null}
+      {meta !== undefined ? <span className={tw.rowMeta}>{meta}</span> : null}
     </>
   );
 }

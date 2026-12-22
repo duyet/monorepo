@@ -13,11 +13,11 @@ export interface DonutProps {
 }
 
 const FALLBACK_COLORS = [
-  "var(--rd-accent, #c45c26)",
-  "color-mix(in srgb, var(--rd-accent, #c45c26) 70%, #6b8cae)",
-  "color-mix(in srgb, var(--rd-accent, #c45c26) 40%, #3d8b6e)",
+  "var(--rd-accent)",
+  "#6b8cae",
+  "#3d8b6e",
   "color-mix(in srgb, var(--rd-text, #1a1a1a) 35%, transparent)",
-  "color-mix(in srgb, var(--rd-accent, #c45c26) 25%, #c45c26)",
+  "#c08a3e",
 ];
 
 function polar(cx: number, cy: number, r: number, angle: number) {

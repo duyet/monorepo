@@ -200,8 +200,7 @@ const APPS: AppEntry[] = [
     name: "Photos",
     domain: "photos.duyet.net",
     href: "https://photos.duyet.net",
-    blurb:
-      "Photo journal with build-time EXIF metadata, maps, and timelines.",
+    blurb: "Photo journal with build-time EXIF metadata, maps, and timelines.",
     glyph: Glyph.photos,
   },
   {
@@ -236,8 +235,7 @@ const APPS: AppEntry[] = [
     name: "X Algo",
     domain: "x-algo.duyet.net",
     href: "https://x-algo.duyet.net",
-    blurb:
-      "Interactive map of the open-sourced X For You ranking weights.",
+    blurb: "Interactive map of the open-sourced X For You ranking weights.",
     glyph: Glyph["x-algo"],
   },
 ];
@@ -265,37 +263,34 @@ export function ExploreApps({
   const apps = APPS.filter((a) => a.key !== currentApp);
 
   return (
-    <section className={cn("border-t border-[var(--rd-line)]", className)}>
-      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-12">
+    <section className={cn("w-full", className)}>
+      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
         {eyebrow && (
-          <p className="m-0 mb-2 font-[family-name:var(--font-mono)] text-[0.75rem] tracking-[0.04em] text-[var(--rd-text-3)] uppercase">
+          <p className="m-0 mb-1 text-[0.8125rem] text-[var(--rd-text-3)]">
             {eyebrow}
           </p>
         )}
-        <h2 className="m-0 mb-4 text-[1.125rem] font-medium text-[var(--rd-text)]">
+        <h2 className="m-0 mb-3 text-[0.9375rem] font-medium text-[var(--rd-text)]">
           {title}
         </h2>
-
-        <div className="grid grid-cols-1 gap-x-14 sm:grid-cols-2">
-          {apps.map((app) => (
-            <a
-              key={app.key}
-              href={app.href}
-              className="group flex min-w-0 items-center gap-3 border-b border-[var(--rd-line)] py-3 text-inherit no-underline"
-              title={app.blurb}
-            >
-              <span className="shrink-0 text-[var(--rd-text-3)] [&_svg]:h-[18px] [&_svg]:w-[18px]">
-                {app.glyph}
-              </span>
-              <span className="truncate text-[0.9375rem] text-[var(--rd-text)] transition-colors group-hover:text-[var(--rd-accent-ink)]">
-                {app.name}
-              </span>
-              <span className="ml-auto truncate font-[family-name:var(--font-mono)] text-[0.8125rem] text-[var(--rd-text-3)]">
-                {app.domain}
-              </span>
-            </a>
-          ))}
-        </div>
+        {apps.map((app) => (
+          <a
+            key={app.key}
+            href={app.href}
+            className="group flex min-w-0 items-center gap-2.5 py-1 text-[0.9375rem] text-inherit no-underline max-sm:py-[0.5625rem]"
+            title={app.blurb}
+          >
+            <span className="shrink-0 text-[var(--rd-text-3)] [&_svg]:h-4 [&_svg]:w-4">
+              {app.glyph}
+            </span>
+            <span className="shrink-0 text-[var(--rd-text)] decoration-[var(--rd-text-4)] underline-offset-[3px] group-hover:underline">
+              {app.name}
+            </span>
+            <span className="truncate text-[var(--rd-text-3)] max-sm:hidden">
+              {app.blurb}
+            </span>
+          </a>
+        ))}
       </div>
     </section>
   );

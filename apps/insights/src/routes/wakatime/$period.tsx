@@ -1,7 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { ogMeta } from "@duyet/config/og";
+import { createFileRoute } from "@tanstack/react-router";
 import { Cpu, Folder, Monitor, Terminal } from "lucide-react";
-import { SITE_OG_IMAGE, SITE_URL } from "@/lib/site";
 import { WakaTimeActivityView } from "@/app/wakatime/activity";
 import { WakaTimeBestDayCard } from "@/app/wakatime/best-day";
 import { WakaTimeBreakdownView } from "@/app/wakatime/breakdown";
@@ -14,14 +13,15 @@ import {
   getWakaTimeMonthlyActivity,
   getWakaTimeOverview,
 } from "@/app/wakatime/wakatime-utils";
-import { PeriodSwitcher } from "@/components/PeriodSwitcher";
-import { StaticCard } from "@/components/StaticCard";
-import type { PeriodDays } from "@/lib/periods";
-import { getPeriodConfig, getPeriodDays } from "@/lib/periods";
 import {
   InsightsPageHeader,
   InsightsSection,
 } from "@/components/layouts/InsightsPageShell";
+import { PeriodSwitcher } from "@/components/PeriodSwitcher";
+import { StaticCard } from "@/components/StaticCard";
+import type { PeriodDays } from "@/lib/periods";
+import { getPeriodConfig, getPeriodDays } from "@/lib/periods";
+import { SITE_OG_IMAGE, SITE_URL } from "@/lib/site";
 
 const WAKATIME_BADGE_URL = "/wakatime-assets/badge.svg";
 const WAKATIME_HEATMAP_URLS = {
@@ -161,7 +161,7 @@ function WakaTimePeriodPage() {
             title="Tools & environment"
             description="Editors, operating systems, categories, and machines behind the keyboard."
           >
-            <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid gap-6">
               <WakaTimeBreakdownView
                 title="Editors"
                 description="Where the code gets written."

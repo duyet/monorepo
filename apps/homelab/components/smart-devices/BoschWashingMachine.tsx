@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDown, ArrowUp, Droplets, RefreshCw, Zap } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { type ReactNode, useMemo, useState } from "react";
 import { Bar } from "@/components/dither-kit/bar";
 import { BarChart } from "@/components/dither-kit/bar-chart";
 import type { ChartConfig } from "@/components/dither-kit/chart-context";
@@ -40,8 +40,7 @@ function ComparisonBadge({
     >
       {isAbove && <ArrowUp className="h-3 w-3" />}
       {isBelow && <ArrowDown className="h-3 w-3" />}
-      {percentage}%
-      <span className="text-muted-foreground">vs average</span>
+      {percentage}%<span className="text-muted-foreground">vs average</span>
     </span>
   );
 }
@@ -98,7 +97,7 @@ function ConsumptionChart({
   const [selectedBar, setSelectedBar] = useState<string | null>(null);
   const config: ChartConfig = useMemo(
     () => ({ value: { label: title, color } }),
-    [title, color],
+    [title, color]
   );
 
   const chartData = useMemo(() => {
@@ -171,7 +170,9 @@ function ConsumptionChart({
           config={config}
           bloom="aura"
           onHoverChange={(index) => {
-            setSelectedBar(index == null ? null : (chartData[index]?.label ?? null));
+            setSelectedBar(
+              index == null ? null : (chartData[index]?.label ?? null)
+            );
           }}
         >
           <Grid />
@@ -209,8 +210,7 @@ const STATUS_CONFIG = {
   },
   offline: {
     label: "Offline",
-    badgeClass:
-      "bg-muted text-muted-foreground",
+    badgeClass: "bg-muted text-muted-foreground",
     dotClass: "bg-[var(--rd-text-4)]",
   },
 } as const;
@@ -227,12 +227,10 @@ export function BoschWashingMachine() {
           <RefreshCw className="h-5 w-5 text-claude-lavender" />
         </div>
         <div>
-          <h3 className="text-lg font-semibold text-foreground">
+          <h3 className="text-[0.9375rem] font-medium text-foreground">
             {data.model}
           </h3>
-          <p className="text-xs text-muted-foreground">
-            Washing Machine
-          </p>
+          <p className="text-xs text-muted-foreground">Washing Machine</p>
         </div>
         <span
           className={`ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${statusConfig.badgeClass}`}
@@ -256,31 +254,45 @@ export function BoschWashingMachine() {
           <p className="mt-2 font-mono text-2xl font-semibold tracking-tight">
             {data.lifetimeCycles}
           </p>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">Total wash cycles</p>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">
+            Total wash cycles
+          </p>
         </div>
 
         <div className={`${BENTO_CELL} bg-muted`}>
           <div className="flex items-center gap-2">
             <Droplets className="h-4 w-4 text-claude-sky" />
-            <p className="text-[11px] font-medium text-claude-sky">Avg water / month</p>
+            <p className="text-[11px] font-medium text-claude-sky">
+              Avg water / month
+            </p>
           </div>
           <p className="mt-2 font-mono text-2xl font-semibold tracking-tight">
             {data.waterConsumption.monthlyAverage}
-            <span className="ml-1 text-sm font-normal text-muted-foreground">L</span>
+            <span className="ml-1 text-sm font-normal text-muted-foreground">
+              L
+            </span>
           </p>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">Monthly average</p>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">
+            Monthly average
+          </p>
         </div>
 
         <div className={`${BENTO_CELL} bg-muted`}>
           <div className="flex items-center gap-2">
             <Zap className="h-4 w-4 text-claude-peach" />
-            <p className="text-[11px] font-medium text-claude-peach">Avg energy / month</p>
+            <p className="text-[11px] font-medium text-claude-peach">
+              Avg energy / month
+            </p>
           </div>
           <p className="mt-2 font-mono text-2xl font-semibold tracking-tight">
             {data.energyConsumption.monthlyAverage}
-            <span className="ml-1 text-sm font-normal text-muted-foreground">kWh</span>
+            <span className="ml-1 text-sm font-normal text-muted-foreground">
+              kWh
+            </span>
           </p>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">Monthly average</p>
+          <p className="mt-0.5 text-[11px] text-muted-foreground">
+            Monthly average
+          </p>
         </div>
 
         {/* Water Consumption Chart — full width */}

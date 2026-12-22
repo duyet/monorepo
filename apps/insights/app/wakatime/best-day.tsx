@@ -53,7 +53,7 @@ export function WakaTimeBestDayCard({ bestDay, periodLabel }: BestDayProps) {
             <Trophy className="h-6 w-6 text-[color:var(--chart-1)]" />
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[color:var(--muted)]">
+            <p className="text-xs text-[color:var(--muted)]">
               Best coding day{periodLabel ? ` · ${periodLabel}` : ""}
             </p>
             <p className="mt-1 font-sans font-medium text-xl tracking-tight text-[var(--foreground)] sm:text-2xl">

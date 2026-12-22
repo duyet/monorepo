@@ -2,8 +2,8 @@
 
 import { Badge } from "@duyet/components/ui/badge";
 import { Camera, Lightbulb, Router, WashingMachine } from "lucide-react";
-import { useSmartDevices, useSmartDeviceStatus } from "@/hooks/useDashboard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useSmartDeviceStatus, useSmartDevices } from "@/hooks/useDashboard";
 import { BoschWashingMachine } from "./BoschWashingMachine";
 import { DysonAirPurifier } from "./DysonAirPurifier";
 
@@ -26,7 +26,7 @@ export function SmartDevicesOverview() {
       acc[d.type].push(d);
       return acc;
     },
-    {} as Record<string, typeof otherDevices>,
+    {} as Record<string, typeof otherDevices>
   );
 
   const lights = grouped.light ?? [];
@@ -41,7 +41,7 @@ export function SmartDevicesOverview() {
       <DysonAirPurifier />
       <BoschWashingMachine />
 
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3">
         <Card className="min-w-0">
           <CardHeader className="flex-row items-center justify-between">
             <CardTitle className="inline-flex items-center gap-2">
@@ -73,7 +73,10 @@ export function SmartDevicesOverview() {
               <Router className="size-3.5" />
               DQSmart Hub
             </CardTitle>
-            <Badge variant="secondary" className="font-mono text-[11px] font-normal">
+            <Badge
+              variant="secondary"
+              className="font-mono text-[11px] font-normal"
+            >
               18 devices
             </Badge>
           </CardHeader>
@@ -92,21 +95,29 @@ export function SmartDevicesOverview() {
               <Lightbulb className="size-3.5" />
               Lights
             </CardTitle>
-            <Badge variant="secondary" className="font-mono text-[11px] font-normal">
-              {lights.filter((d) => d.status === "online").length}/{lights.length} on
+            <Badge
+              variant="secondary"
+              className="font-mono text-[11px] font-normal"
+            >
+              {lights.filter((d) => d.status === "online").length}/
+              {lights.length} on
             </Badge>
           </CardHeader>
           <CardContent>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3 lg:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
               {lights.map((light) => (
                 <li key={light.id} className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     <span
                       className={`size-1.5 shrink-0 rounded-full ${STATUS_DOT[light.status]}`}
                     />
-                    <span className="truncate font-mono text-xs">{light.location}</span>
+                    <span className="truncate font-mono text-xs">
+                      {light.location}
+                    </span>
                   </div>
-                  <p className="pl-3 text-[10px] text-muted-foreground">{light.detail}</p>
+                  <p className="pl-3 text-[10px] text-muted-foreground">
+                    {light.detail}
+                  </p>
                 </li>
               ))}
             </ul>

@@ -279,13 +279,14 @@ For Claude Cowork / desktop-agent sessions (non-terminal use), see [`docs/ai/cow
 
 This section is the source of truth for public-app UI. Root [`DESIGN.md`](../../DESIGN.md) is a shorter companion note for the same direction; if the two disagree, follow this section.
 
-Since 2026-12 every public app shares one look, asked for by the owner: the calm of claude.dev and the Claude blog (art background, simple layout, one simple font), in Duyet's own identity. Take the feel only, never their logos, mascot, fonts or copy. Keep Duyet content, routes, data loading, auth, keyboard behavior, and app-specific workflows intact. This replaces the earlier Slashy dark home and Websmith card directions.
+Since 2026-12 every public app shares one look, asked for by the owner: the calm of claude.dev and the Claude blog (art, simple layout, one simple font), in Duyet's own identity: a white page, black and white chrome, one compact column, almost no lines, and art in its real colors. Take the feel only, never their logos, mascot, fonts or copy. Keep Duyet content, routes, data loading, auth, keyboard behavior, and app-specific workflows intact. This replaces the earlier Slashy dark home and Websmith card directions.
 
 ### Design Tokens
 
-- All tokens live in `packages/components/styles.css`: paper `#faf9f5`, ink `#141413`, clay `#c45a2d` (dark: swapped, clay `#e07b4f`). `.dark` is the only override. An app may add its own data colors (burns series, insights charts) but not page colors.
+- All tokens live in `packages/components/styles.css`: page `#ffffff`, ink `#0a0a0a`, fills `#f5f5f5` and `#ebebeb` (dark: page `#0a0a0a`, fills `#171717` and `#242424`). `.dark` is the only override. An app may add its own data colors (burns series, insights charts) but not page colors.
 - Use `--rd-*` or the shadcn names (`bg-card`, `text-muted-foreground`, `border-border`). No hex, `neutral-*`, `gray-*` or `zinc-*` in TSX, except on dark overlays above photos.
-- `accent` and `muted` are the shadcn **surface** colors. The clay accent is `var(--rd-accent)` (fills, marks) and `var(--rd-accent-ink)` (text).
+- `accent` and `muted` are the shadcn **surface** colors. `--rd-accent` is the ink itself, so never put white text on it: use `var(--rd-bg)`.
+- `--rd-border` and `--rd-line` are transparent. Separate with space, then with `--rd-surface`. A form field on the page background uses `--rd-border-2` (`border-input`), or it is invisible.
 - Geist for everything, Geist Mono (`font-mono`) for labels, dates and numbers. In Tailwind v4 `font-[var(--font-mono)]` sets the weight, not the family.
 - Radius tokens are `0`. `rounded-full` is for status dots and switches.
 - Shared class strings are in `editorial/tw.ts`: `tw.pageTitle`, `tw.lead`, `tw.eyebrow`, `tw.secTitle`, `tw.row`. Use them before writing new title styles.
@@ -293,13 +294,15 @@ Since 2026-12 every public app shares one look, asked for by the owner: the calm
 ### Background Art
 
 - `<ArtBackground />` mounts once in each app root, inside `ThemeProvider`. It is fixed at `-z-10`, so an opaque page wrapper or `body` background hides it. Only `html` has a background.
-- It is CSS only: three pixel tiles (`--rd-art-far`, `--rd-art-near`, `--rd-art-spark`) used as masks. It fades behind the text column, stops for reduced motion, and does not print.
+- It is CSS only: three pixel tiles (`--rd-art-far`, `--rd-art-near`, `--rd-art-spark`) used as masks, in three colors of the app's pattern. It stays out of the text column, stops for reduced motion, and does not print.
+- `SiteFooter` ends every page with that pattern. Pass the same `art` to both (`daisy`, `jasmine`, `fruit`, `iznik`); dark mode always shows `cranes`.
+- Patterns and the ten home panels are generated: `pnpm --filter @duyet/components run art` runs `packages/components/art/generate.mjs` (sharp, d3-shape, roughjs, simplex-noise). The patterns are The Met open-access (CC0) textiles from aesthetic.duyet.net. Do not use the landscapes there as decoration: they belong to their authors.
 
 ### Layout Pattern
 
 - `SiteHeader` and `SiteFooter` on every app, content at `max-w-[var(--rd-maxw)] px-[var(--rd-pad)]`. Set that padding once per page.
-- Left-aligned page header: mono eyebrow, title, one lead sentence, hairline (`editorial/PageHero`).
-- Lists are rows between hairlines. Home and blog use `editorial/Split`: a rail with the section name, rows beside it.
+- Left-aligned page header: title, one lead sentence, mono meta line (`editorial/PageHero`).
+- One column of 640px at every width. Lists are single-line rows (`editorial/Row` inside `tw.row`); `editorial/Split` stacks a section head on its rows. Only small number tiles and image galleries sit side by side.
 - Keep section rhythm simple. Do not nest cards inside cards.
 - For visual app showcases, use existing local screenshots/assets.
 
@@ -310,17 +313,16 @@ Since 2026-12 every public app shares one look, asked for by the owner: the calm
 - Clamp drawers, sheets, and side panels with `w-[min(360px,calc(100vw-2rem))]` or an equivalent max-width pattern.
 - Long titles, locations, URLs, and metric labels need `min-w-0`, `break-words`, `truncate`, or hidden decorative dividers on small screens.
 - Composer or sticky bottom controls must reserve matching scroll padding so content does not sit underneath them.
-- Responsive grids should usually be `grid-cols-1`, then `sm:grid-cols-2` or `md:grid-cols-2`, then `lg:grid-cols-3` or more when the content is compact.
 
 ### App-Specific Notes
 
-- `apps/home`: rail and rows on the shared theme. Keep the searchable apps directory, process steps, expertise and selected work.
+- `apps/home`: rows on the shared theme, with a drawn panel for the selected project. Keep the searchable apps directory, process steps, expertise and selected work.
 - `apps/homelab`: forced dark theme.
 - `apps/burns`: own CSS on the shared tokens. Its text color is `--soft-fg`, because `--muted` is a shared surface color.
 - `apps/cv`: the document keeps Computer Modern. Header and footer use `font-sans`.
 - `apps/agent-ui`: keep this a small signed-in chat surface for `agents.duyet.net`; it should call `apps/agent-api` and not duplicate agent logic.
 - `apps/agent-api`: keep this surface API-only for `agents-api.duyet.net`. Preserve `/api/v1/chat`, `/agents/ChatAgent/:sessionId`, Clerk bearer auth, and `AGENT_API_TOKEN` support.
-- `apps/blog`: post lists are rows with a pixel glyph per category (`editorial/PixelGlyph`), grouped by year on archive, category and tag pages. Newsletter capture hydrates as a small Subscribe button in the post hero plus an inline `Get updates` column in the post footer grid (series / related / changelog). Hide that footer column when the row already has 3 cells. It POSTs to `https://aidr.today/api/subscribe` and must not turn the host page into a client-only shell.
+- `apps/blog`: post lists are rows grouped by year on archive, category and tag pages. Newsletter capture hydrates as a small Subscribe button in the post hero plus an inline `Get updates` block in the post footer (series / related / changelog). It POSTs to `https://aidr.today/api/subscribe` and must not turn the host page into a client-only shell.
 - `apps/insights`: keep dashboard density. Use compact operational panels rather than a landing-page composition.
 - `apps/insights`: architecture is static HTML frontend plus backend Worker API calls. Do not use TanStack Start server functions for runtime data loading; client-side data refreshes should call `apps/api` Worker endpoints.
 - `apps/photos`: photo-first. Text metadata such as location must truncate or wrap safely.

@@ -50,7 +50,7 @@ function FeedPage() {
                   day: "numeric",
                 })}
               </time>
-              <h2 className="mt-2 text-xl font-semibold tracking-tight text-foreground">
+              <h2 className="mt-2 text-[0.9375rem] font-medium tracking-tight text-foreground">
                 {post.title}
               </h2>
               {post.excerpt && (

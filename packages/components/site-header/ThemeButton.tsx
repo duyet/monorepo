@@ -19,7 +19,7 @@ export function ThemeButton() {
     <Button
       variant="ghost"
       size="icon"
-      className="h-8 w-8"
+      className="h-8 w-8 max-md:h-11 max-md:w-11 md:-mr-2"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label="Toggle theme"
     >

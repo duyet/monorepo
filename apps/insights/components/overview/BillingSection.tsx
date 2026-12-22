@@ -7,11 +7,9 @@ interface BillingSectionProps {
   billing: BillingSummary;
 }
 
-export function BillingSection({
-  billing,
-}: BillingSectionProps): ReactElement {
+export function BillingSection({ billing }: BillingSectionProps): ReactElement {
   return (
-    <div id="ins-billing" className="rd-card mt-3 p-[clamp(22px,2.6vw,30px)]">
+    <div id="ins-billing" className="rd-card mt-3 p-[18px]">
       <div className="mb-5 flex items-end justify-between gap-3">
         <div>
           <Eyebrow>Billing · 30d</Eyebrow>

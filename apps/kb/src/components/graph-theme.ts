@@ -32,22 +32,22 @@ export interface GraphTheme extends NodeColors {
 
 export const THEME: { light: GraphTheme; dark: GraphTheme } = {
   light: {
-    bg: "#faf9f5",
-    edge: "#cfccc0",
-    edgeHover: "#706f67",
-    dim: "#e3e0d6",
-    label: "#55544e",
-    article: "#706f67",
+    bg: "#ffffff",
+    edge: "#d6d6d6",
+    edgeHover: "#6e6e6e",
+    dim: "#ebebeb",
+    label: "#525252",
+    article: "#6e6e6e",
     inbox: "#3b82f6",
     tag: "#22c55e",
   },
   dark: {
-    bg: "#141413",
-    edge: "#47463f",
-    edgeHover: "#b5b3a9",
-    dim: "#242421",
-    label: "#b5b3a9",
-    article: "#928f85",
+    bg: "#0a0a0a",
+    edge: "#3d3d3d",
+    edgeHover: "#b3b3b3",
+    dim: "#242424",
+    label: "#b3b3b3",
+    article: "#8f8f8f",
     inbox: "#3b82f6",
     tag: "#22c55e",
   },
@@ -65,7 +65,8 @@ export function nodeColor(
   memoryType: string | undefined,
   colors: NodeColors
 ): string {
-  if (kind === "memory") return MEMORY_PALETTE[memoryType ?? ""] ?? colors.article;
+  if (kind === "memory")
+    return MEMORY_PALETTE[memoryType ?? ""] ?? colors.article;
   if (kind === "inbox") return colors.inbox;
   if (kind === "tag") return colors.tag;
   return colors.article;

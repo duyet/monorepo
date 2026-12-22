@@ -1,15 +1,15 @@
 import { tw } from "@duyet/components/editorial/tw";
 import "../styles.css";
 
-import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
-  THEME_BOOT_SCRIPT,
   SiteFooter,
   SiteHeader,
+  THEME_BOOT_SCRIPT,
 } from "@duyet/components";
 import Analytics from "@duyet/components/Analytics";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import ThemeProvider from "@duyet/components/ThemeProvider";
 import { ogMeta } from "@duyet/config/og";
 import {
@@ -62,12 +62,12 @@ export const Route = createRootRoute({
       }),
       {
         name: "theme-color",
-        content: "#faf9f5",
+        content: "#ffffff",
         media: "(prefers-color-scheme: light)",
       },
       {
         name: "theme-color",
-        content: "#141413",
+        content: "#0a0a0a",
         media: "(prefers-color-scheme: dark)",
       },
     ],
@@ -110,7 +110,10 @@ function RootComponent() {
       if (e.defaultPrevented || e.altKey) return;
       const goSearch =
         ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") ||
-        (e.key === "/" && !e.metaKey && !e.ctrlKey && !isTypingTarget(e.target));
+        (e.key === "/" &&
+          !e.metaKey &&
+          !e.ctrlKey &&
+          !isTypingTarget(e.target));
       if (!goSearch) return;
       e.preventDefault();
       if (pathname === "/" || pathname === "") {
@@ -135,7 +138,7 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground />
+          <ArtBackground art="fruit" />
           <div className="min-h-screen text-foreground">
             <SiteHeader
               currentApp="kb"
@@ -143,7 +146,7 @@ function RootComponent() {
               activeHref={pathname}
             />
             <Outlet />
-            {pathname !== "/" && <SiteFooter />}
+            {pathname !== "/" && <SiteFooter art="fruit" />}
           </div>
         </ThemeProvider>
         <Analytics />

@@ -120,9 +120,7 @@ export function OpenSourceGrid({ repos, user }: OpenSourceGridProps) {
     <section>
       <div className="mb-6 flex items-start justify-between gap-4">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            Open Source
-          </p>
+          <p className="text-xs st text-muted-foreground">Open Source</p>
           <h2 className="mt-2 text-xl md:text-2xl font-semibold tracking-tight">
             Public Repositories
           </h2>
@@ -149,7 +147,7 @@ export function OpenSourceGrid({ repos, user }: OpenSourceGridProps) {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {repos.map((repo) => (
             <RepoCell key={repo.name} repo={repo} />
           ))}

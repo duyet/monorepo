@@ -1,12 +1,12 @@
-import { tw } from "@duyet/components/editorial/tw";
-import { createFileRoute, Link } from "@tanstack/react-router";
 import Container from "@duyet/components/Container";
+import { tw } from "@duyet/components/editorial/tw";
 import { ogHeadLinks, ogMeta } from "@duyet/config/og";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { LoadingGrid } from "@/components/LoadingStates";
 import PhotoFeed from "@/components/PhotoFeed";
 import { RetryButton } from "@/components/RetryButton";
-import { LoadingGrid } from "@/components/LoadingStates";
 import { usePhotos } from "@/hooks/usePhotos";
-import { RateLimitError, NetworkError, AuthError } from "@/lib/errors";
+import { AuthError, NetworkError, RateLimitError } from "@/lib/errors";
 
 const FEED_URL = "https://photos.duyet.net/feed";
 const FEED_TITLE = "Photo Stream | duyet.net";
@@ -20,7 +20,8 @@ export const Route = createFileRoute("/feed")({
       { name: "description", content: FEED_DESCRIPTION },
       {
         name: "keywords",
-        content: "photography feed, photo stream, latest photos, photography blog",
+        content:
+          "photography feed, photo stream, latest photos, photography blog",
       },
       ...ogMeta({
         url: FEED_URL,
@@ -86,7 +87,7 @@ function FeedPage() {
                 </svg>
               )}
             </div>
-            <h3 className="mb-2 text-xl font-semibold text-foreground">
+            <h3 className="mb-2 text-[0.9375rem] font-medium text-foreground">
               {error instanceof RateLimitError
                 ? "API Rate Limit Reached"
                 : error instanceof NetworkError
@@ -95,9 +96,7 @@ function FeedPage() {
                     ? "Service Configuration Error"
                     : "Unable to Load Photos"}
             </h3>
-            <p className="mb-6 text-muted-foreground">
-              {error.message}
-            </p>
+            <p className="mb-6 text-muted-foreground">{error.message}</p>
             <RetryButton />
           </div>
         </div>
@@ -110,7 +109,7 @@ function FeedPage() {
       {/* Skip to content link for accessibility */}
       <a
         href="#feed-content"
-        className="bg-terracotta hover:bg-terracotta-medium sr-only z-50 rounded-lg px-4 py-2 text-white transition-all focus:not-sr-only focus:absolute focus:left-4 focus:top-20"
+        className="bg-terracotta hover:bg-terracotta-medium sr-only z-50 rounded-lg px-4 py-2 text-[var(--rd-bg)] transition-all focus:not-sr-only focus:absolute focus:left-4 focus:top-20"
       >
         Skip to photo stream
       </a>
@@ -118,10 +117,7 @@ function FeedPage() {
       <div className="w-full">
         <Container className="py-12">
           <header className="mb-8" aria-labelledby="feed-heading">
-            <h1
-              id="feed-heading"
-              className={tw.pageTitle}
-            >
+            <h1 id="feed-heading" className={tw.pageTitle}>
               Photo Stream
             </h1>
             <p className={tw.lead}>

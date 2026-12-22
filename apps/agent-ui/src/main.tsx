@@ -1,11 +1,11 @@
 import { ClerkProvider } from "@clerk/clerk-react";
 import { SiteHeader } from "@duyet/components";
 import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
-import { ThemeProvider } from "~/components/ThemeProvider";
-import { ChatConversation } from "~/components/chatbot/chat";
-import { PromptForm } from "~/components/chatbot/prompt-form";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { ChatConversation } from "~/components/chatbot/chat";
+import { PromptForm } from "~/components/chatbot/prompt-form";
+import { ThemeProvider } from "~/components/ThemeProvider";
 import { App } from "./App";
 import { AGENT_ACTIVE_HREF, AGENT_APP_ID, AGENT_NAV } from "./lib/app-nav";
 import "./styles.css";
@@ -15,7 +15,8 @@ const rootElement = document.getElementById("root");
 const isLocalhost =
   location.hostname === "localhost" || location.hostname === "127.0.0.1";
 const canUseClerk =
-  Boolean(publishableKey) && !(isLocalhost && publishableKey.startsWith("pk_live_"));
+  Boolean(publishableKey) &&
+  !(isLocalhost && publishableKey.startsWith("pk_live_"));
 const bootWindow = window as Window & { __CF_ENTRY_RAN__?: boolean };
 
 if (!rootElement) {
@@ -63,7 +64,7 @@ if (!alreadyBooted) {
   createRoot(rootElement).render(
     <StrictMode>
       <ThemeProvider>
-        <ArtBackground />
+        <ArtBackground art="fruit" />
         {canUseClerk ? (
           <ClerkProvider publishableKey={publishableKey}>
             <App />
@@ -72,6 +73,6 @@ if (!alreadyBooted) {
           <AuthUnavailable />
         )}
       </ThemeProvider>
-    </StrictMode>,
+    </StrictMode>
   );
 }

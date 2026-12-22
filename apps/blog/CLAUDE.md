@@ -64,8 +64,7 @@ apps/blog/
 ├── lib/
 │   ├── mdx.ts              # MDX parsing and processing
 │   ├── hooks/              # Custom React hooks
-│   ├── category-metadata.ts
-│   └── tag-metadata.ts
+│   └── category-metadata.ts
 └── index.html              # SPA entry HTML
 ```
 
@@ -126,10 +125,6 @@ NEXT_PUBLIC_MEASUREMENT_ID=G-XXXXXXXXX
 ### Add a New Category
 
 Edit `lib/category-metadata.ts` to add metadata for new category.
-
-### Add a New Tag
-
-Edit `lib/tag-metadata.ts` to add metadata for new tag.
 
 ### Customize MDX Components
 

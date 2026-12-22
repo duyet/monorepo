@@ -11,8 +11,8 @@ import {
   Newspaper,
   X,
 } from "lucide-react";
-import { DuyetMark } from "../site-header/DuyetMark";
 import { useEffect } from "react";
+import { DuyetMark } from "../site-header/DuyetMark";
 
 export interface AppsDrawerProps {
   isOpen: boolean;
@@ -170,7 +170,7 @@ export function AppsDrawer({ isOpen, onClose, activeApp }: AppsDrawerProps) {
                         {app.name}
                       </span>
                       {isActive && (
-                        <span className="inline-flex items-center bg-[var(--rd-accent-bg)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.04em] text-[var(--rd-accent-ink)]">
+                        <span className="inline-flex items-center bg-[var(--rd-accent-bg)] px-1.5 py-0.5 text-xs text-[var(--rd-accent-ink)]">
                           current
                         </span>
                       )}

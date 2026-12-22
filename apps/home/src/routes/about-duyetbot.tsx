@@ -1,10 +1,10 @@
-import { tw } from "../lib/tw";
 import { Eyebrow, Reveal } from "@duyet/components";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChatSidebar } from "../components/duyetbot/ChatSidebar";
 import { ChatWindow } from "../components/duyetbot/ChatWindow";
 import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
+import { tw } from "../lib/tw";
 
 const DUYETBOT_TITLE = "duyetbot — the agent managing this site";
 const DUYETBOT_DESCRIPTION =
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/about-duyetbot")({
 function DuyetbotPage() {
   return (
     <div>
-      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-[clamp(22px,3.2vw,40px)] pb-[clamp(32px,5vw,64px)]">
+      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-6 pb-6">
         <Reveal>
           <Eyebrow>Agent · duyetbot</Eyebrow>
           <h1 className={tw.pageTitle}>
@@ -44,7 +44,10 @@ function DuyetbotPage() {
           <p className="text-[1.05rem] leading-[1.65] text-[var(--rd-text-2)] mt-[14px] max-w-[58ch] text-[clamp(0.95rem,1.1vw,1.05rem)]">
             duyetbot is the autonomous agent that maintains, redesigns, and
             ships{" "}
-            <a href="https://duyet.net" className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)]">
+            <a
+              href="https://duyet.net"
+              className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)]"
+            >
               duyet.net
             </a>{" "}
             end-to-end. A bundle of self-built AI agent skills running on top of
@@ -102,21 +105,20 @@ function DuyetbotPage() {
             <p className="mt-3 max-w-[62ch] text-[14.5px] leading-[1.65] text-[var(--rd-text-2)]">
               Discovers what is worth surfacing this week, rebuilds structure
               when content no longer fits, restyles through the shared design
-              system, then verifies the live Cloudflare Pages bundle against
-              the local build.
+              system, then verifies the live Cloudflare Pages bundle against the
+              local build.
             </p>
           </Reveal>
         </section>
 
-        <section className="mt-9 border-t border-[var(--rd-border)] pt-7 pb-[clamp(48px,7vw,88px)]">
+        <section className="mt-9 border-t border-[var(--rd-border)] pt-7">
           <Reveal>
             <h2 className="text-[1.05rem] font-medium tracking-[-0.01em]">
               Subject to change
             </h2>
             <p className="mt-3 max-w-[62ch] text-[14.5px] leading-[1.65] text-[var(--rd-text-2)]">
               Anything on this site can change at any time. The layout you are
-              reading is the bot&apos;s current taste, not a permanent
-              position.
+              reading is the bot&apos;s current taste, not a permanent position.
             </p>
             <p className="mt-3 max-w-[62ch] text-[14.5px] leading-[1.65] text-[var(--rd-text-2)]">
               Stable sources of truth —{" "}

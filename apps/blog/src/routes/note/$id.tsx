@@ -3,10 +3,10 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { type ReactElement, Suspense } from "react";
 import { Markdown } from "@/components/Markdown";
 import { buildArticleHead } from "@/lib/head";
-import { MarkdownMenuWrapper } from "@/src/routes/$year/$month/-markdown-menu-wrapper";
 import { ogAbsolute, ogNoteCardPath } from "@/lib/og";
-import { getShortformById, getShortforms } from "@/lib/shortforms";
 import type { Shortform } from "@/lib/shortforms";
+import { getShortformById, getShortforms } from "@/lib/shortforms";
+import { MarkdownMenuWrapper } from "@/src/routes/$year/$month/-markdown-menu-wrapper";
 
 const SITE_URL = "https://blog.duyet.net";
 
@@ -68,12 +68,12 @@ function NeighborCard({
     <Link
       to="/note/$id/"
       params={{ id: note.id }}
-      className={`group flex flex-col gap-1.5 border bg-[var(--rd-surface)] p-4 no-underline transition-colors hover:bg-[var(--rd-surface-2)] ${older ? "sm:items-end sm:text-right" : ""}`}
+      className={`group flex flex-col gap-1 bg-[var(--rd-surface)] p-4 no-underline transition-colors hover:bg-[var(--rd-surface-2)] ${older ? "sm:items-end sm:text-right" : ""}`}
     >
-      <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[var(--rd-text-3)]">
+      <span className="text-[0.8125rem] text-[var(--rd-text-3)]">
         {older ? "Older →" : "← Newer"}
       </span>
-      <span className="line-clamp-2 text-[0.95rem] font-[560] leading-snug tracking-[-0.01em] text-[var(--rd-text)] transition-colors group-hover:text-[var(--rd-accent-ink)]">
+      <span className="line-clamp-2 text-[0.95rem] leading-snug text-[var(--rd-text)]">
         {note.title || note.excerpt}
       </span>
     </Link>
@@ -84,11 +84,11 @@ function NotePage(): ReactElement {
   const { note, newer, older } = Route.useLoaderData() as NoteData;
 
   return (
-    <article className="post-reader post-reader--note mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-[clamp(2.5rem,6vw,4.5rem)] pb-20">
-      <div className="mx-auto max-w-3xl">
+    <article className="post-reader post-reader--note mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12 pb-20">
+      <div className="min-w-0">
         <Link
           to="/notes/"
-          className="text-xs font-mono uppercase tracking-[0.04em] text-muted-foreground hover:text-foreground transition-colors"
+          className="text-[0.8125rem] text-[var(--rd-text-3)] no-underline hover:text-[var(--rd-text)]"
         >
           ← Quick Notes
         </Link>
@@ -117,7 +117,7 @@ function NotePage(): ReactElement {
                 href={note.hackerNews}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-border)] hover:text-[var(--rd-text-1)] transition-colors"
+                className="font-mono text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-text-4)] hover:text-[var(--rd-text)] transition-colors"
               >
                 Comment on HN ↗
               </a>
@@ -127,7 +127,7 @@ function NotePage(): ReactElement {
                 href={note.x}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-border)] hover:text-[var(--rd-text-1)] transition-colors"
+                className="font-mono text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-text-4)] hover:text-[var(--rd-text)] transition-colors"
               >
                 Comment on X ↗
               </a>
@@ -149,9 +149,9 @@ function NotePage(): ReactElement {
           <Markdown source={note.body} className="mt-6" />
         </Suspense>
       </div>
-      <div className="mx-auto max-w-3xl">
+      <div className="min-w-0">
         {newer || older ? (
-          <nav className="mt-16 grid gap-3 pt-8 sm:grid-cols-2">
+          <nav className="mt-12 grid gap-3 sm:grid-cols-2">
             {newer ? (
               <NeighborCard note={newer} direction="newer" />
             ) : (

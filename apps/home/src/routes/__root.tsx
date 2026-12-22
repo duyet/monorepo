@@ -1,14 +1,15 @@
 import "../globals.css";
 
-import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
-import ClerkAuthProvider from "@duyet/components/ClerkAuthProvider";
-import { SiteFooter } from "@duyet/components/SiteFooter";
-import ThemeProvider, { THEME_BOOT_SCRIPT } from "@duyet/components/ThemeProvider";
 import { duyetFaviconHeadLinks } from "@duyet/components/brand/duyet-logo";
 import { duyetFontHeadLinks } from "@duyet/components/brand/fonts";
+import ClerkAuthProvider from "@duyet/components/ClerkAuthProvider";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
+import { SiteFooter } from "@duyet/components/SiteFooter";
 import { SiteHeader } from "@duyet/components/site-header/SiteHeader";
+import ThemeProvider, {
+  THEME_BOOT_SCRIPT,
+} from "@duyet/components/ThemeProvider";
 import { ogMeta } from "@duyet/config/og";
-import { useEffect } from "react";
 import {
   createRootRoute,
   HeadContent,
@@ -16,6 +17,7 @@ import {
   Scripts,
   useRouterState,
 } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { NotFound } from "../components/NotFound";
 import {
   SITE_DESCRIPTION,
@@ -42,12 +44,12 @@ export const Route = createRootRoute({
       }),
       {
         name: "theme-color",
-        content: "#faf9f5",
+        content: "#ffffff",
         media: "(prefers-color-scheme: light)",
       },
       {
         name: "theme-color",
-        content: "#141413",
+        content: "#0a0a0a",
         media: "(prefers-color-scheme: dark)",
       },
       {
@@ -146,7 +148,6 @@ function RootComponent() {
     }
   }, []);
 
-
   const homeLocalNav = [
     { label: "Home", href: "/" },
     { label: "Projects", href: "/projects" },
@@ -164,7 +165,6 @@ function RootComponent() {
           <ArtBackground />
           <SiteHeader
             currentApp="home"
-            cta={{ label: "View projects", href: "/projects" }}
             localNav={homeLocalNav}
             activeHref={pathname}
           />

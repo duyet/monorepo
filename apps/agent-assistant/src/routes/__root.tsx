@@ -1,14 +1,14 @@
 import "../styles.css";
 
-import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
-import { tw } from "@duyet/components/editorial/tw";
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
-  THEME_BOOT_SCRIPT,
   SiteNavV2,
+  THEME_BOOT_SCRIPT,
 } from "@duyet/components";
 import Analytics from "@duyet/components/Analytics";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
+import { tw } from "@duyet/components/editorial/tw";
 import ThemeProvider from "@duyet/components/ThemeProvider";
 import { ogHeadLinks, ogMeta } from "@duyet/config/og";
 import {
@@ -89,7 +89,7 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground />
+          <ArtBackground art="fruit" />
           <div className="min-h-screen relative text-[color:var(--foreground)] overflow-x-hidden flex flex-col justify-between">
             <div className="w-full flex flex-col relative z-20">
               <SiteNavV2
@@ -125,9 +125,30 @@ function EditorialFooter() {
           <span>agent-assistant.duyet.net</span>
         </div>
         <div className="flex items-center gap-4">
-          <a href="https://github.com/duyet" target="_blank" rel="noopener noreferrer" className="hover:text-[color:var(--foreground)] transition-colors">GitHub</a>
-          <a href="https://linkedin.com/in/duyet" target="_blank" rel="noopener noreferrer" className="hover:text-[color:var(--foreground)] transition-colors">LinkedIn</a>
-          <a href="https://x.com/_duyet" target="_blank" rel="noopener noreferrer" className="hover:text-[color:var(--foreground)] transition-colors">Twitter</a>
+          <a
+            href="https://github.com/duyet"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[color:var(--foreground)] transition-colors"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://linkedin.com/in/duyet"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[color:var(--foreground)] transition-colors"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://x.com/_duyet"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[color:var(--foreground)] transition-colors"
+          >
+            Twitter
+          </a>
         </div>
       </div>
     </footer>

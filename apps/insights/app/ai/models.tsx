@@ -27,9 +27,7 @@ export function CCUsageModelsView({
 
   if (!models.length) {
     return (
-      <div
-        className={`rounded-xl p-8 text-center ${className || ""}`}
-      >
+      <div className={`rounded-xl p-8 text-center ${className || ""}`}>
         <p className="text-muted-foreground">No model data available</p>
         <p className="mt-2 text-xs text-muted-foreground">
           Model usage distribution will appear here once data is available
@@ -39,7 +37,7 @@ export function CCUsageModelsView({
   }
 
   return (
-    <div className={`grid gap-6 lg:grid-cols-2 ${className || ""}`}>
+    <div className={`grid gap-6 ${className || ""}`}>
       {/* Token Distribution */}
       <div className="rounded-xl p-4">
         <div className="mb-4">

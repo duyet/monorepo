@@ -1,14 +1,14 @@
 import "../../app/globals.css";
 
-import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
-import Analytics from "@duyet/components/Analytics";
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
-  THEME_BOOT_SCRIPT,
   SiteFooter,
   SiteHeader,
+  THEME_BOOT_SCRIPT,
 } from "@duyet/components";
+import Analytics from "@duyet/components/Analytics";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import ThemeProvider from "@duyet/components/ThemeProvider";
 import { ogMeta } from "@duyet/config/og";
 import {
@@ -31,10 +31,8 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-[400px] items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <h1 className="mb-4 text-6xl font-bold text-foreground">
-          404
-        </h1>
-        <h2 className="mb-4 text-xl font-semibold text-muted-foreground">
+        <h1 className="mb-4 text-6xl font-bold text-foreground">404</h1>
+        <h2 className="mb-4 text-[0.9375rem] font-medium text-muted-foreground">
           Page not found
         </h2>
         <p className="mb-8 text-sm text-muted-foreground">
@@ -43,7 +41,7 @@ function NotFoundComponent() {
         <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
           <Link
             to="/"
-            className="rounded-xl bg-foreground px-6 py-2 font-medium text-background transition-colors hover:bg-[var(--rd-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 dark:bg-white dark:text-foreground dark:focus-visible:ring-neutral-500"
+            className="rounded-xl bg-foreground px-6 py-2 font-medium text-background transition-colors hover:bg-[var(--rd-text-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 dark:bg-white dark:text-foreground dark:focus-visible:ring-neutral-500"
           >
             Back to gallery
           </Link>
@@ -81,22 +79,19 @@ export const Route = createRootRoute({
       }),
       {
         name: "theme-color",
-        content: "#faf9f5",
+        content: "#ffffff",
         media: "(prefers-color-scheme: light)",
       },
       {
         name: "theme-color",
-        content: "#141413",
+        content: "#0a0a0a",
         media: "(prefers-color-scheme: dark)",
       },
     ],
     // No `rel=canonical` at the root: `links` are concatenated across the
     // matched route chain without deduplicating, and /feed already declares
     // its own. Each route owns its canonical.
-    links: [
-      ...duyetFontHeadLinks(),
-      ...duyetFaviconHeadLinks(),
-    ],
+    links: [...duyetFontHeadLinks(), ...duyetFaviconHeadLinks()],
   }),
   notFoundComponent: NotFoundComponent,
   component: RootComponent,
@@ -111,7 +106,7 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground />
+          <ArtBackground art="fruit" />
           <div className="min-h-screen">
             <SiteHeader currentApp="photos" />
             <main className="relative z-10 pb-16">
@@ -119,7 +114,7 @@ function RootComponent() {
                 <Outlet />
               </div>
             </main>
-            <SiteFooter />
+            <SiteFooter art="fruit" />
           </div>
           <Analytics />
         </ThemeProvider>

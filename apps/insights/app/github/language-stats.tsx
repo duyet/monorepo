@@ -56,7 +56,7 @@ export function GitHubLanguageStatsView({
   return (
     <div className="space-y-6">
       {/* Repository Metrics */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {metrics.map((metric) => (
           <CompactMetric
             key={metric.label}
@@ -68,7 +68,7 @@ export function GitHubLanguageStatsView({
       </div>
 
       {/* Language Distribution */}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6">
         {/* Language Chart */}
         <div className="rounded-lg border bg-card p-4">
           <div className="mb-4">

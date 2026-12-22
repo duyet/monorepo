@@ -1,14 +1,8 @@
 import type { Post } from "@duyet/interfaces";
-import { categoryGlyph, PixelTile } from "@duyet/components/editorial/PixelGlyph";
 import { dateFormat } from "@duyet/libs/date";
 import { Link } from "@tanstack/react-router";
 import { postParams } from "@/lib/post-params";
 import { tw } from "@/lib/tw";
-
-function formatPostDate(date: Date | string): string {
-  const d = date instanceof Date ? date : new Date(date);
-  return dateFormat(d, "MMM d, yyyy");
-}
 
 function FeaturedPost({ post }: { post: Post }) {
   const thumbnail = post.thumbnail?.trim();
@@ -18,40 +12,30 @@ function FeaturedPost({ post }: { post: Post }) {
       data-slot="featured-post"
       to="/$year/$month/$slug/"
       params={postParams(post)}
-      className="group grid items-start gap-6 border-y border-[var(--rd-line)] py-6 text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rd-ring)] sm:grid-cols-[minmax(0,1fr)_minmax(0,17rem)]"
+      className="group block text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--rd-ring)]"
     >
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className={`${tw.label} text-[var(--rd-text)]`}>Featured</span>
-          <span className={tw.label}>{post.category}</span>
-        </div>
-        <h2 className="mt-4 mb-0 text-[1.625rem] font-medium leading-[1.2] tracking-[-0.02em] text-[var(--rd-text)] text-balance transition-colors group-hover:text-[var(--rd-accent-ink)]">
-          {post.title}
-        </h2>
-        {post.excerpt ? (
-          <p className={`${tw.rowDesc} mt-2.5 mb-0 line-clamp-3 max-w-[52ch]`}>
-            {post.excerpt}
-          </p>
-        ) : null}
-        <p className={`${tw.time} mt-5 mb-0`}>
-          {formatPostDate(post.date)} ·{" "}
-          {Math.max(1, Math.round(post.readingTime ?? 1))} min
-        </p>
-      </div>
       {thumbnail ? (
         <img
           src={thumbnail}
           alt=""
-          className="aspect-[3/2] w-full border border-[var(--rd-border)] object-cover object-top max-sm:order-first"
+          className="mb-3 block aspect-[2/1] w-full object-cover object-top"
         />
-      ) : (
-        <PixelTile
-          name={categoryGlyph(post.category)}
-          className="max-sm:order-first sm:h-32 sm:w-32 sm:justify-self-end"
-        />
-      )}
+      ) : null}
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="m-0 text-[1.125rem] leading-[1.4] font-medium tracking-[-0.01em] text-[var(--rd-text)] text-balance decoration-[var(--rd-text-4)] underline-offset-[3px] group-hover:underline">
+          {post.title}
+        </h2>
+        <span className={`${tw.time} shrink-0`}>
+          {dateFormat(new Date(post.date), "dd MMM")}
+        </span>
+      </div>
+      {post.excerpt ? (
+        <p className={`${tw.leadBare} mt-1 mb-0 line-clamp-3`}>
+          {post.excerpt}
+        </p>
+      ) : null}
     </Link>
   );
 }
 
-export { FeaturedPost, formatPostDate };
+export { FeaturedPost };

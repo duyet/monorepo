@@ -34,7 +34,7 @@ export function SocialHandles({ className }: { className?: string }) {
           target="_blank"
           rel="noreferrer"
           aria-label={label}
-          className="inline-flex items-center text-inherit no-underline transition-colors hover:text-[var(--rd-accent-ink)]"
+          className="inline-flex items-center text-inherit no-underline transition-colors hover:text-[var(--rd-text)]"
         >
           <Logo className="h-3.5 w-3.5 shrink-0" />
         </a>

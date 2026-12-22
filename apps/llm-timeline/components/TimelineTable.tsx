@@ -85,26 +85,31 @@ export function TimelineTable({ modelsByYear }: TimelineTableProps) {
     virtualRows.length > 0 ? virtualRows[0].start - scrollMargin : 0;
   const paddingBottom =
     virtualRows.length > 0
-      ? virtualizer.getTotalSize() - (virtualRows[virtualRows.length - 1].end - scrollMargin)
+      ? virtualizer.getTotalSize() -
+        (virtualRows[virtualRows.length - 1].end - scrollMargin)
       : 0;
 
   return (
     <Table className="table-fixed">
       <TableHeader>
         <TableRow className="bg-[var(--rd-surface-2)]">
-          <TableHead className="w-[34%] px-4 py-2.5 font-[family-name:var(--font-mono)] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[var(--rd-text-3)]">
+          <TableHead className="w-[34%] px-4 py-2.5 text-xs font-medium text-[var(--rd-text-3)]">
             Model
           </TableHead>
-          <TableHead className={`w-[26%] px-4 py-2.5 font-[family-name:var(--font-mono)] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[var(--rd-text-3)] ${SM_ONLY}`}>
+          <TableHead
+            className={`w-[26%] px-4 py-2.5 text-xs font-medium text-[var(--rd-text-3)] ${SM_ONLY}`}
+          >
             Organization
           </TableHead>
-          <TableHead className={`w-[14%] px-4 py-2.5 font-[family-name:var(--font-mono)] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[var(--rd-text-3)] ${SM_ONLY}`}>
+          <TableHead
+            className={`w-[14%] px-4 py-2.5 text-xs font-medium text-[var(--rd-text-3)] ${SM_ONLY}`}
+          >
             Date
           </TableHead>
-          <TableHead className="w-[13%] px-4 py-2.5 font-[family-name:var(--font-mono)] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[var(--rd-text-3)]">
+          <TableHead className="w-[13%] px-4 py-2.5 text-xs font-medium text-[var(--rd-text-3)]">
             Params
           </TableHead>
-          <TableHead className="w-[13%] px-4 py-2.5 font-[family-name:var(--font-mono)] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[var(--rd-text-3)]">
+          <TableHead className="w-[13%] px-4 py-2.5 text-xs font-medium text-[var(--rd-text-3)]">
             License
           </TableHead>
         </TableRow>
@@ -132,7 +137,7 @@ export function TimelineTable({ modelsByYear }: TimelineTableProps) {
                     <span className="text-lg font-bold text-[var(--rd-text-2)]">
                       {row.year}
                     </span>
-                    <span className="font-[family-name:var(--font-mono)] text-[10.5px] font-medium uppercase tracking-[0.14em] text-[var(--rd-text-3)]">
+                    <span className="text-xs font-medium text-[var(--rd-text-3)]">
                       {row.modelCount} model{row.modelCount !== 1 ? "s" : ""}
                     </span>
                   </div>

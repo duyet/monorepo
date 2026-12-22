@@ -16,7 +16,7 @@ function ContactCard() {
       </p>
       <div className="flex gap-[8px]">
         <input
-          className="border border-[var(--rd-border)] flex-1 font-inherit text-[13.5px] px-[13px] py-[11px] outline-none bg-[var(--rd-bg)] text-[var(--rd-text)] border border-[var(--rd-border)] "
+          className="flex-1 font-inherit text-[13.5px] px-[13px] py-[11px] outline-none bg-[var(--rd-bg)] text-[var(--rd-text)] border border-[var(--rd-border-2)] "
           placeholder="Your message…"
           value={val}
           onChange={(e) => setVal(e.target.value)}

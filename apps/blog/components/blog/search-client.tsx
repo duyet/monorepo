@@ -128,17 +128,22 @@ export function SearchClient({ posts, categories, tags }: SearchClientProps) {
   }, [filteredPosts]);
 
   return (
-    <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
-      {/* Filters Sidebar */}
-      <aside className="lg:w-64 lg:flex-shrink-0">
-        <SearchFilters categories={categories} tags={tags} />
-      </aside>
+    <div className="flex flex-col gap-4">
+      <SearchBar placeholder="Search by title, category, or tags..." />
 
-      {/* Results Area */}
-      <div className="flex flex-1 flex-col gap-6">
-        <SearchBar placeholder="Search by title, category, or tags..." />
+      <details open={hasFilters && !query ? true : undefined}>
+        <summary className="cursor-pointer py-1 text-[0.8125rem] text-[var(--rd-text-3)] hover:text-[var(--rd-text)]">
+          Filters
+        </summary>
+        <SearchFilters
+          categories={categories}
+          tags={tags}
+          className="mt-2 bg-card p-[18px]"
+        />
+      </details>
 
-        <div className="flex flex-col gap-4 border-y border-[var(--border-faint)] py-4 lg:py-5">
+      <div>
+        <div className="flex flex-col gap-4">
           {hasFilters && (
             <p className="text-sm text-muted-foreground">
               Found {sortedPosts.length}{" "}

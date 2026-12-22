@@ -1,26 +1,35 @@
 import { Row } from "@duyet/components/editorial/Row";
 import { Split } from "@duyet/components/editorial/Split";
-import { distanceToNow } from "@duyet/libs/date";
-import { useMemo, useState, type ReactElement } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { getPostsByAllYear } from "@/lib/posts";
-import { getShortforms } from "@/lib/shortforms";
-import type { Shortform } from "@/lib/shortforms";
-import { buildListHead } from "@/lib/head";
-import { FeaturedPost } from "@/components/home/FeaturedPost";
-import { PostList } from "@/components/home/PostList";
-import { tw } from "@/lib/tw";
+import { dateFormat } from "@duyet/libs/date";
 import {
   PROJECT_BACKLINKS,
   referralRel,
   withReferral,
 } from "@duyet/urls/referral";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { type ReactElement, useMemo, useState } from "react";
+import { FeaturedPost } from "@/components/home/FeaturedPost";
+import { PostList } from "@/components/home/PostList";
+import { buildListHead } from "@/lib/head";
+import { getPostsByAllYear } from "@/lib/posts";
+import type { Shortform } from "@/lib/shortforms";
+import { getShortforms } from "@/lib/shortforms";
+import { tw } from "@/lib/tw";
 
 // ---------------------------------------------------------------------------
 // Blog intro text
 // ---------------------------------------------------------------------------
 const BLOG_INTRO =
   "Notes on data engineering, distributed systems, Rust, and — lately — AI agents. I've been writing here since 2015; some posts are reference docs I keep coming back to, others are thinking out loud.";
+
+const BLOG_LINKS = [
+  { to: "/notes/", label: "Notes" },
+  { to: "/series/", label: "Series" },
+  { to: "/tags/", label: "Tags" },
+  { to: "/categories/", label: "Categories" },
+  { to: "/archives/", label: "Archives" },
+  { to: "/search/", label: "Search" },
+] as const;
 
 // ---------------------------------------------------------------------------
 // Route & loader
@@ -40,7 +49,7 @@ export const Route = createFileRoute("/")({
   loader: async () => {
     const [postsByYear, shortforms] = await Promise.all([
       getPostsByAllYear(),
-      Promise.resolve(getShortforms(4)),
+      Promise.resolve(getShortforms(5)),
     ]);
     return { postsByYear, shortforms };
   },
@@ -130,10 +139,7 @@ function HomePage(): ReactElement {
       .map(([name, count]) => ({ name, count }));
   }, [topLevel]);
 
-  // Stats
   const totalPosts = topLevel.length;
-  const totalYears = years.length;
-  const sinceYear = years[years.length - 1];
 
   // Category filter state
   const [activeCategory, setActiveCategory] = useState("All");
@@ -145,43 +151,27 @@ function HomePage(): ReactElement {
       : topLevel.filter((p) => p.category === activeCategory);
   }, [topLevel, activeCategory]);
 
-  const quietLink =
-    "text-[var(--rd-text-2)] no-underline hover:text-[var(--rd-accent-ink)]";
-
   return (
-    <div className="pb-[clamp(3rem,6vw,5rem)]">
-      <Split
-        sticky
-        className="pt-[clamp(2.5rem,6vw,4.5rem)]"
-        rail={
-          <header>
-            <h1 className={tw.display}>
-              Notes, mostly on{" "}
-              <span className="text-[var(--rd-accent)]">data &amp; agents</span>
-              .
-            </h1>
-            <p className={`${tw.rowDesc} mt-4 mb-0 max-w-[60ch] text-pretty`}>
-              {BLOG_INTRO}
-            </p>
-            <div className={`${tw.time} mt-5 flex flex-wrap gap-x-4 gap-y-1`}>
-              <span>{totalPosts} posts</span>
-              <span>{totalYears} years</span>
-              <span>since {sinceYear}</span>
-            </div>
-            <div className={`${tw.time} mt-2 flex flex-wrap gap-x-4 gap-y-1`}>
-              <Link to="/archives/" className={quietLink}>
-                archive
-              </Link>
-              <Link to="/series/" className={quietLink}>
-                series
-              </Link>
-              <Link to="/tags/" className={quietLink}>
-                tags
-              </Link>
-            </div>
-          </header>
-        }
-      >
+    <>
+      <header className={`${tw.wrap} pt-12`}>
+        <h1 className={tw.display}>Notes, mostly on data &amp; agents</h1>
+        <p className={tw.lead}>{BLOG_INTRO}</p>
+        <nav
+          aria-label="Blog"
+          className="mt-3 flex flex-wrap gap-x-4 gap-y-1 max-sm:gap-y-3"
+        >
+          {BLOG_LINKS.map(({ to, label }) => (
+            <Link key={to} to={to} className={tw.link}>
+              {label}
+            </Link>
+          ))}
+          <a href="/rss.xml" className={tw.link}>
+            RSS
+          </a>
+        </nav>
+      </header>
+
+      <div className={`${tw.wrap} pt-8`}>
         {featured ? <FeaturedPost post={featured} /> : null}
         <PostList
           filteredPosts={filteredPosts}
@@ -191,72 +181,65 @@ function HomePage(): ReactElement {
           setActiveCategory={setActiveCategory}
           totalPosts={totalPosts}
         />
-      </Split>
+      </div>
 
       {shortforms.length > 0 ? (
-        <section aria-label="Quick notes">
+        <section aria-label="Notes">
           <Split
             className={tw.section}
             rail={
-              <>
-                <h2 className={tw.secTitle}>Quick notes</h2>
-                <Link to="/notes/" className={`${tw.link} mt-1`}>
+              <div className={tw.secHead}>
+                <h2 className={tw.secTitle}>Notes</h2>
+                <Link to="/notes/" className={tw.link}>
                   All notes <span aria-hidden="true">→</span>
                 </Link>
-              </>
+              </div>
             }
           >
-            <div className="border-t border-[var(--rd-line)]">
-              {shortforms.map((note) => (
-                <Link
-                  key={note.id}
-                  to="/note/$id/"
-                  params={{ id: note.id }}
-                  className={`${tw.row} grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto]`}
-                >
-                  <Row
-                    layout="stacked"
-                    title={note.title || note.excerpt}
-                    desc={
-                      note.title && note.excerpt !== note.title
-                        ? note.excerpt
-                        : undefined
-                    }
-                    meta={distanceToNow(note.date)}
-                  />
-                </Link>
-              ))}
-            </div>
+            {shortforms.map((note) => (
+              <Link
+                key={note.id}
+                to="/note/$id/"
+                params={{ id: note.id }}
+                className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
+              >
+                <Row
+                  title={note.title || note.excerpt}
+                  desc={
+                    note.title && note.excerpt !== note.title
+                      ? note.excerpt
+                      : undefined
+                  }
+                  meta={dateFormat(new Date(note.date), "dd MMM")}
+                />
+              </Link>
+            ))}
           </Split>
         </section>
       ) : null}
 
-      <nav aria-label="Projects">
-        <Split
-          className={tw.section}
-          rail={<h2 className={tw.secTitle}>Also shipping</h2>}
-        >
-          <div className="flex flex-wrap gap-x-5 gap-y-2 lg:pt-0.5">
-            {PROJECT_BACKLINKS.map((project) => {
-              const href = withReferral(project.href, {
-                source: "blog.duyet.net",
-                campaign: "blog-home",
-                content: project.label,
-              });
-              return (
-                <a
-                  key={project.href}
-                  href={href}
-                  rel={referralRel(href)}
-                  className={tw.link}
-                >
-                  {project.label}
-                </a>
-              );
-            })}
-          </div>
-        </Split>
+      <nav aria-label="Projects" className={`${tw.wrap} ${tw.section}`}>
+        <h2 className={`${tw.secTitle} mb-2`}>Also shipping</h2>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 max-sm:gap-y-3">
+          {PROJECT_BACKLINKS.map((project) => {
+            const href = withReferral(project.href, {
+              source: "blog.duyet.net",
+              campaign: "blog-home",
+              content: project.label,
+            });
+            return (
+              <a
+                key={project.href}
+                href={href}
+                rel={referralRel(href)}
+                className={tw.link}
+              >
+                {project.label}
+              </a>
+            );
+          })}
+        </div>
       </nav>
-    </div>
+    </>
   );
 }

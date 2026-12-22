@@ -104,7 +104,7 @@ const ComposerAction: FC = () => {
         <ComposerPrimitive.Send asChild>
           <button
             type="submit"
-            className="aui-composer-send size-8 rounded-lg bg-[color:var(--rd-text)] text-[color:var(--rd-bg)] hover:bg-[color:var(--rd-accent)] active:scale-95 transition-all flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:scale-100 disabled:cursor-not-allowed shadow-[0_2px_4px_rgba(204,120,92,0.2)]"
+            className="aui-composer-send size-8 rounded-lg bg-[color:var(--rd-text)] text-[color:var(--rd-bg)] hover:bg-[color:var(--rd-text-2)] active:scale-95 transition-all flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:scale-100 disabled:cursor-not-allowed shadow-[0_2px_4px_rgba(204,120,92,0.2)]"
             aria-label="Send message"
           >
             <PaperPlaneTilt className="size-4 weight-fill" />

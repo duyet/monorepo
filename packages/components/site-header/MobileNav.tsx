@@ -47,11 +47,11 @@ export function MobileNav({
   }, [open]);
 
   return (
-    <div ref={containerRef} className="relative lg:hidden">
+    <div ref={containerRef} className="relative md:hidden">
       <Button
         variant="ghost"
         size="icon"
-        className="-mr-2"
+        className="-mr-3 h-11 w-11"
         onClick={() => setOpen((v) => !v)}
         aria-label="Open menu"
         aria-expanded={open}

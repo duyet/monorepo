@@ -115,7 +115,7 @@ function PostPage() {
       <PostHero post={post} />
 
       {/* Body + floating TOC */}
-      <div className="mx-auto max-w-[1680px] px-[var(--rd-pad)] pt-8">
+      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-6">
         <div className="post-body min-w-0">
           <Content post={post} />
         </div>

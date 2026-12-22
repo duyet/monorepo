@@ -1,11 +1,11 @@
 import { Eyebrow } from "@duyet/components";
-import type { LoaderData } from "./types";
 import {
   InsightAreaChart,
-  InsightStackedBarChart,
   InsightDonutChart,
+  InsightStackedBarChart,
 } from "./charts";
-import { shortDate, formatNumber, formatCompact } from "./helpers";
+import { formatCompact, formatNumber, shortDate } from "./helpers";
+import type { LoaderData } from "./types";
 
 function TokenAttributionSection({ data }: { data: LoaderData }) {
   const efficiency = [...data.ccEfficiency].reverse().map((d) => ({
@@ -36,12 +36,10 @@ function TokenAttributionSection({ data }: { data: LoaderData }) {
     <>
       {/* Stacked bar chart: daily tokens by model */}
       <div className="rd-g2 mt-3">
-        <div className="rd-card p-[clamp(22px,2.6vw,30px)]">
+        <div className="rd-card p-[18px]">
           <div className="mb-5">
             <Eyebrow>AI · ccusage</Eyebrow>
-            <h3
-              className="text-[1.35rem] mt-[10px] tracking-[-0.03em]"
-            >
+            <h3 className="text-[1.35rem] mt-[10px] tracking-[-0.03em]">
               Where the tokens went
             </h3>
             <p className="font-mono text-[var(--rd-text-3)] text-xs mt-1">
@@ -54,12 +52,10 @@ function TokenAttributionSection({ data }: { data: LoaderData }) {
           />
         </div>
 
-        <div className="rd-card p-[clamp(22px,2.6vw,30px)]">
+        <div className="rd-card p-[18px]">
           <div className="mb-5">
             <Eyebrow>Efficiency · ccusage</Eyebrow>
-            <h3
-              className="text-[1.35rem] mt-[10px] tracking-[-0.03em]"
-            >
+            <h3 className="text-[1.35rem] mt-[10px] tracking-[-0.03em]">
               Tokens per dollar
             </h3>
             <p className="font-mono text-[var(--rd-text-3)] text-xs mt-1">
@@ -75,12 +71,10 @@ function TokenAttributionSection({ data }: { data: LoaderData }) {
         </div>
 
         {/* Model cost donut */}
-        <div className="rd-card p-[clamp(22px,2.6vw,30px)]">
+        <div className="rd-card p-[18px]">
           <div className="mb-5">
             <Eyebrow>AI · spend share</Eyebrow>
-            <h3
-              className="text-[1.35rem] mt-[10px] tracking-[-0.03em]"
-            >
+            <h3 className="text-[1.35rem] mt-[10px] tracking-[-0.03em]">
               Where the money went
             </h3>
             <p className="font-mono text-[var(--rd-text-3)] text-xs mt-1">
@@ -96,14 +90,10 @@ function TokenAttributionSection({ data }: { data: LoaderData }) {
 
       {/* Top sessions by tokens */}
       {projects.length > 0 && (
-        <div
-          className="rd-card p-[clamp(22px,2.6vw,30px)] mt-3"
-        >
+        <div className="rd-card p-[18px] mt-3">
           <div className="mb-2">
             <Eyebrow>Projects · ccusage</Eyebrow>
-            <h3
-              className="text-[1.35rem] mt-[10px] tracking-[-0.03em]"
-            >
+            <h3 className="text-[1.35rem] mt-[10px] tracking-[-0.03em]">
               Top sessions by tokens
             </h3>
           </div>
@@ -114,14 +104,10 @@ function TokenAttributionSection({ data }: { data: LoaderData }) {
                 className="rd-row grid-cols-[1fr_auto] gap-[18px] items-center"
               >
                 <div className="min-w-0">
-                  <span
-                    className="font-mono text-[13.5px] block truncate"
-                  >
+                  <span className="font-mono text-[13.5px] block truncate">
                     {item.label}
                   </span>
-                  <span
-                    className="font-mono text-[var(--rd-text-3)] text-xs"
-                  >
+                  <span className="font-mono text-[var(--rd-text-3)] text-xs">
                     {item.meta}
                   </span>
                 </div>

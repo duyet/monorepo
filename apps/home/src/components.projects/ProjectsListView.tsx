@@ -24,15 +24,8 @@ export function ProjectsListView({
   return (
     <div>
       {Array.from(grouped.entries()).map(([category, entries]) => (
-        <section
-          key={category}
-          className="mt-5 grid gap-x-8 first:mt-0 lg:grid-cols-[7rem_minmax(0,1fr)]"
-        >
-          <CategoryHeader
-            category={category}
-            count={entries.length}
-            className="lg:sticky lg:top-[calc(var(--rd-nav-h)+1rem)] lg:self-start lg:pt-3"
-          />
+        <section key={category} className="mt-8 first:mt-0">
+          <CategoryHeader category={category} count={entries.length} />
           <div>
             {entries.map((item) => (
               <ProjectListRow key={item.name} item={item} />

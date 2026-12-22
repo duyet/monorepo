@@ -41,7 +41,11 @@ export function GlobalNav({
   }, [openDropdown]);
 
   return (
-    <nav ref={containerRef} className="flex items-center" aria-label="Site">
+    <nav
+      ref={containerRef}
+      className="flex flex-wrap items-center gap-x-3.5"
+      aria-label="Site"
+    >
       {excludeLocalNavItems(
         filterGlobalNav(GLOBAL_NAV, currentApp),
         localNav

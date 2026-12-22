@@ -3,8 +3,8 @@ import { extractHeadings } from "@duyet/libs/extractHeadings";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ReadingProgress } from "@/components/post/ReadingProgress";
 import { buildArticleHead } from "@/lib/head";
-import type { ChildNavItem } from "@/lib/posts";
 import { ogAbsolute, ogCardPath } from "@/lib/og";
+import type { ChildNavItem } from "@/lib/posts";
 import {
   fetchAllPosts,
   getChildren,
@@ -143,7 +143,7 @@ function ChildPostPage() {
       <PostHero post={post} />
 
       {/* Body + floating TOC */}
-      <div className="mx-auto max-w-[1680px] px-[var(--rd-pad)] pt-8">
+      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-6">
         <div className="post-body min-w-0">
           <Content post={post} />
         </div>

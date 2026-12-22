@@ -140,9 +140,7 @@ function LinkedList({
 }): ReactElement {
   return (
     <div className="mt-5">
-      <h2 className="mb-1 text-xs font-mono uppercase tracking-widest text-muted-foreground">
-        {heading}
-      </h2>
+      <h2 className="mb-1 text-[0.8125rem] text-muted-foreground">{heading}</h2>
       <ul className="space-y-0.5">
         {ids.map((s) => {
           const item = nodeMap[s];

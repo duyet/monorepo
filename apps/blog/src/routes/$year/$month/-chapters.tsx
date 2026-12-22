@@ -1,8 +1,8 @@
-import { tw } from "@/lib/tw";
 import type { Post } from "@duyet/interfaces";
 import { formatReadingTime } from "@duyet/libs/date";
-import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { tw } from "@/lib/tw";
 
 /**
  * Chapters list shown on a parent post: an ordered set of child posts.
@@ -26,10 +26,8 @@ export function Chapters({
   if (!hasValidParent) return null;
 
   return (
-    <section className="mx-auto mt-16 mb-8 max-w-[calc(68ch+2*var(--rd-pad))] px-[var(--rd-pad)]">
-      <p className={`${tw.secTitle} mb-4`}>
-        Chapters
-      </p>
+    <section className="mx-auto mt-12 max-w-[var(--rd-maxw)] px-[var(--rd-pad)]">
+      <p className={`${tw.secTitle} mb-4`}>Chapters</p>
       <div className="rd-rows">
         {chapters.map((child, i) => {
           // child.slug e.g. "/2026/01/coding-agent/claude-code"
@@ -42,13 +40,11 @@ export function Chapters({
               className="rd-row cursor-pointer no-underline text-inherit"
               style={{ gridTemplateColumns: "auto 1fr auto" }}
             >
-              <span className="font-mono text-[var(--rd-text-3)] text-base leading-none tabular-nums w-[28px]">
+              <span className="font-mono text-[var(--rd-text-3)] text-xs tabular-nums w-5">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="min-w-0">
-                <span className="font-[550] text-[clamp(14px,1.4vw,16px)] tracking-tight">
-                  {child.title}
-                </span>
+                <span className="text-[0.9375rem]">{child.title}</span>
                 {child.excerpt && (
                   <>
                     <span className="text-[var(--rd-text-3)] mx-1.5">—</span>
@@ -64,10 +60,7 @@ export function Chapters({
                     {formatReadingTime(child.readingTime)}
                   </span>
                 )}
-                <ArrowRight
-                  size={15}
-                  className="text-[var(--rd-text-4)]"
-                />
+                <ArrowRight size={15} className="text-[var(--rd-text-4)]" />
               </span>
             </Link>
           );

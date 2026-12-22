@@ -37,9 +37,9 @@ function DreamPage() {
   const { html, lastDream } = Route.useLoaderData();
 
   return (
-    <main className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(2.5rem,6vw,4.5rem)]">
+    <main className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
       <div className="mb-8">
-        <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-3">
+        <p className="text-[0.8125rem] text-muted-foreground mb-3">
           Knowledge Base
         </p>
         <h1 className={`${tw.pageTitle} !mb-2`}>Dream</h1>

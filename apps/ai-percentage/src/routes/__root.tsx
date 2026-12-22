@@ -1,15 +1,15 @@
 import { tw } from "@duyet/components/editorial/tw";
 import "../styles.css";
 
-import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
-import Analytics from "@duyet/components/Analytics";
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
-  THEME_BOOT_SCRIPT,
   SiteFooter,
   SiteHeader,
+  THEME_BOOT_SCRIPT,
 } from "@duyet/components";
+import Analytics from "@duyet/components/Analytics";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import ThemeProvider from "@duyet/components/ThemeProvider";
 import { ogHeadLinks, ogMeta } from "@duyet/config/og";
 import {
@@ -77,7 +77,7 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground />
+          <ArtBackground art="jasmine" />
           <div className="min-h-screen text-foreground">
             <SiteHeader currentApp="ai-percentage" />
             <main className="relative z-10">
@@ -85,7 +85,7 @@ function RootComponent() {
                 <Outlet />
               </div>
             </main>
-            <SiteFooter />
+            <SiteFooter art="jasmine" />
           </div>
         </ThemeProvider>
         <Analytics />

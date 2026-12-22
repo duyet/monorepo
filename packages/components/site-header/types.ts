@@ -78,6 +78,4 @@ export interface SiteHeaderProps {
   activeHref?: string;
   className?: string;
   hideThemeToggle?: boolean;
-  /** Right-side primary button. */
-  cta?: { label: string; href: string };
 }

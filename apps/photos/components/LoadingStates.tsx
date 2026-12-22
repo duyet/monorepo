@@ -17,11 +17,7 @@ export function ImageSkeleton({
 }: ImageSkeletonProps) {
   return (
     <div
-      className={cn(
-        "bg-muted",
-        animated && "animate-pulse",
-        className
-      )}
+      className={cn("bg-muted", animated && "animate-pulse", className)}
       style={{ aspectRatio }}
       aria-label="Loading image..."
       role="status"
@@ -54,16 +50,16 @@ export function EmptyState({
       )}
     >
       <div className="max-w-md space-y-4">
-        {icon && <div className="mx-auto w-fit text-[var(--rd-text-3)]">{icon}</div>}
+        {icon && (
+          <div className="mx-auto w-fit text-[var(--rd-text-3)]">{icon}</div>
+        )}
 
         <div>
-          <h3 className="text-lg font-medium text-foreground">
+          <h3 className="text-[0.9375rem] font-medium text-foreground">
             {title}
           </h3>
           {description && (
-            <p className="mt-1 text-sm text-muted-foreground">
-              {description}
-            </p>
+            <p className="mt-1 text-sm text-muted-foreground">{description}</p>
           )}
         </div>
 

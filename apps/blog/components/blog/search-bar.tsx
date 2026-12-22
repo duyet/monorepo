@@ -140,15 +140,13 @@ export function SearchBar({
           onBlur={handleBlur}
           placeholder={placeholder}
           className={cn(
-            "w-full bg-transparent border-0 border-b border-border rounded-none py-3 text-lg text-foreground transition-colors placeholder:text-muted-foreground focus:outline-none focus:border-b-foreground",
-            inputClassName,
+            "w-full bg-transparent border-0 border-b border-input rounded-none py-3 text-lg text-foreground transition-colors placeholder:text-muted-foreground focus:outline-none focus:border-b-foreground",
+            inputClassName
           )}
           autoComplete="off"
         />
         <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">
-          <kbd className="hidden font-mono text-[10px] uppercase tracking-wider sm:inline-block">
-            press /
-          </kbd>
+          <kbd className="hidden text-xs r sm:inline-block">press /</kbd>
         </div>
       </form>
 

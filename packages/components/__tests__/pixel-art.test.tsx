@@ -3,7 +3,6 @@ import { resolve } from "node:path";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ArtBackground } from "../editorial/ArtBackground";
-import { categoryGlyph, glyphPath } from "../editorial/PixelGlyph";
 
 const css = readFileSync(resolve(__dirname, "../styles.css"), "utf8");
 
@@ -32,19 +31,5 @@ describe("ArtBackground", () => {
       const declared = css.match(new RegExp(`${token}: url\\(.*?width='(\\d+)'`));
       expect(`${declared?.[1]}px`).toBe(tile);
     }
-  });
-});
-
-describe("pixel glyphs", () => {
-  it("draws one closed run per inked span", () => {
-    const path = glyphPath("spark");
-    expect(path.startsWith("M5 0h2v1h-2z")).toBe(true);
-    expect(path).toContain("M0 5h12v1h-12z");
-  });
-
-  it("maps categories whatever their case, and falls back for new ones", () => {
-    expect(categoryGlyph("Data Engineering")).toBe("pipeline");
-    expect(categoryGlyph("Javascript")).toBe("braces");
-    expect(categoryGlyph("Something new")).toBe("note");
   });
 });

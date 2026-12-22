@@ -1,4 +1,3 @@
-import type { Model } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -8,6 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import type { Model } from "@/lib/data";
 import { formatDate, getLicenseBadgeVariant } from "@/lib/utils";
 
 interface ComparisonTableProps {
@@ -19,7 +19,7 @@ export function ComparisonTable({ sortedModels }: ComparisonTableProps) {
     <Table>
       <TableHeader>
         <TableRow className="bg-[var(--rd-surface-2)]">
-          <TableHead className="w-32 text-xs uppercase tracking-wider text-muted-foreground">
+          <TableHead className="w-32 text-xs r text-muted-foreground">
             Metric
           </TableHead>
           {sortedModels.map((model) => (
@@ -29,7 +29,7 @@ export function ComparisonTable({ sortedModels }: ComparisonTableProps) {
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          <TableCell className="text-xs font-medium r text-muted-foreground">
             Organization
           </TableCell>
           {sortedModels.map((model) => (
@@ -37,7 +37,7 @@ export function ComparisonTable({ sortedModels }: ComparisonTableProps) {
           ))}
         </TableRow>
         <TableRow>
-          <TableCell className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          <TableCell className="text-xs font-medium r text-muted-foreground">
             Release Date
           </TableCell>
           {sortedModels.map((model) => (
@@ -50,7 +50,7 @@ export function ComparisonTable({ sortedModels }: ComparisonTableProps) {
           ))}
         </TableRow>
         <TableRow>
-          <TableCell className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          <TableCell className="text-xs font-medium r text-muted-foreground">
             Parameters
           </TableCell>
           {sortedModels.map((model) => (
@@ -63,7 +63,7 @@ export function ComparisonTable({ sortedModels }: ComparisonTableProps) {
           ))}
         </TableRow>
         <TableRow>
-          <TableCell className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          <TableCell className="text-xs font-medium r text-muted-foreground">
             License
           </TableCell>
           {sortedModels.map((model) => (
@@ -75,7 +75,7 @@ export function ComparisonTable({ sortedModels }: ComparisonTableProps) {
           ))}
         </TableRow>
         <TableRow>
-          <TableCell className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          <TableCell className="text-xs font-medium r text-muted-foreground">
             Type
           </TableCell>
           {sortedModels.map((model) => (
@@ -85,7 +85,7 @@ export function ComparisonTable({ sortedModels }: ComparisonTableProps) {
           ))}
         </TableRow>
         <TableRow className="border-b-0">
-          <TableCell className="align-top text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          <TableCell className="align-top text-xs font-medium r text-muted-foreground">
             Description
           </TableCell>
           {sortedModels.map((model) => (

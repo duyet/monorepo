@@ -31,7 +31,7 @@ export function ReposView({
 
   return (
     <div className={cn("w-full", className)}>
-      <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-6">
         {repos.map((repo: GithubRepo) => (
           <Repo key={repo.name} repo={repo} />
         ))}
@@ -58,7 +58,9 @@ function Repo({
 
       <div className="space-y-2">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold tracking-tight">{name}</h3>
+          <h3 className="text-[0.9375rem] font-medium tracking-tight">
+            {name}
+          </h3>
           <div className="flex items-center gap-1 text-sm text-muted-foreground">
             <StarIcon className="h-4 w-4" />
             <span>{stargazers_count}</span>
@@ -87,10 +89,7 @@ function Repo({
 }
 
 /** Async wrapper — fetches repos then renders ReposView */
-export async function Repos({
-  owner,
-  className,
-}: RepoProps) {
+export async function Repos({ owner, className }: RepoProps) {
   const repos = await fetchGithubRepos(owner);
   return <ReposView repos={repos} className={className} />;
 }

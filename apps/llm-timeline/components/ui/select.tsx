@@ -1,8 +1,8 @@
-import * as React from "react"
-import { cn } from "@duyet/libs/utils"
+import { cn } from "@duyet/libs/utils";
+import * as React from "react";
 
 interface SelectProps extends React.SelectHTMLAttributes<HTMLSelectElement> {
-  variant?: "default" | "filter"
+  variant?: "default" | "filter";
 }
 
 const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
@@ -16,7 +16,7 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
           "disabled:cursor-not-allowed disabled:opacity-50",
           variant === "filter"
             ? "border border-[var(--rd-border)] bg-[var(--rd-surface)] text-[var(--rd-text)] hover:border-[var(--rd-border-2)]"
-            : "border border-[var(--rd-border)] bg-[var(--rd-bg)]",
+            : "border border-[var(--rd-border-2)] bg-[var(--rd-bg)]",
           className
         )}
         ref={ref}
@@ -24,9 +24,9 @@ const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       >
         {children}
       </select>
-    )
+    );
   }
-)
-Select.displayName = "Select"
+);
+Select.displayName = "Select";
 
-export { Select }
+export { Select };

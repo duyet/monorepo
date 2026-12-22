@@ -18,7 +18,7 @@ function dither(svg: string): string {
 }
 
 const SUBSCRIBE_DITHER = dither(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="7" height="7"><circle cx="1.2" cy="2" r=".7" fill="#c45a2d"/><circle cx="5" cy="5.2" r=".55" fill="#c45a2d" opacity=".7"/><circle cx="4.5" cy="1.2" r=".45" fill="#c45a2d" opacity=".5"/></svg>`
+  `<svg xmlns="http://www.w3.org/2000/svg" width="7" height="7"><circle cx="1.2" cy="2" r=".7" fill="#737373"/><circle cx="5" cy="5.2" r=".55" fill="#737373" opacity=".7"/><circle cx="4.5" cy="1.2" r=".45" fill="#737373" opacity=".5"/></svg>`
 );
 
 export const SUBSCRIBE_STORAGE_KEY = "duyet.newsletter.subscribed";
@@ -108,7 +108,7 @@ function SubscribeForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-2">
+    <form onSubmit={onSubmit} className="flex flex-wrap gap-2">
       <input
         aria-label="Email address"
         type="email"
@@ -116,17 +116,17 @@ function SubscribeForm({
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         placeholder="you@example.com"
-        className="h-9 w-full border border-[var(--rd-border)] bg-[var(--rd-bg)] px-3 text-[13px] text-[var(--rd-text)] outline-none focus:border-[var(--rd-text)]"
+        className="h-9 min-w-0 flex-[1_1_200px] border border-[var(--rd-border-2)] bg-[var(--rd-bg)] px-3 text-[13px] text-[var(--rd-text)] outline-none focus:border-[var(--rd-text)] max-sm:h-11 max-sm:text-base"
       />
       <button
         type="submit"
         disabled={status === "loading"}
-        className="h-9 bg-[var(--rd-text)] px-3 text-[13px] font-medium text-[var(--rd-bg)] disabled:opacity-50"
+        className="h-9 bg-[var(--rd-text)] px-4 text-[13px] font-medium text-[var(--rd-bg)] hover:bg-[var(--rd-text-2)] disabled:opacity-50 max-sm:h-11 max-sm:flex-1"
       >
         {status === "loading" ? "Subscribing…" : "Subscribe"}
       </button>
       {status === "error" && (
-        <p className="text-[12px] text-[var(--rd-down,#b91c1c)]">
+        <p className="m-0 w-full text-[12px] text-[var(--rd-down)]">
           Couldn&apos;t subscribe. Try again.
         </p>
       )}
@@ -138,14 +138,12 @@ function SubscribeDitherPanel(): JSX.Element {
   return (
     <div
       aria-hidden
-      className="relative max-sm:hidden min-h-full self-stretch overflow-hidden bg-[color-mix(in_srgb,var(--rd-accent,#c45a2d)_18%,var(--rd-accent-bg,#fbeee7))] before:pointer-events-none before:absolute before:inset-0 before:bg-[radial-gradient(120%_90%_at_12%_8%,color-mix(in_srgb,var(--rd-accent,#c45a2d)_40%,transparent),transparent_72%)] after:pointer-events-none after:absolute after:inset-0 after:bg-repeat after:opacity-25 after:[background-image:var(--subscribe-dither)] after:[mask-image:linear-gradient(to_top,transparent_18%,black_70%)]"
+      className="relative max-sm:hidden min-h-full self-stretch overflow-hidden bg-[color-mix(in_srgb,var(--rd-accent)_18%,var(--rd-accent-bg))] before:pointer-events-none before:absolute before:inset-0 before:bg-[radial-gradient(120%_90%_at_12%_8%,color-mix(in_srgb,var(--rd-accent)_40%,transparent),transparent_72%)] after:pointer-events-none after:absolute after:inset-0 after:bg-repeat after:opacity-25 after:[background-image:var(--subscribe-dither)] after:[mask-image:linear-gradient(to_top,transparent_18%,black_70%)]"
       style={{ "--subscribe-dither": SUBSCRIBE_DITHER } as CSSProperties}
     >
-      <div className="relative z-10 mt-auto flex min-h-[13.5rem] flex-col justify-end gap-1 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--rd-accent-bg,#fbeee7)_92%,transparent)_0%,transparent_58%)] p-5">
-        <p className="font-mono text-[11px] tracking-[0.04em] text-[var(--rd-accent-ink,#b54a1f)] uppercase">
-          duyet.net
-        </p>
-        <p className="text-[1.35rem] leading-[1.05] tracking-[-0.03em] text-[var(--rd-accent-ink,#b54a1f)]">
+      <div className="relative z-10 mt-auto flex min-h-[13.5rem] flex-col justify-end gap-1 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--rd-accent-bg)_92%,transparent)_0%,transparent_58%)] p-5">
+        <p className="text-xs text-[var(--rd-accent-ink)]">duyet.net</p>
+        <p className="text-[1.35rem] leading-[1.05] tracking-[-0.03em] text-[var(--rd-accent-ink)]">
           Get updates
         </p>
       </div>
@@ -180,7 +178,7 @@ export function SubscribeCapture({
 
   if (subscribed && variant === "button") return null;
 
-  const triggerClass = `border border-[var(--rd-border)] bg-[var(--rd-bg)] px-2.5 py-1 text-[12px] font-medium text-[var(--rd-text)] hover:border-[color-mix(in_srgb,var(--rd-text)_40%,var(--rd-border))] ${className ?? ""}`;
+  const triggerClass = `bg-[var(--rd-surface)] px-2.5 py-1 text-[0.8125rem] text-[var(--rd-text)] hover:bg-[var(--rd-surface-2)] ${className ?? ""}`;
 
   // Radix Dialog crashes SSR here (useRef of null) and Start then paints
   // an empty <main>. Same markup on server and first client paint.
@@ -196,20 +194,18 @@ export function SubscribeCapture({
     if (subscribed) return null;
 
     return (
-      <div className={className}>
-        <p className="mb-4 text-[1.125rem] font-medium tracking-[-0.01em] text-[var(--rd-text)]">
+      <div className={`bg-[var(--rd-surface)] p-[18px] ${className ?? ""}`}>
+        <p className="m-0 mb-1 text-[0.9375rem] font-medium text-[var(--rd-text)]">
           Get updates
         </p>
-        <p className="mb-3 max-w-sm text-[13.5px] leading-snug text-[var(--rd-text-2,#525252)]">
+        <p className="m-0 mb-3 text-[0.8125rem] leading-[1.6] text-[var(--rd-text-2)]">
           A note when I publish something worth reading. No dump.
         </p>
-        <div className="max-w-xs">
-          <SubscribeForm
-            source={source}
-            endpoint={endpoint}
-            onDone={markSubscribed}
-          />
-        </div>
+        <SubscribeForm
+          source={source}
+          endpoint={endpoint}
+          onDone={markSubscribed}
+        />
       </div>
     );
   }
@@ -217,10 +213,7 @@ export function SubscribeCapture({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button
-          type="button"
-          className={triggerClass}
-        >
+        <button type="button" className={triggerClass}>
           Subscribe
         </button>
       </DialogTrigger>

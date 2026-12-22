@@ -1,3 +1,4 @@
+import { useChat } from "@ai-sdk/react";
 import {
   SignedIn,
   SignedOut,
@@ -5,14 +6,17 @@ import {
   UserButton,
   useAuth,
 } from "@clerk/clerk-react";
-import { useChat } from "@ai-sdk/react";
 import { SiteFooter, SiteHeader } from "@duyet/components";
 import type { UIMessage } from "ai";
 import { useCallback, useMemo, useState } from "react";
-import { Button } from "~/components/ui/button";
-import { Alert, AlertDescription, AlertTitle } from "~/components/chatbot/alert";
+import {
+  Alert,
+  AlertDescription,
+  AlertTitle,
+} from "~/components/chatbot/alert";
 import { ChatConversation } from "~/components/chatbot/chat";
 import { PromptForm } from "~/components/chatbot/prompt-form";
+import { Button } from "~/components/ui/button";
 import {
   AgentApiTransport,
   type AgentChatResponse,
@@ -59,14 +63,21 @@ function ChatScreen() {
         getToken,
         onResponse: setLastResponse,
       }),
-    [getToken, sessionId],
+    [getToken, sessionId]
   );
 
-  const { error, messages, regenerate, sendMessage, setMessages, status, stop } =
-    useChat<UIMessage>({
-      id: sessionId,
-      transport,
-    });
+  const {
+    error,
+    messages,
+    regenerate,
+    sendMessage,
+    setMessages,
+    status,
+    stop,
+  } = useChat<UIMessage>({
+    id: sessionId,
+    transport,
+  });
 
   const isBusy = status === "submitted" || status === "streaming";
 
@@ -84,11 +95,11 @@ function ChatScreen() {
       if (!trimmed || isBusy || !isSignedIn) return;
       void sendMessage({ text: trimmed });
     },
-    [isBusy, isSignedIn, sendMessage],
+    [isBusy, isSignedIn, sendMessage]
   );
 
   return (
-      <div className="flex min-h-dvh flex-col overflow-x-hidden">
+    <div className="flex min-h-dvh flex-col overflow-x-hidden">
       <SiteHeader
         currentApp={AGENT_APP_ID}
         localNav={AGENT_NAV}
@@ -160,7 +171,7 @@ function ChatScreen() {
         </div>
       </main>
 
-      <SiteFooter />
+      <SiteFooter art="fruit" />
     </div>
   );
 }

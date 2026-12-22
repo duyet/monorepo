@@ -1,13 +1,12 @@
-import type { Post } from "@duyet/interfaces";
-import { PixelGlyph, categoryGlyph } from "@duyet/components/editorial/PixelGlyph";
 import { Row } from "@duyet/components/editorial/Row";
 import { Split } from "@duyet/components/editorial/Split";
+import type { Post } from "@duyet/interfaces";
 import { dateFormat } from "@duyet/libs/date";
 import { Link } from "@tanstack/react-router";
 import { postParams } from "@/lib/post-params";
 import { tw } from "@/lib/tw";
 
-/** Posts as rows, one block per year with the year in the rail. Newest first. */
+/** Posts as rows, one block per year with the year above it. Newest first. */
 export function PostsByYear({
   postsByYear,
   empty,
@@ -27,15 +26,14 @@ export function PostsByYear({
   }
 
   return (
-    <div className="pb-[clamp(3rem,6vw,5rem)]">
+    <>
       {years.map(([year, posts]) => (
         <section key={year} aria-label={`Posts from ${year}`}>
           <Split
-            className="mt-10 gap-y-2"
-            sticky
+            className="mt-8 gap-1"
             rail={
-              <div className="flex items-baseline gap-3 lg:pt-3">
-                <h2 className={`${tw.display} text-[1.25rem]`}>{year}</h2>
+              <div className="flex items-baseline justify-between gap-3">
+                <h2 className={tw.secTitle}>{year}</h2>
                 <span className={tw.time}>
                   {posts.length} {posts.length === 1 ? "post" : "posts"}
                 </span>
@@ -47,22 +45,18 @@ export function PostsByYear({
                 key={post.slug}
                 to="/$year/$month/$slug/"
                 params={postParams(post)}
-                className={`${tw.row} grid-cols-[1.5rem_3.5rem_minmax(0,1fr)] sm:grid-cols-[1.5rem_3.5rem_minmax(0,1fr)_auto]`}
+                className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
               >
-                <PixelGlyph
-                  name={categoryGlyph(post.category)}
-                  className="text-[var(--rd-text-3)] transition-colors group-hover:text-[var(--rd-accent)]"
-                />
                 <Row
-                  lead={dateFormat(new Date(post.date), "MMM d")}
                   title={post.title}
-                  meta={post.category}
+                  desc={post.category}
+                  meta={dateFormat(new Date(post.date), "dd MMM")}
                 />
               </Link>
             ))}
           </Split>
         </section>
       ))}
-    </div>
+    </>
   );
 }

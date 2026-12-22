@@ -54,7 +54,7 @@ export function CommitTimelineView({ stats }: { stats: CommitStats | null }) {
   return (
     <div className="space-y-6">
       {/* Commit Metrics */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
         {metrics.map((metric) => (
           <CompactMetric
             key={metric.label}

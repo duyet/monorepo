@@ -13,9 +13,8 @@ import { ElsewhereCards } from "../components/about/ElsewhereCards";
 import { ExpertiseGrid } from "../components/about/ExpertiseGrid";
 import { VibeCodingBento } from "../components/about/VibeCodingBento";
 import { HeroStory } from "../components/HeroStory";
-import { tw } from "../lib/tw";
-import { SoftLabel } from "../components/SoftLabel";
 import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
+import { tw } from "../lib/tw";
 
 const contentLastModified = "2026-09-13";
 
@@ -108,7 +107,7 @@ function AboutPage() {
     <div>
       {/* Intro */}
       <section>
-        <div className={`${tw.wrap} pt-[clamp(2.5rem,6vw,4.5rem)] pb-[clamp(2.5rem,5vw,4rem)]`}>
+        <div className={`${tw.wrap} pt-12`}>
           <Reveal>
             <div className="min-w-0 max-w-[46rem]">
               <p className={tw.eyebrow}>About</p>
@@ -136,34 +135,30 @@ function AboutPage() {
       </section>
 
       {/* Focus & stack */}
-      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(40px,5vw,64px)]">
+      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
         <Reveal>
-          <div className="grid gap-4 min-[720px]:grid-cols-2">
-            <article className="border border-[var(--rd-border)] bg-[var(--rd-surface)] p-5">
-              <SoftLabel>Focus</SoftLabel>
-              <p className="mt-3 m-0 text-[0.95rem] leading-[1.6] text-[var(--rd-text-2)]">
-                {focus}
-              </p>
+          <div className="grid gap-5">
+            <article>
+              <h2 className={tw.secTitle}>Focus</h2>
+              <p className={`${tw.leadBare} mt-1 mb-0`}>{focus}</p>
             </article>
-            <article className="border border-[var(--rd-border)] bg-[var(--rd-surface)] p-5">
-              <SoftLabel>Stack</SoftLabel>
-              <p className="mt-3 m-0 text-[0.95rem] leading-[1.6] text-[var(--rd-text-2)]">
-                {stack}
-              </p>
+            <article>
+              <h2 className={tw.secTitle}>Stack</h2>
+              <p className={`${tw.leadBare} mt-1 mb-0`}>{stack}</p>
             </article>
           </div>
         </Reveal>
       </section>
 
       {/* Agents */}
-      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(48px,6vw,80px)]">
+      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
         <Reveal>
           <VibeCodingBento techStack={techStack} />
         </Reveal>
       </section>
 
       {/* Expertise */}
-      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(48px,6vw,80px)]">
+      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
         <Reveal>
           <ExpertiseGrid
             expertise={expertise}
@@ -173,7 +168,7 @@ function AboutPage() {
       </section>
 
       {/* Elsewhere */}
-      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(32px,4vw,48px)]">
+      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
         <Reveal>
           <ElsewhereCards elsewhere={elsewhere} />
         </Reveal>
@@ -185,7 +180,7 @@ function AboutPage() {
           Prefer the long-form{" "}
           <a
             href="https://cv.duyet.net"
-            className="text-inherit underline decoration-[color-mix(in_srgb,var(--rd-accent)_45%,transparent)] underline-offset-[0.14em] hover:decoration-[var(--rd-accent)]"
+            className="text-inherit underline decoration-[var(--rd-text-4)] underline-offset-[0.14em] hover:decoration-[var(--rd-accent)]"
             target="_blank"
             rel="noreferrer"
           >

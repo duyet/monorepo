@@ -119,9 +119,7 @@ export function CardGrid({
 
   if (!cards || cards.length === 0) {
     return (
-      <div
-        className={`text-base text-muted-foreground ${className}`}
-      >
+      <div className={`text-base text-muted-foreground ${className}`}>
         No cards available
       </div>
     );
@@ -129,8 +127,8 @@ export function CardGrid({
 
   const colsMap = {
     2: "grid-cols-1 sm:grid-cols-2",
-    3: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
-    4: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
+    3: "grid-cols-1 sm:grid-cols-2",
+    4: "grid-cols-1 sm:grid-cols-2",
   };
 
   return (

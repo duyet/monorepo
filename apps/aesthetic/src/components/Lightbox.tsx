@@ -48,7 +48,7 @@ function LikeButton({ id }: { id: string }) {
       aria-pressed={liked}
       aria-label={liked ? "Unlike" : "Like"}
       className={`flex size-9 shrink-0 items-center justify-center rounded-full text-lg transition hover:bg-white/10 ${
-        liked ? "text-[var(--rd-accent)]" : "text-white/70 hover:text-white"
+        liked ? "text-red-500" : "text-white/70 hover:text-white"
       }`}
     >
       <span aria-hidden="true">{liked ? "♥" : "♡"}</span>

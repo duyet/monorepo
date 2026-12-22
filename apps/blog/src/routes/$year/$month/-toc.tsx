@@ -2,7 +2,7 @@ import type { TOCItem } from "@duyet/libs/extractHeadings";
 import { List, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-const TOC_TOP = 96; // matches `top-24` (6rem)
+const TOC_TOP = 80; // matches `top-20` (5rem)
 const TOC_GAP = 24; // breathing room before the TOC yields to the footer
 
 // Persist the reader's "hide the table of contents" choice for a year so the
@@ -11,9 +11,7 @@ const TOC_GAP = 24; // breathing room before the TOC yields to the footer
 const TOC_COOKIE = "toc-dismissed";
 function readTocDismissed(): boolean {
   if (typeof document === "undefined") return false;
-  return document.cookie
-    .split("; ")
-    .some((c) => c === `${TOC_COOKIE}=1`);
+  return document.cookie.split("; ").some((c) => c === `${TOC_COOKIE}=1`);
 }
 function writeTocDismissed(dismissed: boolean): void {
   if (typeof document === "undefined") return;
@@ -47,8 +45,7 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
   // Auto-open the overlay only when the sidebar can't show because it would
   // overlap or collide with the footer — NOT when the reader chose to hide it.
   useEffect(() => {
-    const shouldOpenOverlay =
-      !isSidebarDismissed && (hidden || isOverlapping);
+    const shouldOpenOverlay = !isSidebarDismissed && (hidden || isOverlapping);
     setIsOverlayOpen(shouldOpenOverlay);
   }, [isSidebarDismissed, hidden, isOverlapping]);
 
@@ -91,10 +88,8 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
       const children = Array.from(prose.children);
       let maxRight = 0;
       for (const child of children) {
-        if (
-          child.tagName === "ASIDE" ||
-          child.classList.contains("toc-aside")
-        ) continue;
+        if (child.tagName === "ASIDE" || child.classList.contains("toc-aside"))
+          continue;
 
         const rect = child.getBoundingClientRect();
         if (rect.width > 0 && rect.right > maxRight) {
@@ -105,7 +100,8 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
       const sidebarWidth = 220;
       const sidebarMargin = 24;
       const gap = 24; // buffer gap
-      const overlapLimit = window.innerWidth - sidebarWidth - sidebarMargin - gap;
+      const overlapLimit =
+        window.innerWidth - sidebarWidth - sidebarMargin - gap;
 
       const overlaps = maxRight > overlapLimit || window.innerWidth < 1280;
       setIsOverlapping(overlaps);
@@ -115,12 +111,12 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
     checkOverlap();
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    
+
     const handleResize = () => {
       onScroll();
       checkOverlap();
     };
-    
+
     window.addEventListener("resize", handleResize);
 
     const observer = new MutationObserver(checkOverlap);
@@ -141,11 +137,6 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
   const showSidebar = !isSidebarDismissed && !isOverlapping && !hidden;
   const showFloatingButton = isSidebarDismissed || isOverlapping || hidden;
 
-  const tocBgStyle = {
-    background: "color-mix(in srgb, var(--background) 90%, transparent)",
-    backdropFilter: "blur(12px)",
-  };
-
   const handleLinkClick = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -159,17 +150,16 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
       {showSidebar && (
         <aside
           ref={asideRef}
-          style={tocBgStyle}
-          className="toc-aside hidden xl:block fixed right-6 top-24 w-[220px] border border-[var(--rd-border)] p-4 transition-all duration-200"
+          className="toc-aside hidden xl:block fixed right-6 top-20 w-[220px] bg-[var(--rd-bg)] p-3 transition-all duration-200"
         >
           <div className="flex items-center justify-between mb-3">
-            <p className="font-mono text-[var(--rd-text-3)] text-[11px] uppercase tracking-[0.06em] flex items-center gap-1.5">
+            <p className="text-[var(--rd-text-3)] text-[13px] flex items-center gap-1.5">
               <List className="h-3.5 w-3.5" />
               On this page
             </p>
             <button
               onClick={hideTOC}
-              className="p-1 hover:bg-[var(--rd-border)]/20 text-[var(--rd-text-3)] hover:text-[var(--rd-text)] transition-colors"
+              className="p-1 text-[var(--rd-text-3)] hover:text-[var(--rd-text)] transition-colors"
               title="Dismiss TOC sidebar"
               aria-label="Dismiss TOC sidebar"
             >
@@ -182,11 +172,11 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
                 key={h.id}
                 href={`#${h.id}`}
                 onClick={(e) => handleLinkClick(e, h.id)}
-                className={`block text-[13px] leading-snug no-underline transition-colors truncate pl-3 -ml-px ${
-                  h.level === 3 ? "pl-6" : ""
+                className={`block text-[13px] leading-snug no-underline transition-colors truncate ${
+                  h.level === 3 ? "pl-3" : ""
                 } ${
                   activeId === h.id
-                    ? "text-[var(--rd-text)] border-l border-[var(--rd-accent)] font-medium"
+                    ? "text-[var(--rd-text)] font-medium"
                     : "text-[var(--rd-text-3)] hover:text-[var(--rd-text)]"
                 }`}
               >
@@ -202,18 +192,15 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
         <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
           {/* Floating TOC Card Overlay */}
           {isOverlayOpen && (
-            <div
-              style={tocBgStyle}
-              className="mb-2 w-72 max-h-[70vh] overflow-y-auto border border-[var(--rd-border)] p-4 animate-in fade-in slide-in-from-bottom-5 duration-200"
-            >
+            <div className="mb-2 w-72 max-h-[70vh] overflow-y-auto bg-[var(--rd-surface)] p-4 animate-in fade-in slide-in-from-bottom-5 duration-200">
               <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.04em] text-[var(--rd-text-3)]">
+                <div className="flex items-center gap-2 text-[13px] text-[var(--rd-text-3)]">
                   <List className="h-3.5 w-3.5" />
                   On this page
                 </div>
                 <button
                   onClick={hideTOC}
-                  className="p-1 hover:bg-[var(--rd-border)]/20 text-[var(--rd-text-3)] hover:text-[var(--rd-text)] transition-colors"
+                  className="p-1 text-[var(--rd-text-3)] hover:text-[var(--rd-text)] transition-colors"
                   aria-label="Close table of contents"
                 >
                   <X className="h-4 w-4" />
@@ -225,11 +212,11 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
                     key={h.id}
                     href={`#${h.id}`}
                     onClick={(e) => handleLinkClick(e, h.id)}
-                    className={`block text-[13px] leading-snug no-underline transition-colors truncate pl-3 -ml-px ${
-                      h.level === 3 ? "pl-6" : ""
+                    className={`block text-[13px] leading-snug no-underline transition-colors truncate ${
+                      h.level === 3 ? "pl-3" : ""
                     } ${
                       activeId === h.id
-                        ? "text-[var(--rd-text)] border-l border-[var(--rd-accent)] font-medium"
+                        ? "text-[var(--rd-text)] font-medium"
                         : "text-[var(--rd-text-3)] hover:text-[var(--rd-text)]"
                     }`}
                   >
@@ -243,10 +230,14 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
           {/* Floating Action Button */}
           <button
             onClick={() => setIsOverlayOpen(!isOverlayOpen)}
-            className="flex h-12 w-12 items-center justify-center bg-[var(--rd-text)] text-[var(--rd-bg)] transition-colors hover:bg-[var(--rd-accent)]"
+            className="flex h-11 w-11 items-center justify-center bg-[var(--rd-text)] text-[var(--rd-bg)] transition-colors hover:bg-[var(--rd-text-2)]"
             aria-label="Toggle Table of Contents"
           >
-            {isOverlayOpen ? <X className="h-5 w-5" /> : <List className="h-5 w-5" />}
+            {isOverlayOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <List className="h-5 w-5" />
+            )}
           </button>
         </div>
       )}

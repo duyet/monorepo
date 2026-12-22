@@ -104,7 +104,7 @@ export function SiteNavV2({
                     href={link.href}
                     aria-current={link.active ? "page" : undefined}
                     className={cn(
-                      "relative flex h-full items-center py-1.5 font-mono text-[0.75rem] tracking-[0.04em] uppercase transition-colors cursor-pointer",
+                      "relative flex h-full items-center py-1.5 text-[0.75rem] transition-colors cursor-pointer",
                       "text-[var(--rd-text-3)] hover:text-foreground",
                       "after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:bg-[var(--rd-accent)]",
                       link.active

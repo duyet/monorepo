@@ -1,9 +1,9 @@
 const DEFAULT_RAMP = [
   "var(--rd-surface-2, #eee)",
-  "color-mix(in srgb, var(--rd-accent, #c45c26) 26%, var(--rd-surface-2, #eee))",
-  "color-mix(in srgb, var(--rd-accent, #c45c26) 50%, var(--rd-surface-2, #eee))",
-  "color-mix(in srgb, var(--rd-accent, #c45c26) 74%, var(--rd-surface-2, #eee))",
-  "var(--rd-accent, #c45c26)",
+  "color-mix(in srgb, var(--rd-accent) 26%, var(--rd-surface-2, #eee))",
+  "color-mix(in srgb, var(--rd-accent) 50%, var(--rd-surface-2, #eee))",
+  "color-mix(in srgb, var(--rd-accent) 74%, var(--rd-surface-2, #eee))",
+  "var(--rd-accent)",
 ];
 
 export interface HeatmapCell {
@@ -73,7 +73,9 @@ export function Heatmap({
       {data.flatMap((col, x) =>
         col.map((entry, y) => (
           <rect
-            fill={colorRamp[levelIndex(entry.value, computedMax, colorRamp.length)]}
+            fill={
+              colorRamp[levelIndex(entry.value, computedMax, colorRamp.length)]
+            }
             height={cell}
             key={`${x}-${y}`}
             rx={radius}

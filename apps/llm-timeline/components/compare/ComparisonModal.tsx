@@ -1,3 +1,4 @@
+import { parseParamValue } from "@duyet/libs";
 import { X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,11 +10,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { formatDate, getLicenseBadgeVariant } from "@/lib/utils";
-import { parseParamValue } from "@duyet/libs";
-import { getLicenseBarColor } from "@/lib/utils";
-import { getMaxParams, sortModelsByDateDesc } from "./compare-utils";
 import type { Model } from "@/lib/data";
+import {
+  formatDate,
+  getLicenseBadgeVariant,
+  getLicenseBarColor,
+} from "@/lib/utils";
+import { getMaxParams, sortModelsByDateDesc } from "./compare-utils";
 
 interface ComparisonModalProps {
   models: Model[];
@@ -30,7 +33,7 @@ export function ComparisonModal({ models, onClose }: ComparisonModalProps) {
       <div className="sticky top-0 z-10 border-b border-[var(--rd-border)] p-6 bg-background">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-semibold text-foreground">
+            <h2 className="text-[0.9375rem] font-medium text-foreground">
               Model Comparison
             </h2>
             <p className="text-sm text-muted-foreground">
@@ -53,7 +56,7 @@ export function ComparisonModal({ models, onClose }: ComparisonModalProps) {
         <Table>
           <TableHeader>
             <TableRow className="bg-[var(--rd-surface-2)]">
-              <TableHead className="w-32 text-xs uppercase tracking-wider text-muted-foreground">
+              <TableHead className="w-32 text-xs r text-muted-foreground">
                 Metric
               </TableHead>
               {sortedModels.map((model) => (
@@ -63,7 +66,7 @@ export function ComparisonModal({ models, onClose }: ComparisonModalProps) {
           </TableHeader>
           <TableBody>
             <TableRow>
-              <TableCell className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <TableCell className="text-xs font-medium r text-muted-foreground">
                 Organization
               </TableCell>
               {sortedModels.map((model) => (
@@ -71,7 +74,7 @@ export function ComparisonModal({ models, onClose }: ComparisonModalProps) {
               ))}
             </TableRow>
             <TableRow>
-              <TableCell className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <TableCell className="text-xs font-medium r text-muted-foreground">
                 Release Date
               </TableCell>
               {sortedModels.map((model) => (
@@ -84,7 +87,7 @@ export function ComparisonModal({ models, onClose }: ComparisonModalProps) {
               ))}
             </TableRow>
             <TableRow>
-              <TableCell className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <TableCell className="text-xs font-medium r text-muted-foreground">
                 Parameters
               </TableCell>
               {sortedModels.map((model) => (
@@ -97,7 +100,7 @@ export function ComparisonModal({ models, onClose }: ComparisonModalProps) {
               ))}
             </TableRow>
             <TableRow>
-              <TableCell className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <TableCell className="text-xs font-medium r text-muted-foreground">
                 License
               </TableCell>
               {sortedModels.map((model) => (
@@ -109,7 +112,7 @@ export function ComparisonModal({ models, onClose }: ComparisonModalProps) {
               ))}
             </TableRow>
             <TableRow className="border-b-0">
-              <TableCell className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <TableCell className="text-xs font-medium r text-muted-foreground">
                 Type
               </TableCell>
               {sortedModels.map((model) => (
@@ -123,7 +126,7 @@ export function ComparisonModal({ models, onClose }: ComparisonModalProps) {
 
         {sortedModels.some((m) => m.params) && (
           <div>
-            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            <h3 className="mb-4 text-sm font-medium r text-muted-foreground">
               Parameter Count Comparison
             </h3>
             <div className="space-y-3">

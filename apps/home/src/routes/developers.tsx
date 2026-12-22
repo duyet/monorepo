@@ -1,8 +1,8 @@
-import { tw } from "../lib/tw";
 import { Eyebrow, Reveal } from "@duyet/components";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
+import { tw } from "../lib/tw";
 
 const DEVELOPERS_TITLE = "Duyet Developer Resources – API, MCP & Tools";
 const DEVELOPERS_DESCRIPTION =
@@ -106,7 +106,7 @@ function CodeBlock({ children }: { children: string }) {
 function DevelopersPage() {
   return (
     <div>
-      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-[clamp(40px,5vw,64px)] pb-[clamp(56px,8vw,96px)]">
+      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
         <Reveal>
           <Eyebrow>Developers</Eyebrow>
           <h1 className={tw.pageTitle}>
@@ -197,12 +197,9 @@ function DevelopersPage() {
                 me@duyet.net
               </a>
               . OAuth scopes{" "}
-              <code className="font-mono text-[12.5px]">
-                read:profile
-              </code>{" "}
-              and{" "}
-              <code className="font-mono text-[12.5px]">chat</code>{" "}
-              are declared in{" "}
+              <code className="font-mono text-[12.5px]">read:profile</code> and{" "}
+              <code className="font-mono text-[12.5px]">chat</code> are declared
+              in{" "}
               <a
                 href="/.well-known/oauth-protected-resource"
                 className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)]"
@@ -210,16 +207,10 @@ function DevelopersPage() {
                 /.well-known/oauth-protected-resource
               </a>
               . Responses carry{" "}
-              <code className="font-mono text-[12.5px]">
-                RateLimit-*
-              </code>{" "}
+              <code className="font-mono text-[12.5px]">RateLimit-*</code>{" "}
               headers; exceeding the limit returns{" "}
-              <code className="font-mono text-[12.5px]">429</code>{" "}
-              with{" "}
-              <code className="font-mono text-[12.5px]">
-                Retry-After
-              </code>
-              .
+              <code className="font-mono text-[12.5px]">429</code> with{" "}
+              <code className="font-mono text-[12.5px]">Retry-After</code>.
             </p>
           </Reveal>
         </section>
@@ -276,17 +267,14 @@ function DevelopersPage() {
             </h2>
             <p className="mt-3 max-w-[62ch] text-[14.5px] leading-[1.65] text-[var(--rd-text-2)]">
               One binary for posts, notes, KB, and the agent. macOS and Linux
-              use a POSIX installer; Windows uses PowerShell. Channel manifests:
-              {" "}
+              use a POSIX installer; Windows uses PowerShell. Channel manifests:{" "}
               <a
                 href="/cli/stable.json"
                 className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)] font-mono text-[13px]"
               >
                 /cli/stable.json
-              </a>
-              {" "}
-              and
-              {" "}
+              </a>{" "}
+              and{" "}
               <a
                 href="/cli/beta.json"
                 className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)] font-mono text-[13px]"
@@ -305,7 +293,7 @@ function DevelopersPage() {
           </Reveal>
         </section>
 
-        <section className="mt-9 border-t border-[var(--rd-border)] pt-7 pb-[clamp(24px,4vw,48px)]">
+        <section className="mt-9 border-t border-[var(--rd-border)] pt-7 pb-6">
           <Reveal>
             <h2 className="text-[1.05rem] font-medium tracking-[-0.01em]">
               Quickstart

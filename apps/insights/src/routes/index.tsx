@@ -1,25 +1,25 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { ogMeta } from "@duyet/config/og";
-import { SITE_OG_IMAGE, SITE_URL } from "@/lib/site";
-import type { LoaderData } from "@/components/overview/types";
-import {
-  loadOverviewDataForStaticBuild,
-  fetchOverviewDataFromApi,
-} from "@/components/overview/data-loader";
-import { buildOverviewModel } from "@/components/overview/model";
-import { OverviewHeader } from "@/components/overview/OverviewHeader";
-import { KpiTiles } from "@/components/overview/KpiTiles";
+import { createFileRoute } from "@tanstack/react-router";
 import { SuggestionsAndChat } from "@/components/overview/AgentChatPanel";
 import { BillingSection } from "@/components/overview/BillingSection";
-import { CodingAndAiSplit } from "@/components/overview/CodingAndAiSplit";
-import { TokenBurnRow } from "@/components/overview/TokenBurnRow";
 import { CacheAndRhythm } from "@/components/overview/CacheAndRhythm";
+import { CodingAndAiSplit } from "@/components/overview/CodingAndAiSplit";
+import {
+  fetchOverviewDataFromApi,
+  loadOverviewDataForStaticBuild,
+} from "@/components/overview/data-loader";
 import { HourlyRhythm } from "@/components/overview/HourlyRhythm";
+import { KpiTiles } from "@/components/overview/KpiTiles";
+import { buildOverviewModel } from "@/components/overview/model";
+import { OverviewHeader } from "@/components/overview/OverviewHeader";
+import { ProjectLeaderboard } from "@/components/overview/ProjectLeaderboard";
+import { RepoGrid } from "@/components/overview/RepoGrid";
+import { TokenAttributionSection } from "@/components/overview/TokenAttributionSection";
+import { TokenBurnRow } from "@/components/overview/TokenBurnRow";
 import { TokenComposition } from "@/components/overview/TokenComposition";
 import { TopPosts } from "@/components/overview/TopPosts";
-import { RepoGrid } from "@/components/overview/RepoGrid";
-import { ProjectLeaderboard } from "@/components/overview/ProjectLeaderboard";
-import { TokenAttributionSection } from "@/components/overview/TokenAttributionSection";
+import type { LoaderData } from "@/components/overview/types";
+import { SITE_OG_IMAGE, SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   loader: async (): Promise<LoaderData> =>
@@ -53,7 +53,7 @@ function IndexPage() {
   const model = buildOverviewModel(data);
 
   return (
-    <div className="pb-[clamp(2.5rem,6vw,4.5rem)]">
+    <div className="">
       <OverviewHeader generatedAt={model.generatedAt} />
 
       <KpiTiles kpis={model.kpis} />
@@ -75,10 +75,7 @@ function IndexPage() {
         />
       )}
 
-      <CacheAndRhythm
-        cacheRatio={model.cacheRatio}
-        weekday={model.weekday}
-      />
+      <CacheAndRhythm cacheRatio={model.cacheRatio} weekday={model.weekday} />
 
       <HourlyRhythm hourly={model.hourly} />
 

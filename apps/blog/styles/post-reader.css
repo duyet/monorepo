@@ -68,17 +68,15 @@
 .post-reader .typeset {
   font-family: var(--reader-sans);
   font-size: 1rem;
-  line-height: 1.75;
+  line-height: 1.7;
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 
   display: grid;
-  grid-template-columns:
-    [full-start] minmax(0, 1fr)
-    [main-start] min(68ch, 100%) [main-end]
-    minmax(0, 1fr) [full-end];
+  grid-template-columns: [full-start main-start] minmax(0, 1fr) [main-end
+      full-end];
   column-gap: 0;
 }
 
@@ -247,19 +245,55 @@
   margin-bottom: 0;
 }
 
-.post-reader .typeset .code-tabs > input:nth-of-type(1):checked ~ .tab-list label:nth-of-type(1),
-.post-reader .typeset .code-tabs > input:nth-of-type(2):checked ~ .tab-list label:nth-of-type(2),
-.post-reader .typeset .code-tabs > input:nth-of-type(3):checked ~ .tab-list label:nth-of-type(3),
-.post-reader .typeset .code-tabs > input:nth-of-type(4):checked ~ .tab-list label:nth-of-type(4) {
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(1):checked
+  ~ .tab-list
+  label:nth-of-type(1),
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(2):checked
+  ~ .tab-list
+  label:nth-of-type(2),
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(3):checked
+  ~ .tab-list
+  label:nth-of-type(3),
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(4):checked
+  ~ .tab-list
+  label:nth-of-type(4) {
   color: var(--reader-ink);
   background: var(--background);
   border-color: var(--border, transparent);
 }
 
-.post-reader .typeset .code-tabs > input:nth-of-type(1):checked ~ .tab-panel:nth-of-type(1),
-.post-reader .typeset .code-tabs > input:nth-of-type(2):checked ~ .tab-panel:nth-of-type(2),
-.post-reader .typeset .code-tabs > input:nth-of-type(3):checked ~ .tab-panel:nth-of-type(3),
-.post-reader .typeset .code-tabs > input:nth-of-type(4):checked ~ .tab-panel:nth-of-type(4) {
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(1):checked
+  ~ .tab-panel:nth-of-type(1),
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(2):checked
+  ~ .tab-panel:nth-of-type(2),
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(3):checked
+  ~ .tab-panel:nth-of-type(3),
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(4):checked
+  ~ .tab-panel:nth-of-type(4) {
   display: block;
 }
 
@@ -312,6 +346,10 @@
   padding-left: 1.4em;
 }
 
+.post-reader .typeset > :is(ul, ol) {
+  margin-bottom: 1em;
+}
+
 .post-reader .typeset li {
   margin-top: 0.35em;
   margin-bottom: 0.35em;
@@ -348,7 +386,6 @@
   min-width: 0;
   max-width: min(1100px, 100%);
 }
-
 
 /* Side-by-side image row: <div class="img-row"> wrapping multiple <img>.
  * Takes the full track and lays the images out as flex columns. `width: auto`
@@ -396,7 +433,7 @@
   grid-column: full;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  grid-auto-rows: clamp(140px, 18vw, 240px);
+  grid-auto-rows: clamp(90px, 14vw, 130px);
   gap: 1rem;
   width: 100%;
   margin: 2rem 0;
@@ -499,7 +536,7 @@
 }
 
 .post-reader .typeset p {
-  line-height: 1.8;
+  line-height: 1.7;
   margin-top: 0;
   margin-bottom: 1em;
 }
@@ -517,7 +554,7 @@
 }
 
 .post-reader .typeset h1 {
-  font-size: 1.875rem;
+  font-size: 1.5rem;
   font-weight: 500;
   line-height: 1.2;
   margin-top: 1em;
@@ -525,7 +562,7 @@
 }
 
 .post-reader .typeset h2 {
-  font-size: 1.625rem;
+  font-size: 1.25rem;
   font-weight: 500;
   line-height: 1.25;
   margin-top: 1.2em;
@@ -535,10 +572,10 @@
 }
 
 .post-reader .typeset h3 {
-  font-size: 1.3rem;
+  font-size: 1.0625rem;
   font-weight: 500;
   line-height: 1.3;
-  margin-top: 1.0em;
+  margin-top: 1em;
   margin-bottom: 0.4em;
 }
 
@@ -549,7 +586,6 @@
   margin-top: 1em;
   margin-bottom: 0.4em;
 }
-
 
 /* Hide the auto-generated `#` anchor link that the WASM markdown renderer
  * (crates/markdown) prepends to every heading. Format:
@@ -580,7 +616,10 @@
 }
 
 .post-reader .typeset :where(h1, h2, h3, h4, h5, h6):hover > a.heading-link,
-.post-reader .typeset :where(h1, h2, h3, h4, h5, h6):hover > a[aria-hidden="true"],
+.post-reader
+  .typeset
+  :where(h1, h2, h3, h4, h5, h6):hover
+  > a[aria-hidden="true"],
 .post-reader .typeset :where(h1, h2, h3, h4, h5, h6):hover > a.header-anchor,
 .post-reader .typeset :where(h1, h2, h3, h4, h5, h6):hover > a.anchor,
 .post-reader .typeset :where(h1, h2, h3, h4, h5, h6) > a.heading-link:hover {
@@ -604,12 +643,12 @@
 /* Blockquote — prominent pull-quote: larger, crisp, accent rule. Left-aligned
  * (not centered) so it works for inline citations as well as standalone quotes. */
 .post-reader .typeset blockquote {
-  margin: 2.5em auto;
+  margin: 2em auto;
   max-width: 90%;
   text-align: center;
   color: var(--foreground);
   font-style: normal;
-  font-size: 1.35em;
+  font-size: 1.15em;
   line-height: 1.5;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -689,7 +728,7 @@
   background-color: var(--rd-surface) !important;
   border: 1px solid var(--rd-border) !important;
   box-shadow: none !important;
-  padding: 1.25em 1.5em !important;
+  padding: 1em 1.15em !important;
   margin: 1.75em 0;
   font-family: var(--reader-mono);
   font-size: 0.875em;

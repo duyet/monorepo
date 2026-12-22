@@ -1,4 +1,7 @@
-import { AssistantRuntimeProvider, type AssistantRuntime } from "@assistant-ui/react";
+import {
+  type AssistantRuntime,
+  AssistantRuntimeProvider,
+} from "@assistant-ui/react";
 import {
   type LangChainMessage,
   unstable_createLangGraphStream,
@@ -248,7 +251,7 @@ function AssistantPage() {
   };
 
   return (
-    <div className="flex flex-1 flex-row relative h-[calc(100vh-3.5rem-4rem)] min-h-[560px] max-w-6xl mx-auto w-full overflow-hidden">
+    <div className="flex flex-1 flex-row relative h-[calc(100vh-3.5rem-4rem)] min-h-[560px] max-w-[var(--rd-maxw)] mx-auto w-full overflow-hidden">
       {/* Sidebar: borderless editorial column */}
       <aside
         className={`absolute md:relative z-20 h-full flex flex-col bg-[color:var(--background)] transition-[width,transform] duration-200 ease-out ${
@@ -289,7 +292,7 @@ function AssistantPage() {
             <div className="space-y-4">
               {grouped.today.length > 0 && (
                 <div>
-                  <h3 className="px-3 text-[10px] font-semibold tracking-wider text-[color:var(--muted-foreground)] uppercase mb-1.5 font-mono">
+                  <h3 className="px-3 text-xs font-medium r text-[color:var(--muted-foreground)] mb-1.5">
                     Today
                   </h3>
                   <ul className="flex flex-col">
@@ -299,7 +302,7 @@ function AssistantPage() {
               )}
               {grouped.yesterday.length > 0 && (
                 <div>
-                  <h3 className="px-3 text-[10px] font-semibold tracking-wider text-[color:var(--muted-foreground)] uppercase mb-1.5 font-mono">
+                  <h3 className="px-3 text-xs font-medium r text-[color:var(--muted-foreground)] mb-1.5">
                     Yesterday
                   </h3>
                   <ul className="flex flex-col">
@@ -309,7 +312,7 @@ function AssistantPage() {
               )}
               {grouped.older.length > 0 && (
                 <div>
-                  <h3 className="px-3 text-[10px] font-semibold tracking-wider text-[color:var(--muted-foreground)] uppercase mb-1.5 font-mono">
+                  <h3 className="px-3 text-xs font-medium r text-[color:var(--muted-foreground)] mb-1.5">
                     Older
                   </h3>
                   <ul className="flex flex-col">

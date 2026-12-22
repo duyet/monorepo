@@ -9,12 +9,7 @@ export interface SearchFiltersProps {
 }
 
 type DateRangePreset =
-  | "all"
-  | "7days"
-  | "30days"
-  | "90days"
-  | "1year"
-  | "custom";
+  "all" | "7days" | "30days" | "90days" | "1year" | "custom";
 
 interface DateRangeOption {
   value: DateRangePreset;
@@ -252,8 +247,8 @@ export function SearchFilters({
     <div className={cn("flex flex-col gap-6", className)}>
       {/* Header with clear button */}
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-foreground">
-          Filters
+        <h2 className="text-[0.9375rem] font-medium text-foreground">
+          Narrow the list
         </h2>
         {hasActiveFilters && (
           <button
@@ -296,7 +291,7 @@ export function SearchFilters({
         <select
           value={currentCategory}
           onChange={(e) => handleCategoryChange(e.target.value)}
-          className="w-full px-3 py-2 border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+          className="w-full px-3 py-2 border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
         >
           <option value="">All categories</option>
           {sortedCategories.map(([category, count]) => (
@@ -375,7 +370,7 @@ export function SearchFilters({
                   onChange={(e) =>
                     handleCustomDateChange("from", e.target.value)
                   }
-                  className="w-full px-3 py-2 border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full px-3 py-2 border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
               <div>
@@ -390,7 +385,7 @@ export function SearchFilters({
                   type="date"
                   value={customToDate}
                   onChange={(e) => handleCustomDateChange("to", e.target.value)}
-                  className="w-full px-3 py-2 border border-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="w-full px-3 py-2 border border-input bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 />
               </div>
             </div>
@@ -420,9 +415,7 @@ function FilterSection({
 }) {
   return (
     <div className="space-y-2">
-      <h3 className="text-sm font-medium text-muted-foreground">
-        {title}
-      </h3>
+      <h3 className="text-sm font-medium text-muted-foreground">{title}</h3>
       {children}
     </div>
   );

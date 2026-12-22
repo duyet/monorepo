@@ -1,15 +1,14 @@
 import { PageHero } from "@duyet/components/editorial/PageHero";
-import { tw } from "@/lib/tw";
 import type { Post } from "@duyet/interfaces";
 import { getSlug } from "@duyet/libs/getSlug";
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactElement } from "react";
-import { getAllCategories, getAllPosts } from "@/lib/posts";
 import { buildListHead } from "@/lib/head";
+import { getAllCategories, getAllPosts } from "@/lib/posts";
+import { tw } from "@/lib/tw";
 
 export const Route = createFileRoute("/html-sitemap")({
-  head: () =>
-    buildListHead({ title: "HTML Sitemap", path: "/html-sitemap" }),
+  head: () => buildListHead({ title: "HTML Sitemap", path: "/html-sitemap" }),
   loader: async () => {
     const [posts, categoriesMap] = await Promise.all([
       getAllPosts(),
@@ -32,14 +31,11 @@ function HtmlSitemapPage(): ReactElement {
 
   return (
     <div>
-      <PageHero
-        eyebrow="Index"
-        title="HTML sitemap"
-      />
+      <PageHero eyebrow="Index" title="HTML sitemap" />
 
-      <div className={`${tw.wrap} grid gap-12 pt-8 pb-20 md:grid-cols-2`}>
+      <div className={`${tw.wrap} grid gap-12 pt-8 pb-20`}>
         <section aria-label="Blog posts">
-          <h2 className="mb-4 text-xl font-medium text-[color:var(--rd-text)]">
+          <h2 className="mb-4 text-[0.9375rem] font-medium text-[color:var(--rd-text)]">
             Posts{" "}
             <span className="text-[color:var(--rd-text-3)] text-base tabular-nums">
               {posts.length}
@@ -63,7 +59,7 @@ function HtmlSitemapPage(): ReactElement {
         </section>
 
         <section aria-label="Sections">
-          <h2 className="mb-4 text-xl font-medium text-[color:var(--rd-text)]">
+          <h2 className="mb-4 text-[0.9375rem] font-medium text-[color:var(--rd-text)]">
             Categories{" "}
             <span className="text-[color:var(--rd-text-3)] text-base tabular-nums">
               {categories.length}
@@ -82,7 +78,7 @@ function HtmlSitemapPage(): ReactElement {
             ))}
           </ul>
 
-          <h2 className="mb-4 mt-10 text-xl font-medium text-[color:var(--rd-text)]">
+          <h2 className="mb-4 mt-10 text-[0.9375rem] font-medium text-[color:var(--rd-text)]">
             Pages
           </h2>
           <ul className="space-y-2 text-[15px] leading-relaxed">

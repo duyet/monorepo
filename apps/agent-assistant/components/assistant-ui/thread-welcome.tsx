@@ -1,5 +1,5 @@
-import { tw } from "@duyet/components/editorial/tw";
 import { SuggestionPrimitive, ThreadPrimitive } from "@assistant-ui/react";
+import { tw } from "@duyet/components/editorial/tw";
 import { Code, Compass, FileText, Sparkle } from "@phosphor-icons/react";
 import { type FC, useState } from "react";
 
@@ -38,12 +38,8 @@ export const ThreadWelcome: FC = () => {
   return (
     <div className="aui-thread-welcome-root flex flex-col justify-center items-start py-12 md:py-16 px-4 md:px-6 max-w-xl mx-auto w-full">
       <header className="fade-slide-up flex flex-col items-start text-left">
-        <div className={tw.eyebrow}>
-          duyetbot v2
-        </div>
-        <h1 className={tw.pageTitle}>
-          Hello, Duyet.
-        </h1>
+        <div className={tw.eyebrow}>duyetbot v2</div>
+        <h1 className={tw.pageTitle}>Hello, Duyet.</h1>
         <p className="mt-3.5 text-xs text-[color:var(--muted-foreground)] max-w-md leading-relaxed font-sans">
           Your stateful personal engineering companion. Run codebase audits,
           sync metrics, and debug workflows in a clean, quiet, high-performance
@@ -52,7 +48,7 @@ export const ThreadWelcome: FC = () => {
       </header>
 
       <div className="w-full mt-10">
-        <h2 className="text-[9px] uppercase tracking-wider font-mono text-[color:var(--muted-foreground)] mb-3 font-semibold">
+        <h2 className="text-xs r text-[color:var(--muted-foreground)] mb-3 font-medium">
           Suggested Actions
         </h2>
         <ThreadSuggestions />

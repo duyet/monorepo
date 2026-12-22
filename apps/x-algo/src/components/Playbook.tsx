@@ -5,10 +5,10 @@ export function Playbook() {
   return (
     <section id="playbook" className="scroll-mt-20 space-y-8">
       <div>
-        <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+        <p className="mb-3 text-[0.8125rem] text-muted-foreground">
           How to actually travel
         </p>
-        <h2 className="text-2xl font-semibold tracking-tight">
+        <h2 className="text-[0.9375rem] font-medium tracking-tight">
           A post goes viral if it leaves Thunder
         </h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
@@ -18,7 +18,7 @@ export function Playbook() {
         </p>
       </div>
 
-      <ol className="grid gap-3 sm:grid-cols-2">
+      <ol className="grid gap-3">
         {PLAYBOOK.map((item, i) => (
           <li key={item.title}>
             <Card>
@@ -37,7 +37,7 @@ export function Playbook() {
       </ol>
 
       <div>
-        <h3 className="text-lg font-semibold tracking-tight">
+        <h3 className="text-[0.9375rem] font-medium tracking-tight">
           Labels that drop you
         </h3>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
@@ -56,10 +56,14 @@ export function Playbook() {
               <CardContent className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="font-medium">{rule.label}</p>
-                  <p className="text-sm text-muted-foreground">{rule.meaning}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {rule.meaning}
+                  </p>
                 </div>
                 <Badge
-                  variant={rule.scope === "everyone" ? "destructive" : "outline"}
+                  variant={
+                    rule.scope === "everyone" ? "destructive" : "outline"
+                  }
                 >
                   {rule.scope === "everyone" ? "followers too" : "OON only"}
                 </Badge>

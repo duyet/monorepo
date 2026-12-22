@@ -1,4 +1,3 @@
-import { tw } from "../lib/tw";
 import {
   DUYET_LOGO_ASSETS,
   DUYET_LOGO_VARIANTS,
@@ -11,6 +10,7 @@ import { ogMeta } from "@duyet/config/og";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
+import { tw } from "../lib/tw";
 
 const BRAND_TITLE = "Brand – duyet.net";
 const BRAND_DESCRIPTION =
@@ -62,16 +62,14 @@ function CopyButton({ url }: { url: string }) {
 function BrandPage() {
   return (
     <div>
-      <div className="mx-auto max-w-[720px] px-[var(--rd-pad)] pt-[clamp(40px,5vw,64px)] pb-[clamp(56px,8vw,96px)]">
+      <div className="mx-auto max-w-[720px] px-[var(--rd-pad)] pt-12">
         <Reveal>
           <Eyebrow>Brand</Eyebrow>
-          <h1 className={tw.pageTitle}>
-            Logo
-          </h1>
+          <h1 className={tw.pageTitle}>Logo</h1>
           <p className="text-[1.05rem] leading-[1.65] text-[var(--rd-text-2)] mt-6 max-w-[56ch]">
             Chunky pixel D used on duyet.net. Prefer SVG. Use the dark mark on
-            dark backgrounds and the light mark on light backgrounds. PNG is
-            for places that cannot take SVG.
+            dark backgrounds and the light mark on light backgrounds. PNG is for
+            places that cannot take SVG.
           </p>
         </Reveal>
 
@@ -103,7 +101,9 @@ function BrandPage() {
                   />
                 </div>
                 <figcaption className="border-t border-[var(--rd-border)] px-3 py-2.5">
-                  <div className="text-[13.5px] font-medium">{variant.label}</div>
+                  <div className="text-[13.5px] font-medium">
+                    {variant.label}
+                  </div>
                   <div className="mt-0.5 text-[12.5px] text-[var(--rd-text-3)]">
                     {variant.note}
                   </div>

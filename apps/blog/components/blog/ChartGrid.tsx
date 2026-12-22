@@ -37,9 +37,7 @@ export function ChartGrid({
       )}
     >
       {title && (
-        <h4 className="mb-4 font-serif text-lg text-foreground">
-          {title}
-        </h4>
+        <h4 className="mb-4 font-serif text-lg text-foreground">{title}</h4>
       )}
       <div className="space-y-4">
         {items.map((item, index) => {
@@ -106,18 +104,13 @@ export function StatCard({
 }: StatCardProps) {
   return (
     <div
-      className={cn(
-        "p-4 rounded-lg bg-card border border-border",
-        className
-      )}
+      className={cn("p-4 rounded-lg bg-card border border-border", className)}
     >
       <div className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
         {label}
       </div>
       <div className="flex items-baseline gap-2">
-        <span className="text-2xl font-serif text-foreground">
-          {value}
-        </span>
+        <span className="text-2xl font-serif text-foreground">{value}</span>
         {unit && <span className="text-sm text-muted-foreground">{unit}</span>}
       </div>
       {change !== undefined && (
@@ -153,7 +146,7 @@ interface StatGridProps {
 export function StatGrid({ stats, className = "" }: StatGridProps) {
   return (
     <div
-      className={cn("my-8 grid grid-cols-2 lg:grid-cols-4 gap-4", className)}
+      className={cn("my-8 grid grid-cols-2 sm:grid-cols-4 gap-4", className)}
     >
       {stats.map((stat, index) => (
         <StatCard key={index} {...stat} />

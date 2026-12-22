@@ -37,7 +37,7 @@ function Page() {
           href={KOFI_PROFILE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sm underline underline-offset-4 transition-colors hover:text-[var(--rd-accent-ink)]"
+          className="text-sm underline underline-offset-4 transition-colors hover:text-[var(--rd-text)]"
         >
           Widget not loading? Open ko-fi.com/duyet
         </a>

@@ -29,15 +29,13 @@ function Categories() {
   const total = sorted.reduce((sum, [, count]) => sum + count, 0);
 
   return (
-    <div className="pb-[clamp(2.5rem,5vw,4rem)]">
+    <div className="">
       <PageHero
         title="Categories"
         lead={`${sorted.length} categories and ${total} posts. The biggest come first.`}
       />
 
-      <ul
-        className={`${tw.wrap} grid list-none gap-x-14 pt-[clamp(1.5rem,3vw,2rem)] sm:grid-cols-2 lg:grid-cols-3`}
-      >
+      <ul className={`${tw.wrap} list-none pt-6`}>
         {sorted.map(([name, count]) => (
           <li key={name}>
             <Link

@@ -24,8 +24,7 @@ export interface ComparisonMetricsProps {
 }
 
 function Delta({ delta }: { delta: ComparisonDelta }) {
-  const sign =
-    delta.trend === "up" ? "+" : delta.trend === "down" ? "−" : "±";
+  const sign = delta.trend === "up" ? "+" : delta.trend === "down" ? "−" : "±";
   const color =
     delta.trend === "neutral"
       ? "text-muted-foreground"
@@ -48,7 +47,7 @@ export function ComparisonMetrics({
 }: ComparisonMetricsProps) {
   return (
     <div className={cn("flex flex-col", className)}>
-      <div className="flex items-baseline gap-3 pb-4 text-xs font-mono uppercase tracking-widest text-muted-foreground">
+      <div className="flex items-baseline gap-3 pb-4 text-[0.8125rem] text-muted-foreground">
         <span>{period1Label}</span>
         <span aria-hidden="true">&rarr;</span>
         <span>{period2Label}</span>
@@ -62,14 +61,12 @@ export function ComparisonMetrics({
             "border-b"
           )}
         >
-          <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+          <p className="text-[0.8125rem] text-muted-foreground">
             {metric.label}
           </p>
           <div className="flex flex-col gap-2">
             <div className="flex flex-wrap items-baseline gap-3 font-mono tabular-nums">
-              <span className="text-3xl tracking-tight">
-                {metric.value1}
-              </span>
+              <span className="text-3xl tracking-tight">{metric.value1}</span>
               <span
                 aria-hidden="true"
                 className="text-xl text-muted-foreground"

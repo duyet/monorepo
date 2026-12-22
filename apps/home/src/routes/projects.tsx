@@ -3,9 +3,9 @@ import { ogMeta } from "@duyet/config/og";
 import { createFileRoute } from "@tanstack/react-router";
 import { ProjectsCatalog } from "../components.projects/ProjectsCatalog";
 import { apps } from "../data/projects";
+import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
 import { tw } from "../lib/tw";
 import { BUILT_AT, formatBuiltTime } from "../lib/utils";
-import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
 
 const PROJECTS_TITLE = "Projects | Duyet Le";
 const PROJECTS_DESCRIPTION =
@@ -44,9 +44,7 @@ function ProjectsPage() {
         lead="Products, tools, and open source — most of it live on a subdomain or a GitHub repo."
         meta={`Built ${formatBuiltTime(BUILT_AT)}`}
       />
-      <main
-        className={`${tw.wrap} pt-[clamp(1.5rem,3vw,2rem)] pb-[clamp(2.5rem,5vw,4rem)]`}
-      >
+      <main className={`${tw.wrap} pt-6`}>
         <ProjectsCatalog />
       </main>
     </div>

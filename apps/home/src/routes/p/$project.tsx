@@ -1,10 +1,11 @@
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { addUtmParams } from "../../../app/lib/utm";
-import { tw } from "../../lib/tw";
 import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../../lib/og";
+import { tw } from "../../lib/tw";
 
-const FALLBACK_SUMMARY = "A Duyet Le project surface for data, AI, and developer tools.";
+const FALLBACK_SUMMARY =
+  "A Duyet Le project surface for data, AI, and developer tools.";
 
 type Product = {
   slug: string;
@@ -26,7 +27,7 @@ const products: Product[] = [
     name: "AnyRouter",
     eyebrow: "AI gateway product",
     summary: "One API for every AI model.",
-    image: "/art/ascii-01.webp",
+    image: "/art/dial-rust.webp",
     url: "https://anyrouter.dev",
     year: "2026",
     role: "Design, engineering, docs",
@@ -121,7 +122,7 @@ function ProductPage() {
 
   return (
     <div className="min-h-screen">
-      <main className="mx-auto max-w-2xl px-[var(--rd-pad)] pt-[clamp(2.5rem,6vw,4.5rem)] pb-20">
+      <main className="mx-auto max-w-2xl px-[var(--rd-pad)] pt-12 pb-20">
         <Link
           to="/projects"
           className="text-sm text-muted-foreground hover:text-foreground underline underline-offset-4 transition-colors"
@@ -130,12 +131,10 @@ function ProductPage() {
         </Link>
 
         <header className="mt-10">
-          <p className="mb-2 font-mono text-xs uppercase tracking-[0.04em] text-muted-foreground">
+          <p className="mb-2 text-xs text-muted-foreground">
             {product.eyebrow}
           </p>
-          <h1 className={tw.pageTitle}>
-            {product.name}
-          </h1>
+          <h1 className={tw.pageTitle}>{product.name}</h1>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             {product.summary}
           </p>
@@ -151,7 +150,9 @@ function ProductPage() {
         </dl>
 
         <section className="mt-14">
-          <h2 className="text-lg font-medium tracking-tight">Highlights</h2>
+          <h2 className="text-[0.9375rem] font-medium tracking-tight">
+            Highlights
+          </h2>
           <ul className="mt-4 flex flex-col gap-3 text-base leading-relaxed">
             {product.highlights.map((highlight) => (
               <li key={highlight} className="flex gap-3">
@@ -212,9 +213,7 @@ function ProductPage() {
 function Meta({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-muted-foreground uppercase tracking-[0.08em] text-[11px]">
-        {label}
-      </dt>
+      <dt className="text-muted-foreground text-xs">{label}</dt>
       <dd className="mt-1 font-medium">{value}</dd>
     </div>
   );

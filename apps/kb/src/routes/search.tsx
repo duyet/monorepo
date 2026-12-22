@@ -2,8 +2,8 @@ import { tw } from "@duyet/components/editorial/tw";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { getAllArticles, getAllInbox, getAllMemory } from "../../lib/content";
-import { buildSearchIndex } from "../../lib/search-index";
 import type { SearchKind } from "../../lib/search";
+import { buildSearchIndex } from "../../lib/search-index";
 import { SITE_OG_IMAGE, siteUrl } from "../../lib/site";
 import { KbSearch } from "../components/KbSearch";
 
@@ -54,9 +54,9 @@ function SearchPage() {
   const { docs, count } = Route.useLoaderData();
 
   return (
-    <main className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(2.5rem,6vw,4.5rem)]">
+    <main className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
       <div className="mb-8">
-        <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-1">
+        <p className="text-[0.8125rem] text-muted-foreground mb-1">
           <Link to="/" className="hover:text-foreground transition-colors">
             KB
           </Link>{" "}

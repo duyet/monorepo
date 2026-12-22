@@ -84,17 +84,14 @@ function SeriesPage(): ReactElement {
   const postCount = cards.reduce((sum, card) => sum + card.count, 0);
 
   return (
-    <div className="pb-[clamp(2.5rem,5vw,4rem)]">
+    <div className="">
       <PageHero
         eyebrow="Series"
         title="One subject, start to finish"
         lead={`${cards.length} series and ${postCount} posts. Pick one and read it in order.`}
       />
 
-      <div
-        className={`${tw.wrap} grid gap-x-14 gap-y-7 pt-[clamp(1.5rem,3vw,2rem)] md:grid-cols-2`}
-        aria-label="All series"
-      >
+      <div className={`${tw.wrap} grid gap-y-7 pt-8`} aria-label="All series">
         {cards.map(
           (
             { series, count, firstYear, lastYear, latest, cover, firstTitles },
@@ -111,12 +108,9 @@ function SeriesPage(): ReactElement {
             return (
               <article
                 key={series.slug}
-                className={`editorial-enter group relative grid grid-cols-[2.5rem_minmax(0,1fr)_auto] gap-x-4${i === 0 ? " md:col-span-2" : ""}`}
+                className="editorial-enter group relative grid grid-cols-[minmax(0,1fr)_auto] gap-x-4"
                 style={style}
               >
-                <span className="font-mono text-[0.8125rem] leading-[1.7] text-[var(--rd-text-3)]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
                 <div className="min-w-0">
                   <p className={`${tw.rowLead} m-0`}>
                     {count} {count === 1 ? "post" : "posts"} · {span}
@@ -125,15 +119,13 @@ function SeriesPage(): ReactElement {
                     <Link
                       to="/series/$slug/"
                       params={{ slug: series.slug }}
-                      className="text-inherit no-underline transition-colors after:absolute after:inset-0 group-hover:text-[var(--rd-accent-ink)] focus-visible:outline-2 focus-visible:outline-[var(--rd-ring)]"
+                      className="text-inherit no-underline decoration-[var(--rd-text-4)] underline-offset-[3px] after:absolute after:inset-0 group-hover:underline focus-visible:outline-2 focus-visible:outline-[var(--rd-ring)]"
                     >
                       {series.name}
                     </Link>
                   </h2>
                   {titles.length > 0 ? (
-                    <ol
-                      className={`m-0 mt-2 list-none p-0 text-[0.8125rem] leading-[1.7] text-[var(--rd-text-2)]${i === 0 ? " md:columns-2 md:gap-x-28" : ""}`}
-                    >
+                    <ol className="m-0 mt-2 list-none p-0 text-[0.8125rem] leading-[1.7] text-[var(--rd-text-2)]">
                       {titles.map((title) => (
                         <li key={title} className="truncate">
                           {title}

@@ -1,7 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { ogMeta } from "@duyet/config/og";
+import { createFileRoute } from "@tanstack/react-router";
 import { Cpu, Folder, Monitor, Terminal } from "lucide-react";
-import { SITE_OG_IMAGE, SITE_URL } from "@/lib/site";
 import { WakaTimeActivityView } from "@/app/wakatime/activity";
 import { WakaTimeBestDayCard } from "@/app/wakatime/best-day";
 import { WakaTimeBreakdownView } from "@/app/wakatime/breakdown";
@@ -24,6 +23,7 @@ import {
 import { StaticCard } from "@/components/StaticCard";
 import type { PeriodDays } from "@/lib/periods";
 import { DEFAULT_PERIOD, getPeriodDays } from "@/lib/periods";
+import { SITE_OG_IMAGE, SITE_URL } from "@/lib/site";
 
 const STATIC_DAYS: PeriodDays = getPeriodDays(DEFAULT_PERIOD) as PeriodDays;
 const WAKATIME_BADGE_URL = "/wakatime-assets/badge.svg";
@@ -140,7 +140,7 @@ function WakatimePage() {
             title="Tools & environment"
             description="Editors, operating systems, categories, and machines behind the keyboard."
           >
-            <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid gap-6">
               <WakaTimeBreakdownView
                 title="Editors"
                 description="Where the code gets written."

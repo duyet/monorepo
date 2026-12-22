@@ -2,14 +2,14 @@ import "../globals.css";
 import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import "../animations.css";
 
-import Analytics from "@duyet/components/Analytics";
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
-  THEME_BOOT_SCRIPT,
   SiteFooter,
   SiteHeader,
+  THEME_BOOT_SCRIPT,
 } from "@duyet/components";
+import Analytics from "@duyet/components/Analytics";
 import ThemeProvider from "@duyet/components/ThemeProvider";
 import { ogHeadLinks, ogMeta } from "@duyet/config/og";
 import {
@@ -25,10 +25,8 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <h1 className="mb-4 text-6xl font-bold text-foreground">
-          404
-        </h1>
-        <h2 className="mb-4 text-xl font-semibold text-foreground">
+        <h1 className="mb-4 text-6xl font-bold text-foreground">404</h1>
+        <h2 className="mb-4 text-[0.9375rem] font-medium text-foreground">
           Page not found
         </h2>
         <p className="mb-8 text-sm text-muted-foreground">
@@ -39,7 +37,11 @@ function NotFoundComponent() {
             <a href="/">Go to timeline</a>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <a href="https://duyet.net" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://duyet.net"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               duyet.net
             </a>
           </Button>
@@ -57,12 +59,12 @@ export const Route = createRootRoute({
       { name: "robots", content: "follow, index" },
       {
         name: "theme-color",
-        content: "#faf9f5",
+        content: "#ffffff",
         media: "(prefers-color-scheme: light)",
       },
       {
         name: "theme-color",
-        content: "#141413",
+        content: "#0a0a0a",
         media: "(prefers-color-scheme: dark)",
       },
       { title: SITE_TITLE },
@@ -101,7 +103,7 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground />
+          <ArtBackground art="iznik" />
           <div className="min-h-screen overflow-x-hidden text-foreground">
             <SiteHeader currentApp="llm-timeline" />
             <main className="relative z-10">
@@ -109,7 +111,7 @@ function RootComponent() {
                 <Outlet />
               </div>
             </main>
-            <SiteFooter />
+            <SiteFooter art="iznik" />
           </div>
         </ThemeProvider>
         <Analytics />

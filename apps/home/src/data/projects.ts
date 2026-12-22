@@ -43,10 +43,6 @@ export interface AppItem {
   repo?: string;
   /** SPDX-style license label, shown in the projects list when set. */
   license?: string;
-  /** Selected-work row accent (hex). */
-  workTone?: string;
-  /** Selected-work panel: shared landscape with a centered logo. */
-  showcaseLogoArt?: boolean;
   /** Logo on the selected-work art panel. Defaults to logoDark || logo. */
   showcaseLogo?: string;
   /** Wide wordmark on the selected-work art panel (e.g. "summa"). */
@@ -87,10 +83,10 @@ export const apps: AppItem[] = [
     iconName: "Cloud",
     logo: "https://anyrouter.dev/brand/anyrouter-logo-black.svg",
     logoDark: "https://anyrouter.dev/brand/anyrouter-logo-white.svg",
-    workTone: "#3b6ea8",
-    showcaseLogoArt: true,
     showcaseLogo: "https://anyrouter.dev/brand/anyrouter-logo-white.svg",
-    extraLinks: [{ label: "x.com/anyrouterdev", href: "https://x.com/anyrouterdev" }],
+    extraLinks: [
+      { label: "x.com/anyrouterdev", href: "https://x.com/anyrouterdev" },
+    ],
     tags: ["AI", "Infra"],
     blogPosts: ["/2026/07/anyrouter"],
   },
@@ -105,7 +101,6 @@ export const apps: AppItem[] = [
     domain: "aidr.today",
     iconName: "Rss",
     logo: "https://aidr.today/logo.svg",
-    workTone: "#c44c3a",
     extraLinks: [
       {
         label: "Chrome",
@@ -126,8 +121,6 @@ export const apps: AppItem[] = [
     domain: "templatebot.lol",
     iconName: "Bot",
     logo: "https://templatebot.lol/logo.svg",
-    workTone: "#0f8a7a",
-    showcaseLogoArt: true,
     tags: ["AI", "Tool"],
   },
   {
@@ -142,7 +135,6 @@ export const apps: AppItem[] = [
     domain: "chmonitor.dev",
     iconName: "Database",
     logo: "https://chmonitor.dev/brand/logo-chmonitor-avatar-solid.svg",
-    workTone: "#c17a3a",
     repo: "https://github.com/chmonitor/chmonitor",
     license: "MIT",
     extraLinks: [
@@ -161,7 +153,6 @@ export const apps: AppItem[] = [
     tone: "bg-[#5f6257]",
     domain: "html.duyet.net",
     iconName: "Share2",
-    workTone: "#8a5a32",
     tags: ["Tool"],
   },
   {
@@ -174,7 +165,6 @@ export const apps: AppItem[] = [
     tone: "bg-[#536f91]",
     domain: "agents.duyet.net",
     iconName: "Bot",
-    workTone: "#536f91",
     tags: ["AI"],
   },
   {
@@ -190,7 +180,6 @@ export const apps: AppItem[] = [
     iconName: "Bot",
     logo: "https://agentstate.app/brand/agentstate-logo.svg",
     logoDark: "https://agentstate.app/brand/agentstate-logo-dark.svg",
-    workTone: "#4a6fd4",
     tags: ["AI"],
   },
   {
@@ -205,7 +194,6 @@ export const apps: AppItem[] = [
     iconName: "Plug",
     logo: "https://cdn.simpleicons.org/modelcontextprotocol",
     logoDark: "https://cdn.simpleicons.org/modelcontextprotocol/ffffff",
-    workTone: "#4a6b5c",
     tags: ["AI", "Tool"],
     blogPosts: ["/2026/01/coding-agent"],
   },
@@ -231,7 +219,6 @@ export const apps: AppItem[] = [
     tone: "bg-[#7f524e]",
     domain: "stamp.duyet.net",
     iconName: "Link",
-    workTone: "#b44a6a",
     tags: ["Tool"],
   },
   {
@@ -273,8 +260,6 @@ export const apps: AppItem[] = [
     iconName: "BookOpen",
     logo: "https://rust-lang.org/logos/rust-logo-blk.svg",
     logoDark: "https://cdn.simpleicons.org/rust/ffffff",
-    workTone: "#b7410e",
-    showcaseLogoArt: true,
     showcaseLogo: "https://cdn.simpleicons.org/rust/ffffff",
     repo: "https://github.com/duyet/rust-tieng-viet",
     tags: ["Rust"],
@@ -301,7 +286,6 @@ export const apps: AppItem[] = [
     domain: "duyet.github.io/llm-over-dns",
     iconName: "Terminal",
     logo: "https://cdn.simpleicons.org/cloudflare",
-    workTone: "#1f6f8a",
     tags: ["AI", "Infra"],
   },
   {
@@ -328,7 +312,6 @@ export const apps: AppItem[] = [
     iconName: "Puzzle",
     logo: "https://cdn.simpleicons.org/anthropic",
     logoDark: "https://cdn.simpleicons.org/anthropic/ffffff",
-    workTone: "#d97757",
     tags: ["AI", "TypeScript"],
     blogPosts: [
       "/2026/01/coding-agent/duyet-claude-plugins",
@@ -379,7 +362,6 @@ export const apps: AppItem[] = [
       "Import Claude Code usage data (ccusage) into ClickHouse for long-term analytics.",
     domain: "github.com/duyet/ccusage-import",
     iconName: "Database",
-    workTone: "#c17a3a",
     tags: ["Data"],
   },
   {
@@ -391,7 +373,6 @@ export const apps: AppItem[] = [
       "Analyze your Claude Code usage with DuckDB — query session stats, token costs, and model breakdown.",
     domain: "github.com/duyet/clauduck",
     iconName: "BarChart2",
-    workTone: "#2d7a4f",
     tags: ["Data"],
   },
   {
@@ -526,8 +507,6 @@ export const apps: AppItem[] = [
     domain: "github.com/duyet/build-agent",
     iconName: "Cpu",
     logo: "https://raw.githubusercontent.com/duyet/build-agent/refs/heads/main/assets/logo.svg",
-    workTone: "#2d7a4f",
-    showcaseLogoArt: true,
     extraLinks: [
       {
         label: "skills.sh",
@@ -549,8 +528,6 @@ export const apps: AppItem[] = [
     license: "MIT",
     iconName: "Cpu",
     logo: "https://oma.duyet.net/logo.svg",
-    workTone: "#7b4ea3",
-    showcaseLogoArt: true,
     showcaseLogo:
       "data:image/svg+xml," +
       encodeURIComponent(
@@ -567,13 +544,11 @@ export const apps: AppItem[] = [
     description:
       "Token and usage analytics for AI agents. Live production at burn.duyet.net.",
     tone: "bg-[#b4532a]",
-    workTone: "#b4532a",
     domain: "summa.duyet.net",
     repo: "https://github.com/duyet/summa",
     extraLinks: [{ label: "burn.duyet.net", href: "https://burn.duyet.net" }],
     license: "MIT",
     iconName: "Flame",
-    showcaseLogoArt: true,
     showcaseWordmark: true,
     showcaseLogo:
       "data:image/svg+xml," +
