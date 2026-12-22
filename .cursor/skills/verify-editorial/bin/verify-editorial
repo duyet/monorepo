@@ -75,12 +75,12 @@ except Exception as e:
     sys.exit(1)
 latest = body.partition('id="latest"')[2].partition("</section>")[0]
 out = {
-  "ok": status == 200 and "Notes, mostly on" in body and latest.count("<a ") > 10 and "<img" not in latest and "Cannot destructure" not in body,
+  "ok": status == 200 and "Notes, mostly on" in body and latest.count("<a ") > 10 and "/covers/" in latest and "Cannot destructure" not in body,
   "url": url,
   "status": status,
   "hasHeading": "Notes, mostly on" in body,
   "postLinks": latest.count("<a "),
-  "textOnly": "<img" not in latest,
+  "hasCovers": "/covers/" in latest,
   "noLoaderCrash": "Cannot destructure" not in body,
 }
 print(json.dumps(out))

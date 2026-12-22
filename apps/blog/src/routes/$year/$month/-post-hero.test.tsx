@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { PostHero } from "./-post-hero";
 import type { LoadedPost } from "./-types";
@@ -24,6 +24,17 @@ describe("PostHero", () => {
     expect(img?.getAttribute("width")).toBe("1024");
     expect(img?.getAttribute("height")).toBe("576");
     expect(img?.className).toContain("w-full");
+  });
+
+  it("draws a cover when the post has no thumbnail, or a dead one", () => {
+    const none = render(
+      <PostHero post={{ ...post, thumbnail: undefined }} />
+    ).container;
+    expect(none.querySelector("canvas")).not.toBeNull();
+    const dead = render(<PostHero post={post} />).container;
+    fireEvent.error(dead.querySelector("img") as HTMLImageElement);
+    expect(dead.querySelector("img")).toBeNull();
+    expect(dead.querySelector("canvas")).not.toBeNull();
   });
 
   it("renders a looping muted video instead of an image when post.video is set", () => {

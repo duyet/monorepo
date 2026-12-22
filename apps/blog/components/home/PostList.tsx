@@ -8,6 +8,8 @@ import { childParams, postParams } from "@/lib/post-params";
 import { tw } from "@/lib/tw";
 import { CatChip } from "./CatChip";
 import { CommentCount } from "./CommentCount";
+import { FeaturedPost } from "./FeaturedPost";
+import { PostCover } from "./PostCover";
 
 export const RECENT_LIMIT = 30;
 
@@ -98,38 +100,49 @@ function PostList({
       {recent.map((post, index) => {
         const date = new Date(post.date);
         const year = date.getFullYear();
+        // The newest post opens the full list with a large cover.
+        const lead = allCategory && index === 0;
+        const first = index === (allCategory ? 1 : 0);
         const newYear =
-          index === 0 ||
-          new Date(recent[index - 1].date).getFullYear() !== year;
+          !lead &&
+          (first || new Date(recent[index - 1].date).getFullYear() !== year);
         const children = childrenByParent[post.slug] ?? [];
         const quote = post.quote ? quoted[post.quote] : undefined;
         return (
           <div key={post.slug}>
             {newYear ? (
-              <h2
-                className={`${tw.secTitle} mb-1 ${index === 0 ? "" : "mt-8"}`}
-              >
-                {year}
-              </h2>
+              <div className={`${tw.secHead} ${index === 0 ? "" : "mt-10"}`}>
+                <h2 className={tw.secTitle}>{year}</h2>
+                {first && allCategory ? (
+                  <Link to="/archives/" className={tw.link}>
+                    All {totalPosts} posts <span aria-hidden="true">→</span>
+                  </Link>
+                ) : null}
+              </div>
             ) : null}
-            <Link
-              to="/$year/$month/$slug/"
-              params={postParams(post)}
-              className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
-            >
-              <Row
-                title={post.title}
-                desc={post.category}
-                meta={
-                  <span className="inline-flex items-center gap-3">
-                    <CommentCount count={commentCounts[post.slug]} />
-                    {dateFormat(date, "dd MMM")}
-                  </span>
-                }
-              />
-            </Link>
+            {lead ? (
+              <FeaturedPost post={post} comments={commentCounts[post.slug]} />
+            ) : (
+              <Link
+                to="/$year/$month/$slug/"
+                params={postParams(post)}
+                className={`${tw.row} grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 py-1.5`}
+              >
+                <PostCover post={post} size="row" className="h-12 w-[4.5rem]" />
+                <Row
+                  title={post.title}
+                  desc={post.category}
+                  meta={
+                    <span className="inline-flex items-center gap-3">
+                      <CommentCount count={commentCounts[post.slug]} />
+                      {dateFormat(date, "dd MMM")}
+                    </span>
+                  }
+                />
+              </Link>
+            )}
             {quote || children.length > 0 ? (
-              <div className="mb-2 pl-5">
+              <div className={lead ? "mt-2" : "mb-2 pl-[5.375rem]"}>
                 {quote ? (
                   <Link
                     data-slot="post-quote"

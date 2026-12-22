@@ -57,7 +57,7 @@ function SearchPage(): ReactElement {
   return (
     <div>
       <PageHero
-        word="search"
+        title="Search"
         lead={
           <>
             {allPosts.length} posts. Search by title, category, tags, or date.

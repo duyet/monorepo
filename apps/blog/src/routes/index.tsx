@@ -1,4 +1,3 @@
-import { WordArt } from "@duyet/components/art/ArtCanvas";
 import { Row } from "@duyet/components/editorial/Row";
 import type { Post } from "@duyet/interfaces";
 import { dateFormat } from "@duyet/libs/date";
@@ -16,6 +15,15 @@ import { tw } from "@/lib/tw";
 // ---------------------------------------------------------------------------
 const BLOG_INTRO =
   "Notes on data engineering, distributed systems, Rust, and — lately — AI agents. I've been writing here since 2015; some posts are reference docs I keep coming back to, others are thinking out loud.";
+
+const BLOG_LINKS = [
+  { to: "/notes/", label: "Notes" },
+  { to: "/series/", label: "Series" },
+  { to: "/tags/", label: "Tags" },
+  { to: "/categories/", label: "Categories" },
+  { to: "/archives/", label: "Archives" },
+  { to: "/search/", label: "Search" },
+] as const;
 
 // ---------------------------------------------------------------------------
 // Route & loader
@@ -143,13 +151,21 @@ function HomePage(): ReactElement {
 
   return (
     <>
-      <header className={`${tw.wrap} pt-10 sm:pt-16`}>
-        <h1 className="m-0">
-          <WordArt word="blog" />
-          <span className={`${tw.lead} block font-normal`}>
-            Notes, mostly on data &amp; agents.
-          </span>
-        </h1>
+      <header className={`${tw.wrap} pt-12`}>
+        <h1 className={tw.display}>Notes, mostly on data &amp; agents</h1>
+        <nav
+          aria-label="Blog"
+          className="mt-3 flex flex-wrap gap-x-4 gap-y-1 max-sm:gap-y-3"
+        >
+          {BLOG_LINKS.map(({ to, label }) => (
+            <Link key={to} to={to} className={tw.link}>
+              {label}
+            </Link>
+          ))}
+          <a href="/rss.xml" className={tw.link}>
+            RSS
+          </a>
+        </nav>
       </header>
 
       <div className={tw.wrap}>

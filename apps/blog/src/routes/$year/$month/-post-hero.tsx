@@ -3,6 +3,8 @@ import { formatReadingTime } from "@duyet/libs/date";
 import { getSlug } from "@duyet/libs/getSlug";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { PostCover } from "@/components/home/PostCover";
+import { useBrokenImage } from "@/lib/hooks/use-broken-image";
 import { tw } from "@/lib/tw";
 import { MarkdownMenuWrapper } from "./-markdown-menu-wrapper";
 import type { LoadedPost } from "./-types";
@@ -48,6 +50,7 @@ function HackerNewsLink({ href }: { href: string }) {
 }
 
 export function PostHero({ post }: { post: LoadedPost }) {
+  const { broken, image } = useBrokenImage();
   const date = new Date(post.date).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
@@ -108,8 +111,9 @@ export function PostHero({ post }: { post: LoadedPost }) {
           poster={post.thumbnail}
           className={heroMediaClass}
         />
-      ) : post.thumbnail ? (
+      ) : post.thumbnail && !broken ? (
         <img
+          {...image}
           src={post.thumbnail}
           alt={post.title}
           width={1024}
@@ -117,7 +121,13 @@ export function PostHero({ post }: { post: LoadedPost }) {
           loading="eager"
           className={heroMediaClass}
         />
-      ) : null}
+      ) : (
+        <PostCover
+          post={{ slug: post.slug }}
+          size="lead"
+          className="mt-6 aspect-[5/2] w-full"
+        />
+      )}
     </header>
   );
 }

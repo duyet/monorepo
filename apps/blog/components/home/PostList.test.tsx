@@ -1,5 +1,5 @@
 import type { Post } from "@duyet/interfaces";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
 import { PARTS_SHOWN, PostList, RECENT_LIMIT } from "./PostList";
 
@@ -38,12 +38,27 @@ function renderList(
 }
 
 describe("PostList rows", () => {
-  test("are text only, even when the post has a thumbnail", () => {
-    const { container } = renderList([
-      { ...post(), thumbnail: "/media/cover.png" } as Post,
-    ]);
-    expect(container.textContent).toContain("Some post");
-    expect(container.querySelector("img, canvas")).toBeNull();
+  const withCover = (thumbnail?: string) =>
+    renderList([{ ...post(), thumbnail } as Post]).container;
+
+  test("show the post's own cover, in a size made for the list", () => {
+    const img = withCover("/media/2026/cover.png").querySelector("img");
+    expect(img?.getAttribute("src")).toMatch(/^\/covers\/2026\/cover\.png\./);
+    const remote = withCover("https://i.imgur.com/a.png").querySelector("img");
+    expect(remote?.getAttribute("src")).toBe("https://i.imgur.com/a.png");
+  });
+
+  test("draw art when the post has no cover", () => {
+    const container = withCover();
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector("canvas")).not.toBeNull();
+  });
+
+  test("draw art when the cover does not load", () => {
+    const container = withCover("https://gone.example/a.png");
+    fireEvent.error(container.querySelector("img") as HTMLImageElement);
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector("canvas")).not.toBeNull();
   });
 });
 
@@ -63,8 +78,8 @@ describe("PostList recent window", () => {
   });
 
   test("the archive link carries the total, not the window size", () => {
-    const { getByText } = renderList(many, { totalPosts: 309 });
-    expect(getByText(/All 309 posts/)).toBeTruthy();
+    const { getAllByText } = renderList(many, { totalPosts: 309 });
+    expect(getAllByText(/All 309 posts/).length).toBeGreaterThan(0);
   });
 });
 

@@ -4,5 +4,5 @@ Home (`apps/home`) and blog (`apps/blog`) share `@duyet/components/editorial/*`.
 
 ## Features
 
-- [Post list](./post-list.md) — blog index: text rows by year, no thumbnails.
+- [Post list](./post-list.md) — blog index: rows by year, each with a small cover.
 - [Dither contrast](./dither-contrast.md) — subscribe dither must not sit on text.

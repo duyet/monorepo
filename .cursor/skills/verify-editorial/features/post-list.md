@@ -1,6 +1,6 @@
 # Post list
 
-The blog index is a plain list: the title drawn in art, a category filter, then posts by year. Text only, no thumbnails.
+The blog index is a simple list: a small mono title, a category filter, the newest post with a large cover, then rows by year. Each row has the post's own cover, or art drawn from its slug.
 
 ## Sub-features
 
@@ -19,7 +19,7 @@ Preconditions:
 
 - The blog, live or prerendered, is answering `BLOG_URL` (default `http://127.0.0.1:3000`).
 
-- **HTML.** `.cursor/skills/verify-editorial/bin/verify-editorial drive post-list`. JSON `ok: true`, `status: 200`, `hasHeading` and `textOnly` true.
+- **HTML.** `.cursor/skills/verify-editorial/bin/verify-editorial drive post-list`. JSON `ok: true`, `status: 200`, `hasHeading` and `hasCovers` true.
 
 ## Gotchas
 

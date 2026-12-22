@@ -82,7 +82,7 @@ function SeriesPage(): ReactElement {
 
   return (
     <div>
-      <PageHero word="series" lead="Posts to read in order." />
+      <PageHero title="Series" lead="Posts to read in order." />
 
       <div className={`${tw.wrap} grid gap-2 pt-10`} aria-label="All series">
         {cards.map(({ series, count, firstYear, lastYear }, i) => {

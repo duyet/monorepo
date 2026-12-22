@@ -44,7 +44,7 @@ function Tags(): ReactElement {
 
   return (
     <div>
-      <PageHero word="topics" lead="Every dot is a post." />
+      <PageHero title="Topics" lead="Every dot is a post." />
 
       {entries.length === 0 ? (
         <p className={`${tw.wrap} ${tw.time} pt-8`}>No tags yet.</p>

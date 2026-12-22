@@ -47,7 +47,7 @@ function Archives(): ReactElement {
   return (
     <div>
       <PageHero
-        word="archive"
+        title="Archive"
         lead={`${totalPosts} posts across ${years.length} years.`}
       />
       <PostsByYear postsByYear={sorted} />

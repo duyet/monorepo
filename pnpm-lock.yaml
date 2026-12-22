@@ -685,6 +685,9 @@ importers:
       happy-dom:
         specifier: ^21.0.0
         version: 21.0.4
+      sharp:
+        specifier: '*'
+        version: 0.35.6(@types/node@26.6.12)
       typescript:
         specifier: '*'
         version: 7.1.2

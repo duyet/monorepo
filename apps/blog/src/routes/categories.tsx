@@ -34,7 +34,7 @@ function Categories() {
   return (
     <div>
       <PageHero
-        word="categories"
+        title="Categories"
         lead={`${total} posts in ${sorted.length} categories.`}
       />
 

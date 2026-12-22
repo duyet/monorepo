@@ -33,7 +33,7 @@ function NotesPage(): ReactElement {
 
   return (
     <div>
-      <PageHero word="notes" lead="Short updates and things I learned." />
+      <PageHero title="Notes" lead="Short updates and things I learned." />
 
       <div className={`${tw.wrap} pt-10`}>
         {shortforms.length === 0 ? (

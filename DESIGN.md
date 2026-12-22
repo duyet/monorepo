@@ -16,8 +16,9 @@ Keep the product content, routes, data loading, auth, and app workflows intact.
 - Color comes from art that the page draws itself, with math, in
   `packages/components/art`. No photos of textiles, no image files. It shows up
   as the band at the foot of the page (`SiteFooter`), loose pixels in the
-  margins (`ArtBackground`), the big word that opens an index page (`WordArt`),
-  pictures on cards (`ArtCanvas`), and small line drawings (`Glyph`).
+  margins (`ArtBackground`), covers and one panel per page (`ArtCanvas`), the
+  big word that opens a small app (`WordArt`), and small line drawings
+  (`Glyph`). It never sits behind text, and it always has visible grain.
 - Blocks (`editorial/Block`) carry the same colors as flat surfaces. Text on a
   block uses the `--rd-text*` tokens; the block sets them for its own color.
 - Charts keep the colors that tell their series apart.
@@ -34,9 +35,12 @@ Keep the product content, routes, data loading, auth, and app workflows intact.
 - Use left-aligned page headers with clear hierarchy.
 - One column, 640px of content (`--rd-maxw`, `--rd-pad`), on every screen size.
   No side rails. Do not place cards inside cards.
-- Keep it simple: the art is the decoration, the text is short. Open an index
-  page with its word in art and one short sentence, then the content.
-- Lists of posts are plain rows of text: title, category, date. No thumbnails.
+- Keep it simple: the art is the decoration, the text is short. An index page
+  on the home site and the blog opens with a small mono title (`PageHero`) and
+  one short sentence, then the content.
+- A row in the list of posts is a small cover, title, category, date. The cover
+  is the post's own; art drawn from its slug fills in when there is none.
+- A project shows its own logo on art in the colors of its own site.
 - Blocks are for a few things of one kind, such as topics or notes. A block has
   a drawing, a name and a number or date. Give blocks 20 to 24px of padding and
   8px between them.
