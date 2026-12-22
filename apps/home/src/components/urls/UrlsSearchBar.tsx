@@ -66,13 +66,13 @@ export function UrlsSearchBar({
               </svg>
             </button>
           )}
-          <div className="flex rounded-md bg-muted p-0.5">
+          <div className="flex bg-muted p-0.5">
             <button
               type="button"
               aria-label="List view"
               onClick={() => setViewAndSave("list")}
               className={cn(
-                "cursor-pointer rounded border-none p-[5px] transition-colors duration-150",
+                "cursor-pointer border-none p-[5px] transition-colors duration-150",
                 view === "list"
                   ? "bg-background text-foreground"
                   : "bg-transparent text-muted-foreground"
@@ -85,7 +85,7 @@ export function UrlsSearchBar({
               aria-label="Grid view"
               onClick={() => setViewAndSave("grid")}
               className={cn(
-                "cursor-pointer rounded border-none p-[5px] transition-colors duration-150",
+                "cursor-pointer border-none p-[5px] transition-colors duration-150",
                 view === "grid"
                   ? "bg-background text-foreground"
                   : "bg-transparent text-muted-foreground"

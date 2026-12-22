@@ -33,7 +33,7 @@ export function PeriodSwitcher({
       )}
     >
       {eyebrow ? (
-        <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+        <span className="text-[0.8125rem] text-muted-foreground">
           {eyebrow}
         </span>
       ) : null}

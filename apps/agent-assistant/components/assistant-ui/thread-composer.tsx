@@ -34,7 +34,7 @@ export const Composer: FC = () => {
       <ComposerPrimitive.AttachmentDropzone asChild>
         <div
           data-slot="aui_composer-shell"
-          className="flex w-full flex-col gap-2.5 p-3.5 bg-[color:var(--card)] border border-[color:var(--hairline)] rounded-xl transition-shadow focus-within:border-[color:var(--accent)]"
+          className="flex w-full flex-col gap-2.5 p-3.5 bg-[color:var(--card)] border border-[color:var(--hairline)] rounded-xl transition-shadow focus-within:border-[color:var(--rd-accent)]"
         >
           <ComposerAttachments />
           <ComposerPrimitive.Input
@@ -51,9 +51,9 @@ export const Composer: FC = () => {
               <button
                 type="button"
                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[10px] font-mono text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)] hover:bg-[color:var(--faint)] transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[10px] font-mono text-[color:var(--muted-foreground)] hover:text-[color:var(--foreground)] hover:bg-[color:var(--rd-surface-2)] transition-colors cursor-pointer"
               >
-                <Cpu className="size-3.5 text-[color:var(--accent)]" />
+                <Cpu className="size-3.5 text-[color:var(--rd-accent)]" />
                 <span>{model}</span>
                 <CaretDown className="size-3" />
               </button>
@@ -73,7 +73,7 @@ export const Composer: FC = () => {
                           setModel(m.name);
                           setDropdownOpen(false);
                         }}
-                        className="w-full text-left px-2.5 py-2 rounded-md hover:bg-[color:var(--faint)] text-[color:var(--foreground)] transition-colors cursor-pointer flex flex-col"
+                        className="w-full text-left px-2.5 py-2 rounded-md hover:bg-[color:var(--rd-surface-2)] text-[color:var(--foreground)] transition-colors cursor-pointer flex flex-col"
                       >
                         <span className="font-medium">{m.name}</span>
                         <span className="text-[9px] text-[color:var(--muted-foreground)]">
@@ -104,7 +104,7 @@ const ComposerAction: FC = () => {
         <ComposerPrimitive.Send asChild>
           <button
             type="submit"
-            className="aui-composer-send size-8 rounded-lg bg-[color:var(--accent)] text-white hover:opacity-95 active:scale-95 transition-all flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:scale-100 disabled:cursor-not-allowed shadow-[0_2px_4px_rgba(204,120,92,0.2)]"
+            className="aui-composer-send size-8 rounded-lg bg-[color:var(--rd-text)] text-[color:var(--rd-bg)] hover:bg-[color:var(--rd-text-2)] active:scale-95 transition-all flex items-center justify-center cursor-pointer disabled:opacity-50 disabled:scale-100 disabled:cursor-not-allowed shadow-[0_2px_4px_rgba(204,120,92,0.2)]"
             aria-label="Send message"
           >
             <PaperPlaneTilt className="size-4 weight-fill" />
@@ -133,7 +133,7 @@ export const EditComposer: FC = () => {
       data-slot="aui_edit-composer-wrapper"
       className="flex flex-col px-2"
     >
-      <ComposerPrimitive.Root className="aui-edit-composer-root ms-auto flex w-full max-w-[85%] flex-col rounded-md bg-[color:var(--faint)]">
+      <ComposerPrimitive.Root className="aui-edit-composer-root ms-auto flex w-full max-w-[85%] flex-col rounded-md bg-[color:var(--rd-surface-2)]">
         <ComposerPrimitive.Input
           className="aui-edit-composer-input min-h-14 w-full resize-none bg-transparent p-4 text-[color:var(--foreground)] text-sm outline-none"
           autoFocus

@@ -1,8 +1,8 @@
 import { Plus, Search, X } from "lucide-react";
-import type { Model } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import type { Model } from "@/lib/data";
 import { MAX_COMPARE } from "./compare-utils";
 
 interface ModelSelectorProps {
@@ -28,7 +28,7 @@ export function ModelSelector({
 }: ModelSelectorProps) {
   return (
     <div>
-      <h2 className="text-xl font-semibold mb-4 text-foreground">
+      <h2 className="text-[0.9375rem] font-medium mb-4 text-foreground">
         Model Comparison
       </h2>
 

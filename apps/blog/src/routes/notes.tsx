@@ -1,11 +1,11 @@
+import { Blocks, type Span } from "@duyet/components/editorial/Block";
 import { PageHero } from "@duyet/components/editorial/PageHero";
-import { Row } from "@duyet/components/editorial/Row";
-import { dateFormat, distanceToNow } from "@duyet/libs/date";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Fragment, type ReactElement } from "react";
-import { getShortforms } from "@/lib/shortforms";
-import type { Shortform } from "@/lib/shortforms";
+import { createFileRoute } from "@tanstack/react-router";
+import type { ReactElement } from "react";
+import { NoteBlock } from "@/components/home/NoteBlock";
 import { buildListHead } from "@/lib/head";
+import type { Shortform } from "@/lib/shortforms";
+import { getShortforms } from "@/lib/shortforms";
 import { tw } from "@/lib/tw";
 
 export const Route = createFileRoute("/notes")({
@@ -22,64 +22,48 @@ export const Route = createFileRoute("/notes")({
   component: NotesPage,
 });
 
+/** Rhythm of the wall, in sixths of a row. */
+const SPANS: readonly Span[] = [6, 4, 2, 3, 3, 2, 4];
+
 function NotesPage(): ReactElement {
   const { shortforms } = Route.useLoaderData() as { shortforms: Shortform[] };
-  const years = new Set(
-    shortforms.map((note) => new Date(note.date).getFullYear())
-  );
+  const years = [
+    ...new Set(shortforms.map((note) => new Date(note.date).getFullYear())),
+  ];
 
   return (
-    <div className="pb-[clamp(2.5rem,5vw,4rem)]">
-      <PageHero
-        title="Quick Notes"
-        lead="A stream of short-form updates, software learnings, code snippets, and daily thoughts."
-      />
+    <div>
+      <PageHero title="Notes" lead="Short updates and things I learned." />
 
-      <div className={`${tw.wrap} pt-[clamp(1.5rem,3vw,2rem)]`}>
+      <div className={`${tw.wrap} pt-10`}>
         {shortforms.length === 0 ? (
           <p className="py-20 text-center text-sm text-[var(--rd-text-3)]">
             No notes log found.
           </p>
         ) : (
-          <ul className="m-0 grid list-none gap-x-14 gap-y-0 p-0 md:grid-cols-2">
-            {shortforms.map((note, index) => {
-              const year = new Date(note.date).getFullYear();
-              const newYear =
-                years.size > 1 &&
-                (index === 0 ||
-                  new Date(shortforms[index - 1].date).getFullYear() !== year);
-              return (
-                <Fragment key={note.id}>
-                  {newYear ? (
-                    <li className="md:col-span-2">
-                      <p className={`${tw.eyebrow} mt-6`}>{year}</p>
-                    </li>
-                  ) : null}
-                  <li>
-                    <Link
-                      to="/note/$id/"
-                      params={{ id: note.id }}
-                      className={`${tw.row} grid-cols-1`}
-                    >
-                      <Row
-                        layout="stacked"
-                        lead={
-                          <time
-                            dateTime={new Date(note.date).toISOString()}
-                            title={distanceToNow(note.date)}
-                          >
-                            {dateFormat(note.date, "MMM d, yyyy")}
-                          </time>
-                        }
-                        title={note.title ?? "Note"}
-                        desc={note.excerpt}
-                      />
-                    </Link>
-                  </li>
-                </Fragment>
-              );
-            })}
-          </ul>
+          years.map((year) => (
+            <section
+              key={year}
+              aria-label={`Notes from ${year}`}
+              className="mb-12"
+            >
+              {years.length > 1 ? (
+                <h2 className={`${tw.secTitle} mb-3`}>{year}</h2>
+              ) : null}
+              <Blocks>
+                {shortforms
+                  .filter((note) => new Date(note.date).getFullYear() === year)
+                  .map((note, i) => (
+                    <NoteBlock
+                      key={note.id}
+                      note={note}
+                      index={i}
+                      span={SPANS[i % SPANS.length]}
+                    />
+                  ))}
+              </Blocks>
+            </section>
+          ))
         )}
       </div>
     </div>

@@ -11,8 +11,8 @@ import {
   Newspaper,
   X,
 } from "lucide-react";
-import { DuyetMark } from "../site-header/DuyetMark";
 import { useEffect } from "react";
+import { DuyetMark } from "../site-header/DuyetMark";
 
 export interface AppsDrawerProps {
   isOpen: boolean;
@@ -114,23 +114,23 @@ export function AppsDrawer({ isOpen, onClose, activeApp }: AppsDrawerProps) {
       {/* Drawer */}
       <div
         className={cn(
-          "fixed inset-y-0 right-0 z-50 flex h-full w-full flex-col border-l border-neutral-200/50 bg-white p-6 shadow-2xl transition-transform duration-300 ease-in-out dark:border-white/10 dark:bg-[#121212] sm:max-w-6xl sm:w-[384px]",
+          "fixed inset-y-0 right-0 z-50 flex h-full w-full flex-col border-l border-border bg-background p-6 transition-transform duration-300 ease-in-out sm:max-w-6xl sm:w-[384px]",
           isOpen ? "translate-x-0" : "translate-x-full"
         )}
       >
-        <div className="flex items-center justify-between border-b border-neutral-200/50 pb-4 dark:border-white/10">
+        <div className="flex items-center justify-between border-b border-border pb-4">
           <div>
-            <h2 className="text-lg font-bold tracking-tight text-neutral-900 dark:text-white">
+            <h2 className="text-[1.125rem] font-medium tracking-[-0.01em] text-foreground">
               Navigation
             </h2>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400">
+            <p className="text-xs text-muted-foreground">
               Jump to sibling applications
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-500 dark:hover:bg-neutral-800 dark:hover:text-white transition-colors"
+            className="p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
             aria-label="Close menu"
           >
             <X className="size-5" />
@@ -150,16 +150,16 @@ export function AppsDrawer({ isOpen, onClose, activeApp }: AppsDrawerProps) {
                   className={cn(
                     "group flex items-start gap-4 rounded-xl border p-4 transition-all duration-200",
                     isActive
-                      ? "border-[var(--cf-orange)]/30 bg-[var(--cf-orange)]/[0.03] text-neutral-900 dark:text-white"
-                      : "border-neutral-200/50 bg-neutral-50/30 text-neutral-700 hover:border-neutral-300 hover:bg-neutral-50 dark:border-white/5 dark:bg-white/[0.02] dark:text-neutral-300 dark:hover:border-white/10 dark:hover:bg-white/[0.04]"
+                      ? "border-[var(--rd-accent)] bg-card text-foreground"
+                      : "border-border bg-card text-foreground hover:border-foreground"
                   )}
                 >
                   <div
                     className={cn(
                       "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition-colors",
                       isActive
-                        ? "border-[var(--cf-orange)]/20 bg-white text-[var(--cf-orange)] dark:bg-neutral-900"
-                        : "border-neutral-200 bg-white text-neutral-600 group-hover:text-neutral-900 dark:border-white/10 dark:bg-neutral-900 dark:text-neutral-400 dark:group-hover:text-white"
+                        ? "border-border text-[var(--rd-accent)]"
+                        : "border-border text-muted-foreground group-hover:text-foreground"
                     )}
                   >
                     <Icon className="size-5" />
@@ -170,12 +170,12 @@ export function AppsDrawer({ isOpen, onClose, activeApp }: AppsDrawerProps) {
                         {app.name}
                       </span>
                       {isActive && (
-                        <span className="inline-flex items-center rounded bg-[var(--cf-orange)]/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--cf-orange)]">
+                        <span className="inline-flex items-center bg-[var(--rd-accent-bg)] px-1.5 py-0.5 text-xs text-[var(--rd-accent-ink)]">
                           current
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400 line-clamp-2">
+                    <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
                       {app.desc}
                     </p>
                   </div>
@@ -185,8 +185,8 @@ export function AppsDrawer({ isOpen, onClose, activeApp }: AppsDrawerProps) {
           </div>
         </nav>
 
-        <div className="border-t border-neutral-200/50 pt-4 dark:border-white/10 text-center">
-          <p className="text-[10px] text-neutral-400 dark:text-neutral-500">
+        <div className="border-t border-border pt-4 text-center">
+          <p className="text-[10px] text-[var(--rd-text-3)]">
             Powered by @duyet/urls · Redesign v2
           </p>
         </div>

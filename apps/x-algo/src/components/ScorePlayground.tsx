@@ -2,8 +2,8 @@ import { Badge, Button, Card, CardContent } from "@duyet/components";
 import { useMemo, useState } from "react";
 import {
   type ActionProbs,
-  type ScoreFlags,
   PRESETS,
+  type ScoreFlags,
   scorePost,
 } from "../lib/scoring";
 
@@ -35,10 +35,8 @@ export function ScorePlayground() {
 
   return (
     <section id="score" className="scroll-mt-20">
-      <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">
-        Live scorer
-      </p>
-      <h2 className="text-2xl font-semibold tracking-tight">
+      <p className="mb-3 text-[0.8125rem] text-muted-foreground">Live scorer</p>
+      <h2 className="text-[0.9375rem] font-medium tracking-tight">
         Predict the actions. Watch the score.
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
@@ -60,7 +58,7 @@ export function ScorePlayground() {
       </div>
       <p className="mt-2 text-sm text-muted-foreground">{preset.blurb}</p>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+      <div className="mt-6 grid gap-5">
         <Card>
           <CardContent className="space-y-5 p-4">
             <div className="grid gap-3 sm:grid-cols-2">
@@ -92,8 +90,7 @@ export function ScorePlayground() {
               <span className="mb-1 flex justify-between">
                 <span>Same-author slot</span>
                 <span className="font-mono text-xs">
-                  k={flags.authorOccurrence} · ×
-                  {result.diversity.toFixed(3)}
+                  k={flags.authorOccurrence} · ×{result.diversity.toFixed(3)}
                 </span>
               </span>
               <input
@@ -142,7 +139,7 @@ export function ScorePlayground() {
         <Card>
           <CardContent className="space-y-4 p-4">
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+              <p className="text-[0.8125rem] text-muted-foreground">
                 Final score
               </p>
               <p className="mt-1 font-mono text-5xl font-semibold tracking-tight">
@@ -152,7 +149,10 @@ export function ScorePlayground() {
             <dl className="grid grid-cols-2 gap-3 text-sm">
               <Stat label="Σ P×w" value={result.combined.toFixed(3)} />
               <Stat label="After offset" value={result.weighted.toFixed(3)} />
-              <Stat label="Diversity" value={`×${result.diversity.toFixed(3)}`} />
+              <Stat
+                label="Diversity"
+                value={`×${result.diversity.toFixed(3)}`}
+              />
               <Stat
                 label="OON / reply-RT"
                 value={result.oon < 1 ? "×0.75" : "×1.00"}

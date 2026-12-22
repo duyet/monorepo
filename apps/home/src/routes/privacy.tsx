@@ -3,6 +3,7 @@ import { ogMeta } from "@duyet/config/og";
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
+import { tw } from "../lib/tw";
 
 const EFFECTIVE_DATE = "2026-08-22";
 
@@ -31,13 +32,7 @@ export const Route = createFileRoute("/privacy")({
   }),
 });
 
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-9 border-t border-[var(--rd-border)] pt-7">
       <h2 className="text-[1.05rem] font-medium tracking-[-0.01em]">{title}</h2>
@@ -50,17 +45,15 @@ function Section({
 
 function PrivacyPage() {
   return (
-    <div className="bg-[var(--rd-bg)] text-[var(--rd-text)]">
-      <div className="mx-auto max-w-[640px] px-[var(--rd-pad)] pt-[clamp(40px,5vw,64px)] pb-[clamp(56px,8vw,96px)]">
+    <div>
+      <div className="mx-auto max-w-[640px] px-[var(--rd-pad)] pt-12">
         <Reveal>
           <Eyebrow>Legal · Effective {EFFECTIVE_DATE}</Eyebrow>
-          <h1 className="font-[family-name:var(--font-display)] font-normal tracking-[-0.025em] leading-[1.05] mt-[13px] text-[clamp(2rem,4.2vw,3.2rem)] leading-[1.04]">
-            Privacy Policy
-          </h1>
+          <h1 className={tw.pageTitle}>Privacy Policy</h1>
           <p className="text-[1.05rem] leading-[1.65] text-[var(--rd-text-2)] mt-6 max-w-[56ch]">
             This site is a personal homepage, and it is built to be read — by
-            people and by machines — without collecting more than it needs.
-            This page describes what data duyet.net handles, in plain terms.
+            people and by machines — without collecting more than it needs. This
+            page describes what data duyet.net handles, in plain terms.
           </p>
         </Reveal>
 
@@ -76,8 +69,8 @@ function PrivacyPage() {
 
         <Section title="Third-party services">
           <p>
-            The site is hosted on Cloudflare (Pages and the CDN in front of
-            it), which serves content and protects against abuse. Repository
+            The site is hosted on Cloudflare (Pages and the CDN in front of it),
+            which serves content and protects against abuse. Repository
             information shown on the site is fetched from GitHub's public API.
             These services see standard technical request data (such as IP
             address and user agent) as part of serving the site; their own
@@ -88,19 +81,20 @@ function PrivacyPage() {
         <Section title="Contact submissions">
           <p>
             Messages you send — through the contact form or through the MCP{" "}
-            <code className="font-[var(--font-mono)] text-[12.5px]">
-              send_message
-            </code>{" "}
-            tool — are stored so they can be read and answered. They are not
-            used for marketing and are not shared with third parties.
+            <code className="font-mono text-[12.5px]">send_message</code> tool —
+            are stored so they can be read and answered. They are not used for
+            marketing and are not shared with third parties.
           </p>
         </Section>
 
         <Section title="Questions & deletion requests">
           <p>
-            If you have questions about this policy, or want a message you
-            sent deleted, email{" "}
-            <a href="mailto:me@duyet.net" className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)]">
+            If you have questions about this policy, or want a message you sent
+            deleted, email{" "}
+            <a
+              href="mailto:me@duyet.net"
+              className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)]"
+            >
               me@duyet.net
             </a>{" "}
             and I'll take care of it.

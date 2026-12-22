@@ -16,7 +16,7 @@ pre code.hljs, code.hljs {
 .dark code.hljs,
 .dark .hljs {
   color: #c9d1d9;
-  background: #0d1117;
+  background: transparent;
 }
 
 .dark .hljs-doctag,

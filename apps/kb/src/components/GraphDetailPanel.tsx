@@ -60,7 +60,7 @@ export function GraphDetailPanel({
           )}
         </div>
         <span
-          className="inline-block rounded-full px-2 py-0.5 text-[11px] text-white"
+          className="inline-block px-2 py-0.5 text-[11px] text-white"
           style={{
             background: nodeColor(node.kind, node.memoryType, theme),
           }}
@@ -140,9 +140,7 @@ function LinkedList({
 }): ReactElement {
   return (
     <div className="mt-5">
-      <h2 className="mb-1 text-xs font-mono uppercase tracking-widest text-muted-foreground">
-        {heading}
-      </h2>
+      <h2 className="mb-1 text-[0.8125rem] text-muted-foreground">{heading}</h2>
       <ul className="space-y-0.5">
         {ids.map((s) => {
           const item = nodeMap[s];

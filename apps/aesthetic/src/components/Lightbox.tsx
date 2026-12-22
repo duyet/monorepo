@@ -48,7 +48,7 @@ function LikeButton({ id }: { id: string }) {
       aria-pressed={liked}
       aria-label={liked ? "Unlike" : "Like"}
       className={`flex size-9 shrink-0 items-center justify-center rounded-full text-lg transition hover:bg-white/10 ${
-        liked ? "text-accent" : "text-white/70 hover:text-white"
+        liked ? "text-red-500" : "text-white/70 hover:text-white"
       }`}
     >
       <span aria-hidden="true">{liked ? "♥" : "♡"}</span>
@@ -238,12 +238,12 @@ export function Lightbox({
           <div className="flex items-center gap-3">
             <h2
               id="lightbox-title"
-              className="font-display min-w-0 flex-1 truncate text-lg leading-tight sm:text-xl"
+              className="min-w-0 font-medium flex-1 truncate text-lg leading-tight sm:text-xl"
             >
               {pattern.title}
             </h2>
             <span className="flex shrink-0 items-baseline gap-1">
-              <span className="font-display text-2xl tabular-nums">
+              <span className="font-mono text-xl tabular-nums">
                 {pattern.rating.score}
               </span>
               <span className="text-[10px] text-white/50">/ 100</span>

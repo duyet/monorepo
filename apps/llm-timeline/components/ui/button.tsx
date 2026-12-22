@@ -1,6 +1,6 @@
 import { cn } from "@duyet/libs/utils";
 import { Slot } from "@radix-ui/react-slot";
-import { type VariantProps, cva } from "class-variance-authority";
+import { cva, type VariantProps } from "class-variance-authority";
 import type { ButtonHTMLAttributes } from "react";
 import { forwardRef } from "react";
 
@@ -10,13 +10,13 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[var(--rd-text)] text-[var(--rd-bg)] hover:bg-[var(--rd-accent)] rounded-[var(--rd-r-sm)]",
+          "bg-[var(--rd-text)] text-[var(--rd-bg)] hover:bg-[var(--rd-text-2)] rounded-[var(--rd-r-sm)]",
         secondary:
           "bg-[var(--rd-surface-2)] text-[var(--rd-text)] border border-[var(--rd-border)] hover:bg-[var(--rd-accent-bg)] rounded-[var(--rd-r-sm)]",
         ghost:
-          "hover:bg-[var(--rd-accent-bg)] hover:text-[var(--rd-accent-ink)] rounded-[var(--rd-r-sm)]",
+          "hover:bg-[var(--rd-accent-bg)] hover:text-[var(--rd-text)] rounded-[var(--rd-r-sm)]",
         outline:
-          "border border-[var(--rd-border)] bg-[var(--rd-surface)] hover:bg-[var(--rd-accent-bg)] hover:text-[var(--rd-accent-ink)] rounded-[var(--rd-r-sm)]",
+          "border border-[var(--rd-border)] bg-[var(--rd-surface)] hover:bg-[var(--rd-accent-bg)] hover:text-[var(--rd-text)] rounded-[var(--rd-r-sm)]",
         icon: "border border-[var(--rd-border)] bg-[var(--rd-surface)] text-[var(--rd-text-3)] hover:bg-[var(--rd-accent-bg)] hover:border-[var(--rd-border-2)] rounded-[var(--rd-r-sm)]",
       },
       size: {

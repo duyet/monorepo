@@ -10,8 +10,8 @@ import {
   TableRow,
 } from "@duyet/components/ui/table";
 import { Box, Cuboid, Layers, RotateCcw } from "lucide-react";
-import { useK8s } from "@/hooks/useDashboard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useK8s } from "@/hooks/useDashboard";
 
 const statusStyles: Record<string, string> = {
   running: "bg-[var(--rd-ok)]",
@@ -25,29 +25,29 @@ export function K8sInfo() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10 lg:grid-cols-4">
-      <StatCell
-        icon={Cuboid}
-        label="Namespaces"
-        value={String(summary.namespaces)}
-      />
-      <StatCell
-        icon={Box}
-        label="Pods"
-        value={`${summary.running}/${summary.pods}`}
-        sub="running"
-      />
-      <StatCell
-        icon={Layers}
-        label="Deployments"
-        value={String(summary.deployments)}
-      />
-      <StatCell
-        icon={RotateCcw}
-        label="Restarts"
-        value={String(summary.totalRestarts)}
-        sub="total"
-      />
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <StatCell
+          icon={Cuboid}
+          label="Namespaces"
+          value={String(summary.namespaces)}
+        />
+        <StatCell
+          icon={Box}
+          label="Pods"
+          value={`${summary.running}/${summary.pods}`}
+          sub="running"
+        />
+        <StatCell
+          icon={Layers}
+          label="Deployments"
+          value={String(summary.deployments)}
+        />
+        <StatCell
+          icon={RotateCcw}
+          label="Restarts"
+          value={String(summary.totalRestarts)}
+          sub="total"
+        />
       </div>
 
       <Card className="min-w-0">
@@ -64,14 +64,18 @@ export function K8sInfo() {
                   Node
                 </TableHead>
                 <TableHead className="h-8 px-2 text-[11px]">Status</TableHead>
-                <TableHead className="h-8 px-2 text-right text-[11px]">R</TableHead>
+                <TableHead className="h-8 px-2 text-right text-[11px]">
+                  R
+                </TableHead>
                 <TableHead className="hidden h-8 px-2 text-right text-[11px] md:table-cell">
                   CPU
                 </TableHead>
                 <TableHead className="hidden h-8 px-2 text-right text-[11px] md:table-cell">
                   Mem
                 </TableHead>
-                <TableHead className="h-8 px-2 text-right text-[11px]">Age</TableHead>
+                <TableHead className="h-8 px-2 text-right text-[11px]">
+                  Age
+                </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -81,7 +85,10 @@ export function K8sInfo() {
                     {pod.name}
                   </TableCell>
                   <TableCell className="px-2 py-2">
-                    <Badge variant="outline" className="font-mono text-[10px] font-normal">
+                    <Badge
+                      variant="outline"
+                      className="font-mono text-[10px] font-normal"
+                    >
                       {pod.namespace}
                     </Badge>
                   </TableCell>
@@ -130,7 +137,7 @@ function StatCell({
   sub?: string;
 }) {
   return (
-    <div className="min-w-0 bg-[#101114] p-5">
+    <div className="min-w-0 bg-card p-5">
       <div className="flex items-center gap-1.5 text-[var(--rd-text-3)]">
         <Icon className="size-3.5" />
         <p className="text-[12px]">{label}</p>
@@ -139,7 +146,9 @@ function StatCell({
         {value}
       </p>
       {sub ? (
-        <p className="mt-2 font-mono text-[12px] text-[var(--rd-text-3)]">{sub}</p>
+        <p className="mt-2 font-mono text-[12px] text-[var(--rd-text-3)]">
+          {sub}
+        </p>
       ) : null}
     </div>
   );

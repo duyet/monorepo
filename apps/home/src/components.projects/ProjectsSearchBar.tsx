@@ -1,11 +1,11 @@
 import { cn } from "@duyet/libs/utils";
-import { tw } from "../lib/tw";
 import {
   ClearIcon,
   GridIcon,
   ListIcon,
   SearchIcon,
 } from "../components/urls/icons";
+import { tw } from "../lib/tw";
 import type { ViewMode } from "./filter-utils";
 
 export function ProjectsSearchBar({
@@ -32,7 +32,7 @@ export function ProjectsSearchBar({
           placeholder="Search projects..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          className="h-10 w-full rounded-full bg-[var(--rd-surface-2)] pl-10 pr-10 text-sm text-[var(--rd-text)] outline-none placeholder:text-[var(--rd-text-3)] focus-visible:ring-2 focus-visible:ring-[var(--rd-ring)]"
+          className="h-10 w-full bg-[var(--rd-surface-2)] pl-10 pr-10 text-sm text-[var(--rd-text)] outline-none placeholder:text-[var(--rd-text-3)] focus-visible:ring-2 focus-visible:ring-[var(--rd-ring)]"
         />
         <SearchIcon className="absolute left-3.5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[var(--rd-text-3)]" />
         {searchQuery ? (
@@ -52,13 +52,13 @@ export function ProjectsSearchBar({
             {`${filteredCount} of ${totalCount}`}
           </span>
         ) : null}
-        <div className="flex rounded-full bg-[var(--rd-surface-2)] p-0.5">
+        <div className="flex bg-[var(--rd-surface-2)] p-0.5">
           <button
             type="button"
             aria-label="List view"
             onClick={() => setView("list")}
             className={cn(
-              "cursor-pointer rounded-full border-none p-[5px] transition-colors duration-150",
+              "cursor-pointer border-none p-[5px] transition-colors duration-150",
               view === "list"
                 ? "bg-[var(--rd-bg)] text-[var(--rd-text)]"
                 : "bg-transparent text-[var(--rd-text-3)]"
@@ -71,7 +71,7 @@ export function ProjectsSearchBar({
             aria-label="Grid view"
             onClick={() => setView("grid")}
             className={cn(
-              "cursor-pointer rounded-full border-none p-[5px] transition-colors duration-150",
+              "cursor-pointer border-none p-[5px] transition-colors duration-150",
               view === "grid"
                 ? "bg-[var(--rd-bg)] text-[var(--rd-text)]"
                 : "bg-transparent text-[var(--rd-text-3)]"

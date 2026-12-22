@@ -37,25 +37,43 @@
   /* Headings derive their spacing from --typeset-flow. */
   .typeset :where(h1, h2, h3, h4, h5, h6) {
     font-family: var(--typeset-font-heading);
-    font-weight: 600;
-    line-height: 1.2;
+    font-weight: 500;
+    line-height: 1.3;
     letter-spacing: -0.012em;
     text-wrap: balance;
-    margin-block-start: calc(var(--typeset-flow) * 2);
+    margin-block-start: calc(var(--typeset-flow) * 1.75);
     margin-block-end: calc(var(--typeset-flow) * 0.5);
   }
-  .typeset :where(h1) { font-size: 1.9em; }
-  .typeset :where(h2) { font-size: 1.6em; }
-  .typeset :where(h3) { font-size: 1.3em; }
-  .typeset :where(h4) { font-size: 1.1em; }
-  .typeset :where(h5) { font-size: 1em; }
-  .typeset :where(h6) { font-size: 0.9em; }
+  .typeset :where(h1) {
+    font-size: 1.5em;
+  }
+  .typeset :where(h2) {
+    font-size: 1.25em;
+  }
+  .typeset :where(h3) {
+    font-size: 1.1em;
+  }
+  .typeset :where(h4) {
+    font-size: 1em;
+  }
+  .typeset :where(h5) {
+    font-size: 1em;
+  }
+  .typeset :where(h6) {
+    font-size: 0.9em;
+  }
 
   .typeset :where(p, ul, ol, dl, blockquote, pre, table, figure) {
     margin-block: 0;
   }
   .typeset :where(ul, ol) {
     padding-inline-start: 1.5em;
+  }
+  .typeset :where(ul) {
+    list-style: disc;
+  }
+  .typeset :where(ol) {
+    list-style: decimal;
   }
   .typeset :where(li) {
     margin-block: calc(var(--typeset-flow) * 0.25);
@@ -64,7 +82,7 @@
   .typeset :where(a) {
     color: var(--foreground);
     text-decoration: underline;
-    text-decoration-color: var(--border);
+    text-decoration-color: var(--rd-text-4);
     text-underline-offset: 3px;
     transition: text-decoration-color 150ms ease-out;
   }
@@ -73,7 +91,7 @@
   }
 
   .typeset :where(blockquote) {
-    border-inline-start: 3px solid var(--border);
+    border-inline-start: 2px solid var(--rd-border-2);
     padding-inline-start: 1em;
     color: var(--muted-foreground);
     font-style: italic;
@@ -174,7 +192,7 @@
     --typeset-font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
     --typeset-font-heading: "Geist", ui-sans-serif, system-ui, sans-serif;
     --typeset-font-mono: "Geist Mono", ui-monospace, monospace;
-    --typeset-size: 14px;
+    --typeset-size: 15px;
     --typeset-leading: 1.65;
     --typeset-flow: 1em;
   }

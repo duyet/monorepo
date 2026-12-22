@@ -1,18 +1,6 @@
 @import "@duyet/components/styles.css";
-@import "@duyet/components/editorial/tokens.css";
 
-@theme {
-  --animate-work-rail: work-rail linear forwards;
-}
-
-@keyframes work-rail {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 @source "./**/*.{ts,tsx}";
 @source "../../../packages/components";

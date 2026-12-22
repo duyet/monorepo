@@ -10,31 +10,43 @@ Keep the product content, routes, data loading, auth, and app workflows intact.
 
 ## Direction
 
-- Keep the interface simple, editorial, and quiet.
-- Prefer white backgrounds with near-black text for most apps; `apps/home` is
-  an exception (Slashy-inspired dark-first matte canvas — see App Notes).
-- Use one primary sans font stack for most apps: Geist (already loaded) or
-  `Inter, ui-sans-serif, system-ui, sans-serif`.
-- Avoid serif/display font pairings unless the app opts in (home does).
-- Avoid Anthropic-style cream surfaces, oversized bento blocks, and decorative
-  warm palettes.
-- Avoid shadcn-looking UI: no generic rounded cards, soft shadows, heavy
-  component chrome, or nested card layouts.
-- Use restrained borders and line-based grouping before boxed panels.
-- Use compact controls with 8px radius where a bordered control is needed;
-  home uses pill CTAs and ~16px card radii instead.
-- Keep accent color rare. Primary actions should usually be black or near-black
-  (inverted on dark canvases: white pill on near-black).
+- One theme for every app: a white page (near-black in dark), black ink, greys.
+  There is no accent color. It lives in `packages/components/styles.css` as
+  `--rd-*`. Apps do not redefine it.
+- Color comes from art that the page draws itself, with math, in
+  `packages/components/art`. No photos of textiles, no image files. It shows up
+  as the band at the foot of the page (`SiteFooter`), loose pixels in the
+  margins (`ArtBackground`), covers and one panel per page (`ArtCanvas`), the
+  big word that opens a small app (`WordArt`), and small line drawings
+  (`Glyph`). It never sits behind text, and it always has visible grain.
+- Blocks (`editorial/Block`) carry the same colors as flat surfaces. Text on a
+  block uses the `--rd-text*` tokens; the block sets them for its own color.
+- Charts keep the colors that tell their series apart.
+- One font: Geist, with Geist Mono for dates and numbers. No serif, no uppercase
+  labels. The CV document is the only exception.
+- Square corners, no shadows. Round is for status dots only.
+- No lines. Separate with space, then with a grey fill (`--rd-surface`). Only a
+  form field on the page background has a border (`--rd-border-2`).
+- Hover is an underline on a row title, or one step darker on a fill.
 
 ## Layout
 
 - Start with the real app content, not a marketing landing page.
 - Use left-aligned page headers with clear hierarchy.
-- Keep sections full-width or simply constrained. Do not place cards inside
-  cards.
-- For lists, prefer rows separated by thin borders.
-- For grids, prefer simple bordered tiles with no shadow and minimal padding.
-- Keep copy short and scannable. Do not use large feature-card descriptions.
+- One column, 640px of content (`--rd-maxw`, `--rd-pad`), on every screen size.
+  No side rails. Do not place cards inside cards.
+- Keep it simple: the art is the decoration, the text is short. An index page
+  on the home site and the blog opens with a small mono title (`PageHero`) and
+  one short sentence, then the content.
+- A row in the list of posts is a small cover, title, category, date. The cover
+  is the post's own; art drawn from its slug fills in when there is none.
+- A project shows its own logo on art in the colors of its own site.
+- Blocks are for a few things of one kind, such as topics or notes. A block has
+  a drawing, a name and a number or date. Give blocks 20 to 24px of padding and
+  8px between them.
+- Sections are 48 to 64px apart.
+- No walls of text. If a page has three paragraphs in a row before anything to
+  look at, cut them or move them to a page of their own.
 
 ## Mobile
 
@@ -43,16 +55,16 @@ Keep the product content, routes, data loading, auth, and app workflows intact.
   `document.documentElement.scrollWidth - document.documentElement.clientWidth`.
 - Use `min-w-0`, `break-words`, `truncate`, or responsive wrapping for long
   titles, tags, URLs, dates, and labels.
-- Keep grids as one column on mobile, then add columns only where content stays
-  readable.
 - Avoid fixed-height blocks that can clip translated or long text.
 
 ## App Notes
 
-- `apps/home`: Slashy-inspired dark-first homepage — Libertinus/Noto serif
-  display + Geist UI, matte `#0a0a0a` canvas, soft `#141414` cards (~16–24px
-  radius), white/black pill CTAs, muted plum/pine/slate labels, left-aligned
-  brand + serif hero, generous breathing room. Scoped via
-  `apps/home/src/globals.css` so other apps keep the shared `--rd-*` tokens.
-- `apps/blog`: white page, single sans typography, line-based post lists,
-  bordered topic/category tiles, and no card-heavy archive/search surfaces.
+- `apps/home`: project tiles, then the latest posts and notes as rows. The full
+  story is on `/about`.
+- `apps/blog`: the listing nests child posts under their parent (`parent:`) and
+  links a follow-up to the post it continues (`quote:`).
+- `apps/homelab`: always dark.
+- `apps/burns`: a full-screen app that keeps its own look. No footer, no site links, no art.
+- `apps/photos`, `apps/aesthetic`: the images are the page, so the gallery is
+  wider than the column; lightboxes stay dark.
+- `apps/cv`: Computer Modern for the document, Geist for the header and footer.

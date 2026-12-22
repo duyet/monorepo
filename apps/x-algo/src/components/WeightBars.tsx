@@ -9,10 +9,10 @@ export function WeightBars() {
 
   return (
     <section id="weights" className="scroll-mt-20">
-      <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+      <p className="mb-3 text-[0.8125rem] text-muted-foreground">
         Production weights · 2026-08-12
       </p>
-      <h2 className="text-2xl font-semibold tracking-tight">
+      <h2 className="text-[0.9375rem] font-medium tracking-tight">
         What Phoenix is paid to predict
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
@@ -21,7 +21,7 @@ export function WeightBars() {
         almost nobody does it.
       </p>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-2">
+      <div className="mt-6 grid gap-5">
         <Card>
           <CardContent className="space-y-3 p-4">
             <h3 className="text-sm font-semibold">Positive</h3>

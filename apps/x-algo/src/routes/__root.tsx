@@ -1,13 +1,14 @@
 import "../styles.css";
 
-import Analytics from "@duyet/components/Analytics";
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
-  THEME_BOOT_SCRIPT,
   SiteFooter,
   SiteHeader,
+  THEME_BOOT_SCRIPT,
 } from "@duyet/components";
+import Analytics from "@duyet/components/Analytics";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import ThemeProvider from "@duyet/components/ThemeProvider";
 import {
   createRootRoute,
@@ -15,11 +16,7 @@ import {
   Outlet,
   Scripts,
 } from "@tanstack/react-router";
-import {
-  SITE_DESCRIPTION,
-  SITE_TITLE,
-  SITE_URL,
-} from "../lib/scoring";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "../lib/scoring";
 
 function NotFoundComponent() {
   return (
@@ -66,7 +63,7 @@ export const Route = createRootRoute({
       },
       {
         name: "theme-color",
-        content: "#0d0e0c",
+        content: "#0a0a0a",
         media: "(prefers-color-scheme: dark)",
       },
     ],
@@ -90,7 +87,8 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <div className="min-h-screen bg-background text-foreground">
+          <ArtBackground art="weather" />
+          <div className="min-h-screen text-foreground">
             <SiteHeader
               currentApp="x-algo"
               localNav={[
@@ -101,11 +99,11 @@ function RootComponent() {
               ]}
             />
             <main className="relative z-10">
-              <div className="mx-auto max-w-[1080px] px-5 pb-20 pt-6 sm:px-8">
+              <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pb-20">
                 <Outlet />
               </div>
             </main>
-            <SiteFooter />
+            <SiteFooter art="weather" />
           </div>
         </ThemeProvider>
         <Analytics />

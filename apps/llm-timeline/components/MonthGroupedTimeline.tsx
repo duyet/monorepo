@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Model } from "@/lib/data";
-import { ModelCardGrid } from "./ModelCardGrid";
 import { groupByYearMonth } from "@/lib/utils";
+import { ModelCardGrid } from "./ModelCardGrid";
 
 interface MonthGroupedTimelineProps {
   models: Model[];
@@ -30,7 +30,9 @@ export function MonthGroupedTimeline({
   if (models.length === 0) {
     return (
       <div className="rd-card p-8 text-center">
-        <p className="text-[var(--rd-text-3)]">No models found matching your filters.</p>
+        <p className="text-[var(--rd-text-3)]">
+          No models found matching your filters.
+        </p>
       </div>
     );
   }
@@ -52,7 +54,10 @@ export function MonthGroupedTimeline({
       {sortedYears.map((year) => {
         const monthGroups = yearMonthGroups.get(year)!;
         const isExpanded = expandedYears.has(year);
-        const totalModels = Array.from(monthGroups.values()).reduce((sum, m) => sum + m.length, 0);
+        const totalModels = Array.from(monthGroups.values()).reduce(
+          (sum, m) => sum + m.length,
+          0
+        );
 
         return (
           <div key={year} className="col-span-full">
@@ -67,7 +72,7 @@ export function MonthGroupedTimeline({
               >
                 {year}
               </span>
-              <span className="text-xs font-medium text-[var(--rd-text-3)] uppercase tracking-wider font-[family-name:var(--font-mono)]">
+              <span className="text-xs font-medium text-[var(--rd-text-3)] r">
                 {totalModels} model{totalModels !== 1 ? "s" : ""}
               </span>
               <svg
@@ -87,7 +92,9 @@ export function MonthGroupedTimeline({
                   .sort((a, b) => b.localeCompare(a))
                   .map((month) => {
                     const monthModels = monthGroups.get(month)!;
-                    const monthName = new Date(`${month}-01`).toLocaleDateString("en-US", { month: "short" });
+                    const monthName = new Date(
+                      `${month}-01`
+                    ).toLocaleDateString("en-US", { month: "short" });
 
                     return (
                       <div key={month} className="mb-6">
@@ -96,22 +103,26 @@ export function MonthGroupedTimeline({
                             {monthName}
                           </span>
                           <div className="mb-1">
-                            <span className="text-xs font-medium text-[var(--rd-text-3)] uppercase tracking-wider font-[family-name:var(--font-mono)]">
-                              {monthModels.length} model{monthModels.length !== 1 ? "s" : ""}
+                            <span className="text-xs font-medium text-[var(--rd-text-3)] r">
+                              {monthModels.length} model
+                              {monthModels.length !== 1 ? "s" : ""}
                             </span>
                           </div>
                           <div className="flex-1 h-px bg-gradient-to-r from-[var(--rd-border)] to-transparent" />
                         </div>
-                        <div className="rd-g3 gap-3">
+                        <div className="grid gap-3 sm:grid-cols-2">
                           {monthModels.map((model) => {
-                            const isSelected = selectedModelNames?.has(model.name) ?? false;
+                            const isSelected =
+                              selectedModelNames?.has(model.name) ?? false;
                             return (
                               <ModelCardGrid
                                 key={`${model.org}-${model.date}-${model.name}`}
                                 model={model}
                                 isSelectable={comparisonMode}
                                 isSelected={isSelected}
-                                onSelectionChange={() => onToggleSelection?.(model)}
+                                onSelectionChange={() =>
+                                  onToggleSelection?.(model)
+                                }
                                 onClick={() => onModelClick?.(model)}
                                 comparisonMode={comparisonMode}
                               />

@@ -63,7 +63,7 @@ export function RepoTrendsView({ stats }: { stats: TrendStats | null }) {
   return (
     <div className="space-y-6">
       {/* Repository Metrics */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
         {metrics.map((metric) => (
           <CompactMetric
             key={metric.label}
@@ -76,7 +76,7 @@ export function RepoTrendsView({ stats }: { stats: TrendStats | null }) {
       </div>
 
       {/* Top Repositories */}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6">
         {/* Most Starred */}
         <div className="rounded-lg border bg-card p-4">
           <div className="mb-4">

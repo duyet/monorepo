@@ -4,7 +4,7 @@ This file provides guidance to Claude Code when working with the homelab dashboa
 
 ## Overview
 
-Beautiful monitoring dashboard for a 3-node minipc cluster, styled with Claude-inspired colors. Provides visualization of cluster metrics, service status, network topology, and incident tracking using **dynamically generated mock data** (refreshes at build time).
+Beautiful monitoring dashboard for a 3-node minipc cluster, on the shared dark theme. Provides visualization of cluster metrics, service status, network topology, and incident tracking using **dynamically generated mock data** (refreshes at build time).
 
 - **Live**: https://homelab.duyet.net | https://duyet-homelab.pages.dev
 - **Port**: 3002 (development)
@@ -28,7 +28,7 @@ pnpm run cf:deploy:prod   # Production deployment
 ### Tech Stack
 
 - **Framework**: Vite + TanStack Router (SPA, file-based routing)
-- **Styling**: Tailwind CSS v4 with custom Claude color palette (OKLCH)
+- **Styling**: Tailwind CSS v4 with the shared theme
 - **Charts**: Recharts for data visualization
 - **Icons**: Lucide React
 - **Deployment**: Cloudflare Pages (static SPA)
@@ -59,7 +59,7 @@ apps/homelab/
 │       ├── nodes.ts         # Node data (used by apps/home too)
 │       └── mockData.ts      # Dynamic mock data generator
 ├── app/
-│   └── globals.css         # Tailwind v4 CSS with OKLCH colors
+│   └── globals.css         # Imports the shared theme
 ├── tailwind.config.mjs     # Tailwind v4 config with Claude colors
 ├── postcss.config.mjs      # PostCSS with @tailwindcss/postcss
 └── index.html              # SPA entry HTML
@@ -78,22 +78,11 @@ const random = (min: number, max: number) => Math.random() * (max - min) + min
 cpu: Number(random(40, 55).toFixed(1))
 ```
 
-### Claude Color Palette
+### Colors
 
-```css
-claude-peach: #f5dcd0     /* Warm, welcoming */
-claude-yellow: #f0d9a8    /* Soft, friendly */
-claude-mint: #a8d5ba      /* Fresh, calm */
-claude-lavender: #c5c5ff  /* Gentle, tech */
-claude-coral: #ff9999     /* Alerts, emphasis */
-claude-sky: #b3d9ff       /* Network, flow */
-```
-
-Use these consistently for new components:
-
-```tsx
-className="bg-gradient-to-br from-claude-lavender to-white"
-```
+Always dark. Use the shared `--rd-*` tokens and shadcn names from
+`@duyet/components/styles.css` (`bg-card`, `border-border`, `text-muted-foreground`).
+Status colors are `--rd-ok`, `--rd-warn`, `--rd-down`.
 
 ### Tailwind v4 Configuration
 
@@ -113,7 +102,7 @@ Node data in `lib/data/nodes.ts` is imported by `apps/home` at build time. Chang
 ### Add a New Dashboard Component
 
 1. Create component in `components/dashboard/MyComponent.tsx`
-2. Use Claude color palette and Recharts for charts
+2. Use the shared tokens and Recharts for charts
 3. Add mock data generator in `lib/data/mockData.ts`
 4. Import in `app/page.tsx`
 

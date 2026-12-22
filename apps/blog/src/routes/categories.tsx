@@ -1,3 +1,6 @@
+import { ArtCanvas } from "@duyet/components/art/ArtCanvas";
+import { artAt } from "@duyet/components/art/arts";
+import { Blocks, BlockText, block } from "@duyet/components/editorial/Block";
 import { PageHero } from "@duyet/components/editorial/PageHero";
 import type { CategoryCount } from "@duyet/interfaces";
 import { getSlug } from "@duyet/libs/getSlug";
@@ -29,28 +32,32 @@ function Categories() {
   const total = sorted.reduce((sum, [, count]) => sum + count, 0);
 
   return (
-    <div className="pb-[clamp(2.5rem,5vw,4rem)]">
+    <div>
       <PageHero
         title="Categories"
-        lead={`${sorted.length} categories and ${total} posts. The biggest come first.`}
+        lead={`${total} posts in ${sorted.length} categories.`}
       />
 
-      <ul
-        className={`${tw.wrap} grid list-none gap-x-14 pt-[clamp(1.5rem,3vw,2rem)] sm:grid-cols-2 lg:grid-cols-3`}
-      >
-        {sorted.map(([name, count]) => (
-          <li key={name}>
+      <div className={`${tw.wrap} pt-10`}>
+        <Blocks>
+          {sorted.map(([name, count], i) => (
             <Link
+              key={name}
+              {...block({ span: i < 3 ? 6 : 3, className: "gap-0 p-0" })}
               to="/category/$category/"
               params={{ category: getSlug(name) }}
-              className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
             >
-              <span className={tw.rowTitle}>{name}</span>
-              <span className={tw.rowMeta}>{count}</span>
+              <ArtCanvas art={artAt(i)} play="hover" className="h-32" />
+              <span className="flex items-end justify-between gap-4 p-5">
+                <BlockText size={i < 3 ? "lg" : "md"} title={name} />
+                <span className="font-mono text-[0.8125rem] text-[var(--rd-text-3)]">
+                  {count}
+                </span>
+              </span>
             </Link>
-          </li>
-        ))}
-      </ul>
+          ))}
+        </Blocks>
+      </div>
     </div>
   );
 }

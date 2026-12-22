@@ -23,7 +23,7 @@ export function MarginNote({
       <span className="noted-label text-[var(--primary)] text-xs font-medium">
         {label || "Note"}
       </span>
-      <span className="noted-content hidden lg:inline-block ml-2 text-sm text-[var(--muted)] border-l-2 border-[var(--primary)]/30 pl-2">
+      <span className="noted-content hidden lg:inline-block ml-2 text-sm text-muted-foreground border-l-2 border-[var(--primary)]/30 pl-2">
         {children}
       </span>
     </span>

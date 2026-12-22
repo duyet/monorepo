@@ -15,7 +15,7 @@ export default function PhotoFeed({ photos }: PhotoFeedProps) {
   if (photos.length === 0) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <p className="text-neutral-600 dark:text-neutral-400">
+        <p className="text-muted-foreground">
           No photos available in the feed.
         </p>
       </div>
@@ -36,7 +36,7 @@ export default function PhotoFeed({ photos }: PhotoFeedProps) {
             itemScope
             itemType="https://schema.org/ImageObject"
           >
-            <div className="relative overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-800">
+            <div className="relative overflow-hidden rounded-2xl bg-muted">
               <img
                 src={photo.urls.regular}
                 alt={photo.alt_description || photo.description || "Photo"}
@@ -57,7 +57,7 @@ export default function PhotoFeed({ photos }: PhotoFeedProps) {
             </div>
 
             <div className="mt-4">
-              <figcaption className="flex items-center justify-center gap-2 text-center text-base leading-relaxed text-neutral-700 dark:text-neutral-300 sm:text-lg">
+              <figcaption className="flex items-center justify-center gap-2 text-center text-base leading-relaxed text-foreground sm:text-lg">
                 <span>{caption}</span>
                 <PhotoMetadata photo={photo} />
               </figcaption>

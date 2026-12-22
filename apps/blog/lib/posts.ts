@@ -59,6 +59,7 @@ interface RawPost {
   isMDX?: boolean;
   parent?: string;
   parts?: string[];
+  quote?: string;
 }
 
 /** Per-post content payload loaded from posts-content/<key>.json. */
@@ -291,6 +292,19 @@ export async function getChildren(parentSlug: string): Promise<Post[]> {
   return children.sort(
     (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
   );
+}
+
+/** The post that `post` follows up on, and the later posts that follow it. */
+export async function getThread(
+  post: Post
+): Promise<{ quoted: Post | null; followUps: Post[] }> {
+  const posts = await fetchAllPosts();
+  return {
+    quoted: posts.find((p) => p.slug === post.quote) ?? null,
+    followUps: posts
+      .filter((p) => p.quote === post.slug)
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()),
+  };
 }
 
 /** One entry of a child post's sibling dropdown. */

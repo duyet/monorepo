@@ -1,6 +1,6 @@
+import { formatNumber } from "@duyet/libs";
 import { useEffect, useRef, useState } from "react";
 import useSWR from "swr";
-import { formatNumber } from "@duyet/libs";
 import { getCurrentAICodePercentage } from "../lib/queries";
 
 /**
@@ -12,23 +12,9 @@ import { getCurrentAICodePercentage } from "../lib/queries";
  * a million-line repo rendered `1234.6K` — the `k` tier had no upper bound, so
  * the number grew without ever switching to `m`.
  */
-function LineCountTile({
-  label,
-  value,
-  tone,
-}: {
-  label: string;
-  value: number;
-  tone: "blue" | "orange" | "emerald";
-}) {
-  const tones = {
-    blue: "bg-blue-100 dark:bg-blue-950/40",
-    orange: "bg-orange-100 dark:bg-orange-950/40",
-    emerald: "bg-emerald-100 dark:bg-emerald-950/40",
-  } as const;
-
+function LineCountTile({ label, value }: { label: string; value: number }) {
   return (
-    <div className={`rounded-xl p-4 ${tones[tone]}`}>
+    <div className="bg-card p-4">
       <div className="text-xs text-muted-foreground">{label}</div>
       <div className="mt-2 text-xl font-semibold tabular-nums">
         {formatNumber(value)}
@@ -96,9 +82,9 @@ export function AIPercentageHero() {
   const { total_lines_added, ai_lines_added, human_lines_added } = data;
 
   return (
-    <div className="grid gap-5 rounded-xl border bg-card p-5 sm:p-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end">
+    <div className="grid gap-6">
       <div className="space-y-3">
-        <div className="text-6xl font-semibold tracking-tight sm:text-7xl">
+        <div className="text-6xl leading-none font-medium tracking-tight">
           {displayPercentage.toFixed(1)}%
         </div>
         <div className="text-sm font-medium text-muted-foreground">
@@ -107,17 +93,9 @@ export function AIPercentageHero() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
-        <LineCountTile
-          label="Total Lines"
-          value={total_lines_added}
-          tone="blue"
-        />
-        <LineCountTile label="AI Lines" value={ai_lines_added} tone="orange" />
-        <LineCountTile
-          label="Human Lines"
-          value={human_lines_added}
-          tone="emerald"
-        />
+        <LineCountTile label="Total Lines" value={total_lines_added} />
+        <LineCountTile label="AI Lines" value={ai_lines_added} />
+        <LineCountTile label="Human Lines" value={human_lines_added} />
       </div>
     </div>
   );

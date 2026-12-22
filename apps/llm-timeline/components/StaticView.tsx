@@ -1,18 +1,18 @@
 import { cn } from "@duyet/libs/utils";
 import { Calendar, CalendarDays, LayoutGrid, Table2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { ComparisonDock } from "@/components/compare/ComparisonDock";
 import { FilterInfo } from "@/components/filter-info";
 import {
   KeyboardHelpButton,
   KeyboardHelpTooltip,
   useKeyboardShortcuts,
 } from "@/components/KeyboardShortcuts";
+import { ModelCardGrid } from "@/components/ModelCardGrid";
+import { MonthGroupedTimeline } from "@/components/MonthGroupedTimeline";
 import { StatsCards } from "@/components/stats-cards";
 import { TimelineGrid } from "@/components/TimelineGrid";
 import { TimelineTable } from "@/components/TimelineTable";
-import { MonthGroupedTimeline } from "@/components/MonthGroupedTimeline";
-import { ModelCardGrid } from "@/components/ModelCardGrid";
-import { ComparisonDock } from "@/components/compare/ComparisonDock";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Model } from "@/lib/data";
 import { organizations } from "@/lib/data";
@@ -109,8 +109,7 @@ export function StaticView({
   }, [allModels, searchQuery, licenseFilter, orgFilter]);
 
   const yearCount = useMemo(
-    () =>
-      new Set(allModels.map((m) => new Date(m.date).getFullYear())).size,
+    () => new Set(allModels.map((m) => new Date(m.date).getFullYear())).size,
     [allModels]
   );
 
@@ -318,11 +317,17 @@ export function StaticView({
       )}
 
       {view === "organizations" && (
-        <div className="rd-g3 gap-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           {Array.from(modelsByOrg.entries()).map(([orgName, orgModels]) => (
             <ModelCardGrid
               key={orgName}
-              model={{ ...orgModels[0], name: orgName, desc: `${orgModels.length} models` } as Model}
+              model={
+                {
+                  ...orgModels[0],
+                  name: orgName,
+                  desc: `${orgModels.length} models`,
+                } as Model
+              }
             />
           ))}
         </div>

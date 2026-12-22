@@ -3,6 +3,7 @@ import { ogMeta } from "@duyet/config/og";
 import { createFileRoute } from "@tanstack/react-router";
 import { addUtmParams } from "../../app/lib/utm";
 import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
+import { tw } from "../lib/tw";
 
 const PERIOD = "Oct 2023 — Present";
 const TENURE = "2 yrs 9 mos";
@@ -115,12 +116,12 @@ export const Route = createFileRoute("/cartrack")({
 
 function CartrackPage() {
   return (
-    <div className="bg-[var(--rd-bg)] text-[var(--rd-text)]">
-      <div className="mx-auto max-w-[640px] px-[var(--rd-pad)] pt-[clamp(40px,5vw,64px)] pb-[clamp(56px,8vw,96px)]">
+    <div>
+      <div className="mx-auto max-w-[640px] px-[var(--rd-pad)] pt-12">
         <Eyebrow>
           {PERIOD} · {TENURE}
         </Eyebrow>
-        <h1 className="font-[family-name:var(--font-display)] font-normal tracking-[-0.025em] leading-[1.05] mt-[13px] text-[clamp(1.9rem,4vw,3rem)] leading-[1.04]">
+        <h1 className={tw.pageTitle}>
           <span className="text-[var(--rd-accent)]">Cartrack</span>
         </h1>
         <p className="text-[1.05rem] leading-[1.65] text-[var(--rd-text-2)] mt-5 text-[clamp(1.02rem,1.4vw,1.15rem)] text-[var(--rd-text-2)]">
@@ -136,7 +137,7 @@ function CartrackPage() {
             <div key={r.title}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                 <h2 className="text-[1.1rem] tracking-[-0.02em]">{r.title}</h2>
-                <span className="font-[var(--font-mono)] text-[12px] text-[var(--rd-text-3)]">
+                <span className="font-mono text-[12px] text-[var(--rd-text-3)]">
                   {r.period}
                 </span>
               </div>

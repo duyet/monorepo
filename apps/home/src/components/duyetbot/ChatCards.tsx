@@ -7,12 +7,12 @@ function ChatCards({ cards }: { cards: Card[] }) {
       {cards.map((c) => (
         <a
           key={c.t}
-          className="rounded-xl border border-[var(--rd-border)] flex items-center gap-[10px] no-underline text-inherit"
+          className="border border-[var(--rd-border)] flex items-center gap-[10px] no-underline text-inherit"
           href={`https://blog.duyet.net`}
           target="_blank"
           rel="noreferrer"
         >
-          <span className="grid place-items-center w-[30px] h-[30px] rounded-lg bg-[var(--rd-accent-bg)] text-[var(--rd-accent-ink)] shrink-0">
+          <span className="grid place-items-center w-[30px] h-[30px] bg-[var(--rd-accent-bg)] text-[var(--rd-accent-ink)] shrink-0">
             <BookOpen size={14} />
           </span>
           <span className="min-w-0 flex-1">

@@ -182,7 +182,7 @@ export function DistRows({
                 }}
               >
                 <span
-                  className="font-[var(--font-mono)] inline-flex items-center gap-1.5"
+                  className="font-mono inline-flex items-center gap-1.5"
                   style={{
                     color: "var(--rd-text-2)",
                     overflow: "hidden",
@@ -194,7 +194,7 @@ export function DistRows({
                   {r.name}
                 </span>
                 <span
-                  className="font-[var(--font-mono)] text-[var(--rd-text-3)]"
+                  className="font-mono text-[var(--rd-text-3)]"
                   style={{ fontSize: 12 }}
                 >
                   {r.pct}%

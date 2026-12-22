@@ -1,15 +1,16 @@
 import "../styles/globals.css";
 
-import Analytics from "@duyet/components/Analytics";
-import ThemeProvider from "@duyet/components/ThemeProvider";
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
-  THEME_BOOT_SCRIPT,
   ExploreApps,
   SiteFooter,
   SiteHeader,
+  THEME_BOOT_SCRIPT,
 } from "@duyet/components";
+import Analytics from "@duyet/components/Analytics";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
+import ThemeProvider from "@duyet/components/ThemeProvider";
 import { ogHeadLinks, ogMeta } from "@duyet/config/og";
 import {
   createRootRoute,
@@ -26,10 +27,8 @@ import {
 
 function NotFoundComponent() {
   return (
-    <main className="mx-auto flex min-h-[60vh] w-full max-w-[1040px] flex-col items-start justify-center px-6 md:px-8">
-      <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-        404
-      </p>
+    <main className="mx-auto flex min-h-[60vh] w-full max-w-[var(--rd-maxw)] flex-col items-start justify-center px-6 md:px-8">
+      <p className="text-[0.8125rem] text-muted-foreground">404</p>
       <h1 className="mt-4 text-5xl font-semibold tracking-tight">
         Page not found.
       </h1>
@@ -78,15 +77,16 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <div className="min-h-screen bg-background text-foreground overflow-x-hidden flex flex-col">
+          <ArtBackground art="loom" />
+          <div className="min-h-screen text-foreground overflow-x-hidden flex flex-col">
             <SiteHeader currentApp="insights" />
 
-            <main className="mx-auto w-full max-w-[1040px] px-6 py-12 md:py-16 md:px-8 flex-grow">
+            <main className="mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12 flex-grow">
               <Outlet />
             </main>
 
             <ExploreApps currentApp="insights" />
-            <SiteFooter owner="Duyet Le" />
+            <SiteFooter art="loom" owner="Duyet Le" />
           </div>
 
           <Analytics />

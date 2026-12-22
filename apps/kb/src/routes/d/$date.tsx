@@ -1,3 +1,4 @@
+import { tw } from "@duyet/components/editorial/tw";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ExternalLink } from "lucide-react";
@@ -53,12 +54,12 @@ function DailyNotePage(): ReactElement {
   const hasSidebar = localGraph.nodes.length > 1;
 
   return (
-    <main className="mx-auto max-w-4xl px-4 sm:px-6 py-12">
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_220px] gap-10">
+    <main className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-12">
         {/* Main content */}
         <article>
           {/* Breadcrumb */}
-          <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
+          <p className="text-[0.8125rem] text-muted-foreground mb-4">
             <Link to="/" className="hover:text-foreground transition-colors">
               KB
             </Link>{" "}
@@ -70,9 +71,7 @@ function DailyNotePage(): ReactElement {
           </p>
 
           {/* Header */}
-          <h1 className="text-3xl font-bold tracking-tight mb-3">
-            {note.title || note.date}
-          </h1>
+          <h1 className={`${tw.pageTitle} !mb-3`}>{note.title || note.date}</h1>
           <div className="flex flex-wrap items-center gap-3 mb-8 text-xs text-muted-foreground">
             <a
               href={`/d/${note.slug}.md`}
@@ -89,7 +88,7 @@ function DailyNotePage(): ReactElement {
             dangerouslySetInnerHTML={{ __html: html }}
           />
 
-          <div className="mt-8 pt-6 border-t border-border">
+          <div className="mt-8">
             <Link
               to="/d"
               className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"

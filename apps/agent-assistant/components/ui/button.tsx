@@ -14,12 +14,12 @@ const buttonVariants = cva(
         destructive:
           "bg-[color:var(--destructive)] text-white hover:opacity-90",
         outline:
-          "border border-[color:var(--hairline)] bg-transparent text-[color:var(--foreground)] hover:bg-[color:var(--faint)]",
+          "border border-[color:var(--hairline)] bg-transparent text-[color:var(--foreground)] hover:bg-[color:var(--rd-surface-2)]",
         secondary:
           "bg-[color:var(--secondary)] text-[color:var(--secondary-foreground)] hover:bg-[color:color-mix(in_oklch,var(--secondary)_70%,transparent)]",
         ghost:
-          "bg-transparent hover:bg-[color:var(--faint)] hover:text-[color:var(--foreground)]",
-        link: "text-[color:var(--foreground)] underline-offset-4 decoration-[color:var(--accent)] hover:underline",
+          "bg-transparent hover:bg-[color:var(--rd-surface-2)] hover:text-[color:var(--foreground)]",
+        link: "text-[color:var(--foreground)] underline-offset-4 decoration-[color:var(--rd-accent)] hover:underline",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",

@@ -4,9 +4,9 @@ import { cn } from "@duyet/libs/utils";
 import { useState } from "react";
 import {
   ArrowIcon,
-  claudeCardIcons as icons,
   colorSchemes,
   hashString,
+  claudeCardIcons as icons,
 } from "./claude-card-theme";
 
 export interface ClaudeCardValueItem {
@@ -94,7 +94,7 @@ export function ClaudeCard({ title, items, className }: ClaudeCardProps) {
           <ActiveIcon />
         </div>
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+        <div className="relative z-10 grid grid-cols-1 gap-6 md:gap-8">
           {/* Left side - Title */}
           <div className="flex items-start">
             <h3
@@ -116,8 +116,7 @@ export function ClaudeCard({ title, items, className }: ClaudeCardProps) {
                 onMouseLeave={() => setHoveredIndex(null)}
                 className={cn(
                   "flex items-baseline gap-3 sm:gap-4 py-3 sm:py-4",
-                  index !== items.length - 1 &&
-                    "border-b border-border"
+                  index !== items.length - 1 && "border-b border-border"
                 )}
               >
                 <span
@@ -243,7 +242,7 @@ export function ClaudeCardNested({
           <ActiveIcon />
         </div>
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-3 md:gap-5 lg:gap-7">
+        <div className="relative z-10 grid grid-cols-1 gap-3 md:gap-5 lg:gap-7">
           {/* Left side - Title, Description, Action Button */}
           <div className="flex flex-col justify-start">
             <h3
@@ -289,7 +288,7 @@ export function ClaudeCardNested({
           </div>
 
           {/* Right side - Nested Cards Grid */}
-          <div className="flex flex-col gap-3 sm:gap-4 lg:col-span-2">
+          <div className="flex flex-col gap-3 sm:gap-4">
             {nestedCards.map((card, index) => (
               <div
                 key={index}
@@ -360,7 +359,7 @@ export function ClaudeCardGrid({ cards, className }: ClaudeCardGridProps) {
   return (
     <div
       className={cn(
-        "not-prose grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
+        "not-prose grid gap-4 grid-cols-1 sm:grid-cols-2",
         className
       )}
     >
@@ -383,7 +382,7 @@ export function ClaudeCardGrid({ cards, className }: ClaudeCardGridProps) {
               {card.title}
             </h4>
             {card.description && (
-              <p className="text-sm text-[#1a1a1a]/70 dark:text-[#f8f8f2]/55 line-clamp-2">
+              <p className="text-sm text-muted-foreground line-clamp-2">
                 {card.description}
               </p>
             )}

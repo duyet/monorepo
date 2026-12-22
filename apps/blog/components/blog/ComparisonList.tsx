@@ -25,7 +25,7 @@ export function ComparisonList({
   if (!items || items.length === 0) {
     return (
       <div
-        className={`text-base text-[#1a1a1a]/55 dark:text-[#f8f8f2]/55 ${className}`}
+        className={`text-base text-muted-foreground ${className}`}
       >
         No items to compare
       </div>
@@ -34,15 +34,15 @@ export function ComparisonList({
 
   return (
     <div
-      className={`space-y-4 border-l-2 border-[#1a1a1a]/10 dark:border-white/10 pl-4 py-3 ${className}`}
+      className={`space-y-4 border-l-2 border-border pl-4 py-3 ${className}`}
     >
       {title && (
         <div className="space-y-1">
-          <h2 className="text-lg font-medium text-[#1a1a1a] dark:text-[#f8f8f2]">
+          <h2 className="text-lg font-medium text-foreground">
             {title}
           </h2>
           {description && (
-            <p className="text-base text-[#1a1a1a]/70 dark:text-[#f8f8f2]/55">
+            <p className="text-base text-muted-foreground">
               {description}
             </p>
           )}
@@ -53,16 +53,16 @@ export function ComparisonList({
         {items.map((item) => (
           <div
             key={item.id}
-            className={`flex gap-4 ${item.highlight ? "bg-[#f7f7f7] dark:bg-[#1a1a1a]/50 p-2" : ""}`}
+            className={`flex gap-4 ${item.highlight ? "bg-muted p-2" : ""}`}
           >
-            <span className="text-[#1a1a1a]/55 dark:text-[#f8f8f2]/55 font-medium flex-shrink-0 text-sm">
+            <span className="text-muted-foreground font-medium flex-shrink-0 text-sm">
               {item.label}:
             </span>
             <span
               className={`text-base ${
                 item.highlight
-                  ? "font-medium text-[#1a1a1a] dark:text-[#f8f8f2]"
-                  : "text-[#1a1a1a]/70 dark:text-[#f8f8f2]/70"
+                  ? "font-medium text-foreground"
+                  : "text-muted-foreground"
               }`}
             >
               {item.value}

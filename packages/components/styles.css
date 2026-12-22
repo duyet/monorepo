@@ -4,6 +4,39 @@
 @config "./tailwind.config.mjs";
 @source "./**/*.{ts,tsx}";
 
+@theme {
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
@@ -25,106 +58,165 @@
     scrollbar-gutter: stable;
   }
 
-  /* Unified dark mode CSS variables for consistent theming across all apps */
-  :root {
-    /* Anthropic design system — light mode defaults */
-    --background: #faf9f5;
-    --foreground: #141413;
-
-    /* Surface hierarchy */
-    --surface-soft: #f5f0e8;
-    --surface-card: #efe9de;
-    --surface-cream-strong: #e8e0d2;
-    --surface-dark: #181715;
-    --surface-dark-elevated: #252320;
-    --surface-dark-soft: #1f1e1b;
-
-    /* Borders */
-    --hairline: #e6dfd8;
-    --hairline-soft: #ebe6df;
-
-    /* Text hierarchy */
-    --ink: #141413;
-    --body-strong: #252523;
-    --body: #3d3d3a;
-    --muted: #6c6a64;
-    --muted-soft: #8e8b82;
-    --on-dark: #faf9f5;
-    --on-dark-soft: #a09d96;
-
-    /* Primary / Coral */
-    --primary: #cc785c;
-    --primary-active: #a9583e;
-    --primary-disabled: #e6dfd8;
-    --on-primary: #ffffff;
-
-    /* Accents */
-    --accent-teal: #5db8a6;
-    --accent-amber: #e8a55a;
-
-    /* Semantic */
-    --success: #5db872;
-    --warning: #d4a017;
-    --error: #c64545;
-
-    /* Border */
-    --border: #e6dfd8;
-
-    /* Font stacks */
-    --font-serif: "Geist", ui-sans-serif, system-ui, sans-serif;
-    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "Geist Mono", ui-monospace, monospace;
-
-    /* Editorial Redesign v2 CSS Variables */
-    --cf-orange: oklch(70.5% 0.213 47.6);
-    --card-border: 1px solid rgba(0, 0, 0, 0.08);
-    --card-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
-  }
-
-  .dark {
-    --background: #181715;
-    --foreground: #faf9f5;
-    --border: #303030;
-    --surface-soft: #1f1e1b;
-    --surface-card: #252320;
-    --muted: #a09d96;
-    --muted-soft: #8e8b82;
-
-    /* Editorial Redesign v2 dark overrides */
-    --card-border: 1px solid rgba(255, 255, 255, 0.08);
-    --card-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
-  }
-
   /*
-   * Editorial monochrome tokens — additive design system for the
-   * site-wide redesign. These do NOT replace the Anthropic tokens
-   * above; existing consumers continue to read --background, --ink,
-   * etc. New surfaces should opt in via --editorial-*.
+   * The duyet.net theme. One palette for every app: white page, black ink, grey
+   * fills, square corners, Geist + Geist Mono. Color comes from the art, never
+   * from the chrome, so the accent is the ink itself. Spacing separates things:
+   * --rd-border and --rd-line are transparent, and only controls that need an
+   * edge (menus, inputs) use --rd-border-2. Apps must not redefine these;
+   * `.dark` is the only override. Everything below the --rd-* block is an alias,
+   * so dark mode only has to restate --rd-*.
    */
   :root {
-    --editorial-bg: #ffffff;
-    --editorial-fg: #0a0a0a;
-    /* Hex+alpha — avoid color-mix()/rgb() that LightningCSS rewrites to
-       invalid `oklch(... none / a)` (borders then fall back to currentColor). */
-    --editorial-muted: #0a0a0a99;
-    --editorial-subtle: #0a0a0a59;
-    --editorial-faint: #0a0a0a14;
-    --editorial-hairline: #0a0a0a14;
-    --editorial-accent: var(--cf-orange);
-    --editorial-font-serif: "Geist", ui-sans-serif, system-ui, sans-serif;
-    --editorial-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-    --editorial-font-mono: "Geist Mono", ui-monospace, monospace;
+    --rd-bg: #ffffff;
+    --rd-bg-sub: #fafafa;
+    --rd-surface: #f5f5f5;
+    --rd-surface-2: #ebebeb;
+    --rd-border: transparent;
+    --rd-border-2: #d6d6d6;
+    --rd-line: transparent;
+    --rd-text: #0a0a0a;
+    --rd-text-2: #525252;
+    --rd-text-3: #6e6e6e;
+    --rd-text-4: #a3a3a3;
+    --rd-accent: #0a0a0a;
+    --rd-accent-ink: #0a0a0a;
+    --rd-accent-bg: #ebebeb;
+    --rd-ok: #1f7a52;
+    --rd-warn: #a8720f;
+    --rd-down: #c23434;
+    --rd-ring: rgb(10 10 10 / 0.35);
+    --rd-shadow: none;
+
+    --rd-r-sm: 0px;
+    --rd-r: 0px;
+    --rd-r-lg: 0px;
+    --rd-maxw: 680px;
+    --rd-pad: 20px;
+    --rd-nav-h: 52px;
+
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, monospace;
+    --font-display: var(--font-sans);
+    --font-serif: var(--font-sans);
+
+    /* shadcn semantic tokens */
+    --background: var(--rd-bg);
+    --foreground: var(--rd-text);
+    --card: var(--rd-surface);
+    --card-foreground: var(--rd-text);
+    --popover: var(--rd-surface);
+    --popover-foreground: var(--rd-text);
+    --primary: var(--rd-text);
+    --primary-foreground: var(--rd-bg);
+    --secondary: var(--rd-surface-2);
+    --secondary-foreground: var(--rd-text);
+    --muted: var(--rd-surface-2);
+    --muted-foreground: var(--rd-text-2);
+    --accent: var(--rd-surface-2);
+    --accent-foreground: var(--rd-text);
+    --destructive: var(--rd-down);
+    --destructive-foreground: #ffffff;
+    --border: var(--rd-border);
+    --input: var(--rd-border-2);
+    --ring: var(--rd-ring);
+    --radius: 0px;
+
+    /* Older names still read by a few components */
+    --ink: var(--rd-text);
+    --body-strong: var(--rd-text);
+    --body: var(--rd-text-2);
+    --muted-soft: var(--rd-text-3);
+    --hairline: var(--rd-border);
+    --hairline-soft: var(--rd-line);
+    --surface-soft: var(--rd-bg-sub);
+    --surface-card: var(--rd-surface-2);
+    --surface-cream-strong: var(--rd-surface-2);
+    --surface-dark: #0a0a0a;
+    --surface-dark-elevated: #242424;
+    --surface-dark-soft: #171717;
+    --on-dark: #fafafa;
+    --on-dark-soft: #b0b0b0;
+    --primary-active: var(--rd-accent-ink);
+    --primary-disabled: var(--rd-border);
+    --on-primary: var(--rd-bg);
+    --accent-teal: #5db8a6;
+    --accent-amber: #e8a55a;
+    --success: var(--rd-ok);
+    --warning: var(--rd-warn);
+    --error: var(--rd-down);
+    --cf-orange: var(--rd-accent);
+    --card-border: 1px solid var(--rd-border);
+    --card-shadow: none;
+    --editorial-bg: var(--rd-bg);
+    --editorial-fg: var(--rd-text);
+    --editorial-muted: var(--rd-text-2);
+    --editorial-subtle: var(--rd-text-3);
+    --editorial-faint: var(--rd-surface-2);
+    --editorial-hairline: var(--rd-border);
+    --editorial-accent: var(--rd-accent);
+    --editorial-font-serif: var(--font-sans);
+    --editorial-font-sans: var(--font-sans);
+    --editorial-font-mono: var(--font-mono);
   }
 
-  :root.dark,
   .dark {
-    --editorial-bg: #0a0a0a;
-    --editorial-fg: #fafafa;
-    --editorial-muted: #fafafa8c;
-    --editorial-subtle: #fafafa4d;
-    --editorial-faint: #fafafa14;
-    --editorial-hairline: #fafafa14;
-    --editorial-accent: var(--cf-orange);
+    --rd-bg: #0a0a0a;
+    --rd-bg-sub: #101010;
+    --rd-surface: #171717;
+    --rd-surface-2: #242424;
+    --rd-border-2: #3d3d3d;
+    --rd-text: #fafafa;
+    --rd-text-2: #b0b0b0;
+    --rd-text-3: #8f8f8f;
+    --rd-text-4: #5e5e5e;
+    --rd-accent: #fafafa;
+    --rd-accent-ink: #fafafa;
+    --rd-accent-bg: #242424;
+    --rd-ok: #57b98a;
+    --rd-warn: #dba83f;
+    --rd-down: #ec6a6a;
+    --rd-ring: rgb(250 250 250 / 0.4);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--rd-bg);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  /* No body background: <ArtBackground> sits between it and the html canvas. */
+  body {
+    color: var(--rd-text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--rd-text);
+    color: var(--rd-bg);
+  }
+
+  img[data-theme-logo="dark"] {
+    display: none !important;
+  }
+
+  html.dark img[data-theme-logo="light"] {
+    display: none !important;
+  }
+
+  html.dark img[data-theme-logo="dark"] {
+    display: block !important;
+  }
+
+  html.dark img[data-theme-logo="mono"] {
+    filter: invert(1);
   }
 
   /*
@@ -132,7 +224,7 @@
    * Near-black canvas, hairline cards, white-translucent pill outlines,
    * and a sans/mono pairing. Opt-in via --minimal-* tokens or the
    * .pill-outline / .eyebrow-mono / .display-tight utility classes;
-   * coexists with the Anthropic warm palette and editorial layer.
+   * coexists with the editorial layer.
    */
   :root {
     --minimal-canvas: #0a0a0a;
@@ -155,7 +247,6 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 1rem;
-    border-radius: 9999px;
     border: 1px solid var(--pill-border);
     background: transparent;
     color: var(--foreground);
@@ -198,7 +289,7 @@
     font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: var(--muted);
+    color: var(--muted-foreground);
   }
 
   /* Negative-tracked weight-400 display headline */
@@ -232,7 +323,6 @@
 
   .surface-card-base {
     border: 1px solid var(--surface-card-border);
-    border-radius: 0.75rem;
     color: var(--surface-card-text);
     box-shadow: var(--surface-card-shadow);
   }
@@ -262,7 +352,6 @@
 /* Prose code block styling */
 .prose pre {
   padding: 1em;
-  border-radius: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -280,55 +369,30 @@
   font-size: 0.875em;
 }
 
-/* Light mode inline code */
 .prose :where(code):not(:where(pre code)) {
-  background-color: #f1f5f9 !important; /* slate-100 */
-  color: #334155 !important; /* slate-700 */
-  border-radius: 0.25rem;
+  background-color: var(--rd-surface-2) !important;
+  color: var(--rd-text) !important;
   padding: 0.125rem 0.375rem;
 }
 
-/* Dark mode inline code */
-.dark .prose :where(code):not(:where(pre code)) {
-  background-color: #334155 !important; /* slate-700 */
-  color: #e2e8f0 !important; /* slate-200 */
-}
-
-/* Light mode code blocks - all pre elements in prose */
 .prose pre,
 .prose pre[class*="language-"],
 article pre {
-  background-color: #f8fafc !important; /* slate-50 */
-  border: 1px solid #e2e8f0 !important; /* slate-200 */
-  color: #334155 !important; /* slate-700 */
+  background-color: var(--rd-bg-sub) !important;
+  border: 1px solid var(--rd-border) !important;
+  color: var(--rd-text) !important;
 }
 
-/* Dark mode code blocks - use github-dark background */
-.dark .prose pre,
-.dark .prose pre[class*="language-"],
-.dark article pre,
-html.dark .prose pre {
-  background-color: #0d1117 !important; /* github-dark background */
-  border-color: #30363d !important; /* github-dark border */
-  color: #c9d1d9 !important; /* github-dark text */
-}
-
-/* Dark mode links - neutral color with underline */
 .dark .prose a {
-  color: #e2e8f0; /* slate-200 */
+  color: var(--rd-text);
   text-decoration: underline;
   text-underline-offset: 4px;
-}
-
-.dark .prose a:hover {
-  color: #f8fafc; /* slate-50 */
 }
 
 /* Editorial Redesign v2 global card class */
 .card-v2 {
   padding: 1.25rem;
   border: var(--card-border);
-  border-radius: 0.5rem;
   background-color: var(--editorial-bg);
   box-shadow: var(--card-shadow);
   transition:
@@ -355,78 +419,14 @@ html.dark .prose pre {
 
 /* ============================================================
    duyet.net 2026 redesign — additive design system layer
-   Geist + Geist Mono · neutral + orange · light/dark
+   Classes only. The --rd-* tokens they read are defined at the top.
    ============================================================ */
-@layer base {
-  :root {
-    /* neutrals (light) */
-    --rd-bg: #ffffff;
-    --rd-bg-sub: #fafafa;
-    --rd-surface: #ffffff;
-    --rd-surface-2: #f6f6f5;
-    --rd-border: #e8e8e6;
-    --rd-border-2: #dededc;
-    --rd-line: #ededeb;
-    --rd-text: #0c0c0c;
-    --rd-text-2: #54534f;
-    --rd-text-3: #8c8b85;
-    --rd-text-4: #b6b5ae;
-
-    /* accent (orange) */
-    --rd-accent: #d8602f;
-    --rd-accent-ink: #b54a1f;
-    --rd-accent-bg: #fbeee7;
-
-    /* status */
-    --rd-ok: #1f8a5b;
-    --rd-warn: #c98a16;
-    --rd-down: #d23b3b;
-
-    /* shape */
-    --rd-r-sm: 7px;
-    --rd-r: 11px;
-    --rd-r-lg: 16px;
-
-    /* layout */
-    --rd-maxw: 1180px;
-    --rd-pad: clamp(20px, 5vw, 56px);
-    --rd-nav-h: 61px;
-    --rd-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
-    --rd-ring: rgba(216, 96, 47, 0.32);
-  }
-
-  .dark {
-    --rd-bg: #0a0a0a;
-    --rd-bg-sub: #0e0e0e;
-    --rd-surface: #111111;
-    --rd-surface-2: #161616;
-    --rd-border: #242424;
-    --rd-border-2: #2e2e2e;
-    --rd-line: #1d1d1d;
-    --rd-text: #f4f3f1;
-    --rd-text-2: #a7a6a1;
-    --rd-text-3: #74736e;
-    --rd-text-4: #4a4a47;
-    --rd-accent: #f0743f;
-    --rd-accent-ink: #f59568;
-    --rd-accent-bg: #2a1810;
-    --rd-ok: #43c089;
-    --rd-warn: #e0a93a;
-    --rd-down: #f06464;
-    --rd-shadow: 0 1px 0 rgba(0, 0, 0, 0.4);
-    --rd-ring: rgba(240, 116, 63, 0.4);
-  }
-}
-
 @layer components {
   /* ---------- typography ---------- */
   .rd-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 13px;
     color: var(--rd-text-3);
-    font-weight: 500;
+    font-weight: 400;
     display: inline-flex;
     align-items: center;
     gap: 9px;
@@ -444,9 +444,8 @@ html.dark .prose pre {
     text-wrap: balance;
   }
   .rd-h-sec {
-    font-size: clamp(1.7rem, 3vw, 2.3rem);
-    letter-spacing: -0.035em;
-    font-weight: 600;
+    font-size: 0.9375rem;
+    font-weight: 500;
   }
   .rd-lead {
     font-size: clamp(1.05rem, 1.5vw, 1.28rem);
@@ -458,24 +457,20 @@ html.dark .prose pre {
   /* link with accent underline */
   .rd-ulink {
     color: var(--rd-text);
-    border-bottom: 1.5px solid var(--rd-border-2);
-    transition:
-      border-color 0.18s,
-      color 0.18s;
-    font-weight: 500;
+    text-decoration: underline var(--rd-text-4);
+    text-underline-offset: 3px;
   }
   .rd-ulink:hover {
-    border-color: var(--rd-accent);
-    color: var(--rd-accent-ink);
+    text-decoration-color: var(--rd-text);
   }
 
   /* ---------- layout ---------- */
   .rd-section {
-    @apply py-[clamp(56px,8vw,104px)];
+    @apply py-6;
   }
 
   .rd-sechead {
-    @apply flex items-end justify-between gap-6 flex-wrap mb-7;
+    @apply flex items-end justify-between gap-4 flex-wrap mb-3;
   }
   .rd-sechead .rd-links {
     @apply flex gap-[22px] text-sm;
@@ -499,7 +494,7 @@ html.dark .prose pre {
 
   /* tag / chip / badge */
   .rd-chip {
-    @apply inline-flex items-center gap-1.5 text-[12.5px] px-2.5 py-1 border border-[var(--rd-border)] rounded-full text-[var(--rd-text-2)] bg-[var(--rd-surface)] font-medium whitespace-nowrap;
+    @apply inline-flex items-center gap-1.5 text-[12.5px] px-2.5 py-1 border border-[var(--rd-border)] text-[var(--rd-text-2)] bg-[var(--rd-surface)] font-medium whitespace-nowrap;
   }
   .rd-chip-btn {
     @apply cursor-pointer transition-all duration-150;
@@ -539,11 +534,11 @@ html.dark .prose pre {
     @apply border-0;
   }
   .rd-row {
-    @apply grid items-center gap-[18px] py-[17px] px-1 relative;
+    @apply grid items-baseline gap-3 py-1.5 px-1 -mx-1 relative;
     transition: background 0.15s;
   }
   .rd-row:hover {
-    @apply bg-[var(--rd-surface-2)];
+    @apply bg-[var(--rd-surface)];
   }
   .rd-row .rd-rowarrow {
     @apply text-[var(--rd-text-4)];
@@ -564,7 +559,7 @@ html.dark .prose pre {
     @apply bg-[var(--rd-text)] text-[var(--rd-bg)];
   }
   .rd-btn-primary:hover {
-    @apply bg-[var(--rd-accent)] -translate-y-px;
+    @apply bg-[var(--rd-text-2)];
   }
   .rd-btn-ghost {
     @apply bg-transparent border-[var(--rd-border-2)] text-[var(--rd-text)];
@@ -601,7 +596,7 @@ html.dark .prose pre {
     background-size: 14px 14px;
   }
   .dark .rd-termblock {
-    background-color: #0f0d0b;
+    background-color: var(--rd-surface);
   }
   .rd-term-dots {
     @apply flex gap-[7px];
@@ -696,7 +691,7 @@ html.dark .prose pre {
 
   /* category tile */
   .rd-cat-ic {
-    @apply grid place-items-center w-[38px] h-[38px] border border-[var(--rd-border)] rounded-[10px] text-[var(--rd-accent)] bg-[var(--rd-bg-sub)];
+    @apply grid place-items-center w-[38px] h-[38px] border border-[var(--rd-border)] text-[var(--rd-accent)] bg-[var(--rd-bg-sub)];
     transition: 0.18s;
   }
   .rd-cat-tile:hover .rd-cat-ic {
@@ -706,13 +701,13 @@ html.dark .prose pre {
 
   /* ---------- grids ---------- */
   .rd-g2 {
-    @apply grid grid-cols-2 gap-3;
+    @apply grid grid-cols-1 gap-3;
   }
   .rd-g3 {
     @apply grid grid-cols-3 gap-3;
   }
   .rd-g4 {
-    @apply grid grid-cols-4 gap-3;
+    @apply grid grid-cols-2 gap-3;
   }
 
   /* ---------- motion ---------- */
@@ -782,8 +777,7 @@ html.dark .prose pre {
 
   /* ---------- responsive ---------- */
   @media (max-width: 860px) {
-    .rd-g3,
-    .rd-g4 {
+    .rd-g3 {
       grid-template-columns: 1fr 1fr;
     }
     .rd-work-grid {
@@ -791,9 +785,7 @@ html.dark .prose pre {
     }
   }
   @media (max-width: 560px) {
-    .rd-g2,
-    .rd-g3,
-    .rd-g4 {
+    .rd-g3 {
       grid-template-columns: 1fr;
     }
     .rd-work-grid {
@@ -837,11 +829,7 @@ html.dark .prose pre {
   .signalbar {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 1px;
-    background: var(--rd-border);
-    border: 1px solid var(--rd-border);
-    border-radius: var(--rd-r);
-    overflow: hidden;
+    gap: 8px;
   }
   /* Opt-in for consumers with four tiles instead of home's five. The
      narrower breakpoints below still override this. */
@@ -852,10 +840,10 @@ html.dark .prose pre {
     text-align: left;
     background: var(--rd-surface);
     border: none;
-    padding: 18px 20px;
+    padding: 14px 16px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 6px;
     min-width: 0;
     transition:
       background 0.16s,
@@ -894,9 +882,8 @@ html.dark .prose pre {
     place-items: center;
     width: 26px;
     height: 26px;
-    border-radius: 8px;
     background: var(--rd-accent);
-    color: #fff;
+    color: var(--rd-bg);
     flex-shrink: 0;
   }
   .vibe-flag .vf-arr {
@@ -936,7 +923,6 @@ html.dark .prose pre {
   }
   .rd-cat-meter {
     height: 4px;
-    border-radius: 999px;
     background: var(--rd-surface-2);
     overflow: hidden;
     margin-top: 14px;
@@ -945,12 +931,10 @@ html.dark .prose pre {
     display: block;
     height: 100%;
     background: var(--rd-accent);
-    border-radius: 999px;
   }
   .rd-cat-tile.rd-feat .rd-cat-ic {
     width: 52px;
     height: 52px;
-    border-radius: 14px;
   }
   .rd-cat-tile.rd-feat .rd-bigstat {
     font-size: 3rem;
@@ -1002,7 +986,6 @@ html.dark .prose pre {
     place-items: center;
     width: 46px;
     height: 46px;
-    border-radius: 13px;
     background: var(--rd-accent-bg);
     color: var(--rd-accent-ink);
     flex-shrink: 0;
@@ -1010,7 +993,7 @@ html.dark .prose pre {
   }
   .rd-series-card:hover .rd-sc-ic {
     background: var(--rd-accent);
-    color: #fff;
+    color: var(--rd-bg);
   }
   .rd-series-card .rd-sc-meta {
     min-width: 0;
@@ -1093,7 +1076,6 @@ html.dark .prose pre {
     letter-spacing: 0.04em;
     color: var(--rd-accent-ink);
     background: var(--rd-accent-bg);
-    border-radius: 999px;
     padding: 5px 12px;
     align-self: flex-start;
     font-weight: 600;
@@ -1126,7 +1108,6 @@ html.dark .prose pre {
     place-items: center;
     width: 30px;
     height: 30px;
-    border-radius: 8px;
     background: var(--rd-accent-bg);
     color: var(--rd-accent-ink);
     flex-shrink: 0;
@@ -1153,7 +1134,6 @@ html.dark .prose pre {
     place-items: center;
     width: 44px;
     height: 44px;
-    border-radius: 12px;
     background: var(--rd-accent-bg);
     color: var(--rd-accent-ink);
     transition: 0.18s;
@@ -1193,7 +1173,7 @@ html.dark .prose pre {
     height: 42px;
     border-radius: 50%;
     background: var(--rd-accent);
-    color: #fff;
+    color: var(--rd-bg);
     flex-shrink: 0;
     position: relative;
   }
@@ -1248,14 +1228,13 @@ html.dark .prose pre {
   }
   .rd-msg.rd-bot .rd-msg-ic {
     background: var(--rd-accent);
-    color: #fff;
+    color: var(--rd-bg);
   }
   .rd-msg.rd-user .rd-msg-ic {
     background: var(--rd-surface-2);
     color: var(--rd-text-2);
   }
   .rd-msg-bubble {
-    border-radius: 14px;
     padding: 12px 15px;
     font-size: 14.5px;
     line-height: 1.55;
@@ -1280,7 +1259,6 @@ html.dark .prose pre {
     background: var(--rd-accent-bg);
     border: 1px solid color-mix(in srgb, var(--rd-accent) 22%, var(--rd-border));
     padding: 5px 10px;
-    border-radius: 8px;
     margin-bottom: 10px;
   }
   .rd-tool-call .rd-tc-spin {
@@ -1307,7 +1285,6 @@ html.dark .prose pre {
     gap: 12px;
     padding: 11px 13px;
     border: 1px solid var(--rd-border);
-    border-radius: 10px;
     background: var(--rd-surface);
     cursor: pointer;
     transition: 0.15s;
@@ -1337,7 +1314,6 @@ html.dark .prose pre {
   .rd-follow-chip {
     font-size: 13px;
     padding: 7px 13px;
-    border-radius: 999px;
     border: 1px solid var(--rd-border);
     background: var(--rd-surface);
     color: var(--rd-text-2);
@@ -1399,7 +1375,6 @@ html.dark .prose pre {
     font-size: 14.5px;
     padding: 12px 16px;
     border: 1px solid var(--rd-border);
-    border-radius: 999px;
     background: var(--rd-surface);
     color: var(--rd-text);
     transition:
@@ -1424,7 +1399,7 @@ html.dark .prose pre {
     transition: 0.15s;
   }
   .rd-chat-send:hover {
-    background: var(--rd-accent);
+    background: var(--rd-text-2);
     transform: scale(1.05);
   }
   .rd-chat-side {
@@ -1436,7 +1411,6 @@ html.dark .prose pre {
     gap: 12px;
     align-items: flex-start;
     padding: 12px 14px;
-    border-radius: 10px;
     transition: background 0.15s;
   }
   .rd-tool-item:hover {

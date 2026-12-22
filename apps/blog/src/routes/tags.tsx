@@ -1,11 +1,22 @@
+import { Glyph } from "@duyet/components/art/Glyph";
+import {
+  Blocks,
+  BlockText,
+  block,
+  type Span,
+  toneAt,
+} from "@duyet/components/editorial/Block";
+import { PageHero } from "@duyet/components/editorial/PageHero";
 import type { TagCount } from "@duyet/interfaces";
 import { getSlug } from "@duyet/libs/getSlug";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import type { CSSProperties, ReactElement } from "react";
-import { PALETTE } from "@/lib/colors";
+import type { ReactElement } from "react";
 import { buildListHead } from "@/lib/head";
 import { getAllTags } from "@/lib/posts";
-import { getTagMetadata } from "@/lib/tag-metadata";
+import { tw } from "@/lib/tw";
+
+/** Blocks for the biggest topics, in sixths of a row. The rest are words. */
+const SPANS: readonly Span[] = [4, 2, 2, 4, 2, 2, 2, 3, 3, 2, 2, 2];
 
 export const Route = createFileRoute("/tags")({
   head: () =>
@@ -14,109 +25,85 @@ export const Route = createFileRoute("/tags")({
       description: "Browse posts by topics and tags.",
       path: "/tags",
     }),
-  loader: async () => {
-    const tags = await getAllTags();
-    return { tags };
-  },
+  loader: async () => ({ tags: await getAllTags() }),
   component: Tags,
 });
 
-// Bento emphasis tiers are data-driven so layout stays stable across builds.
-const FEATURE_LIMIT = 3;
-const FEATURE_RATIO = 0.7;
+function byCount(tags: TagCount): [string, number][] {
+  return Object.entries(tags).sort(
+    ([a, x], [b, y]) => y - x || a.localeCompare(b)
+  );
+}
 
 function Tags(): ReactElement {
   const { tags } = Route.useLoaderData() as { tags: TagCount };
-  const entries = Object.entries(tags).sort(([, a], [, b]) => b - a);
-  const totalPosts = entries.reduce((sum, [, c]) => sum + c, 0);
-  const maxCount = entries[0]?.[1] ?? 0;
+  const entries = byCount(tags);
+  const big = entries.slice(0, SPANS.length);
+  const rest = entries.slice(SPANS.length);
+  const most = rest[0]?.[1] ?? 1;
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-      <header className="pt-24 md:pt-28 pb-10 mx-auto">
-        <span className="inline-block text-[0.8125rem] font-medium tracking-[0.16em] uppercase text-muted-foreground mb-3.5">
-          Index
-        </span>
-        <h1 className="text-[clamp(2.5rem,5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-0.018em] text-foreground m-0">
-          Topics
-        </h1>
-        <p className="mt-4 text-lg leading-[1.6] text-muted-foreground max-w-xl">
-          {entries.length} tags across {totalPosts} posts.
-        </p>
-      </header>
+    <div>
+      <PageHero title="Topics" lead="Every dot is a post." />
 
       {entries.length === 0 ? (
-        <p className="font-mono text-sm text-muted-foreground">No tags yet.</p>
+        <p className={`${tw.wrap} ${tw.time} pt-8`}>No tags yet.</p>
       ) : (
-        <div
-          className="grid grid-flow-row-dense grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
-          aria-label="All tags"
-        >
-          {entries.map(([tag, count], i) => {
-            const isFeature =
-              i < FEATURE_LIMIT && count >= maxCount * FEATURE_RATIO;
-            const meta = isFeature ? getTagMetadata(tag, count, i) : null;
-            const color = PALETTE[i % PALETTE.length];
-            const style: CSSProperties = {
-              animationDelay: `${Math.min(i, 20) * 20}ms`,
-            };
+        <div className={`${tw.wrap} pt-10`}>
+          <Blocks aria-label="Biggest topics">
+            {big.map(([tag, count], i) => {
+              const span = SPANS[i];
+              const wide = span > 2;
+              return (
+                <Link
+                  key={tag}
+                  {...block({ tone: toneAt(i), span, className: "sm:p-6" })}
+                  to="/tag/$tag/"
+                  params={{ tag: getSlug(tag) }}
+                >
+                  <span className="flex items-start justify-between gap-4">
+                    <Glyph
+                      name="spiral"
+                      n={count}
+                      className={i === 0 ? "size-28" : "size-16"}
+                    />
+                    <span className="text-[2rem] leading-none font-medium tracking-[-0.04em]">
+                      {count}
+                    </span>
+                  </span>
+                  <BlockText
+                    size={i === 0 ? "lg" : wide ? "md" : "sm"}
+                    title={tag}
+                  />
+                </Link>
+              );
+            })}
+          </Blocks>
 
-            return (
+          {/* The bigger the word, the more posts. */}
+          <div
+            aria-label="More topics"
+            className="flex flex-wrap items-baseline gap-x-5 gap-y-3 pt-12"
+          >
+            {rest.map(([tag, count]) => (
               <Link
                 key={tag}
                 to="/tag/$tag/"
                 params={{ tag: getSlug(tag) }}
-                className={`editorial-enter group block transition-colors focus-visible:outline-none ${
-                  isFeature
-                    ? "bg-card hover:bg-muted/60 focus-visible:bg-muted/60 sm:col-span-2"
-                    : "bg-background hover:bg-muted/60 focus-visible:bg-muted/60"
-                }`}
-                style={style}
+                className="group inline-flex items-baseline gap-1 leading-[1.2] tracking-[-0.025em] text-[var(--rd-text)] no-underline focus-visible:outline-2 focus-visible:outline-[var(--rd-ring)] max-sm:py-1"
+                style={{
+                  fontSize: `${(0.9375 + 1.3 * (count / most) ** 1.2).toFixed(3)}rem`,
+                }}
               >
-                {isFeature ? (
-                  <div className="flex h-full flex-col justify-between gap-3 p-5">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <span
-                          className="h-2.5 w-2.5 rounded-full shrink-0"
-                          style={{ backgroundColor: color }}
-                        />
-                        <span className="truncate text-xl font-medium tracking-tight text-foreground">
-                          {tag}
-                        </span>
-                      </div>
-                      <span className="shrink-0 font-mono text-xl tabular-nums text-foreground">
-                        {count}
-                      </span>
-                    </div>
-                    <div className="flex items-end justify-between gap-3">
-                      <p className="line-clamp-2 text-sm text-muted-foreground">
-                        {meta?.description}
-                      </p>
-                      <span className="shrink-0 font-mono text-[12px] uppercase tracking-wide text-muted-foreground">
-                        posts
-                      </span>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="flex h-full items-center justify-between gap-3 p-4">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        className="h-2 w-2 rounded-full shrink-0"
-                        style={{ backgroundColor: color }}
-                      />
-                        <span className="truncate text-[15px] font-medium tracking-tight text-foreground">
-                          {tag}
-                        </span>
-                      </div>
-                      <span className="shrink-0 font-mono text-[13px] tabular-nums text-muted-foreground">
-                        {String(count).padStart(2, "0")}
-                      </span>
-                  </div>
-                )}
+                <span className="decoration-[var(--rd-text-4)] decoration-1 underline-offset-[4px] group-hover:underline">
+                  {tag}
+                </span>
+                <span className="font-mono text-[0.75rem] tracking-normal text-[var(--rd-text-3)]">
+                  {count}
+                </span>
               </Link>
-            );
-          })}
+            ))}
+          </div>
         </div>
       )}
     </div>

@@ -19,8 +19,8 @@ export function ChildBreadcrumb({
   const hasValidParent = Boolean(year && month && slug);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 pt-10">
-      <nav className="flex items-center gap-1.5 text-[13px] font-[var(--font-mono)] text-[var(--rd-text-3)] flex-wrap">
+    <div className="px-[var(--rd-pad)] pt-10">
+      <nav className="mx-auto max-w-[68ch] flex items-center gap-1.5 text-[13px] font-mono text-[var(--rd-text-3)] flex-wrap">
         {hasValidParent ? (
           <Link
             to="/$year/$month/$slug/"
@@ -80,7 +80,7 @@ function SiblingDropdown({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`group inline-flex items-center gap-1.5 rounded-md px-1.5 py-0.5 -mx-0.5 transition-colors cursor-pointer outline-none ${
+        className={`group inline-flex items-center gap-1.5 px-1.5 py-0.5 -mx-0.5 transition-colors cursor-pointer outline-none ${
           open
             ? "bg-[var(--rd-surface-2)] text-[var(--rd-text)]"
             : "text-[var(--rd-text-2)] hover:bg-[var(--rd-surface-2)] hover:text-[var(--rd-text)]"
@@ -97,7 +97,7 @@ function SiblingDropdown({
       {open && (
         <div
           role="listbox"
-          className="absolute left-0 top-[calc(100%+6px)] z-20 min-w-full w-max max-w-[80vw] max-h-[60vh] overflow-y-auto rounded-lg border border-[var(--rd-border-2)] bg-[var(--rd-surface)] py-1"
+          className="absolute left-0 top-[calc(100%+6px)] z-20 min-w-full w-max max-w-[80vw] max-h-[60vh] overflow-y-auto border border-[var(--rd-border-2)] bg-[var(--rd-surface)] py-1"
         >
           {siblings.map((s) => {
             const isCurrent = s.title === currentTitle;

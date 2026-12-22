@@ -1,14 +1,15 @@
 import "../globals.css";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import "../animations.css";
 
-import Analytics from "@duyet/components/Analytics";
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
-  THEME_BOOT_SCRIPT,
   SiteFooter,
   SiteHeader,
+  THEME_BOOT_SCRIPT,
 } from "@duyet/components";
+import Analytics from "@duyet/components/Analytics";
 import ThemeProvider from "@duyet/components/ThemeProvider";
 import { ogHeadLinks, ogMeta } from "@duyet/config/og";
 import {
@@ -22,12 +23,10 @@ import { ogImageUrl, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/og";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 bg-background">
+    <div className="flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
-        <h1 className="mb-4 text-6xl font-bold text-foreground">
-          404
-        </h1>
-        <h2 className="mb-4 text-xl font-semibold text-foreground">
+        <h1 className="mb-4 text-6xl font-bold text-foreground">404</h1>
+        <h2 className="mb-4 text-[0.9375rem] font-medium text-foreground">
           Page not found
         </h2>
         <p className="mb-8 text-sm text-muted-foreground">
@@ -38,7 +37,11 @@ function NotFoundComponent() {
             <a href="/">Go to timeline</a>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <a href="https://duyet.net" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://duyet.net"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               duyet.net
             </a>
           </Button>
@@ -61,7 +64,7 @@ export const Route = createRootRoute({
       },
       {
         name: "theme-color",
-        content: "#0d0e0c",
+        content: "#0a0a0a",
         media: "(prefers-color-scheme: dark)",
       },
       { title: SITE_TITLE },
@@ -100,14 +103,15 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
+          <ArtBackground art="loom" />
+          <div className="min-h-screen overflow-x-hidden text-foreground">
             <SiteHeader currentApp="llm-timeline" />
             <main className="relative z-10">
               <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pb-16 pt-6">
                 <Outlet />
               </div>
             </main>
-            <SiteFooter />
+            <SiteFooter art="loom" />
           </div>
         </ThemeProvider>
         <Analytics />

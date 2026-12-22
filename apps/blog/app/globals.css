@@ -1,7 +1,8 @@
 @import "@duyet/components/styles.css";
-@import "@duyet/components/editorial/tokens.css";
 @import "../styles/post-reader.css";
 @import "../styles/highlight.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @source "../src/**/*.{ts,tsx}";
 @source "../components/**/*.{ts,tsx}";

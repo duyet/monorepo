@@ -1,3 +1,4 @@
+import { tw } from "@duyet/components/editorial/tw";
 import { cn } from "@duyet/libs/utils";
 import type { JSX, ReactNode } from "react";
 
@@ -26,18 +27,10 @@ export function InsightsPageHeader({
   badge,
 }: InsightsPageHeaderProps): JSX.Element {
   return (
-    <header className="mb-16">
-      {badge ? (
-        <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-          {badge}
-        </p>
-      ) : null}
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-        {title}
-      </h1>
-      <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">
-        {description}
-      </p>
+    <header className="mb-8">
+      {badge ? <p className={tw.eyebrow}>{badge}</p> : null}
+      <h1 className={tw.pageTitle}>{title}</h1>
+      <p className={tw.lead}>{description}</p>
     </header>
   );
 }
@@ -49,13 +42,11 @@ export function InsightsSection({
   className,
 }: InsightsSectionProps): JSX.Element {
   return (
-    <section className={cn("py-12", className)}>
-      <div className="mb-8 flex flex-col gap-1 border-t pt-8">
-        <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-          {title}
-        </p>
+    <section className={cn("pt-10", className)}>
+      <div className="mb-4 flex flex-col gap-0.5">
+        <p className="m-0 text-[0.9375rem] font-medium">{title}</p>
         {description ? (
-          <p className="text-2xl font-semibold leading-snug tracking-tight md:text-3xl">
+          <p className="m-0 text-[0.8125rem] text-muted-foreground">
             {description}
           </p>
         ) : null}
@@ -71,17 +62,19 @@ export function InsightsNotice({
   tone = "warning",
 }: InsightsNoticeProps): JSX.Element {
   return (
-    <div
-      className={cn(
-        "flex flex-col gap-2 border-l-2 py-3 pl-5",
-        tone === "error" ? "border-destructive" : "border-muted-foreground"
-      )}
-    >
-      <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+    <div className="flex flex-col gap-1 bg-card p-[18px]">
+      <p
+        className={cn(
+          "m-0 text-[0.8125rem]",
+          tone === "error" ? "text-destructive" : "text-muted-foreground"
+        )}
+      >
         {tone === "error" ? "Error" : "Notice"}
       </p>
-      <h2 className="text-2xl font-medium tracking-tight">{title}</h2>
-      <p className="max-w-2xl text-sm leading-6 text-muted-foreground">{body}</p>
+      <h2 className="m-0 text-[0.9375rem] font-medium">{title}</h2>
+      <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
+        {body}
+      </p>
     </div>
   );
 }

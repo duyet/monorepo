@@ -1,13 +1,15 @@
+import { tw } from "@duyet/components/editorial/tw";
 import "../styles.css";
 
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
-  THEME_BOOT_SCRIPT,
   SiteFooter,
   SiteHeader,
+  THEME_BOOT_SCRIPT,
 } from "@duyet/components";
 import Analytics from "@duyet/components/Analytics";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import ThemeProvider from "@duyet/components/ThemeProvider";
 import { ogMeta } from "@duyet/config/og";
 import {
@@ -30,7 +32,7 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center">
       <div className="text-center">
-        <h1 className="text-4xl font-bold">404</h1>
+        <h1 className={tw.pageTitle}>404</h1>
         <p className="mt-2 text-muted-foreground">Page not found</p>
         <a href="/" className="mt-4 inline-block text-sm underline">
           Go home
@@ -108,7 +110,10 @@ function RootComponent() {
       if (e.defaultPrevented || e.altKey) return;
       const goSearch =
         ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") ||
-        (e.key === "/" && !e.metaKey && !e.ctrlKey && !isTypingTarget(e.target));
+        (e.key === "/" &&
+          !e.metaKey &&
+          !e.ctrlKey &&
+          !isTypingTarget(e.target));
       if (!goSearch) return;
       e.preventDefault();
       if (pathname === "/" || pathname === "") {
@@ -133,14 +138,15 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <div className="min-h-screen bg-background text-foreground">
+          <ArtBackground art="weather" />
+          <div className="min-h-screen text-foreground">
             <SiteHeader
               currentApp="kb"
               localNav={KB_LOCAL_NAV}
               activeHref={pathname}
             />
             <Outlet />
-            {pathname !== "/" && <SiteFooter />}
+            {pathname !== "/" && <SiteFooter art="weather" />}
           </div>
         </ThemeProvider>
         <Analytics />

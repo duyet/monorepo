@@ -1,62 +1,36 @@
 import type { Post } from "@duyet/interfaces";
 import { dateFormat } from "@duyet/libs/date";
-import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { postParams } from "@/lib/post-params";
+import { tw } from "@/lib/tw";
+import { CommentCount } from "./CommentCount";
+import { PostCover } from "./PostCover";
 
-function formatPostDate(date: Date | string): string {
-  const d = date instanceof Date ? date : new Date(date);
-  return dateFormat(d, "MMM d, yyyy");
-}
-
-function FeaturedPost({ post }: { post: Post }) {
-  const thumbnail = post.thumbnail?.trim();
-
+function FeaturedPost({ post, comments }: { post: Post; comments?: number }) {
   return (
     <Link
+      data-slot="featured-post"
       to="/$year/$month/$slug/"
       params={postParams(post)}
-      className={
-        thumbnail
-          ? "group grid overflow-hidden rounded-[var(--rd-r-lg)] bg-[var(--rd-surface)] text-inherit no-underline max-md:grid-cols-1 md:grid-cols-[1.15fr_minmax(0,1fr)]"
-          : "group grid overflow-hidden rounded-[var(--rd-r-lg)] bg-[var(--rd-surface)] text-inherit no-underline"
-      }
+      className="group block text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--rd-ring)]"
     >
-      {thumbnail ? (
-        <div className="relative min-h-[220px] overflow-hidden bg-[var(--rd-surface-2)] md:min-h-[260px]">
-          <img
-            src={thumbnail}
-            alt=""
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
-        </div>
-      ) : null}
-
-      <div className="flex flex-col justify-center px-[clamp(1.5rem,3vw,2.5rem)] py-[clamp(1.6rem,3vw,2.4rem)]">
-        <div className="mb-4 flex flex-wrap items-center gap-2.5">
-          <span className="font-[family-name:var(--font-mono)] text-[0.72rem] font-medium tracking-[0.06em] text-[var(--rd-text-2)] uppercase">
-            {post.category}
-          </span>
-          <span className="font-[family-name:var(--font-mono)] text-xs text-[var(--rd-text-3)]">
-            {formatPostDate(post.date)} ·{" "}
-            {Math.max(1, Math.round(post.readingTime ?? 1))} min
-          </span>
-        </div>
-        <h2 className="m-0 font-[family-name:var(--font-display)] text-[clamp(1.7rem,2.8vw,2.25rem)] font-normal leading-[1.08] tracking-[-0.035em] text-[var(--rd-text)]">
+      <PostCover post={post} size="lead" className="mb-3 aspect-[2/1] w-full" />
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="m-0 text-[1.125rem] leading-[1.4] font-medium tracking-[-0.01em] text-[var(--rd-text)] text-balance decoration-[var(--rd-text-4)] underline-offset-[3px] group-hover:underline">
           {post.title}
         </h2>
-        {post.excerpt ? (
-          <p className="mt-3.5 m-0 max-w-[44ch] text-[15.5px] leading-[1.55] text-[var(--rd-text-2)]">
-            {post.excerpt}
-          </p>
-        ) : null}
-        <div className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[var(--rd-text)] group-hover:text-[var(--rd-accent-ink)]">
-          Read the post <ArrowRight size={16} aria-hidden />
-        </div>
+        <span className={`${tw.time} inline-flex shrink-0 items-center gap-3`}>
+          <CommentCount count={comments} />
+          {dateFormat(new Date(post.date), "dd MMM")}
+        </span>
       </div>
+      {post.excerpt ? (
+        <p className={`${tw.leadBare} mt-1 mb-0 line-clamp-3`}>
+          {post.excerpt}
+        </p>
+      ) : null}
     </Link>
   );
 }
 
-export { FeaturedPost, formatPostDate };
+export { FeaturedPost };

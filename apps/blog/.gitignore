@@ -10,6 +10,9 @@ public/robots.txt
 public/ping.json
 # Open Graph / Twitter cards (scripts/generate-og.ts)
 public/og/
+
+# Small copies of post covers (scripts/generate-covers.ts)
+public/covers/
 .og-cache.json
 
 # Generated individual .md files for plain-text post access

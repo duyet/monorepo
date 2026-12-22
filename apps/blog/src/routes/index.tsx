@@ -1,26 +1,29 @@
-import { PageHero } from "@duyet/components/editorial/PageHero";
 import { Row } from "@duyet/components/editorial/Row";
-import { distanceToNow } from "@duyet/libs/date";
-import { useMemo, useState, type ReactElement } from "react";
+import type { Post } from "@duyet/interfaces";
+import { dateFormat } from "@duyet/libs/date";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { getPostsByAllYear } from "@/lib/posts";
-import { getShortforms } from "@/lib/shortforms";
-import type { Shortform } from "@/lib/shortforms";
-import { buildListHead } from "@/lib/head";
-import { FeaturedPost } from "@/components/home/FeaturedPost";
+import { type ReactElement, useMemo, useState } from "react";
 import { PostList } from "@/components/home/PostList";
+import { buildListHead } from "@/lib/head";
+import { getPostsByAllYear } from "@/lib/posts";
+import type { Shortform } from "@/lib/shortforms";
+import { getShortforms } from "@/lib/shortforms";
 import { tw } from "@/lib/tw";
-import {
-  PROJECT_BACKLINKS,
-  referralRel,
-  withReferral,
-} from "@duyet/urls/referral";
 
 // ---------------------------------------------------------------------------
 // Blog intro text
 // ---------------------------------------------------------------------------
 const BLOG_INTRO =
   "Notes on data engineering, distributed systems, Rust, and — lately — AI agents. I've been writing here since 2015; some posts are reference docs I keep coming back to, others are thinking out loud.";
+
+const BLOG_LINKS = [
+  { to: "/notes/", label: "Notes" },
+  { to: "/series/", label: "Series" },
+  { to: "/tags/", label: "Tags" },
+  { to: "/categories/", label: "Categories" },
+  { to: "/archives/", label: "Archives" },
+  { to: "/search/", label: "Search" },
+] as const;
 
 // ---------------------------------------------------------------------------
 // Route & loader
@@ -52,7 +55,7 @@ export const Route = createFileRoute("/")({
 // ---------------------------------------------------------------------------
 function HomePage(): ReactElement {
   const { postsByYear, shortforms } = Route.useLoaderData() as {
-    postsByYear: Record<string, any[]>;
+    postsByYear: Record<string, Post[]>;
     shortforms: Shortform[];
   };
 
@@ -116,7 +119,12 @@ function HomePage(): ReactElement {
     };
   }, [allPosts]);
 
-  const featured = topLevel[0];
+  const quoted = useMemo(() => {
+    const slugs = new Set(allPosts.map((p) => p.quote));
+    return Object.fromEntries(
+      allPosts.filter((p) => slugs.has(p.slug)).map((p) => [p.slug, p])
+    );
+  }, [allPosts]);
 
   // Derive categories + counts dynamically from the loaded posts
   const categories = useMemo(() => {
@@ -130,128 +138,71 @@ function HomePage(): ReactElement {
       .map(([name, count]) => ({ name, count }));
   }, [topLevel]);
 
-  // Stats
-  const totalPosts = topLevel.length;
-  const totalYears = years.length;
-  const sinceYear = years[years.length - 1];
-
   // Category filter state
   const [activeCategory, setActiveCategory] = useState("All");
 
-  // Filtered posts for the list
-  const filteredPosts = useMemo(() => {
-    return activeCategory === "All"
-      ? topLevel
-      : topLevel.filter((p) => p.category === activeCategory);
-  }, [topLevel, activeCategory]);
-
-  const notesRail =
-    shortforms && shortforms.length > 0 ? (
-      <aside aria-label="Quick notes" className="min-w-0">
-        <div className="mb-2 flex items-baseline justify-between gap-3">
-          <p className={tw.eyebrow}>Quick notes</p>
-          <Link to="/notes/" className={tw.link}>
-            All notes <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        <div>
-          {shortforms.map((note) => (
-            <Link
-              key={note.id}
-              to="/note/$id/"
-              params={{ id: note.id }}
-              className={`${tw.row} grid-cols-1`}
-            >
-              <Row
-                layout="stacked"
-                title={note.title || note.excerpt}
-                desc={
-                  note.title && note.excerpt !== note.title
-                    ? note.excerpt
-                    : undefined
-                }
-                meta={distanceToNow(note.date)}
-              />
-            </Link>
-          ))}
-        </div>
-      </aside>
-    ) : null;
+  const filteredPosts = useMemo(
+    () =>
+      activeCategory === "All"
+        ? topLevel
+        : topLevel.filter((p) => p.category === activeCategory),
+    [topLevel, activeCategory]
+  );
 
   return (
-    <div className="pb-[clamp(2.5rem,5vw,4rem)]">
-      <PageHero
-        size="display"
-        title={
-          <>
-            Notes, mostly on{" "}
-            <span className="text-[var(--rd-accent)]">data &amp; agents</span>.
-          </>
-        }
-        lead={BLOG_INTRO}
-        meta={
-          <>
-            <span className="flex gap-x-5">
-              <span>{totalPosts} posts</span>
-              <span>{totalYears} years</span>
-              <span>since {sinceYear}</span>
-            </span>
-            <span className="flex gap-x-5">
-              <Link to="/archives/" className="text-[var(--rd-text-2)] underline decoration-[var(--rd-text-4)] underline-offset-2 hover:text-[var(--rd-accent-ink)]">
-                archive
-              </Link>
-              <Link to="/series/" className="text-[var(--rd-text-2)] underline decoration-[var(--rd-text-4)] underline-offset-2 hover:text-[var(--rd-accent-ink)]">
-                series
-              </Link>
-              <Link to="/tags/" className="text-[var(--rd-text-2)] underline decoration-[var(--rd-text-4)] underline-offset-2 hover:text-[var(--rd-accent-ink)]">
-                tags
-              </Link>
-            </span>
-          </>
-        }
-      />
+    <>
+      <header className={`${tw.wrap} pt-12`}>
+        <h1 className={tw.display}>Notes, mostly on data &amp; agents</h1>
+        <nav
+          aria-label="Blog"
+          className="mt-3 flex flex-wrap gap-x-4 gap-y-1 max-sm:gap-y-3"
+        >
+          {BLOG_LINKS.map(({ to, label }) => (
+            <Link key={to} to={to} className={tw.link}>
+              {label}
+            </Link>
+          ))}
+          <a href="/rss.xml" className={tw.link}>
+            RSS
+          </a>
+        </nav>
+      </header>
 
-      {featured && (
-        <section className={`${tw.wrap} mt-[clamp(1.5rem,3vw,2rem)]`}>
-          <FeaturedPost post={featured} />
-        </section>
-      )}
+      <div className={tw.wrap}>
+        <PostList
+          filteredPosts={filteredPosts}
+          childrenByParent={childrenByParent}
+          quoted={quoted}
+          activeCategory={activeCategory}
+          categories={categories}
+          setActiveCategory={setActiveCategory}
+          totalPosts={topLevel.length}
+        />
 
-      <PostList
-        filteredPosts={filteredPosts}
-        childrenByParent={childrenByParent}
-        activeCategory={activeCategory}
-        categories={categories}
-        setActiveCategory={setActiveCategory}
-        totalPosts={totalPosts}
-        rail={notesRail}
-      />
-
-      <nav
-        aria-label="Projects"
-        className={`${tw.wrap} ${tw.section}`}
-      >
-        <p className={tw.eyebrow}>Also shipping</p>
-        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-          {PROJECT_BACKLINKS.map((project) => {
-            const href = withReferral(project.href, {
-              source: "blog.duyet.net",
-              campaign: "blog-home",
-              content: project.label,
-            });
-            return (
-              <a
-                key={project.href}
-                href={href}
-                rel={referralRel(href)}
-                className="text-[0.8125rem] text-[var(--rd-text-3)] no-underline hover:text-[var(--rd-text)]"
+        {shortforms.length > 0 ? (
+          <section aria-label="Notes" className={tw.section}>
+            <div className={tw.secHead}>
+              <h2 className={tw.secTitle}>Notes</h2>
+              <Link to="/notes/" className={tw.link}>
+                All notes <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            {shortforms.map((note) => (
+              <Link
+                key={note.id}
+                to="/note/$id/"
+                params={{ id: note.id }}
+                className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
               >
-                {project.label}
-              </a>
-            );
-          })}
-        </div>
-      </nav>
-    </div>
+                <Row
+                  title={note.title || note.excerpt}
+                  meta={dateFormat(note.date, "dd MMM")}
+                />
+              </Link>
+            ))}
+          </section>
+        ) : null}
+      </div>
+    </>
   );
 }

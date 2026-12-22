@@ -59,7 +59,7 @@ export function Mermaid({ children }: { children?: React.ReactNode }) {
     return (
       <div
         ref={containerRef}
-        className="flex items-center justify-center py-8 text-sm text-[#1a1a1a]/55 dark:text-[#f8f8f2]/55"
+        className="flex items-center justify-center py-8 text-sm text-muted-foreground"
       >
         Loading diagram...
       </div>

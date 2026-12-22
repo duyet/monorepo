@@ -1,3 +1,4 @@
+import { tw } from "@duyet/components/editorial/tw";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Brain } from "lucide-react";
@@ -42,15 +43,15 @@ function MemoryIndexPage() {
   const { memory, memoryTypes, articles, categories } = Route.useLoaderData();
 
   return (
-    <main className="mx-auto max-w-4xl px-4 sm:px-6 py-12">
+    <main className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
       <div className="mb-10">
-        <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-1">
+        <p className="text-[0.8125rem] text-muted-foreground mb-1">
           <Link to="/" className="hover:text-foreground transition-colors">
             KB
           </Link>{" "}
           / Memory
         </p>
-        <h1 className="text-3xl font-bold tracking-tight mb-2">Memory</h1>
+        <h1 className={`${tw.pageTitle} !mb-2`}>Memory</h1>
         <p className="text-muted-foreground text-sm">
           {memory.length} notes across {memoryTypes.length} types. Also{" "}
           <Link to="/c" className="underline underline-offset-4">
@@ -68,7 +69,7 @@ function MemoryIndexPage() {
             <section key={type}>
               <div className="flex items-center gap-2 mb-4">
                 <Brain className="size-4 text-muted-foreground" />
-                <h2 className="text-sm font-mono font-semibold uppercase tracking-widest text-muted-foreground capitalize">
+                <h2 className="text-sm font-medium st text-muted-foreground capitalize">
                   {type}
                 </h2>
                 <span className="text-xs text-muted-foreground">

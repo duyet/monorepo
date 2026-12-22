@@ -1,6 +1,7 @@
 import type { Post, Series } from "@duyet/interfaces";
 import { extractHeadings } from "@duyet/libs/extractHeadings";
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { PostQuote } from "@/components/post/PostQuote";
 import { ReadingProgress } from "@/components/post/ReadingProgress";
 import { buildArticleHead } from "@/lib/head";
 import { ogAbsolute, ogCardPath } from "@/lib/og";
@@ -9,6 +10,7 @@ import {
   getPostBySlug,
   getRelatedPosts,
   getSeries,
+  getThread,
 } from "@/lib/posts";
 import { resolveArticleHtml } from "@/lib/resolve-article-html";
 import { TWITTER_WIDGETS_SRC } from "@/lib/x-embed";
@@ -77,6 +79,8 @@ export const Route = createFileRoute("/$year/$month/$slug/")({
     // an in-memory array and is empty for non-parent posts.
     const children = await getChildren(postWithContent.slug);
 
+    const { quoted, followUps } = await getThread(postWithContent);
+
     const post = {
       ...postWithContent,
       content: htmlContent,
@@ -86,7 +90,7 @@ export const Route = createFileRoute("/$year/$month/$slug/")({
       edit_url,
     };
 
-    return { post, series, related, children };
+    return { post, series, related, children, quoted, followUps };
   },
   component: PostPage,
 });
@@ -98,12 +102,14 @@ function PostPage() {
         series: Series | null;
         related: Post[];
         children: Post[];
+        quoted: Post | null;
+        followUps: Post[];
       }
     | undefined;
   if (!data?.post) {
     throw notFound();
   }
-  const { post, series, related, children } = data;
+  const { post, series, related, children, quoted, followUps } = data;
 
   const hasChildren = children.length > 0;
 
@@ -115,10 +121,21 @@ function PostPage() {
       <PostHero post={post} />
 
       {/* Body + floating TOC */}
-      <div className="mx-auto max-w-[1680px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-6">
+        {quoted ? (
+          <PostQuote post={quoted} label="Follows up on" className="mb-6" />
+        ) : null}
         <div className="post-body min-w-0">
           <Content post={post} />
         </div>
+        {followUps.map((next) => (
+          <PostQuote
+            key={next.slug}
+            post={next}
+            label="Follow-up"
+            className="mt-8"
+          />
+        ))}
       </div>
 
       {/* Chapters list (parent posts with `parts:`) */}

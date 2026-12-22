@@ -46,12 +46,12 @@ export function SearchResultItem({
   return (
     <article
       className={cn(
-        "group flex flex-col gap-1 py-3 border-t border-border first:border-t-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6",
+        "group flex flex-col gap-0.5 py-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6",
         className
       )}
     >
       <a
-        className="min-w-0 text-lg font-medium text-foreground underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:decoration-foreground"
+        className="min-w-0 text-[0.9375rem] text-foreground underline decoration-transparent decoration-1 underline-offset-4 transition-colors hover:decoration-foreground"
         href={post.slug}
       >
         {highlightText(post.title)}

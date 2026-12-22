@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { PostHero } from "./-post-hero";
 import type { LoadedPost } from "./-types";
@@ -23,7 +23,18 @@ describe("PostHero", () => {
     expect(img).not.toBeNull();
     expect(img?.getAttribute("width")).toBe("1024");
     expect(img?.getAttribute("height")).toBe("576");
-    expect(img?.className).toContain("aspect-video");
+    expect(img?.className).toContain("w-full");
+  });
+
+  it("draws a cover when the post has no thumbnail, or a dead one", () => {
+    const none = render(
+      <PostHero post={{ ...post, thumbnail: undefined }} />
+    ).container;
+    expect(none.querySelector("canvas")).not.toBeNull();
+    const dead = render(<PostHero post={post} />).container;
+    fireEvent.error(dead.querySelector("img") as HTMLImageElement);
+    expect(dead.querySelector("img")).toBeNull();
+    expect(dead.querySelector("canvas")).not.toBeNull();
   });
 
   it("renders a looping muted video instead of an image when post.video is set", () => {
@@ -38,9 +49,7 @@ describe("PostHero", () => {
     expect(video?.hasAttribute("loop")).toBe(true);
     expect(video?.hasAttribute("playsinline")).toBe(true);
     expect((video as HTMLVideoElement | null)?.muted).toBe(true);
-    expect(video?.className).toContain("w-[92vw]");
-    expect(video?.className).toContain("max-w-[1024px]");
-    expect(video?.className).toContain("rounded");
+    expect(video?.className).toContain("w-full");
     expect(container.querySelector("img")).toBeNull();
   });
 
@@ -52,13 +61,13 @@ describe("PostHero", () => {
           hackerNews: "https://news.ycombinator.com/item?id=49869107",
           x: "https://x.com/search?q=post",
         }}
-      />,
+      />
     );
     expect(getByText("Comment on HN ↗").getAttribute("href")).toBe(
-      "https://news.ycombinator.com/item?id=49869107",
+      "https://news.ycombinator.com/item?id=49869107"
     );
     expect(getByText("Comment on X ↗").getAttribute("href")).toBe(
-      "https://x.com/search?q=post",
+      "https://x.com/search?q=post"
     );
   });
 

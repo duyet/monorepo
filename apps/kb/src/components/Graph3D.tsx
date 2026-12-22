@@ -71,7 +71,7 @@ export function Graph3D({
       const hits = highlightRef.current;
       const currentTheme = themeRef.current;
       if (hits && hits.size > 0 && !hits.has(node.id)) {
-        return currentTheme.bg === "#0a0a0a" ? "#1c1c1f" : "#e4e4e7";
+        return currentTheme.dim;
       }
       return nodeColor(node.kind, node.memoryType, currentTheme);
     };

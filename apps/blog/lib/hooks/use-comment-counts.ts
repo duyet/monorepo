@@ -6,13 +6,16 @@ import { fetchCommentCounts } from "@/lib/comment-counts";
  * Comment totals per slug for `posts`, resolved after hydration.
  *
  * Empty until the discussion APIs answer, so the prerendered markup is what
- * ships and the totals only ever add to it. The effect re-runs when `posts`
- * changes (a category filter swap); cached threads answer from memory, so
- * that costs no network.
+ * ships and the totals only ever add to it. The effect re-runs when the slugs
+ * change (a category filter swap); cached threads answer from memory, so
+ * that costs no network. It must not depend on the array itself: callers
+ * slice a new one on every render, and each answer renders again.
  */
 export function useCommentCounts(posts: Post[]): Record<string, number> {
   const [counts, setCounts] = useState<Record<string, number>>({});
+  const key = posts.map((post) => post.slug).join();
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `key` stands for `posts`, see above.
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
@@ -25,7 +28,7 @@ export function useCommentCounts(posts: Post[]): Record<string, number> {
       active = false;
       controller.abort();
     };
-  }, [posts]);
+  }, [key]);
 
   return counts;
 }

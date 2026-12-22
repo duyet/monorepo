@@ -41,6 +41,11 @@ export type Post = {
    * (e.g. ["claude-code", "plan-mode", ...]).
    */
   parts?: string[];
+  /**
+   * Set on a follow-up: the slug of the earlier post it continues
+   * (e.g. "/2026/06/agent-sandbox-on-kubernetes"). Shown as a quoted card.
+   */
+  quote?: string;
 };
 
 export interface TagCount {

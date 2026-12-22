@@ -178,7 +178,7 @@ export function AreasOfExpertise({
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-l border-border">
+      <div className="grid grid-cols-1 border-t border-l border-border">
         {areas.map((area, i) => (
           <div
             key={area.title}

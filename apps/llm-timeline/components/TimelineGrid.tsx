@@ -24,11 +24,11 @@ type VirtualItem =
 
 /** Responsive column count for the card grid. */
 function useColumns(): number {
-  const [cols, setCols] = useState(3);
+  const [cols, setCols] = useState(2);
   useEffect(() => {
     const calc = () => {
       const w = window.innerWidth;
-      setCols(w < 640 ? 1 : w < 1024 ? 2 : 3);
+      setCols(w < 640 ? 1 : 2);
     };
     calc();
     window.addEventListener("resize", calc);
@@ -153,8 +153,7 @@ export function TimelineGrid({
     >
       {rowVirtualizer.getVirtualItems().map((virtualRow) => {
         const item = virtualItems[virtualRow.index];
-        const offset =
-          virtualRow.start - rowVirtualizer.options.scrollMargin;
+        const offset = virtualRow.start - rowVirtualizer.options.scrollMargin;
 
         if (item.type === "group") {
           return (
@@ -180,7 +179,7 @@ export function TimelineGrid({
                     {item.month && ` / ${item.month.slice(5)}`}
                   </span>
                   <div className="mb-1.5">
-                    <span className="text-xs font-medium text-[var(--rd-text-3)] uppercase tracking-wider font-[family-name:var(--font-mono)]">
+                    <span className="text-xs font-medium text-[var(--rd-text-3)] r">
                       {item.modelCount} model{item.modelCount !== 1 ? "s" : ""}
                     </span>
                   </div>

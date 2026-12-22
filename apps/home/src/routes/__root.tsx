@@ -1,13 +1,15 @@
 import "../globals.css";
 
-import ClerkAuthProvider from "@duyet/components/ClerkAuthProvider";
-import { SiteFooter } from "@duyet/components/SiteFooter";
-import ThemeProvider, { THEME_BOOT_SCRIPT } from "@duyet/components/ThemeProvider";
 import { duyetFaviconHeadLinks } from "@duyet/components/brand/duyet-logo";
 import { duyetFontHeadLinks } from "@duyet/components/brand/fonts";
+import ClerkAuthProvider from "@duyet/components/ClerkAuthProvider";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
+import { SiteFooter } from "@duyet/components/SiteFooter";
 import { SiteHeader } from "@duyet/components/site-header/SiteHeader";
+import ThemeProvider, {
+  THEME_BOOT_SCRIPT,
+} from "@duyet/components/ThemeProvider";
 import { ogMeta } from "@duyet/config/og";
-import { useEffect } from "react";
 import {
   createRootRoute,
   HeadContent,
@@ -15,6 +17,7 @@ import {
   Scripts,
   useRouterState,
 } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { NotFound } from "../components/NotFound";
 import {
   SITE_DESCRIPTION,
@@ -54,7 +57,7 @@ export const Route = createRootRoute({
         content: "light dark",
       },
     ],
-    links: [...duyetFontHeadLinks({ display: true }), ...duyetFaviconHeadLinks()],
+    links: [...duyetFontHeadLinks(), ...duyetFaviconHeadLinks()],
   }),
   notFoundComponent: NotFound,
   component: RootComponent,
@@ -145,7 +148,6 @@ function RootComponent() {
     }
   }, []);
 
-
   const homeLocalNav = [
     { label: "Home", href: "/" },
     { label: "Projects", href: "/projects" },
@@ -160,10 +162,9 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
+          <ArtBackground art="dunes" />
           <SiteHeader
             currentApp="home"
-            variant="slashy"
-            cta={{ label: "View projects", href: "/projects" }}
             localNav={homeLocalNav}
             activeHref={pathname}
           />
@@ -172,7 +173,7 @@ function RootComponent() {
               <Outlet />
             </ClerkAuthProvider>
           </main>
-          <SiteFooter referralSource="duyet.net" />
+          <SiteFooter art="dunes" referralSource="duyet.net" />
         </ThemeProvider>
         <Scripts />
       </body>

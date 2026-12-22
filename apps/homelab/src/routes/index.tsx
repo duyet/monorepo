@@ -1,6 +1,7 @@
 import { ErrorBoundary, SecHead } from "@duyet/components";
+import { WordArt } from "@duyet/components/art/ArtCanvas";
+import { tw } from "@duyet/components/editorial/tw";
 import { createFileRoute } from "@tanstack/react-router";
-import { AgentActionsTile, NodesTile, SmartDevicesTile, StatusDot } from "@/components/tiles";
 import { ClusterOverview } from "@/components/dashboard/ClusterOverview";
 import { K8sInfo } from "@/components/dashboard/K8sInfo";
 import { NetworkStats } from "@/components/dashboard/NetworkStats";
@@ -8,7 +9,17 @@ import { ResourceMetrics } from "@/components/dashboard/ResourceMetrics";
 import { ServiceDowntime } from "@/components/dashboard/ServiceDowntime";
 import { ServicesStatus } from "@/components/dashboard/ServicesStatus";
 import { SmartDevicesOverview } from "@/components/smart-devices/SmartDevicesOverview";
-import { useClusterInfo, useClusterStats, useNodes } from "@/hooks/useDashboard";
+import {
+  AgentActionsTile,
+  NodesTile,
+  SmartDevicesTile,
+  StatusDot,
+} from "@/components/tiles";
+import {
+  useClusterInfo,
+  useClusterStats,
+  useNodes,
+} from "@/hooks/useDashboard";
 
 const sections = [
   { id: "overview", label: "Overview" },
@@ -31,24 +42,22 @@ function HomelabPage() {
 
   return (
     <div>
-      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-[clamp(32px,4.5vw,56px)] pb-[clamp(22px,3vw,36px)]">
-        <h1 className="rd-display text-[clamp(2.4rem,5.5vw,4rem)] text-[#f3efe6]">
-          Homelab, a{" "}
-          <span className="text-[#f0a060]">k3s cluster</span>.
-        </h1>
-        <p className="rd-lead mt-[16px] max-w-[64ch] text-[clamp(1.02rem,1.4vw,1.18rem)] text-[#8b877c]">
-          {INTRO}
-        </p>
-        <div className="mt-[16px] flex flex-wrap items-center gap-5 font-[var(--font-mono)] text-[13px] text-[#8b877c]">
+      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12 pb-6">
+        <WordArt word="homelab" className="mb-5" />
+        <h1 className={tw.pageTitle}>Homelab, a k3s cluster.</h1>
+        <p className={tw.lead}>{INTRO}</p>
+        <div className="mt-[16px] flex flex-wrap items-center gap-5 font-mono text-[13px] text-muted-foreground">
           <span className="inline-flex items-center gap-2">
-            <StatusDot status={onlineCount === totalNodes ? "online" : "degraded"} />
-            <strong className="text-[#f0a060]">
+            <StatusDot
+              status={onlineCount === totalNodes ? "online" : "degraded"}
+            />
+            <strong className="text-[var(--rd-accent-ink)]">
               {onlineCount}/{totalNodes}
             </strong>{" "}
             nodes
           </span>
           <span>
-            <strong className="text-[#f0a060]">
+            <strong className="text-[var(--rd-accent-ink)]">
               {stats.runningServices}/{stats.totalServices}
             </strong>{" "}
             services
@@ -66,7 +75,7 @@ function HomelabPage() {
             <a
               key={s.id}
               href={`#${s.id}`}
-              className="shrink-0 text-[16px] tracking-tight text-[#8b877c] no-underline transition-colors hover:text-[#f3efe6]"
+              className="shrink-0 text-[0.9375rem] text-muted-foreground no-underline transition-colors hover:text-foreground"
             >
               {s.label}
             </a>
@@ -86,20 +95,20 @@ function OverviewSection() {
   return (
     <section
       id="overview"
-      className="scroll-mt-24 mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(28px,3.5vw,44px)] border-t border-[var(--rd-border)]"
+      className="scroll-mt-24 mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12"
     >
       <SecHead eyebrow="At a glance" title="Overview" />
       <div className="space-y-8">
         <ErrorBoundary>
           <ClusterOverview />
         </ErrorBoundary>
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-8">
+        <div className="grid grid-cols-1 gap-8">
+          <div className="min-w-0">
             <ErrorBoundary>
               <NodesTile />
             </ErrorBoundary>
           </div>
-          <div className="min-w-0 lg:col-span-4">
+          <div className="min-w-0">
             <ErrorBoundary>
               <SmartDevicesTile />
             </ErrorBoundary>
@@ -117,7 +126,7 @@ function InfrastructureSection() {
   return (
     <section
       id="infrastructure"
-      className="scroll-mt-24 mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(28px,3.5vw,44px)] border-t border-[var(--rd-border)]"
+      className="scroll-mt-24 mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12"
     >
       <SecHead eyebrow="Cluster" title="Infrastructure" />
       <div className="space-y-10">
@@ -142,7 +151,7 @@ function K8sSection() {
   return (
     <section
       id="k8s"
-      className="scroll-mt-24 mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(28px,3.5vw,44px)] border-t border-[var(--rd-border)]"
+      className="scroll-mt-24 mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12"
     >
       <SecHead eyebrow="Kubernetes" title="Cluster" />
       <ErrorBoundary>
@@ -156,7 +165,7 @@ function SmartDevicesSection() {
   return (
     <section
       id="smart-devices"
-      className="scroll-mt-24 mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(28px,3.5vw,44px)] pb-[clamp(44px,6vw,72px)] border-t border-[var(--rd-border)]"
+      className="scroll-mt-24 mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12"
     >
       <SecHead eyebrow="Home" title="Smart devices" />
       <ErrorBoundary>

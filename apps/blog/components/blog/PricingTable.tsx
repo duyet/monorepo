@@ -31,7 +31,7 @@ export function PricingTable({
   if (!rows || rows.length === 0) {
     return (
       <div
-        className={`text-base text-[#1a1a1a]/55 dark:text-[#f8f8f2]/55 ${className}`}
+        className={`text-base text-muted-foreground ${className}`}
       >
         No pricing data available
       </div>
@@ -40,15 +40,15 @@ export function PricingTable({
 
   return (
     <div
-      className={`space-y-4 border-l-2 border-[#1a1a1a]/10 dark:border-white/10 pl-4 py-3 ${className}`}
+      className={`space-y-4 border-l-2 border-border pl-4 py-3 ${className}`}
     >
       {title && (
         <div className="space-y-1">
-          <h2 className="text-lg font-medium text-[#1a1a1a] dark:text-[#f8f8f2]">
+          <h2 className="text-lg font-medium text-foreground">
             {title}
           </h2>
           {description && (
-            <p className="text-base text-[#1a1a1a]/70 dark:text-[#f8f8f2]/55">
+            <p className="text-base text-muted-foreground">
               {description}
             </p>
           )}
@@ -60,40 +60,40 @@ export function PricingTable({
           <button
             key={idx}
             onClick={() => setExpandedRow(expandedRow === idx ? null : idx)}
-            className="w-full text-left border border-[#1a1a1a]/10 dark:border-white/10 p-3 hover:bg-[#f7f7f7] dark:hover:bg-[#1a1a1a] transition-colors"
+            className="w-full text-left border border-border p-3 hover:bg-muted transition-colors"
           >
             <div className="flex items-center justify-between gap-4">
               <div className="flex-1">
-                <h3 className="font-medium text-[#1a1a1a] dark:text-[#f8f8f2] text-base">
+                <h3 className="font-medium text-foreground text-base">
                   {row.model}
                 </h3>
               </div>
-              <span className="text-[#1a1a1a]/55 dark:text-[#f8f8f2]/55 text-sm">
+              <span className="text-muted-foreground text-sm">
                 {expandedRow === idx ? "−" : "+"}
               </span>
             </div>
 
             {expandedRow === idx && (
-              <div className="mt-3 pt-3 border-t border-[#1a1a1a]/10 dark:border-white/10 space-y-2">
+              <div className="mt-3 pt-3 border-t border-border space-y-2">
                 <div className="flex justify-between gap-4 text-sm">
-                  <span className="text-[#1a1a1a]/55 dark:text-[#f8f8f2]/55">
+                  <span className="text-muted-foreground">
                     Input:
                   </span>
-                  <span className="text-[#1a1a1a]/70 dark:text-[#f8f8f2]/70 font-medium">
+                  <span className="text-muted-foreground font-medium">
                     {row.input}
                   </span>
                 </div>
                 <div className="flex justify-between gap-4 text-sm">
-                  <span className="text-[#1a1a1a]/55 dark:text-[#f8f8f2]/55">
+                  <span className="text-muted-foreground">
                     Output:
                   </span>
-                  <span className="text-[#1a1a1a]/70 dark:text-[#f8f8f2]/70 font-medium">
+                  <span className="text-muted-foreground font-medium">
                     {row.output}
                   </span>
                 </div>
                 {row.note && (
-                  <div className="mt-2 pt-2 border-t border-[#1a1a1a]/10 dark:border-white/10">
-                    <p className="text-xs text-[#1a1a1a]/70 dark:text-[#f8f8f2]/55">
+                  <div className="mt-2 pt-2 border-t border-border">
+                    <p className="text-xs text-muted-foreground">
                       {row.note}
                     </p>
                   </div>

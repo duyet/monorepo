@@ -1,16 +1,15 @@
 import { Reveal } from "@duyet/components";
+import { Split } from "@duyet/components/editorial/Split";
 import { ogMeta } from "@duyet/config/og";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Suspense } from "react";
 import rawNotes from "../../../blog/public/notes-data.json";
 import rawBlogPosts from "../../../blog/public/posts-data.json";
 import { BlogTeaser } from "../components/BlogTeaser";
 import { HomeHero } from "../components/HomeHero";
 import { KeyboardFeatures } from "../components/KeyboardFeatures";
-import { SectionHead } from "@duyet/components/editorial/SectionHead";
 import { SelectedWorkShowcase } from "../components/SelectedWorkShowcase";
-import { tw } from "../lib/tw";
-import { type AppItem, apps } from "../data/projects";
+import { apps } from "../data/projects";
 import { organizationJsonLd, personJsonLd, websiteJsonLd } from "../lib/jsonld";
 import {
   SITE_OG_IMAGE,
@@ -18,6 +17,7 @@ import {
   SITE_TITLE,
   SITE_URL,
 } from "../lib/og";
+import { tw } from "../lib/tw";
 
 /** The homepage sets its own description; its title is inherited from the root. */
 const HOME_DESCRIPTION =
@@ -57,42 +57,81 @@ export const Route = createFileRoute("/")({
   }),
 });
 
-type BlogPost = {
+interface RawPost {
   slug: string;
   title: string;
   date: string;
-  category: string;
-  tags: string[];
-  excerpt: string;
-  readingTime?: number;
-  thumbnail?: string;
-};
+  parent?: string;
+}
 
-const allBlogPosts: BlogPost[] = rawBlogPosts as BlogPost[];
-const featuredPost = allBlogPosts[0];
-const recentPosts = allBlogPosts.slice(1, 6);
+const recentPosts = (rawBlogPosts as RawPost[])
+  .filter((p) => !p.parent)
+  .slice(0, 6)
+  .map(({ slug, title, date }) => ({ slug, title, date }));
 
 const recentNotes = (
-  rawNotes as { id: string; title: string; date: string; excerpt: string }[]
+  rawNotes as { id: string; title: string; date: string }[]
 ).slice(0, 5);
 
-const FEATURED: { name: string; tag: string; label: string }[] = [
-  { name: "AnyRouter", tag: "AI Infra", label: "anyrouter.dev" },
-  { name: "ClickHouse Monitoring", tag: "Data", label: "chmonitor.dev" },
-  { name: "Templatebot", tag: "Marketplace", label: "templatebot" },
-  { name: "AI;DR", tag: "News", label: "aidr.today" },
-  { name: "OMA", tag: "AI", label: "OMA" },
-  { name: "Summa", tag: "Data", label: "summa" },
-  { name: "Agent State", tag: "AI", label: "agentstate.app" },
+const FEATURED: {
+  name: string;
+  tag: string;
+  label: string;
+  line: string;
+}[] = [
+  {
+    name: "AnyRouter",
+    tag: "AI Infra",
+    label: "anyrouter.dev",
+    line: "One API for every AI model",
+  },
+  {
+    name: "ClickHouse Monitoring",
+    tag: "Data",
+    label: "chmonitor.dev",
+    line: "ClickHouse monitoring with AI agent support",
+  },
+  {
+    name: "Templatebot",
+    tag: "Marketplace",
+    label: "templatebot",
+    line: "Marketplace for Grok Bot templates",
+  },
+  {
+    name: "AI;DR",
+    tag: "News",
+    label: "aidr.today",
+    line: "The day's AI stories in a short digest",
+  },
+  {
+    name: "OMA",
+    tag: "AI",
+    label: "OMA",
+    line: "Self-hosted control plane for managed agents",
+  },
+  {
+    name: "Summa",
+    tag: "Data",
+    label: "summa",
+    line: "Token and usage analytics for AI agents",
+  },
+  {
+    name: "Agent State",
+    tag: "AI",
+    label: "agentstate.app",
+    line: "Persistent memory for AI agents",
+  },
   {
     name: "Rust Tieng Viet",
     tag: "Rust",
-    label: "rust-tieng-viet.github.io",
+    label: "rust-tieng-viet",
+    line: "Rust documentation in Vietnamese",
   },
   {
     name: "npx skills add duyet/build-agent",
     tag: "AI Skill",
     label: "duyet/build-agent",
+    line: "A skill to build, run and scale agents",
   },
 ];
 
@@ -108,17 +147,11 @@ const MORE_NAMES = [
 ];
 
 const byName = new Map(apps.map((a) => [a.name, a]));
-const featuredProjects = FEATURED.map(({ name, tag, label }) => {
+const featuredProjects = FEATURED.flatMap(({ name, ...rest }) => {
   const item = byName.get(name);
-  return item ? { item, tag, label } : null;
-}).filter(
-  (x): x is { item: AppItem; tag: string; label: string } => x !== null
-);
-
-const featuredNames = new Set(featuredProjects.map((p) => p.item.name));
-const moreProjects = MORE_NAMES.map((name) => byName.get(name)).filter(
-  (item): item is AppItem => !!item && !featuredNames.has(item.name)
-);
+  return item ? [{ item, ...rest }] : [];
+});
+const moreProjects = MORE_NAMES.flatMap((name) => byName.get(name) ?? []);
 
 function HomePage() {
   return (
@@ -127,40 +160,29 @@ function HomePage() {
         <KeyboardFeatures />
       </Suspense>
 
-      <div className="bg-[var(--rd-bg)] text-[var(--rd-text)]">
-        <HomeHero />
+      <HomeHero />
 
-        <section className={`${tw.wrap} pt-[clamp(1.5rem,3vw,2rem)]`}>
-          <Reveal>
+      <section className={tw.section}>
+        <Reveal>
+          <Split
+            rail={
+              <div className={tw.secHead}>
+                <h2 className={tw.secTitle}>Selected work</h2>
+                <Link to="/projects" className={tw.link}>
+                  All projects <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            }
+          >
             <SelectedWorkShowcase
               featured={featuredProjects}
               more={moreProjects}
             />
-          </Reveal>
-        </section>
+          </Split>
+        </Reveal>
+      </section>
 
-        <section
-          className={`${tw.wrap} ${tw.section} pb-[clamp(2.5rem,5vw,4rem)]`}
-        >
-          <Reveal>
-            <SectionHead
-              rule
-              title="From the blog"
-              links={[
-                {
-                  label: "blog.duyet.net",
-                  href: "https://blog.duyet.net",
-                },
-              ]}
-            />
-            <BlogTeaser
-              featuredPost={featuredPost}
-              recentPosts={recentPosts}
-              notes={recentNotes}
-            />
-          </Reveal>
-        </section>
-      </div>
+      <BlogTeaser posts={recentPosts} notes={recentNotes} />
     </>
   );
 }

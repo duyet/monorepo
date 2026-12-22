@@ -22,15 +22,11 @@ function ChartCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rd-card p-[clamp(22px,2.6vw,30px)]">
+    <div className="rd-card p-[18px]">
       <div className="mb-5">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h3 className="text-[1.35rem] mt-[10px] tracking-[-0.03em]">
-          {title}
-        </h3>
-        <p className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-xs mt-1">
-          {lede}
-        </p>
+        <h3 className="text-[1.35rem] mt-[10px] tracking-[-0.03em]">{title}</h3>
+        <p className="font-mono text-[var(--rd-text-3)] text-xs mt-1">{lede}</p>
       </div>
       {children}
     </div>
@@ -74,5 +70,4 @@ function CacheAndRhythm({
   );
 }
 
-export { CacheAndRhythm };
-export { ChartCard };
+export { CacheAndRhythm, ChartCard };

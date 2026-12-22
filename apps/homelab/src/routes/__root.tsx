@@ -1,13 +1,15 @@
 import "@/app/globals.css";
 
-import { SiteHeader } from "@duyet/components/SiteHeader";
-import { SiteFooter } from "@duyet/components/SiteFooter";
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
-  THEME_BOOT_SCRIPT,
   ExploreApps,
+  THEME_BOOT_SCRIPT,
 } from "@duyet/components";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
+import { SiteFooter } from "@duyet/components/SiteFooter";
+import { SiteHeader } from "@duyet/components/SiteHeader";
+import ThemeProvider from "@duyet/components/ThemeProvider";
 import { homelabConfig } from "@duyet/config";
 import { ogHeadLinks, ogMetaFromConfig } from "@duyet/config/og";
 import {
@@ -18,7 +20,6 @@ import {
 } from "@tanstack/react-router";
 import ErrorPage from "@/app/error";
 import NotFoundPage from "@/app/not-found";
-import ThemeProvider from "@duyet/components/ThemeProvider";
 
 const HOMELAB_URL =
   homelabConfig.metadata.openGraph?.url ?? "https://homelab.duyet.net";
@@ -73,14 +74,19 @@ function RootComponent() {
         <HeadContent />
       </head>
       <body>
-        <ThemeProvider forcedTheme="dark" defaultTheme="dark" enableSystem={false}>
-          <div className="relative flex min-h-screen flex-col justify-between overflow-x-hidden bg-background text-foreground subpixel-antialiased">
+        <ThemeProvider
+          forcedTheme="dark"
+          defaultTheme="dark"
+          enableSystem={false}
+        >
+          <ArtBackground art="loom" />
+          <div className="relative flex min-h-screen flex-col justify-between overflow-x-hidden text-foreground subpixel-antialiased">
             <SiteHeader currentApp="homelab" hideThemeToggle />
             <main className="relative z-10 flex-grow">
               <Outlet />
             </main>
             <ExploreApps currentApp="homelab" />
-            <SiteFooter />
+            <SiteFooter art="loom" />
           </div>
         </ThemeProvider>
         <Scripts />

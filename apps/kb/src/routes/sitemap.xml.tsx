@@ -52,7 +52,7 @@ ${urlEntries.join("\n")}
 function SitemapPage() {
   const { xml } = Route.useLoaderData();
   return (
-    <main className="mx-auto max-w-4xl px-4 sm:px-6 py-12">
+    <main className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
       <pre className="text-xs font-mono whitespace-pre-wrap break-words text-foreground leading-relaxed">
         {xml}
       </pre>

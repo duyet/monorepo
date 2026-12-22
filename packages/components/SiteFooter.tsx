@@ -5,7 +5,9 @@ import {
   referralTarget,
   withReferral,
 } from "@duyet/urls/referral";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
+import { ArtCanvas } from "./art/ArtCanvas";
+import { type ArtName, DARK_ART, SITE_ARTS } from "./art/arts";
 import { SocialHandles } from "./SocialHandles";
 
 export interface SiteFooterLink {
@@ -21,6 +23,8 @@ export interface SiteFooterProps {
   children?: ReactNode;
   /** utm_source / ref for outbound project backlinks. */
   referralSource?: string;
+  /** Art of the band that closes the page. */
+  art?: ArtName;
 }
 
 interface FooterGroup {
@@ -31,7 +35,7 @@ interface FooterGroup {
 function tagged(
   items: SiteFooterLink[],
   source: string,
-  campaign: string,
+  campaign: string
 ): SiteFooterLink[] {
   return items.map((item) => ({
     ...item,
@@ -50,101 +54,99 @@ const FOOTER_PROJECT_LABELS = new Set([
 
 function footerGroups(source: string): FooterGroup[] {
   return [
-  {
-    heading: "Apps",
-    items: tagged(
-      [
-        { label: "Home", href: "https://duyet.net" },
-        { label: "Blog", href: "https://blog.duyet.net" },
-        { label: "Insights", href: "https://insights.duyet.net" },
-        { label: "Homelab", href: "https://homelab.duyet.net" },
-        { label: "Photos", href: "https://photos.duyet.net" },
-        { label: "CV", href: "https://cv.duyet.net" },
-      ],
-      source,
-      "footer-apps",
-    ),
-  },
-  {
-    heading: "Projects",
-    items: tagged(
-      PROJECT_BACKLINKS.filter((p) => FOOTER_PROJECT_LABELS.has(p.label)).map(
-        (p) => ({ label: p.label, href: p.href }),
+    {
+      heading: "Explore",
+      items: tagged(
+        [
+          { label: "Home", href: "https://duyet.net" },
+          { label: "Blog", href: "https://blog.duyet.net" },
+          { label: "Insights", href: "https://insights.duyet.net" },
+          { label: "Homelab", href: "https://homelab.duyet.net" },
+          { label: "Photos", href: "https://photos.duyet.net" },
+          { label: "CV", href: "https://cv.duyet.net" },
+        ],
+        source,
+        "footer-apps"
       ),
-      source,
-      "footer-projects",
-    ),
-  },
-  {
-    heading: "About",
-    items: tagged(
-      [
-        { label: "About", href: "https://duyet.net/about" },
-        { label: "Projects", href: "https://duyet.net/projects" },
-        { label: "GitHub", href: "https://github.com/duyet" },
-        { label: "RSS", href: "https://blog.duyet.net/rss.xml" },
-        { label: "Newsletter", href: "https://aidr.today/subscribe" },
-      ],
-      source,
-      "footer-about",
-    ),
-  },
-  {
-    heading: "For agents",
-    items: tagged(
-      [
-        { label: "duyetbot", href: "https://duyet.net/about-duyetbot" },
-        { label: "MCP server", href: "https://mcp.duyet.net" },
-        { label: "llms.txt", href: "https://duyet.net/ls" },
-      ],
-      source,
-      "footer-agents",
-    ),
-  },
-];
+    },
+    {
+      heading: "Projects",
+      items: tagged(
+        PROJECT_BACKLINKS.filter((p) => FOOTER_PROJECT_LABELS.has(p.label)).map(
+          (p) => ({ label: p.label, href: p.href })
+        ),
+        source,
+        "footer-projects"
+      ),
+    },
+    {
+      heading: "More",
+      items: tagged(
+        [
+          { label: "About", href: "https://duyet.net/about" },
+          { label: "Projects", href: "https://duyet.net/projects" },
+          { label: "GitHub", href: "https://github.com/duyet" },
+          { label: "RSS", href: "https://blog.duyet.net/rss.xml" },
+          { label: "Newsletter", href: "https://aidr.today/subscribe" },
+        ],
+        source,
+        "footer-about"
+      ),
+    },
+    {
+      heading: "Agents",
+      items: tagged(
+        [
+          { label: "duyetbot", href: "https://duyet.net/about-duyetbot" },
+          { label: "MCP server", href: "https://mcp.duyet.net" },
+          { label: "llms.txt", href: "https://duyet.net/ls" },
+        ],
+        source,
+        "footer-agents"
+      ),
+    },
+  ];
 }
 
-function FooterCol({ group }: { group: FooterGroup }) {
+const LINK =
+  "text-[var(--rd-text)] no-underline decoration-[var(--rd-text-4)] underline-offset-[3px] hover:underline max-sm:py-1";
+
+function FooterRow({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
   return (
-    <div>
-      <h4
-        style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: 11,
-          letterSpacing: "0.14em",
-          textTransform: "uppercase" as const,
-          color: "var(--rd-accent-ink)",
-          margin: "0 0 13px",
-          fontWeight: 500,
-        }}
-      >
-        {group.heading}
-      </h4>
-      {group.items.map((item) => (
-        <a
-          key={item.href}
-          href={item.href}
-          target={referralTarget(item.href)}
-          rel={referralRel(item.href)}
-          style={{
-            display: "block",
-            fontSize: 14,
-            color: "var(--rd-text-2)",
-            padding: "4px 0",
-            transition: "color .15s",
-            textDecoration: "none",
-          }}
-          onMouseEnter={(e) => {
-            (e.target as HTMLElement).style.color = "var(--rd-accent-ink)";
-          }}
-          onMouseLeave={(e) => {
-            (e.target as HTMLElement).style.color = "var(--rd-text-2)";
-          }}
-        >
-          {item.label}
-        </a>
-      ))}
+    <div className="flex items-baseline gap-3">
+      <span className="w-[72px] shrink-0 text-[var(--rd-text-3)]">{label}</span>
+      <span className="flex flex-wrap items-center gap-x-3.5 gap-y-0.5">
+        {children}
+      </span>
     </div>
+  );
+}
+
+const ART_SOURCE =
+  "https://github.com/duyet/monorepo/tree/main/packages/components/art";
+
+/** Full-width art, drawn as pixels that dissolve into the page. */
+function ArtBand({
+  art,
+  seed,
+  className,
+}: {
+  art: ArtName;
+  seed: number;
+  className: string;
+}) {
+  return (
+    <ArtCanvas
+      art={{ ...SITE_ARTS[art], seed: SITE_ARTS[art].seed + seed }}
+      look="band"
+      className={cn("h-[255px] sm:h-[370px] print:hidden", className)}
+    />
   );
 }
 
@@ -153,6 +155,7 @@ export function SiteFooter({
   className,
   children,
   referralSource = "duyet.net",
+  art = "garden",
 }: SiteFooterProps) {
   const base = footerGroups(referralSource);
   const groups =
@@ -160,57 +163,64 @@ export function SiteFooter({
       ? [...base, { heading: "Links", items: links }]
       : base;
 
+  const [seed, setSeed] = useState(0);
+
   return (
-    <footer
-      className={cn("border-t", className)}
-      style={{
-        background: "var(--rd-bg-sub)",
-        borderColor: "var(--rd-border)",
-      }}
-    >
-      <div
-        style={{
-          maxWidth: "var(--rd-maxw)",
-          margin: "0 auto",
-          padding: "54px var(--rd-pad) 40px",
-        }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            gap: "40px 64px",
-            flexWrap: "wrap",
-          }}
-        >
-          <div style={{ maxWidth: 300 }}>
-            <SocialHandles className="mb-3" />
-            <div
-              style={{
-                fontSize: 22,
-                fontWeight: 600,
-                letterSpacing: "-0.03em",
-              }}
-            >
-              duyet<span style={{ color: "var(--rd-accent)" }}>.net</span>
-            </div>
-          </div>
-          <div
-            style={{
-              display: "flex",
-              gap: 56,
-              flexWrap: "wrap",
-            }}
-          >
-            {groups.map((group) => (
-              <FooterCol key={group.heading} group={group} />
+    <footer className={cn("w-full", className)}>
+      <div className="mx-auto flex max-w-[var(--rd-maxw)] flex-col gap-1.5 px-[var(--rd-pad)] pt-14 text-[0.8125rem] leading-[1.6]">
+        {groups.map((group) => (
+          <FooterRow key={group.heading} label={group.heading}>
+            {group.items.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                target={referralTarget(item.href)}
+                rel={referralRel(item.href)}
+                className={LINK}
+              >
+                {item.label}
+              </a>
             ))}
-          </div>
-        </div>
-        {children ? (
-          <div style={{ marginTop: 32 }}>{children}</div>
-        ) : null}
+          </FooterRow>
+        ))}
+        <FooterRow label="Social">
+          <SocialHandles />
+        </FooterRow>
+        <FooterRow label="Art">
+          <a
+            href={ART_SOURCE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={LINK}
+          >
+            <span className="dark:hidden">{SITE_ARTS[art].title}</span>
+            <span className="hidden dark:inline">
+              {SITE_ARTS[DARK_ART].title}
+            </span>
+            , drawn in code
+          </a>
+          <button
+            type="button"
+            onClick={() => setSeed((n) => n + 1)}
+            className={cn(LINK, "cursor-pointer border-0 bg-transparent p-0")}
+          >
+            Shuffle
+          </button>
+          <a
+            href={withReferral("https://aesthetic.duyet.net", {
+              source: referralSource,
+              campaign: "footer-art",
+              content: SITE_ARTS[art].title,
+            })}
+            className={LINK}
+          >
+            More patterns
+          </a>
+        </FooterRow>
+        {children ? <div className="mt-4">{children}</div> : null}
       </div>
+      <ArtBand art={art} seed={seed} className="dark:hidden" />
+      <ArtBand art={DARK_ART} seed={seed} className="hidden dark:block" />
     </footer>
   );
 }

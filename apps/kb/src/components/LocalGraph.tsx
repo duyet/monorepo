@@ -190,9 +190,7 @@ export function LocalGraph({
   return (
     <div className="mt-6">
       <div className="flex items-center justify-between mb-3">
-        <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-          Local graph
-        </p>
+        <p className="text-[0.8125rem] text-muted-foreground">Local graph</p>
         <div className="flex gap-1 text-[10px] font-mono">
           {([1, 2] as const).map((d) => (
             <button

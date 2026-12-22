@@ -20,22 +20,15 @@ function TopPosts({
   if (posts.length === 0) return null;
 
   return (
-    <div
-      id="ins-reading"
-      className="rd-card p-[clamp(18px,2.2vw,26px)] mt-3 p-[clamp(22px,2.6vw,30px)]"
-    >
-      <div
-        className="flex justify-between items-end mb-2"
-      >
+    <div id="ins-reading" className="rd-card p-[18px] mt-3 p-[18px]">
+      <div className="flex justify-between items-end mb-2">
         <div>
           <Eyebrow>Reading · PostHog</Eyebrow>
-          <h3
-            className="text-[1.35rem] mt-[10px] tracking-[-0.03em]"
-          >
+          <h3 className="text-[1.35rem] mt-[10px] tracking-[-0.03em]">
             Most-read pages
           </h3>
         </div>
-        <span className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-xs">
+        <span className="font-mono text-[var(--rd-text-3)] text-xs">
           unique visitors · 30d
         </span>
       </div>
@@ -48,20 +41,14 @@ function TopPosts({
               className="rd-row grid-cols-[auto_1fr_auto] no-underline text-inherit"
               href={`${blogUrl || "https://blog.duyet.net"}${r.path}`}
             >
-              <span
-                className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-xs w-[22px]"
-              >
+              <span className="font-mono text-[var(--rd-text-3)] text-xs w-[22px]">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="min-w-0">
-                <span
-                  className="font-[var(--font-mono)] text-[13.5px] block truncate"
-                >
+                <span className="font-mono text-[13.5px] block truncate">
                   {r.path}
                 </span>
-                <div
-                  className="rd-meter mt-2 max-w-[360px]"
-                >
+                <div className="rd-meter mt-2 max-w-[360px]">
                   <i
                     style={{
                       width: `${(r.views / max) * 100}%`,
@@ -69,9 +56,7 @@ function TopPosts({
                   />
                 </div>
               </span>
-              <span
-                className="font-[var(--font-mono)] text-sm font-semibold"
-              >
+              <span className="font-mono text-sm font-semibold">
                 {formatNumber(r.visitors)}
               </span>
             </a>

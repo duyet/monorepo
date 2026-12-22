@@ -113,9 +113,9 @@ export const mdxComponents: MDXComponents = {
         {...props}
         className={cn(
           "text-sm leading-7 w-full table-auto text-left",
-          "[&_thead_tr]:border-b [&_thead_tr]:border-[#1a1a1a]/15 dark:[&_thead_tr]:border-white/15",
-          "[&_th]:py-3 [&_th]:pr-4 [&_th]:font-semibold [&_th]:text-[#1a1a1a] dark:[&_th]:text-[#f8f8f2] [&_th]:align-bottom",
-          "[&_td]:py-3 [&_td]:pr-4 [&_td]:text-[#1a1a1a] dark:[&_td]:text-[#f8f8f2] [&_td]:align-baseline",
+          "[&_thead_tr]:border-b [&_thead_tr]:border-border",
+          "[&_th]:py-3 [&_th]:pr-4 [&_th]:font-semibold [&_th]:text-foreground [&_th]:align-bottom",
+          "[&_td]:py-3 [&_td]:pr-4 [&_td]:text-foreground [&_td]:align-baseline",
           "[&_th:last-child]:pr-0 [&_td:last-child]:pr-0"
         )}
       >

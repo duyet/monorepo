@@ -31,31 +31,31 @@ const AQ_STYLE: Record<
   { color: string; bg: string; text: string; label: string }
 > = {
   good: {
-    color: "#8fd4ab",
+    color: "var(--rd-ok)",
     bg: "bg-claude-mint/20 dark:bg-claude-mint/10",
     text: "text-claude-mint",
     label: "Good",
   },
   fair: {
-    color: "#f5cc70",
+    color: "var(--rd-warn)",
     bg: "bg-claude-yellow/25 dark:bg-claude-yellow/10",
     text: "text-claude-yellow",
     label: "Fair",
   },
   moderate: {
-    color: "#ffc9a0",
-    bg: "bg-claude-peach/30 dark:bg-claude-peach/10",
+    color: "var(--rd-warn)",
+    bg: "bg-muted",
     text: "text-claude-peach",
     label: "Moderate",
   },
   poor: {
-    color: "#ff8585",
+    color: "var(--rd-down)",
     bg: "bg-claude-coral/20 dark:bg-claude-coral/10",
     text: "text-claude-coral",
     label: "Poor",
   },
   "very-poor": {
-    color: "#ff8585",
+    color: "var(--rd-down)",
     bg: "bg-claude-coral/30 dark:bg-claude-coral/15",
     text: "text-claude-coral",
     label: "Very Poor",
@@ -75,8 +75,8 @@ const STATUS_CONFIG = {
   },
   offline: {
     label: "Offline",
-    badgeClass: "bg-white/10 text-muted-foreground",
-    dotClass: "bg-neutral-400",
+    badgeClass: "bg-muted text-muted-foreground",
+    dotClass: "bg-[var(--rd-text-4)]",
   },
 } as const;
 
@@ -124,7 +124,7 @@ function AirQualityRing({
             fill="none"
             stroke="currentColor"
             strokeWidth="6"
-            className="text-claude-tan dark:text-neutral-700"
+            className="text-muted-foreground"
           />
           <circle
             cx="50"
@@ -148,29 +148,25 @@ function AirQualityRing({
       {/* Temperature & Humidity */}
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-claude-peach/30 dark:bg-claude-peach/10">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-muted">
             <Thermometer className="h-4 w-4 text-claude-orange" />
           </div>
           <div>
             <p className="text-2xl font-bold text-foreground">
               {Math.round(temperature)}°
             </p>
-            <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
-              Temperature
-            </p>
+            <p className="text-[10px] text-muted-foreground">Temperature</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-claude-sky/30 dark:bg-claude-sky/10">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-muted">
             <Droplets className="h-4 w-4 text-claude-sky" />
           </div>
           <div>
             <p className="text-2xl font-bold text-foreground">
               {Math.round(humidity)}%
             </p>
-            <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
-              Humidity
-            </p>
+            <p className="text-[10px] text-muted-foreground">Humidity</p>
           </div>
         </div>
       </div>
@@ -188,15 +184,13 @@ function PollutantGrid() {
           key={p.shortLabel}
           className={`rounded-md p-2.5 text-center ${AQ_STYLE[p.level].bg}`}
         >
-          <p className="text-[10px] font-medium text-neutral-600 dark:text-neutral-300">
+          <p className="text-[10px] font-medium text-muted-foreground">
             {p.shortLabel}
           </p>
           <p className={`mt-1 text-xl font-bold ${AQ_STYLE[p.level].text}`}>
             {p.value}
           </p>
-          <p className="text-[9px] text-neutral-500 dark:text-neutral-400">
-            {p.unit}
-          </p>
+          <p className="text-[9px] text-muted-foreground">{p.unit}</p>
         </div>
       ))}
     </div>
@@ -217,16 +211,14 @@ function AirQualityChart() {
   const config = METRIC_CONFIG[activeMetric];
 
   return (
-    <div className={`${BENTO_CELL} md:col-span-2 lg:col-span-2`}>
+    <div className={`${BENTO_CELL} md:col-span-2`}>
       <div className="mb-4 space-y-2">
         <div className="flex items-center justify-between">
           <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <Gauge className="h-4 w-4 text-claude-lavender" />
             Air Quality History
           </h4>
-          <span className="text-xs text-neutral-500 dark:text-neutral-400">
-            Last 24h
-          </span>
+          <span className="text-xs text-muted-foreground">Last 24h</span>
         </div>
         <div className="flex flex-wrap gap-1">
           {(Object.keys(METRIC_CONFIG) as AqMetric[]).map((key) => (
@@ -236,8 +228,8 @@ function AirQualityChart() {
               onClick={() => setActiveMetric(key)}
               className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
                 activeMetric === key
-                  ? "bg-[#f3efe6] text-[#070708]"
-                  : "bg-white/8 text-[#8b877c] hover:text-[#f3efe6]"
+                  ? "bg-foreground text-background"
+                  : "bg-muted text-muted-foreground hover:text-foreground"
               }`}
             >
               {METRIC_CONFIG[key].label}
@@ -271,16 +263,14 @@ function TemperatureHumidityChart() {
   const chartData = useRecentHistory();
 
   return (
-    <div className={`${BENTO_CELL} md:col-span-2 lg:col-span-2`}>
+    <div className={`${BENTO_CELL} md:col-span-2`}>
       <div className="mb-4">
         <div className="flex items-center justify-between">
           <h4 className="flex items-center gap-2 text-sm font-semibold text-foreground">
             <Thermometer className="h-4 w-4 text-claude-orange" />
             Temperature & Humidity
           </h4>
-          <span className="text-xs text-neutral-500 dark:text-neutral-400">
-            Last 24h
-          </span>
+          <span className="text-xs text-muted-foreground">Last 24h</span>
         </div>
       </div>
       <div className="h-[200px] w-full min-w-0">
@@ -298,7 +288,7 @@ function TemperatureHumidityChart() {
           <Line dataKey="humidity" strokeVariant="dashed" />
         </LineChart>
       </div>
-      <div className="mt-2 flex items-center justify-center gap-6 text-xs text-neutral-500 dark:text-neutral-400">
+      <div className="mt-2 flex items-center justify-center gap-6 text-xs text-muted-foreground">
         <span className="flex items-center gap-1.5">
           <span className="inline-block h-0.5 w-4 rounded bg-claude-orange" />
           Temperature
@@ -328,7 +318,7 @@ function FilterStatus() {
           return (
             <div key={filter.name} className="space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-neutral-700 dark:text-neutral-300">
+                <span className="text-sm font-medium text-foreground">
                   {filter.name}
                 </span>
                 <span
@@ -339,7 +329,7 @@ function FilterStatus() {
                   {filter.remainingPercent}%
                 </span>
               </div>
-              <div className="h-3 w-full overflow-hidden rounded-full bg-white/10">
+              <div className="h-3 w-full overflow-hidden rounded-full bg-muted">
                 <div
                   className={`h-full rounded-full transition-all ${
                     isLow ? "bg-claude-coral" : "bg-claude-lavender"
@@ -347,7 +337,7 @@ function FilterStatus() {
                   style={{ width: `${filter.remainingPercent}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span>
                   ~{filter.remainingMonths} month
                   {filter.remainingMonths !== 1 ? "s" : ""} remaining
@@ -442,14 +432,14 @@ export function DysonAirPurifier() {
     <div className="space-y-3">
       {/* Device Header */}
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-claude-lavender/25 dark:bg-claude-lavender/10">
+        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-muted">
           <Wind className="h-5 w-5 text-claude-lavender" />
         </div>
         <div>
-          <h3 className="text-lg font-semibold text-foreground">
+          <h3 className="text-[0.9375rem] font-medium text-foreground">
             {data.model}
           </h3>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400">
+          <p className="text-xs text-muted-foreground">
             Air Purifier &middot; {data.modelCode}
           </p>
         </div>
@@ -464,10 +454,10 @@ export function DysonAirPurifier() {
       </div>
 
       {/* Bento Grid */}
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {/* Air Quality Status */}
         <div className={BENTO_CELL}>
-          <p className="mb-3 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+          <p className="mb-3 text-xs font-medium text-muted-foreground">
             Current Air Quality
           </p>
           <AirQualityRing
@@ -478,8 +468,8 @@ export function DysonAirPurifier() {
         </div>
 
         {/* Pollutant Levels */}
-        <div className={`${BENTO_CELL} lg:col-span-2`}>
-          <p className="mb-3 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+        <div className={`${BENTO_CELL} md:col-span-2`}>
+          <p className="mb-3 text-xs font-medium text-muted-foreground">
             Pollutant Levels
           </p>
           <PollutantGrid />

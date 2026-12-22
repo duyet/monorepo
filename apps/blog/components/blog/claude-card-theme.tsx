@@ -253,7 +253,7 @@ export const colorSchemes: ClaudeCardColor[] = [
     bgDark: "dark:bg-terracotta/30",
     nested: "bg-terracotta/20", // Darker for nested cards
     nestedDark: "dark:bg-terracotta/40",
-    text: "text-[#1a1a1a]/70",
+    text: "text-muted-foreground",
     textDark: "dark:text-[#f8f8f2]/70",
   },
   {
@@ -261,7 +261,7 @@ export const colorSchemes: ClaudeCardColor[] = [
     bgDark: "dark:bg-lavender/30",
     nested: "bg-lavender/40",
     nestedDark: "dark:bg-lavender/50",
-    text: "text-[#1a1a1a]/70",
+    text: "text-muted-foreground",
     textDark: "dark:text-[#f8f8f2]/70",
   },
   {
@@ -269,7 +269,7 @@ export const colorSchemes: ClaudeCardColor[] = [
     bgDark: "dark:bg-sage/30",
     nested: "bg-sage/40",
     nestedDark: "dark:bg-sage/50",
-    text: "text-[#1a1a1a]/70",
+    text: "text-muted-foreground",
     textDark: "dark:text-[#f8f8f2]/70",
   },
   {
@@ -277,7 +277,7 @@ export const colorSchemes: ClaudeCardColor[] = [
     bgDark: "dark:bg-oat/30",
     nested: "bg-oat/60",
     nestedDark: "dark:bg-oat/50",
-    text: "text-[#1a1a1a]/70",
+    text: "text-muted-foreground",
     textDark: "dark:text-[#f8f8f2]/70",
   },
   {
@@ -285,7 +285,7 @@ export const colorSchemes: ClaudeCardColor[] = [
     bgDark: "dark:bg-cream-warm/30",
     nested: "bg-cream-warm",
     nestedDark: "dark:bg-cream-warm/50",
-    text: "text-[#1a1a1a]/70",
+    text: "text-muted-foreground",
     textDark: "dark:text-[#f8f8f2]/70",
   },
   {
@@ -293,7 +293,7 @@ export const colorSchemes: ClaudeCardColor[] = [
     bgDark: "dark:bg-cactus/30",
     nested: "bg-cactus/40",
     nestedDark: "dark:bg-cactus/50",
-    text: "text-[#1a1a1a]/70",
+    text: "text-muted-foreground",
     textDark: "dark:text-[#f8f8f2]/70",
   },
   {
@@ -301,7 +301,7 @@ export const colorSchemes: ClaudeCardColor[] = [
     bgDark: "dark:bg-coral/30",
     nested: "bg-coral/30",
     nestedDark: "dark:bg-coral/50",
-    text: "text-[#1a1a1a]/70",
+    text: "text-muted-foreground",
     textDark: "dark:text-[#f8f8f2]/70",
   },
   {
@@ -309,7 +309,7 @@ export const colorSchemes: ClaudeCardColor[] = [
     bgDark: "dark:bg-ivory-medium/30",
     nested: "bg-ivory-medium",
     nestedDark: "dark:bg-ivory-medium/50",
-    text: "text-[#1a1a1a]/70",
+    text: "text-muted-foreground",
     textDark: "dark:text-[#f8f8f2]/70",
   },
 ];

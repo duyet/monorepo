@@ -24,7 +24,7 @@ function ShareCard({
   rows: Array<{ name: string; pct: number }>;
 }) {
   return (
-    <div id={id} className="rd-card p-[clamp(18px,2.2vw,26px)] p-[clamp(22px,2.6vw,30px)]">
+    <div id={id} className="rd-card p-[18px] p-[18px]">
       <div className="flex justify-between items-center mb-5">
         <div>
           <Eyebrow>{eyebrow}</Eyebrow>
@@ -32,9 +32,7 @@ function ShareCard({
             {title}
           </h3>
         </div>
-        <span className="rd-chip font-[var(--font-mono)] text-[11px]">
-          {badge}
-        </span>
+        <span className="rd-chip font-mono text-[11px]">{badge}</span>
       </div>
       <DistRows rows={rows} />
     </div>
@@ -73,5 +71,4 @@ function CodingAndAiSplit({
   );
 }
 
-export { CodingAndAiSplit };
-export { ShareCard };
+export { CodingAndAiSplit, ShareCard };

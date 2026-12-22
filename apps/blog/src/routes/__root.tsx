@@ -1,13 +1,14 @@
 import "../../app/globals.css";
 
 import Analytics from "@duyet/components/Analytics";
+import { duyetFaviconHeadLinks } from "@duyet/components/brand/duyet-logo";
+import { duyetFontHeadLinks } from "@duyet/components/brand/fonts";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import { SiteFooter } from "@duyet/components/SiteFooter";
+import { SiteHeader } from "@duyet/components/site-header/SiteHeader";
 import ThemeProvider, {
   THEME_BOOT_SCRIPT,
 } from "@duyet/components/ThemeProvider";
-import { duyetFaviconHeadLinks } from "@duyet/components/brand/duyet-logo";
-import { duyetFontHeadLinks } from "@duyet/components/brand/fonts";
-import { SiteHeader } from "@duyet/components/site-header/SiteHeader";
 import { ogMeta } from "@duyet/config/og";
 import {
   createRootRoute,
@@ -17,21 +18,19 @@ import {
 } from "@tanstack/react-router";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import {
-  ogAbsolute,
   OG_INDEX_CARD,
   OG_SITE_DESCRIPTION,
   OG_SITE_NAME,
   OG_TWITTER_CREATOR,
+  ogAbsolute,
 } from "@/lib/og";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-6 bg-background">
+    <div className="flex min-h-screen items-center justify-center px-6">
       <div className="max-w-md text-center">
-        <p className="mb-4 text-xs uppercase tracking-[0.16em] text-muted-foreground">
-          404
-        </p>
-        <h1 className="mb-3 font-[family-name:var(--font-display)] text-4xl font-normal tracking-[-0.03em] text-foreground sm:text-5xl">
+        <p className="mb-4 text-xs text-muted-foreground">404</p>
+        <h1 className="mb-3 text-3xl font-medium tracking-[-0.025em] text-foreground">
           Page not found
         </h1>
         <p className="mb-8 text-sm text-muted-foreground">
@@ -86,7 +85,7 @@ export const Route = createRootRoute({
       }),
     ],
     links: [
-      ...duyetFontHeadLinks({ display: true }),
+      ...duyetFontHeadLinks(),
       ...duyetFaviconHeadLinks(),
       // No canonical here on purpose: `links` are concatenated across all
       // matched routes with no dedup, so a root-level canonical would emit a
@@ -112,15 +111,12 @@ function RootComponent() {
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider>
-          <SiteHeader
-            currentApp="blog"
-            variant="slashy"
-            cta={{ label: "Archives", href: "/archives/" }}
-          />
+          <ArtBackground art="library" />
+          <SiteHeader currentApp="blog" />
           <main className="min-h-[70vh]">
             <Outlet />
           </main>
-          <SiteFooter referralSource="blog.duyet.net" />
+          <SiteFooter art="library" referralSource="blog.duyet.net" />
           <Analytics />
           <ServiceWorkerRegister />
         </ThemeProvider>

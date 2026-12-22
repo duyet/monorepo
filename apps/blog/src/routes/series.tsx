@@ -1,3 +1,6 @@
+import { ArtCanvas } from "@duyet/components/art/ArtCanvas";
+import { artAt } from "@duyet/components/art/arts";
+import { BlockText } from "@duyet/components/editorial/Block";
 import { PageHero } from "@duyet/components/editorial/PageHero";
 import type { Series } from "@duyet/interfaces";
 import {
@@ -47,8 +50,6 @@ interface SeriesCard {
   firstYear: number;
   lastYear: number;
   latest: Series["posts"][number] | undefined;
-  cover: string | undefined;
-  firstTitles: string[];
 }
 
 function toCard(series: Series): SeriesCard {
@@ -57,15 +58,12 @@ function toCard(series: Series): SeriesCard {
   );
   const latest = byDate[0];
   const oldest = byDate[byDate.length - 1];
-  const tree = buildTree(series.posts);
   return {
     series,
-    count: tree.length,
+    count: buildTree(series.posts).length,
     firstYear: oldest ? new Date(oldest.date).getFullYear() : 0,
     lastYear: latest ? new Date(latest.date).getFullYear() : 0,
     latest,
-    cover: byDate.find((post) => post.thumbnail?.trim())?.thumbnail?.trim(),
-    firstTitles: tree.slice(0, 7).map((node) => node.post.title),
   };
 }
 
@@ -81,88 +79,45 @@ function SeriesPage(): ReactElement {
         new Date(b.latest?.date ?? 0).getTime() -
         new Date(a.latest?.date ?? 0).getTime()
     );
-  const postCount = cards.reduce((sum, card) => sum + card.count, 0);
 
   return (
-    <div className="pb-[clamp(2.5rem,5vw,4rem)]">
-      <PageHero
-        eyebrow="Series"
-        title="One subject, start to finish"
-        lead={`${cards.length} series and ${postCount} posts. Pick one and read it in order.`}
-      />
+    <div>
+      <PageHero title="Series" lead="Posts to read in order." />
 
-      <div
-        className={`${tw.wrap} grid gap-x-14 gap-y-7 pt-[clamp(1.5rem,3vw,2rem)] md:grid-cols-2`}
-        aria-label="All series"
-      >
-        {cards.map(
-          (
-            { series, count, firstYear, lastYear, latest, cover, firstTitles },
-            i
-          ) => {
-            const style: CSSProperties = {
-              animationDelay: `${Math.min(i, 12) * 40}ms`,
-            };
-            const titles = i === 0 ? firstTitles : firstTitles.slice(0, 3);
-            const span =
-              firstYear === lastYear
-                ? `${lastYear}`
-                : `${firstYear} to ${lastYear}`;
-            return (
-              <article
-                key={series.slug}
-                className={`editorial-enter group relative grid grid-cols-[2.5rem_minmax(0,1fr)_auto] gap-x-4${i === 0 ? " md:col-span-2" : ""}`}
-                style={style}
-              >
-                <span className="font-[family-name:var(--font-display)] text-[1.5rem] leading-none text-[var(--rd-text-4)]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="min-w-0">
-                  <p className={`${tw.rowLead} m-0`}>
-                    {count} {count === 1 ? "post" : "posts"} · {span}
-                  </p>
-                  <h2 className={`${tw.secTitle} mt-1 mb-0`}>
+      <div className={`${tw.wrap} grid gap-2 pt-10`} aria-label="All series">
+        {cards.map(({ series, count, firstYear, lastYear }, i) => {
+          const style: CSSProperties = {
+            animationDelay: `${Math.min(i, 12) * 40}ms`,
+          };
+          const span =
+            firstYear === lastYear
+              ? `${lastYear}`
+              : `${firstYear} to ${lastYear}`;
+          return (
+            <article
+              key={series.slug}
+              className="editorial-enter group relative grid bg-[var(--rd-surface)] sm:grid-cols-[200px_minmax(0,1fr)]"
+              style={style}
+            >
+              <ArtCanvas art={artAt(i)} play="hover" className="h-28" />
+              <div className="min-w-0 self-center p-5">
+                <BlockText
+                  as="h2"
+                  label={`${count} ${count === 1 ? "post" : "posts"} · ${span}`}
+                  title={
                     <Link
                       to="/series/$slug/"
                       params={{ slug: series.slug }}
-                      className="text-inherit no-underline transition-colors after:absolute after:inset-0 group-hover:text-[var(--rd-accent-ink)] focus-visible:outline-2 focus-visible:outline-[var(--rd-ring)]"
+                      className="text-inherit no-underline decoration-[var(--rd-text-4)] decoration-1 underline-offset-[4px] after:absolute after:inset-0 group-hover:underline focus-visible:outline-2 focus-visible:outline-[var(--rd-ring)]"
                     >
                       {series.name}
                     </Link>
-                  </h2>
-                  {titles.length > 0 ? (
-                    <ol
-                      className={`m-0 mt-2 list-none p-0 text-[0.8125rem] leading-[1.7] text-[var(--rd-text-2)]${i === 0 ? " md:columns-2 md:gap-x-28" : ""}`}
-                    >
-                      {titles.map((title) => (
-                        <li key={title} className="truncate">
-                          {title}
-                        </li>
-                      ))}
-                      {count > titles.length ? (
-                        <li className="text-[var(--rd-text-3)]">
-                          + {count - titles.length} more
-                        </li>
-                      ) : null}
-                    </ol>
-                  ) : latest ? (
-                    <p className="m-0 mt-2 text-[0.8125rem] text-[var(--rd-text-2)]">
-                      {latest.title}
-                    </p>
-                  ) : null}
-                </div>
-                {cover ? (
-                  <img
-                    src={cover}
-                    alt=""
-                    loading="lazy"
-                    className="h-[72px] w-[72px] rounded-[var(--rd-r-sm)] object-cover"
-                  />
-                ) : null}
-              </article>
-            );
-          }
-        )}
+                  }
+                />
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
-import Container from "@duyet/components/Container";
+import { WordArt } from "@duyet/components/art/ArtCanvas";
+import { tw } from "@duyet/components/editorial/tw";
 import type { Photo } from "@/lib/types";
 import PhotoGrid from "./PhotoGrid";
 
@@ -23,27 +24,19 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
       {/* Skip to content link for accessibility */}
       <a
         href="#main-content"
-        className="bg-terracotta hover:bg-terracotta-medium sr-only z-50 rounded-lg px-4 py-2 text-white transition-all focus:not-sr-only focus:absolute focus:left-4 focus:top-20"
+        className="bg-terracotta hover:bg-terracotta-medium sr-only z-50 rounded-lg px-4 py-2 text-[var(--rd-bg)] transition-all focus:not-sr-only focus:absolute focus:left-4 focus:top-20"
       >
         Skip to main content
       </a>
 
       <div>
-        <Container className="py-10 sm:py-12">
-          <section
-            className="mb-6 max-w-3xl text-left"
-            aria-labelledby="intro-heading"
-          >
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">
-              Photos
-            </p>
-            <h1
-              id="intro-heading"
-              className="mb-4 text-4xl font-semibold leading-[0.98] tracking-tight text-neutral-950 dark:text-neutral-50 sm:text-5xl lg:text-6xl"
-            >
+        <div className={`${tw.wrap} pt-12 pb-2`}>
+          <section aria-labelledby="intro-heading">
+            <WordArt word="photos" className="mb-5" />
+            <h1 id="intro-heading" className={tw.pageTitle}>
               Photography Collection
             </h1>
-            <p className="mb-6 max-w-2xl text-sm leading-6 text-neutral-600 dark:text-neutral-300 sm:text-base">
+            <p className={`${tw.lead} !mb-6`}>
               {isFallback ? (
                 <>
                   A selection of{" "}
@@ -60,7 +53,7 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
                     href="https://unsplash.com/@_duyet"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-medium text-neutral-950 dark:text-neutral-100 underline underline-offset-4 transition-colors hover:text-neutral-600 dark:hover:text-neutral-400"
+                    className="text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
                   >
                     Unsplash
                   </a>{" "}
@@ -71,14 +64,14 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
               Prefer a narrative experience?{" "}
               <a
                 href="/feed"
-                className="font-medium text-neutral-950 dark:text-neutral-100 underline underline-offset-4 transition-colors hover:text-neutral-600 dark:hover:text-neutral-400"
+                className="text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
               >
                 View the photo stream
               </a>
               .
             </p>
           </section>
-        </Container>
+        </div>
       </div>
 
       {/* Photo grid - full width with padding */}

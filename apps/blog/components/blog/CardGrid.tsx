@@ -119,9 +119,7 @@ export function CardGrid({
 
   if (!cards || cards.length === 0) {
     return (
-      <div
-        className={`text-base text-[#1a1a1a]/55 dark:text-[#f8f8f2]/55 ${className}`}
-      >
+      <div className={`text-base text-muted-foreground ${className}`}>
         No cards available
       </div>
     );
@@ -129,8 +127,8 @@ export function CardGrid({
 
   const colsMap = {
     2: "grid-cols-1 sm:grid-cols-2",
-    3: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
-    4: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
+    3: "grid-cols-1 sm:grid-cols-2",
+    4: "grid-cols-1 sm:grid-cols-2",
   };
 
   return (
@@ -141,26 +139,26 @@ export function CardGrid({
         return (
           <div
             key={card.id}
-            className="border border-[#1a1a1a]/10 dark:border-white/10 p-4 hover:bg-[#f7f7f7] dark:hover:bg-[#1a1a1a] transition-colors"
+            className="border border-border p-4 hover:bg-muted transition-colors"
           >
             <div className="space-y-3">
               <div className="flex items-start gap-3">
-                <div className="flex-shrink-0 text-[#1a1a1a]/55 dark:text-[#f8f8f2]/55">
+                <div className="flex-shrink-0 text-muted-foreground">
                   <IconComponent size={24} />
                 </div>
-                <h3 className="font-medium text-[#1a1a1a] dark:text-[#f8f8f2] text-base">
+                <h3 className="font-medium text-foreground text-base">
                   {card.title}
                 </h3>
               </div>
 
-              <p className="text-[#1a1a1a]/70 dark:text-[#f8f8f2]/70 text-sm leading-relaxed">
+              <p className="text-muted-foreground text-sm leading-relaxed">
                 {card.description}
               </p>
 
               {card.link && (
                 <a
                   href={card.link.href}
-                  className="inline-block text-sm text-[#1a1a1a]/70 dark:text-[#f8f8f2]/55 hover:text-[#1a1a1a] dark:hover:text-[#f8f8f2] transition-colors"
+                  className="inline-block text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {card.link.text} →
                 </a>

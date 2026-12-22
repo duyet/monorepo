@@ -1,3 +1,5 @@
+import { WordArt } from "@duyet/components/art/ArtCanvas";
+import { tw } from "@duyet/components/editorial/tw";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AIPercentageChart } from "../../components/AIPercentageChart";
@@ -16,18 +18,16 @@ export function Page() {
   const days = DATE_RANGES.find((range) => range.value === period)?.days ?? 365;
 
   return (
-    <main className="relative z-10 px-5 pb-16 pt-8 sm:px-8 lg:px-10">
-      <div className="mx-auto max-w-[1360px]">
-        <header className="mb-10 pt-8 lg:pt-12">
-          <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
+    <main className="relative z-10">
+      <div className="w-full">
+        <header className={tw.pageHead}>
+          <div className="grid gap-4">
             <div>
-              <p className="mb-5 text-xs font-mono uppercase tracking-widest text-muted-foreground">
-                AI code signal
-              </p>
-              <h1 className="max-w-5xl text-balance text-3xl font-semibold tracking-tight md:text-4xl">
+              <WordArt word="ai %" className="mb-5" />
+              <h1 className={tw.pageTitle}>
                 Measuring how much code is written with AI.
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted-foreground">
+              <p className={tw.lead}>
                 Percentage of code written by AI across all repositories,
                 detected via co-author signatures and email patterns.
               </p>
@@ -36,12 +36,12 @@ export function Page() {
           </div>
         </header>
 
-        <section className="mb-8 grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.9fr)] lg:items-end">
+        <section className="mb-3">
           <div>
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            <p className={tw.eyebrow}>
               Detected via co-author signatures and email patterns
             </p>
-            <h2 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+            <h2 className={tw.secTitle}>
               Repository-level signal, not a vanity counter.
             </h2>
           </div>
@@ -50,12 +50,12 @@ export function Page() {
         <div className="space-y-5">
           <AIPercentageHero />
 
-          <div className="grid gap-5 xl:grid-cols-2">
+          <div className="grid gap-5">
             <AIPercentageTrend days={days} />
             <AIPercentageChart days={days} />
           </div>
 
-          <p className="border-t border-border px-4 py-4 text-center text-sm text-muted-foreground">
+          <p className="m-0 pt-3 text-[0.8125rem] text-muted-foreground">
             Data Source: GitHub + ClickHouse | Detection: Co-author & email
             patterns | Snapshot: {formatSnapshotTime(SNAPSHOT_AT)}
           </p>
@@ -73,18 +73,15 @@ function TimeRange({
   onChange: (value: string) => void;
 }) {
   return (
-    <div className="flex items-center gap-2 lg:justify-end">
-      <label
-        htmlFor="time-range"
-        className="text-sm text-muted-foreground"
-      >
+    <div className="flex items-center gap-2">
+      <label htmlFor="time-range" className="text-sm text-muted-foreground">
         Time range:
       </label>
       <select
         id="time-range"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition focus:border-foreground"
+        className="border border-input bg-background px-3 py-2 text-sm text-foreground outline-none transition focus:border-foreground"
       >
         {DATE_RANGES.map((range) => (
           <option key={range.value} value={range.value}>

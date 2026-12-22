@@ -1,9 +1,9 @@
 import type { Post } from "@duyet/interfaces";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
-import { PostList, RECENT_LIMIT } from "./PostList";
+import { PARTS_SHOWN, PostList, RECENT_LIMIT } from "./PostList";
 
-function post(tokenCount: number): Post {
+function post(): Post {
   return {
     slug: "/2026/01/some-post",
     title: "Some post",
@@ -13,18 +13,22 @@ function post(tokenCount: number): Post {
     tags: [],
     tags_slug: [],
     featured: false,
-    tokenCount,
   } as Post;
 }
 
 function renderList(
   posts: Post[],
-  extra: { childrenByParent?: Record<string, Post[]>; totalPosts?: number } = {}
+  extra: {
+    childrenByParent?: Record<string, Post[]>;
+    quoted?: Record<string, Post>;
+    totalPosts?: number;
+  } = {}
 ) {
   return render(
     <PostList
       filteredPosts={posts}
       childrenByParent={extra.childrenByParent ?? {}}
+      quoted={extra.quoted}
       activeCategory="All"
       categories={[{ name: "All", count: posts.length }]}
       setActiveCategory={() => {}}
@@ -33,40 +37,34 @@ function renderList(
   );
 }
 
-// Covers the migration off the inline lowercase-k ternary onto the shared
-// @duyet/libs helper. The blog token pill is the public surface that the
-// consolidation must leave byte-identical, so it is pinned here.
-describe("PostList token formatting", () => {
-  test("renders a sub-1000 token count unformatted", () => {
-    const { container } = renderList([post(999)]);
-    expect(container.textContent).toContain("999 tok");
+describe("PostList rows", () => {
+  const withCover = (thumbnail?: string) =>
+    renderList([{ ...post(), thumbnail } as Post]).container;
+
+  test("show the post's own cover, in a size made for the list", () => {
+    const img = withCover("/media/2026/cover.png").querySelector("img");
+    expect(img?.getAttribute("src")).toMatch(/^\/covers\/2026\/cover\.png\./);
+    const remote = withCover("https://i.imgur.com/a.png").querySelector("img");
+    expect(remote?.getAttribute("src")).toBe("https://i.imgur.com/a.png");
   });
 
-  test("renders 1,500 tokens as 1.5k", () => {
-    const { container } = renderList([post(1500)]);
-    expect(container.textContent).toContain("1.5k tok");
+  test("draw art when the post has no cover", () => {
+    const container = withCover();
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector("canvas")).not.toBeNull();
   });
 
-  test("renders 2,300,000 tokens with the m tier", () => {
-    const { container } = renderList([post(2_300_000)]);
-    expect(container.textContent).toContain("2.3m tok");
-  });
-
-  test("falls back to readingTime * 200 when tokenCount is missing", () => {
-    const withoutTokens = {
-      ...post(0),
-      tokenCount: undefined,
-      readingTime: 6,
-    } as unknown as Post;
-    // 6 reading minutes * 200 = 1200 -> "1.2k tok"
-    const { container } = renderList([withoutTokens]);
-    expect(container.textContent).toContain("1.2k tok");
+  test("draw art when the cover does not load", () => {
+    const container = withCover("https://gone.example/a.png");
+    fireEvent.error(container.querySelector("img") as HTMLImageElement);
+    expect(container.querySelector("img")).toBeNull();
+    expect(container.querySelector("canvas")).not.toBeNull();
   });
 });
 
 describe("PostList recent window", () => {
   const many = Array.from({ length: RECENT_LIMIT + 5 }, (_, i) => ({
-    ...post(1000),
+    ...post(),
     slug: `/2026/01/post-${i}`,
     title: `Post number ${i}`,
   })) as Post[];
@@ -80,24 +78,62 @@ describe("PostList recent window", () => {
   });
 
   test("the archive link carries the total, not the window size", () => {
-    const { getByText } = renderList(many, { totalPosts: 309 });
-    expect(getByText(/All 309 posts/)).toBeTruthy();
+    const { getAllByText } = renderList(many, { totalPosts: 309 });
+    expect(getAllByText(/All 309 posts/).length).toBeGreaterThan(0);
+  });
+});
+
+describe("PostList nested posts", () => {
+  const parent = { ...post(), slug: "/2026/01/series-parent" } as Post;
+  const part = (n: number) =>
+    ({
+      ...post(),
+      slug: `/2026/01/series-parent/part-${n}`,
+      title: `Part ${n}`,
+    }) as Post;
+  const renderParts = (count: number) =>
+    renderList([parent], {
+      childrenByParent: {
+        [parent.slug]: Array.from({ length: count }, (_, i) => part(i + 1)),
+      },
+    });
+
+  test("shows the first parts in view and folds the rest", () => {
+    const { container, getByText } = renderParts(PARTS_SHOWN + 2);
+    const details = container.querySelector("details");
+    expect(getByText("Part 1").closest("details")).toBeNull();
+    expect(details?.open).toBe(false);
+    expect(details?.textContent).toContain("2 more parts");
+    expect(details?.textContent).toContain(`Part ${PARTS_SHOWN + 1}`);
   });
 
-  test("series children sit inside a closed details", () => {
-    const parent = { ...post(1000), slug: "/2026/01/series-parent" } as Post;
-    const child = {
-      ...post(1000),
-      slug: "/2026/01/series-parent/part-one",
-      title: "Part one",
-    } as Post;
-    const { container } = renderList([parent], {
-      childrenByParent: { [parent.slug]: [child] },
+  test("has nothing to fold when every part fits", () => {
+    const { container } = renderParts(PARTS_SHOWN);
+    expect(container.querySelector("details")).toBeNull();
+  });
+});
+
+describe("PostList quote posts", () => {
+  const earlier = {
+    ...post(),
+    slug: "/2025/12/earlier",
+    title: "The earlier post",
+  } as Post;
+  const later = { ...post(), quote: earlier.slug } as Post;
+
+  test("links to the post it follows up on", () => {
+    const { container } = renderList([later], {
+      quoted: { [earlier.slug]: earlier },
     });
-    const details = container.querySelector("details");
-    expect(details).not.toBeNull();
-    expect(details?.open).toBe(false);
-    expect(details?.textContent).toContain("Part one");
-    expect(details?.textContent).toContain("1 parts");
+    const card = container.querySelector("[data-slot=post-quote]");
+    expect(card?.textContent).toContain("Follows up on");
+    expect(card?.textContent).toContain("The earlier post");
+  });
+
+  test("shows no link for a post that quotes nothing", () => {
+    const { container } = renderList([post()], {
+      quoted: { [earlier.slug]: earlier },
+    });
+    expect(container.querySelector("[data-slot=post-quote]")).toBeNull();
   });
 });

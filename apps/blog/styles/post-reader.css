@@ -16,7 +16,7 @@
   --reader-hairline: var(--border);
   --reader-muted: var(--muted-foreground);
   --reader-ink: var(--foreground);
-  --reader-accent: var(--foreground);
+  --reader-accent: var(--rd-accent);
 }
 
 .dark .post-reader {
@@ -68,17 +68,15 @@
 .post-reader .typeset {
   font-family: var(--reader-sans);
   font-size: 1rem;
-  line-height: 1.75;
+  line-height: 1.7;
   color: var(--foreground);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 
   display: grid;
-  grid-template-columns:
-    [full-start] minmax(0, 1fr)
-    [main-start] min(68ch, 100%) [main-end]
-    minmax(0, 1fr) [full-end];
+  grid-template-columns: [full-start main-start] minmax(0, 1fr) [main-end
+      full-end];
   column-gap: 0;
 }
 
@@ -134,7 +132,6 @@
    * horizontally; wide shots fill the width up to the cap). */
   max-height: 88vh;
   object-fit: contain;
-  border-radius: 4px;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
   padding-top: 0 !important;
@@ -164,7 +161,6 @@
   height: 1em;
   vertical-align: -0.15em;
   margin: 0 0.25em 0 0 !important;
-  border-radius: 3px;
 }
 
 /* Highlighted / diff lines inside a code block
@@ -172,7 +168,6 @@
 .post-reader .typeset pre :is(.line-hl, .line-add, .line-del) {
   display: inline-block;
   width: 100%;
-  border-radius: 3px;
   position: relative;
 }
 
@@ -223,13 +218,11 @@
   align-items: center;
   gap: 2px;
   padding: 3px;
-  border-radius: 10px;
   background: var(--muted);
 }
 
 .post-reader .typeset .code-tabs .tab-list label {
   padding: 0.3em 0.85em;
-  border-radius: 7px;
   border: 1px solid transparent;
   font-size: 0.8rem;
   font-weight: 550;
@@ -252,19 +245,55 @@
   margin-bottom: 0;
 }
 
-.post-reader .typeset .code-tabs > input:nth-of-type(1):checked ~ .tab-list label:nth-of-type(1),
-.post-reader .typeset .code-tabs > input:nth-of-type(2):checked ~ .tab-list label:nth-of-type(2),
-.post-reader .typeset .code-tabs > input:nth-of-type(3):checked ~ .tab-list label:nth-of-type(3),
-.post-reader .typeset .code-tabs > input:nth-of-type(4):checked ~ .tab-list label:nth-of-type(4) {
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(1):checked
+  ~ .tab-list
+  label:nth-of-type(1),
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(2):checked
+  ~ .tab-list
+  label:nth-of-type(2),
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(3):checked
+  ~ .tab-list
+  label:nth-of-type(3),
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(4):checked
+  ~ .tab-list
+  label:nth-of-type(4) {
   color: var(--reader-ink);
   background: var(--background);
   border-color: var(--border, transparent);
 }
 
-.post-reader .typeset .code-tabs > input:nth-of-type(1):checked ~ .tab-panel:nth-of-type(1),
-.post-reader .typeset .code-tabs > input:nth-of-type(2):checked ~ .tab-panel:nth-of-type(2),
-.post-reader .typeset .code-tabs > input:nth-of-type(3):checked ~ .tab-panel:nth-of-type(3),
-.post-reader .typeset .code-tabs > input:nth-of-type(4):checked ~ .tab-panel:nth-of-type(4) {
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(1):checked
+  ~ .tab-panel:nth-of-type(1),
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(2):checked
+  ~ .tab-panel:nth-of-type(2),
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(3):checked
+  ~ .tab-panel:nth-of-type(3),
+.post-reader
+  .typeset
+  .code-tabs
+  > input:nth-of-type(4):checked
+  ~ .tab-panel:nth-of-type(4) {
   display: block;
 }
 
@@ -287,7 +316,6 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  border-radius: 6px;
   border: 1px solid var(--border, transparent);
   background: var(--background);
   color: var(--muted-foreground, var(--reader-muted));
@@ -316,6 +344,10 @@
 .post-reader .typeset ol {
   list-style: decimal;
   padding-left: 1.4em;
+}
+
+.post-reader .typeset > :is(ul, ol) {
+  margin-bottom: 1em;
 }
 
 .post-reader .typeset li {
@@ -355,7 +387,6 @@
   max-width: min(1100px, 100%);
 }
 
-
 /* Side-by-side image row: <div class="img-row"> wrapping multiple <img>.
  * Takes the full track and lays the images out as flex columns. `width: auto`
  * overrides the global typeset img sizing so flex sizing controls the layout
@@ -390,7 +421,6 @@
   max-height: 78vh;
   max-width: 100%;
   margin: 0 !important;
-  border-radius: 0.5rem;
 }
 
 /* Bento image grid: <div class="img-bento"> wrapping multiple <img>.
@@ -403,7 +433,7 @@
   grid-column: full;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  grid-auto-rows: clamp(140px, 18vw, 240px);
+  grid-auto-rows: clamp(90px, 14vw, 130px);
   gap: 1rem;
   width: 100%;
   margin: 2rem 0;
@@ -415,7 +445,6 @@
   object-fit: cover;
   object-position: top;
   margin: 0 !important;
-  border-radius: 0.5rem;
   border: 1px solid var(--reader-hairline);
 }
 .post-reader .typeset .img-bento img:first-child {
@@ -507,7 +536,7 @@
 }
 
 .post-reader .typeset p {
-  line-height: 1.8;
+  line-height: 1.7;
   margin-top: 0;
   margin-bottom: 1em;
 }
@@ -525,16 +554,16 @@
 }
 
 .post-reader .typeset h1 {
-  font-size: 1.875rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 500;
   line-height: 1.2;
   margin-top: 1em;
   margin-bottom: 1em;
 }
 
 .post-reader .typeset h2 {
-  font-size: 1.625rem;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 500;
   line-height: 1.25;
   margin-top: 1.2em;
   margin-bottom: 0.5em;
@@ -543,10 +572,10 @@
 }
 
 .post-reader .typeset h3 {
-  font-size: 1.3rem;
-  font-weight: 600;
+  font-size: 1.0625rem;
+  font-weight: 500;
   line-height: 1.3;
-  margin-top: 1.0em;
+  margin-top: 1em;
   margin-bottom: 0.4em;
 }
 
@@ -557,7 +586,6 @@
   margin-top: 1em;
   margin-bottom: 0.4em;
 }
-
 
 /* Hide the auto-generated `#` anchor link that the WASM markdown renderer
  * (crates/markdown) prepends to every heading. Format:
@@ -588,7 +616,10 @@
 }
 
 .post-reader .typeset :where(h1, h2, h3, h4, h5, h6):hover > a.heading-link,
-.post-reader .typeset :where(h1, h2, h3, h4, h5, h6):hover > a[aria-hidden="true"],
+.post-reader
+  .typeset
+  :where(h1, h2, h3, h4, h5, h6):hover
+  > a[aria-hidden="true"],
 .post-reader .typeset :where(h1, h2, h3, h4, h5, h6):hover > a.header-anchor,
 .post-reader .typeset :where(h1, h2, h3, h4, h5, h6):hover > a.anchor,
 .post-reader .typeset :where(h1, h2, h3, h4, h5, h6) > a.heading-link:hover {
@@ -600,7 +631,7 @@
   color: var(--reader-ink);
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-decoration-color: var(--reader-hairline);
+  text-decoration-color: var(--rd-text-4);
   text-underline-offset: 4px;
   transition: text-decoration-color 150ms ease-out;
 }
@@ -612,12 +643,12 @@
 /* Blockquote — prominent pull-quote: larger, crisp, accent rule. Left-aligned
  * (not centered) so it works for inline citations as well as standalone quotes. */
 .post-reader .typeset blockquote {
-  margin: 2.5em auto;
+  margin: 2em auto;
   max-width: 90%;
   text-align: center;
   color: var(--foreground);
   font-style: normal;
-  font-size: 1.35em;
+  font-size: 1.15em;
   line-height: 1.5;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -694,22 +725,15 @@
 
 .post-reader .typeset :where(pre),
 .post-reader article pre {
-  background-color: #ffffff !important;
-  border: 1px solid #e5e7eb !important;
-  border-radius: 10px !important;
+  background-color: var(--rd-surface) !important;
+  border: 1px solid var(--rd-border) !important;
   box-shadow: none !important;
-  padding: 1.25em 1.5em !important;
+  padding: 1em 1.15em !important;
   margin: 1.75em 0;
   font-family: var(--reader-mono);
   font-size: 0.875em;
   line-height: 1.75;
   overflow-x: auto;
-}
-
-.dark .post-reader .typeset :where(pre),
-.dark .post-reader article pre {
-  background-color: #0d1117 !important;
-  border-color: #30363d !important;
 }
 
 /* Inner <code> carries no padding of its own; the <pre> owns all inset so
@@ -723,19 +747,13 @@
 
 /* Inline code */
 .post-reader .typeset :where(code):not(:where(pre code)) {
-  background-color: #f3f4f6 !important;
+  background-color: var(--rd-surface-2) !important;
   color: var(--reader-ink) !important;
-  border: 1px solid #e5e7eb !important;
-  border-radius: 4px !important;
+  border: 0 !important;
   padding: 0.15em 0.4em !important;
   font-family: var(--reader-mono);
   font-size: 0.85em;
   font-weight: 400;
-}
-
-.dark .post-reader .typeset :where(code):not(:where(pre code)) {
-  background-color: #1e2530 !important;
-  border-color: #30363d !important;
 }
 
 /* ----------- Meta strip ------------------------------------------- */

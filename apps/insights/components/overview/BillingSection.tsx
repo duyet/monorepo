@@ -7,18 +7,16 @@ interface BillingSectionProps {
   billing: BillingSummary;
 }
 
-export function BillingSection({
-  billing,
-}: BillingSectionProps): ReactElement {
+export function BillingSection({ billing }: BillingSectionProps): ReactElement {
   return (
-    <div id="ins-billing" className="rd-card mt-3 p-[clamp(22px,2.6vw,30px)]">
+    <div id="ins-billing" className="rd-card mt-3 p-[18px]">
       <div className="mb-5 flex items-end justify-between gap-3">
         <div>
           <Eyebrow>Billing · 30d</Eyebrow>
           <h3 className="mt-[10px] text-[1.35rem] tracking-[-0.03em]">
             Usage and burn-down
           </h3>
-          <p className="mt-1 font-[var(--font-mono)] text-xs text-[var(--rd-text-3)]">
+          <p className="mt-1 font-mono text-xs text-[var(--rd-text-3)]">
             Cost per model, daily average, and a 30-day run rate from the same
             ccusage totals already on this page.
           </p>

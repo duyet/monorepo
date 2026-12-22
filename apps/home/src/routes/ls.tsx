@@ -1,3 +1,4 @@
+import { PageHero } from "@duyet/components/editorial/PageHero";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute } from "@tanstack/react-router";
 import {
@@ -7,6 +8,7 @@ import {
 } from "../../app/config/categories";
 import { urls } from "../../app/config/urls";
 import UrlsList from "../components/UrlsList";
+import { tw } from "../lib/tw";
 import {
   SITE_DESCRIPTION,
   SITE_OG_IMAGE,
@@ -55,25 +57,14 @@ const publicUrls = Object.entries(urls)
 
 function ListPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <main className="mx-auto max-w-[1200px] px-6 pt-24 pb-20 md:px-8 md:pt-32 md:pb-32">
-        <header className="max-w-3xl">
-          <div className="flex items-baseline gap-4">
-            <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
-              Short URLs
-            </h1>
-            <span className="font-mono text-sm tabular-nums text-muted-foreground">
-              {publicUrls.length}
-            </span>
-          </div>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground leading-relaxed">
-            Quick links and redirects for duyet.net.
-          </p>
-        </header>
-
-        <div className="mt-16">
-          <UrlsList urls={publicUrls} />
-        </div>
+    <div className="min-h-screen">
+      <PageHero
+        title="Short URLs"
+        lead="Quick links and redirects for duyet.net."
+        meta={`${publicUrls.length} links`}
+      />
+      <main className={`${tw.wrap} pt-8 pb-20`}>
+        <UrlsList urls={publicUrls} />
       </main>
     </div>
   );

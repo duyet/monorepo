@@ -13,7 +13,7 @@ export function SuggestionsAndChat({
 }: SuggestionsAndChatProps): ReactElement {
   return (
     <div className="rd-g2 mt-3">
-      <div className="rd-card p-[clamp(22px,2.6vw,30px)]">
+      <div className="rd-card p-[18px]">
         <Eyebrow>Insights · suggestions</Eyebrow>
         <h3 className="mt-[10px] text-[1.35rem] tracking-[-0.03em]">
           What to look at
@@ -27,7 +27,7 @@ export function SuggestionsAndChat({
             {suggestions.map((card) => (
               <li
                 key={card.id}
-                className="rounded-[10px] border border-[var(--rd-line)] bg-[var(--rd-bg-sub)] px-4 py-3"
+                className="border border-[var(--rd-line)] bg-[var(--rd-bg-sub)] px-4 py-3"
               >
                 <div className="font-medium">{card.title}</div>
                 <p className="mt-1 text-sm text-[var(--rd-text-2)]">
@@ -38,7 +38,7 @@ export function SuggestionsAndChat({
           </ul>
         )}
       </div>
-      <div className="rd-card p-[clamp(22px,2.6vw,30px)]">
+      <div className="rd-card p-[18px]">
         <Eyebrow>Agent</Eyebrow>
         <h3 className="mt-[10px] text-[1.35rem] tracking-[-0.03em]">
           Ask about these metrics

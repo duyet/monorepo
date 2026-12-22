@@ -64,8 +64,7 @@ apps/blog/
 ├── lib/
 │   ├── mdx.ts              # MDX parsing and processing
 │   ├── hooks/              # Custom React hooks
-│   ├── category-metadata.ts
-│   └── tag-metadata.ts
+│   └── category-metadata.ts
 └── index.html              # SPA entry HTML
 ```
 
@@ -93,6 +92,14 @@ tags: ["rust", "clickhouse"]
 series: "series-name"
 ---
 ```
+
+Two optional fields link posts together:
+
+- `parent: /yyyy/mm/slug` nests a post under another one. The parent lists its
+  children in order with `parts: [first, second]`.
+- `quote: /yyyy/mm/slug` marks a follow-up. The earlier post shows as a line
+  in the listing and a text card on the page, and links forward to the
+  follow-up. The build fails if the slug does not exist.
 
 ### Adding a New Post
 
@@ -126,10 +133,6 @@ NEXT_PUBLIC_MEASUREMENT_ID=G-XXXXXXXXX
 ### Add a New Category
 
 Edit `lib/category-metadata.ts` to add metadata for new category.
-
-### Add a New Tag
-
-Edit `lib/tag-metadata.ts` to add metadata for new tag.
 
 ### Customize MDX Components
 

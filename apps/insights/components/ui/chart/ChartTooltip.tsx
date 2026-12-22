@@ -146,14 +146,14 @@ export const ChartTooltipContent = React.forwardRef<
                   )}
                 >
                   <div className="grid gap-1.5">
-                    <span className="text-gray-600">
+                    <span className="text-muted-foreground">
                       {itemConfig?.label || String(item.name || "Value")}
                     </span>
                   </div>
                   {formatter ? (
                     formatter(item.value, item.name, item, index, item.payload)
                   ) : (
-                    <span className="font-mono font-medium tabular-nums text-gray-900">
+                    <span className="font-mono font-medium tabular-nums text-foreground">
                       {String(item.value || "")}
                     </span>
                   )}

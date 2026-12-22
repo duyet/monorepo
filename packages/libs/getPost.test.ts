@@ -1,4 +1,3 @@
-import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import {
   mkdirSync,
   readdirSync,
@@ -8,6 +7,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { ValidationError } from "./errors";
 import { getPostByPath } from "./getPost";
 
@@ -599,6 +599,22 @@ describe("getPostByPath – parent", () => {
     const path = writeTempPost("parent-missing.md", "title: No Parent");
 
     expect(getPostByPath(path, ["parent"]).parent).toBeUndefined();
+  });
+});
+
+describe("getPostByPath – quote", () => {
+  test("reads the quoted slug the same way as parent", () => {
+    const path = writeTempPost("quote.md", 'quote: "/2026/06/first-part.md/ "');
+    const messy = writeTempPost("quote-ext.md", "quote: /2026/06/first.html");
+
+    expect(getPostByPath(path, ["quote"]).quote).toBe("/2026/06/first-part.md");
+    expect(getPostByPath(messy, ["quote"]).quote).toBe("/2026/06/first");
+  });
+
+  test("is undefined when the post quotes nothing", () => {
+    const path = writeTempPost("quote-missing.md", "title: No Quote");
+
+    expect(getPostByPath(path, ["quote"]).quote).toBeUndefined();
   });
 });
 

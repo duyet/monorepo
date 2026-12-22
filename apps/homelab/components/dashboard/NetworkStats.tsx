@@ -18,8 +18,8 @@ export function NetworkStats() {
   const { speedTest, networkTraffic } = useNetworkStats();
 
   return (
-    <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
-      <Card className="min-w-0 lg:col-span-4">
+    <div className="grid grid-cols-1 gap-3">
+      <Card className="min-w-0">
         <CardHeader className="flex-row items-center justify-between">
           <CardTitle>Speed test</CardTitle>
         </CardHeader>
@@ -50,14 +50,22 @@ export function NetworkStats() {
         </CardContent>
       </Card>
 
-      <Card className="min-w-0 lg:col-span-8">
+      <Card className="min-w-0">
         <CardHeader className="flex-row items-center justify-between">
           <CardTitle>Traffic · 24h</CardTitle>
-          <BlockLegend config={TRAFFIC_CHART_CONFIG} align="end" className="text-[11px]" />
+          <BlockLegend
+            config={TRAFFIC_CHART_CONFIG}
+            align="end"
+            className="text-[11px]"
+          />
         </CardHeader>
         <CardContent>
           <div className="h-[200px] w-full min-w-0">
-            <LineChart data={networkTraffic} config={TRAFFIC_CHART_CONFIG} bloom="aura">
+            <LineChart
+              data={networkTraffic}
+              config={TRAFFIC_CHART_CONFIG}
+              bloom="aura"
+            >
               <Grid />
               <XAxis dataKey="time" />
               <YAxis />

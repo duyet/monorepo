@@ -27,7 +27,12 @@ function toNodes(parent: Node): ReactNode[] {
       case "A": {
         const href = el.getAttribute("href") ?? "";
         return /^https?:\/\//i.test(href) ? (
-          <a key={i} href={href} target="_blank" rel="nofollow noopener noreferrer">
+          <a
+            key={i}
+            href={href}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+          >
             {kids}
           </a>
         ) : (
@@ -68,7 +73,7 @@ function Comment({ comment }: { comment: HnComment }) {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Collapse comment" : "Expand comment"}
-          className="font-[var(--font-mono)] hover:text-[var(--rd-text)]"
+          className="font-mono hover:text-[var(--rd-text)]"
         >
           [{open ? "–" : "+"}]
         </button>
@@ -96,11 +101,11 @@ function Comment({ comment }: { comment: HnComment }) {
       </div>
       {open && (
         <>
-          <div className="mt-1 text-[13.5px] leading-relaxed text-[var(--rd-text-2)] [&_a]:text-[var(--rd-accent)] [&_p]:mt-2 [&_pre]:mt-2 [&_pre]:overflow-x-auto [&_pre]:text-[12px] [&_code]:font-[var(--font-mono)]">
+          <div className="mt-1 text-[13.5px] leading-relaxed text-[var(--rd-text-2)] [&_a]:underline [&_p]:mt-2 [&_pre]:mt-2 [&_pre]:overflow-x-auto [&_pre]:text-[12px] [&_code]:font-mono">
             <CommentBody html={comment.html} />
           </div>
           {comment.children.length > 0 && (
-            <ul className="ml-[6px] border-l border-[var(--rd-border)] pl-4">
+            <ul className="ml-[6px] pl-4">
               {comment.children.map((child) => (
                 <Comment key={child.id} comment={child} />
               ))}
@@ -137,13 +142,15 @@ function HnComments({ url }: { url: string }) {
   }, [id]);
 
   if (state.status === "loading") {
-    return <p className="text-[13px] text-[var(--rd-text-3)]">Loading comments…</p>;
+    return (
+      <p className="text-[13px] text-[var(--rd-text-3)]">Loading comments…</p>
+    );
   }
   if (state.status === "error") {
     return (
       <p className="text-[13px] text-[var(--rd-text-3)]">
         Could not load comments.{" "}
-        <a href={url} className="text-[var(--rd-accent)]">
+        <a href={url} className="underline underline-offset-[3px]">
           Read them on Hacker News
         </a>
         .
@@ -151,7 +158,9 @@ function HnComments({ url }: { url: string }) {
     );
   }
   if (state.thread.comments.length === 0) {
-    return <p className="text-[13px] text-[var(--rd-text-3)]">No comments yet.</p>;
+    return (
+      <p className="text-[13px] text-[var(--rd-text-3)]">No comments yet.</p>
+    );
   }
   return (
     <ul>
@@ -177,13 +186,13 @@ export function Discussion({
   if (!hackerNews && !x) return null;
 
   return (
-    <section id="discussion" className="mt-16">
+    <section id="discussion" className="mt-12">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls="discussion-panel"
-        className="flex w-full items-center justify-between font-[var(--font-mono)] text-xl font-semibold tracking-tight text-[var(--rd-text)]"
+        className="flex w-full items-center justify-between text-[0.9375rem] font-medium text-[var(--rd-text)]"
       >
         <span>Discussion</span>
         <span className="text-[13px] font-normal text-[var(--rd-text-3)]">
@@ -195,7 +204,12 @@ export function Discussion({
           {x && (
             <p className="mb-4 text-[13px] text-[var(--rd-text-3)]">
               Replies on{" "}
-              <a href={x} className="text-[var(--rd-accent)]" target="_blank" rel="noopener noreferrer">
+              <a
+                href={x}
+                className="underline underline-offset-[3px]"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 X
               </a>
             </p>

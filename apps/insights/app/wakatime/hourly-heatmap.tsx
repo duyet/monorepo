@@ -53,7 +53,7 @@ export function WakaTimeHourlyHeatmapView({
                 if (intensity >= 0.5) return "bg-green-500 dark:bg-green-600";
                 if (intensity >= 0.25) return "bg-green-400 dark:bg-green-700";
                 if (intensity > 0) return "bg-green-300 dark:bg-green-800";
-                return "bg-gray-200 dark:bg-gray-800";
+                return "bg-muted";
               };
 
               return heatmapData.map((item) => {
@@ -81,7 +81,7 @@ export function WakaTimeHourlyHeatmapView({
           <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
             <span>Less</span>
             <div className="flex gap-1">
-              <div className="h-3 w-3 rounded-sm bg-gray-200 dark:bg-gray-800" />
+              <div className="h-3 w-3 rounded-sm bg-muted" />
               <div className="h-3 w-3 rounded-sm bg-green-300 dark:bg-green-800" />
               <div className="h-3 w-3 rounded-sm bg-green-400 dark:bg-green-700" />
               <div className="h-3 w-3 rounded-sm bg-green-500 dark:bg-green-600" />

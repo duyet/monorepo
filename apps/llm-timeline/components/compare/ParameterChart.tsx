@@ -7,10 +7,13 @@ interface ParameterChartProps {
   maxParams: number;
 }
 
-export function ParameterChart({ sortedModels, maxParams }: ParameterChartProps) {
+export function ParameterChart({
+  sortedModels,
+  maxParams,
+}: ParameterChartProps) {
   return (
     <div>
-      <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--rd-text-2)] mb-4">
+      <h3 className="text-sm font-medium r text-[var(--rd-text-2)] mb-4">
         Parameter Count Comparison
       </h3>
       <div className="space-y-3">

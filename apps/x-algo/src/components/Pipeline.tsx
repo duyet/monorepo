@@ -4,17 +4,17 @@ import { PIPELINE } from "../lib/scoring";
 export function Pipeline() {
   return (
     <section id="pipeline" className="scroll-mt-20">
-      <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+      <p className="mb-3 text-[0.8125rem] text-muted-foreground">
         Request path
       </p>
-      <h2 className="text-2xl font-semibold tracking-tight">
+      <h2 className="text-[0.9375rem] font-medium tracking-tight">
         How a post enters For You
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
         Ranking sets the order. Visibility filtering decides whether the post
         can appear at all. Different services, different inputs.
       </p>
-      <ol className="mt-6 grid gap-3 sm:grid-cols-2">
+      <ol className="mt-6 grid gap-3">
         {PIPELINE.map((step) => (
           <li key={step.n}>
             <Card>

@@ -29,6 +29,10 @@
   ! Cache-Control
   Cache-Control: public, max-age=2592000, stale-while-revalidate=2592000
 
+/covers/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=2592000
+
 /icons/*
   ! Cache-Control
   Cache-Control: public, max-age=2592000, stale-while-revalidate=2592000

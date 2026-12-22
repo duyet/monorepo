@@ -8,13 +8,7 @@ export default {
     "../../packages/components/src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {
-      fontFamily: {
-        inter: ["var(--font-inter)", "sans-serif"],
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        serif: ["var(--font-libre-baskerville)", "Georgia", "serif"],
-      },
-    },
+    extend: {},
   },
   plugins: [],
 };

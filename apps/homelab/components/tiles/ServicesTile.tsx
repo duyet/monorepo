@@ -1,21 +1,20 @@
 import { Badge } from "@duyet/components/ui/badge";
 import { ScrollArea } from "@duyet/components/ui/scroll-area";
-import { useServices } from "@/hooks/useDashboard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useServices } from "@/hooks/useDashboard";
 
 export function ServicesTile() {
-  const {
-    namespaces,
-    servicesByNamespace,
-    runningServices,
-    totalServices,
-  } = useServices();
+  const { namespaces, servicesByNamespace, runningServices, totalServices } =
+    useServices();
 
   return (
     <Card className="min-w-0">
       <CardHeader className="flex-row items-center justify-between">
         <CardTitle>Services</CardTitle>
-        <Badge variant="secondary" className="font-mono text-[11px] font-normal">
+        <Badge
+          variant="secondary"
+          className="font-mono text-[11px] font-normal"
+        >
           {runningServices}/{totalServices} running
         </Badge>
       </CardHeader>
@@ -24,9 +23,7 @@ export function ServicesTile() {
           <div className="space-y-3">
             {namespaces.map((ns) => (
               <div key={ns}>
-                <p className="mb-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                  {ns}
-                </p>
+                <p className="mb-1 text-xs r text-muted-foreground">{ns}</p>
                 <ul className="divide-y divide-border">
                   {(servicesByNamespace[ns] ?? []).map((svc) => (
                     <li

@@ -19,20 +19,20 @@ import { formatNumber as formatCanonicalNumber } from "@duyet/libs";
 import { compactName, formatNumber } from "./helpers";
 
 const COLORS = {
-  accent: "blue",
+  accent: "orange",
   secondary: "purple",
   tertiary: "green",
   quaternary: "pink",
-  quinary: "orange",
+  quinary: "blue",
   senary: "red",
 } as const;
 
 const BAR_COLORS = [
-  "blue",
+  "orange",
   "purple",
   "green",
   "pink",
-  "orange",
+  "blue",
   "red",
 ] as const;
 

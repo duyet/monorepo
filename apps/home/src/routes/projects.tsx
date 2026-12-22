@@ -3,9 +3,9 @@ import { ogMeta } from "@duyet/config/og";
 import { createFileRoute } from "@tanstack/react-router";
 import { ProjectsCatalog } from "../components.projects/ProjectsCatalog";
 import { apps } from "../data/projects";
+import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
 import { tw } from "../lib/tw";
 import { BUILT_AT, formatBuiltTime } from "../lib/utils";
-import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
 
 const PROJECTS_TITLE = "Projects | Duyet Le";
 const PROJECTS_DESCRIPTION =
@@ -31,22 +31,13 @@ export const Route = createFileRoute("/projects")({
 
 function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-[var(--rd-bg)] text-[var(--rd-text)]">
+    <div className="min-h-screen">
       <PageHero
-        title={
-          <>
-            Projects
-            <span className="ml-3 align-top font-[family-name:var(--font-mono)] text-sm text-[var(--rd-text-3)]">
-              {apps.length}
-            </span>
-          </>
-        }
-        lead="Products, tools, and open source — most of it live on a subdomain or a GitHub repo."
+        title="Projects"
+        lead={`${apps.length} products, tools, and open source repos. Most of them are live.`}
         meta={`Built ${formatBuiltTime(BUILT_AT)}`}
       />
-      <main
-        className={`${tw.wrap} pt-[clamp(1.5rem,3vw,2rem)] pb-[clamp(2.5rem,5vw,4rem)]`}
-      >
+      <main className={`${tw.wrap} pt-8`}>
         <ProjectsCatalog />
       </main>
     </div>

@@ -50,10 +50,10 @@ afterEach(() => {
 
 /**
  * The count is a progressive enhancement: the row ships without it and the
- * number only joins the category and token labels once the thread answers.
+ * number only joins the date once the thread answers.
  */
 describe("comment counts in the post rows", () => {
-  test("adds the total next to the token count, after hydration", async () => {
+  test("adds the total before the date, after hydration", async () => {
     stubHackerNews(28);
     const { container } = renderList([
       post("/2026/09/a", {
@@ -61,8 +61,8 @@ describe("comment counts in the post rows", () => {
       }),
     ]);
 
-    // Before the promise settles: category and tokens only.
-    expect(container.textContent).toContain("1.0k tok");
+    // Before the promise settles: the date only.
+    expect(container.textContent).toContain("15 Jan");
     expect(container.querySelector("[title]")).toBeNull();
 
     await waitFor(() => {
@@ -70,11 +70,8 @@ describe("comment counts in the post rows", () => {
     });
     const pill = container.querySelector("[title='28 comments']");
     expect(pill?.textContent).toBe("28");
-    // Sits after the category and the token label, inside the right cell.
-    const cell = pill?.parentElement;
-    expect(cell?.lastElementChild).toBe(pill);
-    expect(cell?.textContent).toContain("Engineering");
-    expect(cell?.textContent).toContain("1.0k tok");
+    // The date stays last, so the dates line up down the page.
+    expect(pill?.parentElement?.textContent).toBe("2815 Jan");
   });
 
   test("leaves a post with no discussion exactly as it was", async () => {
@@ -85,7 +82,7 @@ describe("comment counts in the post rows", () => {
     await waitFor(() => {
       expect(fetchMock).not.toHaveBeenCalled();
     });
-    expect(container.textContent).toContain("1.0k tok");
+    expect(container.textContent).toContain("15 Jan");
     expect(container.querySelector("[title]")).toBeNull();
   });
 

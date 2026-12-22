@@ -16,13 +16,13 @@ function ContactCard() {
       </p>
       <div className="flex gap-[8px]">
         <input
-          className="rounded-xl border border-[var(--rd-border)] flex-1 font-inherit text-[13.5px] px-[13px] py-[11px] outline-none bg-[var(--rd-bg)] text-[var(--rd-text)] border border-[var(--rd-border)] rounded-[10px]"
+          className="flex-1 font-inherit text-[13.5px] px-[13px] py-[11px] outline-none bg-[var(--rd-bg)] text-[var(--rd-text)] border border-[var(--rd-border-2)] "
           placeholder="Your message…"
           value={val}
           onChange={(e) => setVal(e.target.value)}
         />
         <a
-          className="grid h-10 w-10 place-items-center rounded-full bg-[var(--rd-text)] text-[var(--rd-bg)]"
+          className="grid h-10 w-10 place-items-center bg-[var(--rd-text)] text-[var(--rd-bg)]"
           href={ready ? contactMailto(val) : undefined}
           aria-disabled={!ready}
           aria-label="Open email to Duyet"

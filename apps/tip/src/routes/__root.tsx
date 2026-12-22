@@ -1,13 +1,14 @@
 import "../styles.css";
 
-import Analytics from "@duyet/components/Analytics";
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
-  THEME_BOOT_SCRIPT,
   SiteFooter,
   SiteHeader,
+  THEME_BOOT_SCRIPT,
 } from "@duyet/components";
+import Analytics from "@duyet/components/Analytics";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import ThemeProvider from "@duyet/components/ThemeProvider";
 import { ogHeadLinks, ogMeta } from "@duyet/config/og";
 import {
@@ -57,7 +58,7 @@ export const Route = createRootRoute({
       },
       {
         name: "theme-color",
-        content: "#0d0e0c",
+        content: "#0a0a0a",
         media: "(prefers-color-scheme: dark)",
       },
     ],
@@ -81,7 +82,8 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <div className="flex min-h-dvh flex-col bg-background text-foreground">
+          <ArtBackground />
+          <div className="flex min-h-dvh flex-col text-foreground">
             <SiteHeader currentApp="tip" />
             <main className="relative z-10 flex flex-1 flex-col">
               <Outlet />

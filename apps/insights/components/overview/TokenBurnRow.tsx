@@ -5,8 +5,9 @@
  * Guarded on `aiActivity.length > 0` — with no daily rows the four values are
  * all `—` and the row would be four identical dashes.
  */
-import { formatCompact } from "./helpers";
+
 import type { BurnMetrics, TokenTotals } from "./derive";
+import { formatCompact } from "./helpers";
 import type { AiMetrics } from "./types";
 
 /** A single burn tile: a label, a pre-formatted value, and a sub-line. */
@@ -20,12 +21,12 @@ function BurnTile({
   sub: string;
 }) {
   return (
-    <div className="rd-card p-[clamp(18px,2.2vw,26px)] flex flex-col gap-2">
+    <div className="rd-card p-[18px] flex flex-col gap-2">
       <span className="rd-eyebrow text-[10.5px]">{label}</span>
       <div className="text-[clamp(1.6rem,3vw,2.4rem)] font-semibold tracking-[-0.04em] leading-none">
         {value}
       </div>
-      <div className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[11.5px]">
+      <div className="font-mono text-[var(--rd-text-3)] text-[11.5px]">
         {sub}
       </div>
     </div>
@@ -73,5 +74,4 @@ function TokenBurnRow({
   );
 }
 
-export { TokenBurnRow };
-export { BurnTile };
+export { BurnTile, TokenBurnRow };

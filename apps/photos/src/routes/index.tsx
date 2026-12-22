@@ -1,9 +1,9 @@
+import { ogHeadLinks } from "@duyet/config/og";
 import { createFileRoute } from "@tanstack/react-router";
 import { AlertTriangle, RefreshCw, Timer } from "lucide-react";
-import { ogHeadLinks } from "@duyet/config/og";
+import { LoadingGrid } from "@/components/LoadingStates";
 import PhotoGallery from "@/components/PhotoGallery";
 import { usePhotos } from "@/hooks/usePhotos";
-import { LoadingGrid } from "@/components/LoadingStates";
 import { AuthError, NetworkError, RateLimitError } from "@/lib/errors";
 
 export const Route = createFileRoute("/")({
@@ -52,7 +52,7 @@ function ErrorState({ error }: { error: Error }) {
             <AlertTriangle size={36} style={{ color: "var(--rd-down)" }} />
           )}
         </div>
-        <h3 className="text-lg font-semibold">
+        <h3 className="text-[0.9375rem] font-medium">
           {isRateLimit
             ? "API Rate Limit Reached"
             : isNetwork
