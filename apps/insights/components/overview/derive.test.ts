@@ -274,15 +274,11 @@ describe("formatGeneratedAt", () => {
     expect(formatGeneratedAt("")).toBeNull();
   });
 
-  it("formats a timestamp for the header stamp", () => {
-    // Not an exact literal: `formatGeneratedAt` deliberately does not pin a
-    // timezone (the page's original behaviour), so the day can shift by one
-    // depending on where the test runs. The golden in
-    // src/routes/index.render.test.tsx pins TZ=UTC and asserts the exact
-    // string; this asserts only the shape.
-    expect(formatGeneratedAt("2026-08-15T09:30:00.000Z")).toMatch(
-      /^\w{3} \d{1,2}, \d{4}$/
-    );
+  it("shows the UTC day in every time zone", () => {
+    // Late evening in UTC is already the next day in Vietnam. The prerendered
+    // HTML has the UTC day, so the browser has to render the same one.
+    expect(formatGeneratedAt("2026-08-15T23:30:00.000Z")).toBe("Aug 15, 2026");
+    expect(formatGeneratedAt("2026-08-15T00:30:00.000Z")).toBe("Aug 15, 2026");
   });
 });
 

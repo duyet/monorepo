@@ -247,10 +247,9 @@ export function resolvePageViews(
  * The "Last updated …" stamp under the page title.
  *
  * Returns null when Cloudflare never reported a generation time, which the
- * header renders as a plain "Last 30 days" instead. Note the timezone is left
- * to the runtime here, unlike `shortDate` which pins UTC: a calendar date that
- * drifts by one day across the two renders of a prerender is a real bug, and
- * the original page had the same behaviour.
+ * header renders as a plain "Last 30 days" instead. The zone is pinned to UTC,
+ * like `shortDate`: the page is prerendered in UTC, so a local date would not
+ * match the HTML for part of the day and React would report a hydration error.
  */
 export function formatGeneratedAt(generatedAt: string): string | null {
   return generatedAt
@@ -258,6 +257,7 @@ export function formatGeneratedAt(generatedAt: string): string | null {
         day: "numeric",
         month: "short",
         year: "numeric",
+        timeZone: "UTC",
       })
     : null;
 }
