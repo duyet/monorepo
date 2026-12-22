@@ -1,6 +1,10 @@
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { SiteFooter } from "../SiteFooter";
+
+const HOME_PUBLIC = resolve(__dirname, "../../../apps/home/public");
 
 describe("SiteFooter", () => {
   it("renders social handles and no copyright year", () => {
@@ -40,5 +44,16 @@ describe("SiteFooter", () => {
     expect(container.textContent).toContain("Summa");
     expect(container.textContent).toContain("Aesthetic");
     expect(container.textContent).not.toContain("ShareHTML");
+  });
+
+  it("shows a logo that exists before every project, and nowhere else", () => {
+    const { container } = render(<SiteFooter />);
+    const icons = [...container.querySelectorAll("a > img")];
+    expect(icons).toHaveLength(8);
+    for (const icon of icons) {
+      expect(icon.getAttribute("alt")).toBe("");
+      const file = new URL(icon.getAttribute("src") ?? "").pathname;
+      expect(existsSync(`${HOME_PUBLIC}${file}`), file).toBe(true);
+    }
   });
 });

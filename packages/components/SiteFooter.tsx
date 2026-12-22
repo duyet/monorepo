@@ -13,6 +13,8 @@ import { SocialHandles } from "./SocialHandles";
 export interface SiteFooterLink {
   label: string;
   href: string;
+  /** Small square image before the label. */
+  icon?: string;
 }
 
 export interface SiteFooterProps {
@@ -43,16 +45,17 @@ function tagged(
   }));
 }
 
-const FOOTER_PROJECT_LABELS = new Set([
-  "AnyRouter",
-  "ClickHouse Monitor",
-  "AI;DR",
-  "Templatebot",
-  "Agent State",
-  "OMA",
-  "Summa",
-  "Aesthetic",
-]);
+/** Projects in the footer, with their logo in apps/home/public/logos. */
+const FOOTER_PROJECT_LOGOS: Record<string, string> = {
+  AnyRouter: "anyrouter.svg",
+  "ClickHouse Monitor": "chmonitor.svg",
+  "AI;DR": "aidr.svg",
+  Templatebot: "templatebot.svg",
+  "Agent State": "agentstate.svg",
+  OMA: "oma.svg",
+  Summa: "summa.svg",
+  Aesthetic: "duyet.svg",
+};
 
 function footerGroups(source: string): FooterGroup[] {
   return [
@@ -74,8 +77,12 @@ function footerGroups(source: string): FooterGroup[] {
     {
       heading: "Projects",
       items: tagged(
-        PROJECT_BACKLINKS.filter((p) => FOOTER_PROJECT_LABELS.has(p.label)).map(
-          (p) => ({ label: p.label, href: p.href })
+        PROJECT_BACKLINKS.filter((p) => p.label in FOOTER_PROJECT_LOGOS).map(
+          (p) => ({
+            label: p.label,
+            href: p.href,
+            icon: `https://duyet.net/logos/${FOOTER_PROJECT_LOGOS[p.label]}`,
+          })
         ),
         source,
         "footer-projects"
@@ -183,6 +190,22 @@ export function SiteFooter({
                 rel={referralRel(item.href)}
                 className={LINK}
               >
+                {item.icon ? (
+                  <img
+                    src={item.icon}
+                    alt=""
+                    width={14}
+                    height={14}
+                    loading="lazy"
+                    decoding="async"
+                    className={cn(
+                      "mr-1.5 inline-block size-3.5 align-[-0.125em]",
+                      // A white mark without its own tile.
+                      item.icon.endsWith("/anyrouter.svg") &&
+                        "rounded-[3px] bg-[#111] p-[2px]"
+                    )}
+                  />
+                ) : null}
                 {item.label}
               </a>
             ))}
