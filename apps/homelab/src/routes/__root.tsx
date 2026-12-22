@@ -79,14 +79,14 @@ function RootComponent() {
           defaultTheme="dark"
           enableSystem={false}
         >
-          <ArtBackground art="iznik" />
+          <ArtBackground art="loom" />
           <div className="relative flex min-h-screen flex-col justify-between overflow-x-hidden text-foreground subpixel-antialiased">
             <SiteHeader currentApp="homelab" hideThemeToggle />
             <main className="relative z-10 flex-grow">
               <Outlet />
             </main>
             <ExploreApps currentApp="homelab" />
-            <SiteFooter art="iznik" />
+            <SiteFooter art="loom" />
           </div>
         </ThemeProvider>
         <Scripts />

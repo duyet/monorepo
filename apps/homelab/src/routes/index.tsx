@@ -1,4 +1,5 @@
 import { ErrorBoundary, SecHead } from "@duyet/components";
+import { WordArt } from "@duyet/components/art/ArtCanvas";
 import { tw } from "@duyet/components/editorial/tw";
 import { createFileRoute } from "@tanstack/react-router";
 import { ClusterOverview } from "@/components/dashboard/ClusterOverview";
@@ -42,6 +43,7 @@ function HomelabPage() {
   return (
     <div>
       <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12 pb-6">
+        <WordArt word="homelab" className="mb-5" />
         <h1 className={tw.pageTitle}>Homelab, a k3s cluster.</h1>
         <p className={tw.lead}>{INTRO}</p>
         <div className="mt-[16px] flex flex-wrap items-center gap-5 font-mono text-[13px] text-muted-foreground">

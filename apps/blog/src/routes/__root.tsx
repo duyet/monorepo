@@ -111,12 +111,12 @@ function RootComponent() {
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider>
-          <ArtBackground art="jasmine" />
+          <ArtBackground art="leaf" />
           <SiteHeader currentApp="blog" />
           <main className="min-h-[70vh]">
             <Outlet />
           </main>
-          <SiteFooter art="jasmine" referralSource="blog.duyet.net" />
+          <SiteFooter art="leaf" referralSource="blog.duyet.net" />
           <Analytics />
           <ServiceWorkerRegister />
         </ThemeProvider>

@@ -57,13 +57,36 @@ export const Route = createFileRoute("/")({
   }),
 });
 
-const recentPosts = (
-  rawBlogPosts as { slug: string; title: string; date: string }[]
-).slice(0, 6);
+interface RawPost {
+  slug: string;
+  title: string;
+  date: string;
+  thumbnail?: string;
+  parent?: string;
+}
+
+const topLevelPosts = (rawBlogPosts as RawPost[]).filter((p) => !p.parent);
+const recentPosts = topLevelPosts
+  .slice(0, 6)
+  .map(({ slug, title, date, thumbnail }) => ({
+    slug,
+    title,
+    date,
+    thumbnail,
+  }));
+
+const postsPerYear = topLevelPosts.reduce<Record<string, number>>(
+  (years, { date }) => {
+    const year = date.slice(0, 4);
+    years[year] = (years[year] ?? 0) + 1;
+    return years;
+  },
+  {}
+);
 
 const recentNotes = (
   rawNotes as { id: string; title: string; date: string }[]
-).slice(0, 5);
+).slice(0, 4);
 
 const FEATURED: { name: string; tag: string; label: string }[] = [
   { name: "AnyRouter", tag: "AI Infra", label: "anyrouter.dev" },
@@ -138,7 +161,11 @@ function HomePage() {
         </Reveal>
       </section>
 
-      <BlogTeaser posts={recentPosts} notes={recentNotes} />
+      <BlogTeaser
+        posts={recentPosts}
+        postsPerYear={postsPerYear}
+        notes={recentNotes}
+      />
     </>
   );
 }

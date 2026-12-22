@@ -106,7 +106,7 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground art="fruit" />
+          <ArtBackground art="weather" />
           <div className="min-h-screen">
             <SiteHeader currentApp="photos" />
             <main className="relative z-10 pb-16">
@@ -114,7 +114,7 @@ function RootComponent() {
                 <Outlet />
               </div>
             </main>
-            <SiteFooter art="fruit" />
+            <SiteFooter art="weather" />
           </div>
           <Analytics />
         </ThemeProvider>

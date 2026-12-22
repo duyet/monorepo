@@ -293,16 +293,19 @@ Since 2026-12 every public app shares one look, asked for by the owner: the calm
 
 ### Background Art
 
-- `<ArtBackground />` mounts once in each app root, inside `ThemeProvider`. It is fixed at `-z-10`, so an opaque page wrapper or `body` background hides it. Only `html` has a background.
-- It is CSS only: three pixel tiles (`--rd-art-far`, `--rd-art-near`, `--rd-art-spark`) used as masks, in three colors of the app's pattern. It stays out of the text column, stops for reduced motion, and does not print.
-- `SiteFooter` ends every page with that pattern. Pass the same `art` to both (`daisy`, `jasmine`, `fruit`, `iznik`); dark mode always shows `cranes`.
-- Patterns and the ten home panels are generated: `pnpm --filter @duyet/components run art` runs `packages/components/art/generate.mjs` (sharp, d3-shape, roughjs, simplex-noise). The patterns are The Met open-access (CC0) textiles from aesthetic.duyet.net. Do not use the landscapes there as decoration: they belong to their authors.
+- All art is drawn in the browser by `packages/components/art/engine.js`: four families (`cells`, `dial`, `grain`, `collage`), 22 variants, 18 palettes, any seed. The same spec always gives the same picture. There are no image files to generate.
+- `art/arts.ts` picks the pictures: `SITE_ARTS` (one per app, for footer and margins), `WORD_ARTS` (the word that opens a page), `artAt(i)` for lists, `artFor(slug)` for a picture that stays with a post.
+- `art/ArtCanvas.tsx` has the components. `<ArtCanvas art look="picture|band|text" play="always|hover|never">`, `<WordArt word>`, `<Mist>`. They server-render an empty canvas on a flat color, then load `art/live.ts` (engine included) when the canvas comes near the viewport. `live.ts` stops off screen, draws one still for reduced motion, and rests longer after a slow frame.
+- `WordArt` keeps the word as real text under the canvas, so it works for search engines and without scripts. It needs Geist 800, which `brand/fonts.ts` loads.
+- `<Glyph name seed n>` is plain SVG and is in the prerendered HTML. Round every coordinate it prints: the server and the browser must agree.
+- `<ArtBackground />` mounts once in each app root, inside `ThemeProvider`. It is fixed at `-z-10`, so an opaque page wrapper or `body` background hides it. Only `html` has a background. It stays out of the text column and does not print.
+- Pass the same `art` to `ArtBackground` and `SiteFooter` (`garden`, `leaf`, `weather`, `loom`); dark mode always shows `night`.
 
 ### Layout Pattern
 
 - `SiteHeader` and `SiteFooter` on every app, content at `max-w-[var(--rd-maxw)] px-[var(--rd-pad)]`. Set that padding once per page.
 - Left-aligned page header: title, one lead sentence, mono meta line (`editorial/PageHero`).
-- One column of 640px at every width. Lists are single-line rows (`editorial/Row` inside `tw.row`); `editorial/Split` stacks a section head on its rows. Only small number tiles and image galleries sit side by side.
+- One column of 640px at every width. Index pages open with `PageHero word=…` and a `<Blocks>` wall. Spread `block({ tone, span })` on the link itself; spans are sixths of the row. Long lists are rows (`editorial/Row` inside `tw.row`); `editorial/Split` stacks a section head on its rows.
 - Keep section rhythm simple. Do not nest cards inside cards.
 - For visual app showcases, use existing local screenshots/assets.
 

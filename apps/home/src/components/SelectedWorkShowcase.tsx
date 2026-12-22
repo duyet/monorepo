@@ -1,9 +1,9 @@
 "use client";
 
-import { Row } from "@duyet/components/editorial/Row";
+import { ArtCanvas } from "@duyet/components/art/ArtCanvas";
+import { artAt, BASE_COLOR } from "@duyet/components/art/arts";
 import { useEffect, useState } from "react";
 import { addUtmParams } from "../../app/lib/utm";
-import { panelFor } from "../data/panels";
 import type { AppItem } from "../data/projects";
 import { tw } from "../lib/tw";
 import { ProjectBlogLinks } from "./ProjectBlogLinks";
@@ -34,19 +34,19 @@ interface SelectedWorkShowcaseProps {
   more: AppItem[];
 }
 
-/** The logo sits in the calm right third every panel keeps free. */
+/** Art on the left, the logo on a dark shade of the same color on the right. */
 function Panel({ item, index }: { item: AppItem; index: number }) {
   const logo = item.showcaseLogo ?? item.logoDark ?? item.logo;
+  const art = artAt(index);
   return (
-    <div className="relative aspect-[5/2] w-full overflow-hidden bg-[var(--rd-surface)]">
-      <img
-        src={panelFor(index)}
-        alt=""
-        width={1280}
-        height={512}
-        className="block h-full w-full object-cover"
-      />
-      <div className="absolute inset-y-0 right-0 grid w-[33.6%] place-items-center px-[4%]">
+    <div className="grid aspect-[2/1] w-full grid-cols-[minmax(0,1fr)_34%] sm:aspect-[5/2]">
+      <ArtCanvas art={art} />
+      <div
+        className="grid place-items-center px-[12%]"
+        style={{
+          backgroundColor: `color-mix(in oklab, ${BASE_COLOR[art.palette]} 42%, #0a0a0a)`,
+        }}
+      >
         {logo ? (
           <img
             src={logo}
@@ -54,11 +54,11 @@ function Panel({ item, index }: { item: AppItem; index: number }) {
             className={
               item.showcaseWordmark
                 ? "h-auto w-full"
-                : "max-h-[42%] w-[52%] object-contain"
+                : "max-h-[42%] w-[68%] object-contain"
             }
           />
         ) : (
-          <span className="text-center font-mono text-[clamp(0.875rem,3vw,1.25rem)] leading-[1.2] tracking-[-0.03em] text-white">
+          <span className="text-center font-mono text-[clamp(0.875rem,3vw,1.25rem)] leading-[1.2] tracking-[-0.03em] break-words text-white">
             {item.domain ?? item.name}
           </span>
         )}
@@ -103,8 +103,8 @@ export function SelectedWorkShowcase({
       onBlur={() => setPaused(false)}
     >
       <Panel item={current.item} index={active} />
-      {/* Fixed height: the list below must not move when the project changes. */}
-      <div className="mt-3 mb-3 h-[7.5rem] overflow-hidden sm:h-[4.75rem]">
+      {/* Fixed height: the tiles below must not move when the project changes. */}
+      <div className="mt-4 mb-4 h-[7.5rem] overflow-hidden sm:h-[4.75rem]">
         <p className="m-0 line-clamp-3 text-[0.9375rem] leading-[1.6] text-[var(--rd-text-2)] sm:line-clamp-2">
           {current.item.description}
         </p>
@@ -130,41 +130,42 @@ export function SelectedWorkShowcase({
         </div>
       </div>
 
-      {featured.map(({ item, tag, label }, i) => (
-        <a
-          key={item.name}
-          href={hrefOf(item, "selected")}
-          target="_blank"
-          rel="noopener noreferrer"
-          onMouseEnter={() => setActive(i)}
-          onFocus={() => setActive(i)}
-          className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
-        >
-          <Row
-            title={<span className="font-medium">{label}</span>}
-            desc={item.description}
-            meta={tag}
-          />
-        </a>
-      ))}
+      <div className="grid grid-cols-2 gap-x-2 gap-y-5 sm:grid-cols-3">
+        {featured.map(({ item, tag, label }, i) => (
+          <a
+            key={item.name}
+            href={hrefOf(item, "selected")}
+            target="_blank"
+            rel="noopener noreferrer"
+            onMouseEnter={() => setActive(i)}
+            onFocus={() => setActive(i)}
+            className="group min-w-0 text-inherit no-underline last:max-sm:col-span-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rd-ring)]"
+          >
+            <ArtCanvas art={artAt(i)} play="hover" className="h-28 sm:h-32" />
+            <span className="mt-2 block truncate text-[0.9375rem] leading-[1.4] font-medium text-[var(--rd-text)] decoration-[var(--rd-text-4)] underline-offset-[3px] group-hover:underline">
+              {label}
+            </span>
+            <span className="block text-[0.8125rem] text-[var(--rd-text-3)]">
+              {tag}
+            </span>
+          </a>
+        ))}
+      </div>
 
       {more.length > 0 ? (
-        <p className="m-0 mt-2 text-[0.9375rem] leading-[1.6] text-[var(--rd-text-3)] max-sm:leading-[2.2]">
-          Also:{" "}
-          {more.map((item, i) => (
-            <span key={item.name}>
-              {i > 0 ? ", " : ""}
-              <a
-                href={hrefOf(item, "more")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[var(--rd-text-2)] no-underline hover:text-[var(--rd-text)]"
-              >
-                {item.name}
-              </a>
-            </span>
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          {more.map((item) => (
+            <a
+              key={item.name}
+              href={hrefOf(item, "more")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={tw.btnGhost}
+            >
+              {item.name}
+            </a>
           ))}
-        </p>
+        </div>
       ) : null}
     </div>
   );

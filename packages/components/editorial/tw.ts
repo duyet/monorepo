@@ -5,8 +5,6 @@ const BTN =
 
 export const tw = {
   wrap: "mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)]",
-  /** Site name on an index page. The one place a title is set in mono. */
-  display: `m-0 ${MONO} text-[1.375rem] font-normal tracking-[-0.03em] leading-[1.3] text-[var(--rd-text)]`,
   pageTitle:
     "m-0 text-[1.75rem] font-medium tracking-[-0.025em] leading-[1.2] text-[var(--rd-text)] text-balance",
   secTitle:

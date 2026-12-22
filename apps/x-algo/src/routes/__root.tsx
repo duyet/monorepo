@@ -87,7 +87,7 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground art="fruit" />
+          <ArtBackground art="weather" />
           <div className="min-h-screen text-foreground">
             <SiteHeader
               currentApp="x-algo"
@@ -103,7 +103,7 @@ function RootComponent() {
                 <Outlet />
               </div>
             </main>
-            <SiteFooter art="fruit" />
+            <SiteFooter art="weather" />
           </div>
         </ThemeProvider>
         <Analytics />

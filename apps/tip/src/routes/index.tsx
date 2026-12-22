@@ -1,3 +1,4 @@
+import { WordArt } from "@duyet/components/art/ArtCanvas";
 import { tw } from "@duyet/components/editorial/tw";
 import { createFileRoute } from "@tanstack/react-router";
 import { KOFI_PROFILE_URL, KOFI_URL } from "../lib/site";
@@ -14,7 +15,7 @@ function Page() {
           top padding. */}
       <div className="my-auto flex w-full max-w-[640px] flex-col gap-8 sm:gap-10">
         <header>
-          <p className={tw.eyebrow}>Support</p>
+          <WordArt word="coffee" className="mb-5" />
           <h1 className={tw.pageTitle}>Buy me a coffee</h1>
           <p className={tw.lead}>
             If something here helped you, a small tip keeps everything up and

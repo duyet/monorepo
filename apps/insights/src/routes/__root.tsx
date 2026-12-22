@@ -77,7 +77,7 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground art="iznik" />
+          <ArtBackground art="loom" />
           <div className="min-h-screen text-foreground overflow-x-hidden flex flex-col">
             <SiteHeader currentApp="insights" />
 
@@ -86,7 +86,7 @@ function RootComponent() {
             </main>
 
             <ExploreApps currentApp="insights" />
-            <SiteFooter art="iznik" owner="Duyet Le" />
+            <SiteFooter art="loom" owner="Duyet Le" />
           </div>
 
           <Analytics />

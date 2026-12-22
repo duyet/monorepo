@@ -1,3 +1,5 @@
+import { ArtCanvas } from "@duyet/components/art/ArtCanvas";
+import { artFor } from "@duyet/components/art/arts";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { addUtmParams } from "../../../app/lib/utm";
@@ -12,7 +14,7 @@ type Product = {
   name: string;
   eyebrow: string;
   summary: string;
-  image: string;
+  image?: string;
   url: string;
   year: string;
   role: string;
@@ -27,7 +29,6 @@ const products: Product[] = [
     name: "AnyRouter",
     eyebrow: "AI gateway product",
     summary: "One API for every AI model.",
-    image: "/art/dial-rust.webp",
     url: "https://anyrouter.dev",
     year: "2026",
     role: "Design, engineering, docs",
@@ -139,6 +140,16 @@ function ProductPage() {
             {product.summary}
           </p>
         </header>
+
+        {product.image ? (
+          <img
+            src={product.image}
+            alt={`${product.name} screenshot`}
+            className="mt-8 block w-full"
+          />
+        ) : (
+          <ArtCanvas art={artFor(product.slug)} className="mt-8 aspect-[5/2]" />
+        )}
 
         <p className="mt-12 text-base leading-relaxed">{product.overview}</p>
 

@@ -33,18 +33,11 @@ function ProjectsPage() {
   return (
     <div className="min-h-screen">
       <PageHero
-        title={
-          <>
-            Projects
-            <span className="ml-3 align-top font-[family-name:var(--font-mono)] text-sm text-[var(--rd-text-3)]">
-              {apps.length}
-            </span>
-          </>
-        }
-        lead="Products, tools, and open source — most of it live on a subdomain or a GitHub repo."
+        word="projects"
+        lead={`${apps.length} products, tools, and open source repos. Most of them are live.`}
         meta={`Built ${formatBuiltTime(BUILT_AT)}`}
       />
-      <main className={`${tw.wrap} pt-6`}>
+      <main className={`${tw.wrap} pt-8`}>
         <ProjectsCatalog />
       </main>
     </div>

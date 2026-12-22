@@ -13,17 +13,6 @@
   --radius-2xl: 0px;
   --radius-3xl: 0px;
   --radius-4xl: 0px;
-  --animate-art-drift: art-drift linear infinite;
-
-  @keyframes art-drift {
-    to {
-      transform: translate3d(
-        calc(var(--art-tile) * -1),
-        calc(var(--art-tile) * -1),
-        0
-      );
-    }
-  }
 }
 
 @theme inline {
@@ -105,11 +94,6 @@
     --rd-maxw: 680px;
     --rd-pad: 20px;
     --rd-nav-h: 52px;
-
-    /* Background art, drawn by <ArtBackground>. Masks; the color comes from the footer pattern. */
-    --rd-art-far: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='720'%3E%3Cpath d='M154 404h2v2h-2zM74 548h2v2h-2zM374 596h2v2h-2zM519 219h2v2h-2zM88 444h2v2h-2zM71 246h2v2h-2zM564 434h2v2h-2zM579 126h2v2h-2zM645 642h2v2h-2zM590 599h2v2h-2zM50 226h2v2h-2zM570 136h2v2h-2zM429 147h2v2h-2zM584 315h2v2h-2zM105 595h2v2h-2zM381 99h2v2h-2zM577 61h2v2h-2zM508 696h2v2h-2zM321 476h2v2h-2zM370 306h2v2h-2zM184 715h2v2h-2zM83 588h2v2h-2zM537 506h2v2h-2zM459 294h2v2h-2zM120 524h2v2h-2zM168 350h2v2h-2zM500 431h2v2h-2zM684 79h2v2h-2zM348 711h2v2h-2zM608 508h2v2h-2zM70 95h2v2h-2zM485 713h2v2h-2zM62 317h2v2h-2zM291 395h2v2h-2zM23 472h2v2h-2zM172 625h2v2h-2zM505 60h2v2h-2zM294 132h2v2h-2zM407 400h2v2h-2zM82 170h2v2h-2zM411 562h2v2h-2zM140 440h2v2h-2zM425 367h2v2h-2zM236 154h2v2h-2zM180 154h2v2h-2zM674 238h2v2h-2z'/%3E%3C/svg%3E");
-    --rd-art-near: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='960'%3E%3Cpath d='M428 706h3v3h-3zM650 288h4v4h-4zM863 221h4v4h-4zM827 524h4v4h-4zM517 540h3v3h-3zM807 3h3v3h-3zM379 955h3v3h-3zM70 148h4v4h-4zM943 238h3v3h-3zM447 756h3v3h-3zM630 452h4v4h-4zM336 553h3v3h-3zM710 118h4v4h-4zM23 158h4v4h-4zM127 828h3v3h-3zM464 164h3v3h-3zM410 496h4v4h-4zM191 681h3v3h-3zM481 886h3v3h-3zM76 798h3v3h-3zM213 689h3v3h-3zM125 573h3v3h-3zM572 846h4v4h-4zM205 349h4v4h-4zM908 548h3v3h-3zM298 373h4v4h-4zM513 395h4v4h-4zM496 395h4v4h-4zM27 854h4v4h-4zM162 735h3v3h-3z'/%3E%3C/svg%3E");
-    --rd-art-spark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1280' height='1280'%3E%3Cpath d='M621 211h4v4h-4zM980 317h5v5h-5zM136 40h4v4h-4zM1125 592h5v5h-5zM454 1065h4v4h-4zM566 353h5v5h-5zM536 439h4v4h-4z'/%3E%3C/svg%3E");
 
     --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "Geist Mono", ui-monospace, monospace;

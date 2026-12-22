@@ -1,6 +1,7 @@
+import { Reveal } from "@duyet/components";
+import { WordArt } from "@duyet/components/art/ArtCanvas";
 import { tw } from "@duyet/components/editorial/tw";
 import { createFileRoute } from "@tanstack/react-router";
-import { Eyebrow, Reveal } from "@duyet/components";
 import { StaticView } from "@/components/StaticView";
 import { models, syncedAt, years } from "@/lib/data";
 import { formatSyncTime } from "@/lib/sync-time";
@@ -20,11 +21,9 @@ function LLMTimelinePage() {
       {/* Hero — mirrors the home (duyet.net) brand treatment */}
       <Reveal>
         <header className="pt-[clamp(6px,1.5vw,16px)]">
-          <Eyebrow>LLM TIMELINE</Eyebrow>
-          <h1 className={`${tw.pageTitle} !mt-3`}>
-            Every language model, from{" "}
-            {firstYear}&ndash;{latestYear}
-            .
+          <WordArt word="timeline" className="mb-5" />
+          <h1 className={tw.pageTitle}>
+            Every language model, from {firstYear}&ndash;{latestYear}.
           </h1>
           <p className={tw.lead}>
             An interactive timeline of {stats.models.toLocaleString()} language

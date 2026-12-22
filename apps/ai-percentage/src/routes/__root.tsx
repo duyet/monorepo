@@ -77,7 +77,7 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground art="jasmine" />
+          <ArtBackground art="leaf" />
           <div className="min-h-screen text-foreground">
             <SiteHeader currentApp="ai-percentage" />
             <main className="relative z-10">
@@ -85,7 +85,7 @@ function RootComponent() {
                 <Outlet />
               </div>
             </main>
-            <SiteFooter art="jasmine" />
+            <SiteFooter art="leaf" />
           </div>
         </ThemeProvider>
         <Analytics />

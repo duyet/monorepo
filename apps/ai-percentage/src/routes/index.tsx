@@ -1,3 +1,4 @@
+import { WordArt } from "@duyet/components/art/ArtCanvas";
 import { tw } from "@duyet/components/editorial/tw";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
@@ -22,7 +23,7 @@ export function Page() {
         <header className={tw.pageHead}>
           <div className="grid gap-4">
             <div>
-              <p className={tw.eyebrow}>AI code signal</p>
+              <WordArt word="ai %" className="mb-5" />
               <h1 className={tw.pageTitle}>
                 Measuring how much code is written with AI.
               </h1>

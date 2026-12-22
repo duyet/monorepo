@@ -103,7 +103,7 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground art="iznik" />
+          <ArtBackground art="loom" />
           <div className="min-h-screen overflow-x-hidden text-foreground">
             <SiteHeader currentApp="llm-timeline" />
             <main className="relative z-10">
@@ -111,7 +111,7 @@ function RootComponent() {
                 <Outlet />
               </div>
             </main>
-            <SiteFooter art="iznik" />
+            <SiteFooter art="loom" />
           </div>
         </ThemeProvider>
         <Analytics />

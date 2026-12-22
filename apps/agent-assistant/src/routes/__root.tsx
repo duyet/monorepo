@@ -89,7 +89,7 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground art="fruit" />
+          <ArtBackground art="weather" />
           <div className="min-h-screen relative text-[color:var(--foreground)] overflow-x-hidden flex flex-col justify-between">
             <div className="w-full flex flex-col relative z-20">
               <SiteNavV2

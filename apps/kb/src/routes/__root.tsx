@@ -138,7 +138,7 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <ArtBackground art="fruit" />
+          <ArtBackground art="weather" />
           <div className="min-h-screen text-foreground">
             <SiteHeader
               currentApp="kb"
@@ -146,7 +146,7 @@ function RootComponent() {
               activeHref={pathname}
             />
             <Outlet />
-            {pathname !== "/" && <SiteFooter art="fruit" />}
+            {pathname !== "/" && <SiteFooter art="weather" />}
           </div>
         </ThemeProvider>
         <Analytics />

@@ -1,3 +1,4 @@
+import { WordArt } from "@duyet/components/art/ArtCanvas";
 import { tw } from "@duyet/components/editorial/tw";
 import type { Photo } from "@/lib/types";
 import PhotoGrid from "./PhotoGrid";
@@ -31,7 +32,7 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
       <div>
         <div className={`${tw.wrap} pt-12 pb-2`}>
           <section aria-labelledby="intro-heading">
-            <p className={tw.eyebrow}>Photos</p>
+            <WordArt word="photos" className="mb-5" />
             <h1 id="intro-heading" className={tw.pageTitle}>
               Photography Collection
             </h1>

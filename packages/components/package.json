@@ -14,8 +14,7 @@
   "scripts": {
     "clean": "rm -rf .turbo && rm -rf node_modules && rm -rf dist",
     "test": "vitest run",
-    "check-types": "tsrs --noEmit",
-    "art": "node art/generate.mjs"
+    "check-types": "tsrs --noEmit"
   },
   "dependencies": {
     "@duyet/libs": "*",
@@ -53,11 +52,7 @@
     "@testing-library/react": "^16.3.2",
     "@types/react": "^19.1.4",
     "@types/react-dom": "^19.1.5",
-    "d3-shape": "^3.2.0",
     "happy-dom": "^21.0.0",
-    "roughjs": "^4.6.6",
-    "sharp": "*",
-    "simplex-noise": "^4.0.3",
     "tsup": "^8.0.0",
     "typescript": "*"
   },

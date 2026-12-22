@@ -5,8 +5,9 @@ import {
   referralTarget,
   withReferral,
 } from "@duyet/urls/referral";
-import type { ReactNode } from "react";
-import { type ArtName, DARK_ART, PATTERNS } from "./art/patterns";
+import { type ReactNode, useState } from "react";
+import { ArtCanvas } from "./art/ArtCanvas";
+import { type ArtName, DARK_ART, SITE_ARTS } from "./art/arts";
 import { SocialHandles } from "./SocialHandles";
 
 export interface SiteFooterLink {
@@ -22,7 +23,7 @@ export interface SiteFooterProps {
   children?: ReactNode;
   /** utm_source / ref for outbound project backlinks. */
   referralSource?: string;
-  /** Pattern of the band that closes the page. */
+  /** Art of the band that closes the page. */
   art?: ArtName;
 }
 
@@ -127,16 +128,24 @@ function FooterRow({
   );
 }
 
-/** Full-width pattern, drawn as pixels that dissolve into the page. */
-function ArtBand({ art, className }: { art: ArtName; className: string }) {
+const ART_SOURCE =
+  "https://github.com/duyet/monorepo/tree/main/packages/components/art";
+
+/** Full-width art, drawn as pixels that dissolve into the page. */
+function ArtBand({
+  art,
+  seed,
+  className,
+}: {
+  art: ArtName;
+  seed: number;
+  className: string;
+}) {
   return (
-    <div
-      aria-hidden="true"
-      className={cn(
-        "h-[255px] bg-[length:960px_auto] bg-top bg-no-repeat [image-rendering:pixelated] sm:h-[370px] sm:bg-[length:max(100%,1440px)_auto] print:hidden",
-        className
-      )}
-      style={{ backgroundImage: `url(${PATTERNS[art].src})` }}
+    <ArtCanvas
+      art={{ ...SITE_ARTS[art], seed: SITE_ARTS[art].seed + seed }}
+      look="band"
+      className={cn("h-[255px] sm:h-[370px] print:hidden", className)}
     />
   );
 }
@@ -146,13 +155,15 @@ export function SiteFooter({
   className,
   children,
   referralSource = "duyet.net",
-  art = "daisy",
+  art = "garden",
 }: SiteFooterProps) {
   const base = footerGroups(referralSource);
   const groups =
     links && links.length > 0
       ? [...base, { heading: "Links", items: links }]
       : base;
+
+  const [seed, setSeed] = useState(0);
 
   return (
     <footer className={cn("w-full", className)}>
@@ -177,23 +188,39 @@ export function SiteFooter({
         </FooterRow>
         <FooterRow label="Art">
           <a
+            href={ART_SOURCE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={LINK}
+          >
+            <span className="dark:hidden">{SITE_ARTS[art].title}</span>
+            <span className="hidden dark:inline">
+              {SITE_ARTS[DARK_ART].title}
+            </span>
+            , drawn in code
+          </a>
+          <button
+            type="button"
+            onClick={() => setSeed((n) => n + 1)}
+            className={cn(LINK, "cursor-pointer border-0 bg-transparent p-0")}
+          >
+            Shuffle
+          </button>
+          <a
             href={withReferral("https://aesthetic.duyet.net", {
               source: referralSource,
               campaign: "footer-art",
-              content: PATTERNS[art].title,
+              content: SITE_ARTS[art].title,
             })}
             className={LINK}
           >
-            <span className="dark:hidden">{PATTERNS[art].title}</span>
-            <span className="hidden dark:inline">
-              {PATTERNS[DARK_ART].title}
-            </span>
+            More patterns
           </a>
         </FooterRow>
         {children ? <div className="mt-4">{children}</div> : null}
       </div>
-      <ArtBand art={art} className="dark:hidden" />
-      <ArtBand art={DARK_ART} className="hidden dark:block" />
+      <ArtBand art={art} seed={seed} className="dark:hidden" />
+      <ArtBand art={DARK_ART} seed={seed} className="hidden dark:block" />
     </footer>
   );
 }

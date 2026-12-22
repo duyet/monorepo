@@ -1,5 +1,6 @@
+import { WordArt } from "@duyet/components/art/ArtCanvas";
+import { Link } from "@tanstack/react-router";
 import { tw } from "../lib/tw";
-import { HeroStory } from "./HeroStory";
 
 const SOCIALS = [
   { href: "https://github.com/duyet", label: "GitHub" },
@@ -9,13 +10,19 @@ const SOCIALS = [
 
 export function HomeHero() {
   return (
-    <section className={`${tw.wrap} pt-12`}>
-      <h1 className={tw.display}>AI/Data Engineer</h1>
-      <p className={`${tw.leadBare} mt-1 mb-3.5`}>
-        Building agent workflows and the data platform underneath them.
-      </p>
-      <HeroStory />
-      <nav className="mt-3.5 flex flex-wrap gap-x-4" aria-label="Social">
+    <section className={`${tw.wrap} pt-10 sm:pt-16`}>
+      <WordArt word="duyet" />
+      <h1 className="mt-5 mb-0 text-[1.75rem] leading-[1.15] font-medium tracking-[-0.03em] text-balance text-[var(--rd-text)] sm:text-[2rem]">
+        AI/Data Engineer, building agent workflows and the data platform
+        underneath them.
+      </h1>
+      <nav
+        className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2"
+        aria-label="Social"
+      >
+        <Link to="/about" className={tw.btnPrimary}>
+          About me
+        </Link>
         {SOCIALS.map(({ href, label }) => (
           <a key={href} href={href} className={`${tw.link} max-sm:py-2`}>
             {label}

@@ -1,3 +1,4 @@
+import { WordArt } from "@duyet/components/art/ArtCanvas";
 import { tw } from "@duyet/components/editorial/tw";
 import { createFileRoute } from "@tanstack/react-router";
 import { Pipeline } from "../components/Pipeline";
@@ -15,15 +16,14 @@ function Page() {
   return (
     <article className="space-y-16">
       <header className={tw.pageHead}>
-        <p className={tw.eyebrow}>
-          For You · open-sourced 2026
-        </p>
+        <WordArt word="x algo" className="mb-5" />
+        <p className={tw.eyebrow}>For You · open-sourced 2026</p>
         <h1 className={tw.pageTitle}>
           X ranks posts by what it thinks you will do next.
         </h1>
         <p className={tw.lead}>
-          Copy-link is 40× a like. One report wipes about 468 likes. This
-          page is the production weights from{" "}
+          Copy-link is 40× a like. One report wipes about 468 likes. This page
+          is the production weights from{" "}
           <a className="underline underline-offset-4" href={SOURCE_REPO}>
             xai-org/x-algorithm
           </a>

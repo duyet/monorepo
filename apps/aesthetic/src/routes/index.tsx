@@ -1,3 +1,4 @@
+import { WordArt } from "@duyet/components/art/ArtCanvas";
 import { tw } from "@duyet/components/editorial/tw";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
@@ -46,9 +47,8 @@ function Page() {
   return (
     <>
       <header className="mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-[clamp(2.5rem,6vw,4.5rem)] pb-6">
-        <h1 className={tw.pageTitle}>
-          Backgrounds & designs
-        </h1>
+        <WordArt word="aesthetic" className="mb-5" />
+        <h1 className={tw.pageTitle}>Backgrounds & designs</h1>
         <p className="mt-3 text-sm text-muted-foreground">
           {patterns.length} collected, scored and credited.
         </p>

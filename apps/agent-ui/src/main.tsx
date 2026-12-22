@@ -64,7 +64,7 @@ if (!alreadyBooted) {
   createRoot(rootElement).render(
     <StrictMode>
       <ThemeProvider>
-        <ArtBackground art="fruit" />
+        <ArtBackground art="weather" />
         {canUseClerk ? (
           <ClerkProvider publishableKey={publishableKey}>
             <App />

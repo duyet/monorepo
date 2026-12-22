@@ -1,11 +1,11 @@
 import { cn } from "@duyet/libs/utils";
-import { tw } from "../lib/tw";
 import {
   ClearIcon,
   GridIcon,
   ListIcon,
   SearchIcon,
 } from "../components/urls/icons";
+import { tw } from "../lib/tw";
 import type { ViewMode } from "./filter-utils";
 
 export function ProjectsSearchBar({

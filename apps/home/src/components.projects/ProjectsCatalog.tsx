@@ -10,7 +10,7 @@ const VIEW_KEY = "projects-view";
 
 export function ProjectsCatalog() {
   const [query, setQuery] = useState("");
-  const [view, setView] = useState<ViewMode>("list");
+  const [view, setView] = useState<ViewMode>("grid");
 
   useEffect(() => {
     const saved = localStorage.getItem(VIEW_KEY) as ViewMode | null;
