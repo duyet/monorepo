@@ -73,7 +73,13 @@ function Page() {
         )}
       </section>
 
-      <footer className="mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pb-10">
+      <footer className="mx-auto flex w-full max-w-[var(--rd-maxw)] items-center justify-between gap-4 px-[var(--rd-pad)] pb-10">
+        <Link
+          to="/code"
+          className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+        >
+          Code art →
+        </Link>
         <Link
           to="/contribute"
           className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
