@@ -1,5 +1,6 @@
 import "@/app/globals.css";
 
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import { SiteHeader } from "@duyet/components/SiteHeader";
 import { SiteFooter } from "@duyet/components/SiteFooter";
 import {
@@ -74,7 +75,8 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider forcedTheme="dark" defaultTheme="dark" enableSystem={false}>
-          <div className="relative flex min-h-screen flex-col justify-between overflow-x-hidden bg-background text-foreground subpixel-antialiased">
+          <ArtBackground />
+          <div className="relative flex min-h-screen flex-col justify-between overflow-x-hidden text-foreground subpixel-antialiased">
             <SiteHeader currentApp="homelab" hideThemeToggle />
             <main className="relative z-10 flex-grow">
               <Outlet />

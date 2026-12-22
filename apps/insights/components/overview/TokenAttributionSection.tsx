@@ -44,7 +44,7 @@ function TokenAttributionSection({ data }: { data: LoaderData }) {
             >
               Where the tokens went
             </h3>
-            <p className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-xs mt-1">
+            <p className="font-mono text-[var(--rd-text-3)] text-xs mt-1">
               Daily token volume by model (thousands), last 30 days.
             </p>
           </div>
@@ -62,7 +62,7 @@ function TokenAttributionSection({ data }: { data: LoaderData }) {
             >
               Tokens per dollar
             </h3>
-            <p className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-xs mt-1">
+            <p className="font-mono text-[var(--rd-text-3)] text-xs mt-1">
               Cost efficiency trend — higher is cheaper output.
             </p>
           </div>
@@ -83,7 +83,7 @@ function TokenAttributionSection({ data }: { data: LoaderData }) {
             >
               Where the money went
             </h3>
-            <p className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-xs mt-1">
+            <p className="font-mono text-[var(--rd-text-3)] text-xs mt-1">
               Share of total cost by model, last 30 days.
             </p>
           </div>
@@ -115,17 +115,17 @@ function TokenAttributionSection({ data }: { data: LoaderData }) {
               >
                 <div className="min-w-0">
                   <span
-                    className="font-[var(--font-mono)] text-[13.5px] block truncate"
+                    className="font-mono text-[13.5px] block truncate"
                   >
                     {item.label}
                   </span>
                   <span
-                    className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-xs"
+                    className="font-mono text-[var(--rd-text-3)] text-xs"
                   >
                     {item.meta}
                   </span>
                 </div>
-                <span className="font-[var(--font-mono)] text-sm font-semibold">
+                <span className="font-mono text-sm font-semibold">
                   {item.value}
                 </span>
               </div>

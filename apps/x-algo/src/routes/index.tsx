@@ -1,3 +1,4 @@
+import { tw } from "@duyet/components/editorial/tw";
 import { createFileRoute } from "@tanstack/react-router";
 import { Pipeline } from "../components/Pipeline";
 import { Playbook } from "../components/Playbook";
@@ -13,14 +14,14 @@ export const Route = createFileRoute("/")({
 function Page() {
   return (
     <article className="space-y-16">
-      <header className="border-b border-border pb-10 pt-6">
-        <p className="mb-4 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+      <header className={tw.pageHead}>
+        <p className={tw.eyebrow}>
           For You · open-sourced 2026
         </p>
-        <h1 className="max-w-3xl text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+        <h1 className={tw.pageTitle}>
           X ranks posts by what it thinks you will do next.
         </h1>
-        <p className="mt-5 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground">
+        <p className={tw.lead}>
           Copy-link is 40× a like. One report wipes about 468 likes. This
           page is the production weights from{" "}
           <a className="underline underline-offset-4" href={SOURCE_REPO}>

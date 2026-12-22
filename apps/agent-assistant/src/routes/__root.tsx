@@ -1,5 +1,7 @@
 import "../styles.css";
 
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
+import { tw } from "@duyet/components/editorial/tw";
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
@@ -25,13 +27,13 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-[60vh] items-center justify-center px-6">
       <div className="text-center">
-        <h1 className="font-serif text-6xl tracking-tight">404</h1>
+        <h1 className={tw.pageTitle}>404</h1>
         <p className="mt-3 text-sm text-[color:var(--muted-foreground)]">
           Page not found
         </p>
         <a
           href="/"
-          className="mt-6 inline-block text-sm text-[color:var(--foreground)] underline underline-offset-4 decoration-[color:var(--accent)] hover:decoration-2"
+          className="mt-6 inline-block text-sm text-[color:var(--foreground)] underline underline-offset-4 decoration-[color:var(--rd-accent)] hover:decoration-2"
         >
           Go home
         </a>
@@ -60,17 +62,6 @@ export const Route = createRootRoute({
       ...duyetFontHeadLinks(),
       ...ogHeadLinks({ url: SITE_URL }),
       ...duyetFaviconHeadLinks(),
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "preload",
-        as: "style",
-        href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap",
-      },
     ],
   }),
   notFoundComponent: NotFoundComponent,
@@ -95,20 +86,11 @@ function RootComponent() {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <HeadContent />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
-          media="print"
-          // @ts-expect-error onLoad is valid on link elements
-          onLoad="this.media='all'"
-        />
       </head>
       <body>
         <ThemeProvider>
-          <div className="min-h-screen relative bg-[color:var(--background)] text-[color:var(--foreground)] selection:bg-[color:var(--foreground)] selection:text-[color:var(--background)] overflow-x-hidden flex flex-col justify-between">
-            {/* Clean full grid background overlay */}
-            <div className="absolute inset-0 bg-grid-pattern pointer-events-none z-0 opacity-[0.8] dark:opacity-[0.4]" />
-
+          <ArtBackground />
+          <div className="min-h-screen relative text-[color:var(--foreground)] overflow-x-hidden flex flex-col justify-between">
             <div className="w-full flex flex-col relative z-20">
               <SiteNavV2
                 brandText="Duyet Le"
@@ -118,7 +100,7 @@ function RootComponent() {
               />
             </div>
 
-            <main className="mx-auto w-full max-w-[1040px] px-6 py-12 md:py-16 md:px-8 relative z-10 flex-grow">
+            <main className="mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-12 md:py-16 relative z-10 flex-grow">
               <Outlet />
             </main>
 
@@ -136,7 +118,7 @@ function EditorialFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="mt-20 border-t border-[color:var(--hairline)] py-10 relative z-10">
-      <div className="mx-auto max-w-[1040px] px-6 md:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6 text-xs sm:text-[13px] text-[color:var(--muted)]">
+      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] flex flex-col md:flex-row md:items-center justify-between gap-6 text-xs sm:text-[13px] text-[color:var(--rd-text-3)]">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <span>&copy; {year} Duyet Le.</span>
           <span className="text-[color:var(--hairline)]">|</span>

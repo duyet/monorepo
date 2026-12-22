@@ -18,7 +18,7 @@ export function ImageSkeleton({
   return (
     <div
       className={cn(
-        "bg-gray-200 dark:bg-gray-700",
+        "bg-muted",
         animated && "animate-pulse",
         className
       )}
@@ -48,20 +48,20 @@ export function EmptyState({
     <div
       className={cn(
         "flex min-h-[400px] items-center justify-center text-center",
-        "rounded-lg border-2 border-dashed border-gray-300 bg-gray-50",
-        "dark:border-gray-600 dark:bg-gray-800",
+        "rounded-lg border-2 border-dashed border-border bg-muted",
+        "dark:border-gray-600",
         className
       )}
     >
       <div className="max-w-md space-y-4">
-        {icon && <div className="mx-auto w-fit text-gray-400">{icon}</div>}
+        {icon && <div className="mx-auto w-fit text-[var(--rd-text-3)]">{icon}</div>}
 
         <div>
-          <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100">
+          <h3 className="text-lg font-medium text-foreground">
             {title}
           </h3>
           {description && (
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            <p className="mt-1 text-sm text-muted-foreground">
               {description}
             </p>
           )}

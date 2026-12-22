@@ -28,7 +28,7 @@ function ChartCard({
         <h3 className="text-[1.35rem] mt-[10px] tracking-[-0.03em]">
           {title}
         </h3>
-        <p className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-xs mt-1">
+        <p className="font-mono text-[var(--rd-text-3)] text-xs mt-1">
           {lede}
         </p>
       </div>

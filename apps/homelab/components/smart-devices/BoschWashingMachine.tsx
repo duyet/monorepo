@@ -35,13 +35,13 @@ function ComparisonBadge({
           ? "text-claude-coral"
           : isBelow
             ? "text-claude-mint"
-            : "text-neutral-500 dark:text-neutral-400"
+            : "text-muted-foreground"
       }`}
     >
       {isAbove && <ArrowUp className="h-3 w-3" />}
       {isBelow && <ArrowDown className="h-3 w-3" />}
       {percentage}%
-      <span className="text-neutral-500 dark:text-neutral-400">vs average</span>
+      <span className="text-muted-foreground">vs average</span>
     </span>
   );
 }
@@ -54,13 +54,13 @@ function ViewModeToggle({
   onChange: (mode: ViewMode) => void;
 }) {
   return (
-    <div className="flex rounded-full bg-white/8 p-0.5">
+    <div className="flex rounded-full bg-muted p-0.5">
       <button
         onClick={() => onChange("day")}
         className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
           mode === "day"
-            ? "bg-[#f3efe6] text-[#070708]"
-            : "text-[#8b877c] hover:text-[#f3efe6]"
+            ? "bg-foreground text-background"
+            : "text-muted-foreground hover:text-foreground"
         }`}
       >
         Day
@@ -69,8 +69,8 @@ function ViewModeToggle({
         onClick={() => onChange("month")}
         className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
           mode === "month"
-            ? "bg-[#f3efe6] text-[#070708]"
-            : "text-[#8b877c] hover:text-[#f3efe6]"
+            ? "bg-foreground text-background"
+            : "text-muted-foreground hover:text-foreground"
         }`}
       >
         Month
@@ -157,7 +157,7 @@ function ConsumptionChart({
           </div>
         </div>
         {selectedEntry && (
-          <p className="text-sm text-neutral-500 dark:text-neutral-400">
+          <p className="text-sm text-muted-foreground">
             {selectedEntry.label}:{" "}
             <span className="font-semibold text-foreground">
               {selectedEntry.value} {unit}
@@ -181,7 +181,7 @@ function ConsumptionChart({
           <Bar dataKey="value" variant="gradient" />
         </BarChart>
       </div>
-      <div className="mt-2 flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+      <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
         <span>
           {viewMode === "month" ? "Monthly" : "Daily"} avg:{" "}
           <span className="font-medium">
@@ -210,8 +210,8 @@ const STATUS_CONFIG = {
   offline: {
     label: "Offline",
     badgeClass:
-      "bg-white/10 text-muted-foreground",
-    dotClass: "bg-neutral-400",
+      "bg-muted text-muted-foreground",
+    dotClass: "bg-[var(--rd-text-4)]",
   },
 } as const;
 
@@ -223,14 +223,14 @@ export function BoschWashingMachine() {
     <div className="space-y-3">
       {/* Device Header */}
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-claude-lavender/25 dark:bg-claude-lavender/10">
+        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-muted">
           <RefreshCw className="h-5 w-5 text-claude-lavender" />
         </div>
         <div>
           <h3 className="text-lg font-semibold text-foreground">
             {data.model}
           </h3>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400">
+          <p className="text-xs text-muted-foreground">
             Washing Machine
           </p>
         </div>
@@ -246,7 +246,7 @@ export function BoschWashingMachine() {
 
       {/* Bento Grid */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-        <div className={`${BENTO_CELL} bg-claude-lavender/15 dark:bg-claude-lavender/10`}>
+        <div className={`${BENTO_CELL} bg-muted`}>
           <div className="flex items-center gap-2">
             <RefreshCw className="h-4 w-4 text-claude-lavender" />
             <p className="text-[11px] font-medium text-claude-lavender">
@@ -259,7 +259,7 @@ export function BoschWashingMachine() {
           <p className="mt-0.5 text-[11px] text-muted-foreground">Total wash cycles</p>
         </div>
 
-        <div className={`${BENTO_CELL} bg-claude-sky/15 dark:bg-claude-sky/10`}>
+        <div className={`${BENTO_CELL} bg-muted`}>
           <div className="flex items-center gap-2">
             <Droplets className="h-4 w-4 text-claude-sky" />
             <p className="text-[11px] font-medium text-claude-sky">Avg water / month</p>
@@ -271,7 +271,7 @@ export function BoschWashingMachine() {
           <p className="mt-0.5 text-[11px] text-muted-foreground">Monthly average</p>
         </div>
 
-        <div className={`${BENTO_CELL} bg-claude-peach/20 dark:bg-claude-peach/10`}>
+        <div className={`${BENTO_CELL} bg-muted`}>
           <div className="flex items-center gap-2">
             <Zap className="h-4 w-4 text-claude-peach" />
             <p className="text-[11px] font-medium text-claude-peach">Avg energy / month</p>

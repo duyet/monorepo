@@ -1,3 +1,4 @@
+import { tw } from "@duyet/components/editorial/tw";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { getAllArticles, getAllInbox, getAllMemory } from "../../lib/content";
@@ -53,7 +54,7 @@ function SearchPage() {
   const { docs, count } = Route.useLoaderData();
 
   return (
-    <main className="mx-auto max-w-3xl px-4 sm:px-6 py-12">
+    <main className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(2.5rem,6vw,4.5rem)]">
       <div className="mb-8">
         <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-1">
           <Link to="/" className="hover:text-foreground transition-colors">
@@ -61,7 +62,7 @@ function SearchPage() {
           </Link>{" "}
           / Search
         </p>
-        <h1 className="text-3xl font-bold tracking-tight mb-2">Search</h1>
+        <h1 className={`${tw.pageTitle} !mb-2`}>Search</h1>
         <p className="text-muted-foreground text-sm">
           {count} notes and articles. Query is in the URL so you can share it.
         </p>

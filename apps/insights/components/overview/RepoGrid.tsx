@@ -35,7 +35,7 @@ function RepoGrid({
           </h3>
         </div>
         <a
-          className="font-[var(--font-mono)] text-[var(--rd-text-3)] rd-ulink text-[12.5px]"
+          className="font-mono text-[var(--rd-text-3)] rd-ulink text-[12.5px]"
           href="https://github.com/duyet"
           target="_blank"
           rel="noreferrer"
@@ -53,7 +53,7 @@ function RepoGrid({
             rel="noreferrer"
           >
             <div
-              className="font-[var(--font-mono)] text-sm font-semibold truncate"
+              className="font-mono text-sm font-semibold truncate"
             >
               {r.name}
             </div>
@@ -66,12 +66,12 @@ function RepoGrid({
                 </span>
               )}
               {r.license && (
-                <span className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[11.5px]">
+                <span className="font-mono text-[var(--rd-text-3)] text-[11.5px]">
                   {r.license}
                 </span>
               )}
               <span
-                className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[11.5px] ml-auto inline-flex items-center gap-1"
+                className="font-mono text-[var(--rd-text-3)] text-[11.5px] ml-auto inline-flex items-center gap-1"
               >
                 <Star size={12} /> {r.stars}
               </span>

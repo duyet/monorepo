@@ -50,11 +50,11 @@ export function GraphControls({
               type="button"
               aria-pressed={on}
               onClick={() => onToggleKind(k)}
-              className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] transition-opacity"
+              className="inline-flex items-center gap-1 border px-2 py-0.5 text-[11px] transition-opacity"
               style={{
-                borderColor: on ? swatch : "#3f3f46",
-                color: on ? "#fafafa" : "#71717a",
-                background: on ? `${swatch}33` : "#18181bcc",
+                borderColor: on ? swatch : "var(--rd-border-2)",
+                color: on ? "var(--rd-text)" : "var(--rd-text-3)",
+                background: on ? `${swatch}33` : "transparent",
                 opacity: on ? 1 : 0.55,
               }}
             >
@@ -71,18 +71,18 @@ export function GraphControls({
           type="button"
           aria-pressed={orphansOnly}
           onClick={onToggleOrphans}
-          className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] transition-opacity"
+          className="inline-flex items-center gap-1 border px-2 py-0.5 text-[11px] transition-opacity"
           style={{
-            borderColor: orphansOnly ? "#f87171" : "#3f3f46",
-            color: orphansOnly ? "#fafafa" : "#71717a",
-            background: orphansOnly ? "#f8717133" : "#18181bcc",
+            borderColor: orphansOnly ? "var(--rd-accent)" : "var(--rd-border-2)",
+            color: orphansOnly ? "var(--rd-text)" : "var(--rd-text-3)",
+            background: orphansOnly ? "var(--rd-accent-bg)" : "transparent",
           }}
         >
           orphans only
         </button>
       </div>
 
-      <div className="flex flex-col gap-1.5 border-t border-zinc-800 pt-2">
+      <div className="flex flex-col gap-1.5 border-t border-border pt-2">
         <ForceSlider
           label="Center force"
           value={forces.gravity}
@@ -120,7 +120,7 @@ export function GraphControls({
       <button
         type="button"
         onClick={onResetCamera}
-        className="h-8 rounded-md border border-zinc-700 bg-zinc-900 px-2 text-xs text-zinc-300 hover:bg-zinc-800"
+        className="h-8 rounded-md border border-border bg-card px-2 text-xs text-foreground hover:bg-muted"
       >
         Reset view
       </button>
@@ -146,7 +146,7 @@ function ForceSlider({
   onChange,
 }: ForceSliderProps): ReactElement {
   return (
-    <label className="flex items-center gap-2 text-[11px] text-zinc-400">
+    <label className="flex items-center gap-2 text-[11px] text-muted-foreground">
       <span className="w-24 shrink-0">{label}</span>
       <input
         type="range"
@@ -155,7 +155,7 @@ function ForceSlider({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-1 flex-1 accent-zinc-400"
+        className="h-1 flex-1 accent-[var(--rd-text)]"
       />
       <span className="w-8 shrink-0 text-right tabular-nums">
         {value.toFixed(1)}

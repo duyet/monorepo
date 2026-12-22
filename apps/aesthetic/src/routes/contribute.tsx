@@ -1,3 +1,4 @@
+import { tw } from "@duyet/components/editorial/tw";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import sourcesData from "../data/sources.json";
@@ -29,8 +30,8 @@ function Page() {
   )}&labels=aesthetic`;
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
-      <h1 className="font-display text-4xl leading-[1.05] sm:text-5xl">
+    <div className="mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(2.5rem,6vw,4.5rem)] [&>*]:max-w-[68ch]">
+      <h1 className={tw.pageTitle}>
         Contribute
       </h1>
       <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
@@ -42,7 +43,7 @@ function Page() {
       </p>
 
       <section className="mt-10">
-        <h2 className="font-display text-2xl">Send a link</h2>
+        <h2 className={tw.secTitle}>Send a link</h2>
         <label className="mt-3 block">
           <span className="sr-only">Link</span>
           <input
@@ -83,7 +84,7 @@ function Page() {
       </section>
 
       <section className="mt-10">
-        <h2 className="font-display text-2xl">MCP</h2>
+        <h2 className={tw.secTitle}>MCP</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           A small stdio server for agents:{" "}
           <span className="font-mono text-xs">list_patterns</span>,{" "}
@@ -105,7 +106,7 @@ function Page() {
       </section>
 
       <section className="mt-10">
-        <h2 className="font-display text-2xl">Accounts</h2>
+        <h2 className={tw.secTitle}>Accounts</h2>
         <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
           {sourcesData.accounts.map((handle) => (
             <li key={handle}>
@@ -123,7 +124,7 @@ function Page() {
       </section>
 
       <section className="mt-10">
-        <h2 className="font-display text-2xl">Queued</h2>
+        <h2 className={tw.secTitle}>Queued</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Harvested by{" "}
           <code className="rounded bg-muted px-1 py-0.5 text-[0.85em]">

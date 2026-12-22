@@ -1,3 +1,4 @@
+import { tw } from "@duyet/components/editorial/tw";
 import { cn } from "@duyet/libs/utils";
 import type { JSX, ReactNode } from "react";
 
@@ -28,14 +29,14 @@ export function InsightsPageHeader({
   return (
     <header className="mb-16">
       {badge ? (
-        <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
+        <p className={tw.eyebrow}>
           {badge}
         </p>
       ) : null}
-      <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
+      <h1 className={tw.pageTitle}>
         {title}
       </h1>
-      <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">
+      <p className={tw.lead}>
         {description}
       </p>
     </header>
@@ -55,7 +56,7 @@ export function InsightsSection({
           {title}
         </p>
         {description ? (
-          <p className="text-2xl font-semibold leading-snug tracking-tight md:text-3xl">
+          <p className="text-[1.125rem] font-medium leading-snug tracking-[-0.01em]">
             {description}
           </p>
         ) : null}

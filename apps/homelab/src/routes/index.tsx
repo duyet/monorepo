@@ -1,3 +1,4 @@
+import { tw } from "@duyet/components/editorial/tw";
 import { ErrorBoundary, SecHead } from "@duyet/components";
 import { createFileRoute } from "@tanstack/react-router";
 import { AgentActionsTile, NodesTile, SmartDevicesTile, StatusDot } from "@/components/tiles";
@@ -32,23 +33,22 @@ function HomelabPage() {
   return (
     <div>
       <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-[clamp(32px,4.5vw,56px)] pb-[clamp(22px,3vw,36px)]">
-        <h1 className="rd-display text-[clamp(2.4rem,5.5vw,4rem)] text-[#f3efe6]">
-          Homelab, a{" "}
-          <span className="text-[#f0a060]">k3s cluster</span>.
+        <h1 className={tw.pageTitle}>
+          Homelab, a k3s cluster.
         </h1>
-        <p className="rd-lead mt-[16px] max-w-[64ch] text-[clamp(1.02rem,1.4vw,1.18rem)] text-[#8b877c]">
+        <p className={tw.lead}>
           {INTRO}
         </p>
-        <div className="mt-[16px] flex flex-wrap items-center gap-5 font-[var(--font-mono)] text-[13px] text-[#8b877c]">
+        <div className="mt-[16px] flex flex-wrap items-center gap-5 font-mono text-[13px] text-muted-foreground">
           <span className="inline-flex items-center gap-2">
             <StatusDot status={onlineCount === totalNodes ? "online" : "degraded"} />
-            <strong className="text-[#f0a060]">
+            <strong className="text-[var(--rd-accent-ink)]">
               {onlineCount}/{totalNodes}
             </strong>{" "}
             nodes
           </span>
           <span>
-            <strong className="text-[#f0a060]">
+            <strong className="text-[var(--rd-accent-ink)]">
               {stats.runningServices}/{stats.totalServices}
             </strong>{" "}
             services
@@ -66,7 +66,7 @@ function HomelabPage() {
             <a
               key={s.id}
               href={`#${s.id}`}
-              className="shrink-0 text-[16px] tracking-tight text-[#8b877c] no-underline transition-colors hover:text-[#f3efe6]"
+              className="shrink-0 text-[0.9375rem] text-muted-foreground no-underline transition-colors hover:text-foreground"
             >
               {s.label}
             </a>

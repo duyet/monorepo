@@ -142,10 +142,10 @@ export const AssistantActionBar: FC = () => {
       <ActionBarPrimitive.Copy asChild>
         <TooltipIconButton
           tooltip="Copy"
-          className="rounded-md transition-colors hover:bg-[color:var(--faint)] hover:text-[color:var(--foreground)]"
+          className="rounded-md transition-colors hover:bg-[color:var(--rd-surface-2)] hover:text-[color:var(--foreground)]"
         >
           <AuiIf condition={(s) => s.message.isCopied}>
-            <CheckIcon className="text-[color:var(--accent)] transition-transform duration-[600ms] ease-out" />
+            <CheckIcon className="text-[color:var(--rd-accent)] transition-transform duration-[600ms] ease-out" />
           </AuiIf>
           <AuiIf condition={(s) => !s.message.isCopied}>
             <CopyIcon />
@@ -155,7 +155,7 @@ export const AssistantActionBar: FC = () => {
       <ActionBarPrimitive.Reload asChild>
         <TooltipIconButton
           tooltip="Refresh"
-          className="rounded-md transition-colors hover:bg-[color:var(--faint)] hover:text-[color:var(--foreground)]"
+          className="rounded-md transition-colors hover:bg-[color:var(--rd-surface-2)] hover:text-[color:var(--foreground)]"
         >
           <RefreshCwIcon />
         </TooltipIconButton>
@@ -164,7 +164,7 @@ export const AssistantActionBar: FC = () => {
         <ActionBarMorePrimitive.Trigger asChild>
           <TooltipIconButton
             tooltip="More"
-            className="rounded-md transition-colors hover:bg-[color:var(--faint)] hover:text-[color:var(--foreground)] data-[state=open]:bg-[color:var(--faint)]"
+            className="rounded-md transition-colors hover:bg-[color:var(--rd-surface-2)] hover:text-[color:var(--foreground)] data-[state=open]:bg-[color:var(--rd-surface-2)]"
           >
             <MoreHorizontalIcon />
           </TooltipIconButton>
@@ -175,7 +175,7 @@ export const AssistantActionBar: FC = () => {
           className="aui-action-bar-more-content z-50 min-w-32 overflow-hidden rounded-md border border-[color:var(--hairline)] bg-[color:var(--popover)] p-1 text-[color:var(--popover-foreground)]"
         >
           <ActionBarPrimitive.ExportMarkdown asChild>
-            <ActionBarMorePrimitive.Item className="aui-action-bar-more-item flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-[color:var(--faint)] focus:bg-[color:var(--faint)]">
+            <ActionBarMorePrimitive.Item className="aui-action-bar-more-item flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-[color:var(--rd-surface-2)] focus:bg-[color:var(--rd-surface-2)]">
               <DownloadIcon className="size-4" />
               Export as Markdown
             </ActionBarMorePrimitive.Item>
@@ -196,7 +196,7 @@ export const UserMessage: FC = () => {
       <UserMessageAttachments />
 
       <div className="aui-user-message-content-wrapper relative col-start-2 min-w-0">
-        <div className="aui-user-message-content wrap-break-word peer rounded-md bg-[color:var(--faint)] px-4 py-2.5 text-[color:var(--foreground)] empty:hidden">
+        <div className="aui-user-message-content wrap-break-word peer rounded-md bg-[color:var(--rd-surface-2)] px-4 py-2.5 text-[color:var(--foreground)] empty:hidden">
           <MessagePrimitive.Parts />
         </div>
         <div className="aui-user-action-bar-wrapper absolute start-0 top-1/2 -translate-x-full -translate-y-1/2 pe-2 peer-empty:hidden rtl:translate-x-full">

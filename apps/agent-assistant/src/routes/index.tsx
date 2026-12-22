@@ -99,7 +99,7 @@ function AssistantPage() {
           {isActive ? (
             <span
               aria-hidden
-              className="absolute left-0 top-1 bottom-1 w-[2px] bg-[color:var(--accent)]"
+              className="absolute left-0 top-1 bottom-1 w-[2px] bg-[color:var(--rd-accent)]"
             />
           ) : null}
           <span className="block truncate">{t.title}</span>
@@ -114,7 +114,7 @@ function AssistantPage() {
         <button
           type="button"
           onClick={(e) => handleDeleteThread(t.id, e)}
-          className="absolute right-2 top-1.5 -translate-x-2 opacity-0 p-1 text-[color:var(--muted-foreground)] transition-[transform,opacity,color] duration-150 ease-out hover:text-[color:var(--accent)] group-hover/row:translate-x-0 group-hover/row:opacity-100 focus-visible:translate-x-0 focus-visible:opacity-100"
+          className="absolute right-2 top-1.5 -translate-x-2 opacity-0 p-1 text-[color:var(--muted-foreground)] transition-[transform,opacity,color] duration-150 ease-out hover:text-[color:var(--rd-accent)] group-hover/row:translate-x-0 group-hover/row:opacity-100 focus-visible:translate-x-0 focus-visible:opacity-100"
           title="Delete conversation"
           aria-label={`Delete ${t.title}`}
         >
@@ -263,8 +263,8 @@ function AssistantPage() {
             onClick={handleNewChat}
             className="group inline-flex items-center gap-2 text-sm text-[color:var(--foreground)] transition-transform duration-150 ease-out hover:-translate-y-px"
           >
-            <Plus className="size-4 text-[color:var(--muted-foreground)] transition-colors group-hover:text-[color:var(--accent)]" />
-            <span className="underline-offset-4 group-hover:underline group-hover:decoration-[color:var(--accent)]">
+            <Plus className="size-4 text-[color:var(--muted-foreground)] transition-colors group-hover:text-[color:var(--rd-accent)]" />
+            <span className="underline-offset-4 group-hover:underline group-hover:decoration-[color:var(--rd-accent)]">
               New conversation
             </span>
           </button>

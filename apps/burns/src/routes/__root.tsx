@@ -1,5 +1,6 @@
 import "../styles.css";
 
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
@@ -51,12 +52,12 @@ export const Route = createRootRoute({
       }),
       {
         name: "theme-color",
-        content: "#ffffff",
+        content: "#faf9f5",
         media: "(prefers-color-scheme: light)",
       },
       {
         name: "theme-color",
-        content: "#0a0a0a",
+        content: "#141413",
         media: "(prefers-color-scheme: dark)",
       },
     ],
@@ -64,17 +65,6 @@ export const Route = createRootRoute({
       ...duyetFontHeadLinks(),
       ...ogHeadLinks({ url: SITE_URL }),
       ...duyetFaviconHeadLinks(),
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "preload",
-        as: "style",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap",
-      },
     ],
   }),
   notFoundComponent: NotFoundComponent,
@@ -87,13 +77,10 @@ function RootComponent() {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <HeadContent />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
-        />
       </head>
       <body>
         <ThemeProvider defaultTheme="system" enableSystem>
+          <ArtBackground />
           <main>
             <Outlet />
           </main>

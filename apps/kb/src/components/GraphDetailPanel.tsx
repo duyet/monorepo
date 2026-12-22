@@ -60,7 +60,7 @@ export function GraphDetailPanel({
           )}
         </div>
         <span
-          className="inline-block rounded-full px-2 py-0.5 text-[11px] text-white"
+          className="inline-block px-2 py-0.5 text-[11px] text-white"
           style={{
             background: nodeColor(node.kind, node.memoryType, theme),
           }}

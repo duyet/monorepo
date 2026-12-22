@@ -16,7 +16,7 @@ const Card = React.forwardRef<
   <SharedCard
     ref={ref}
     className={cn(
-      "rounded-[8px] border border-white/10 bg-card text-card-foreground shadow-none",
+      "border border-border bg-card text-card-foreground shadow-none",
       className,
     )}
     {...props}

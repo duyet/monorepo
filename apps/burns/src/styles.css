@@ -6,13 +6,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #fbfbfa;
-  --fg: #111110;
-  --muted: #8a8985;
-  --line: #e8e7e3;
-  --soft: #f1f0ec;
-  --pop: #ffffff;
-  --claude: #d97757;
+  --bg: var(--rd-bg);
+  --fg: var(--rd-text);
+  --soft-fg: var(--rd-text-3);
+  --line: var(--rd-border);
+  --soft: var(--rd-surface-2);
+  --pop: var(--rd-surface);
+  --claude: var(--rd-accent);
   --s0: #d97757;
   --s1: #7c3aed;
   --s2: #2563eb;
@@ -26,20 +26,10 @@
   --open: #7c3aed;
   --other: #b5b3ad;
   --up: #2f8f5b;
-  --sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --mono: ui-monospace, Menlo, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  color-scheme: light;
 }
 
 .dark {
-  --bg: #0b0b0c;
-  --fg: #f2f1ee;
-  --muted: #7d7c78;
-  --line: #222220;
-  --soft: #18181a;
-  --pop: #1a1a1c;
-  --claude: #e8896a;
   --s0: #e8896a;
   --s1: #9f6bff;
   --s2: #60a5fa;
@@ -53,7 +43,6 @@
   --open: #9f6bff;
   --other: #55544f;
   --up: #4cc283;
-  color-scheme: dark;
 }
 
 * {
@@ -67,10 +56,7 @@ body {
 }
 
 body {
-  font-family: var(--sans);
   color: var(--fg);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
 }
 
 /* One screen: the chart flexes to whatever the rest leaves, so the page only
@@ -97,11 +83,11 @@ body {
 
 .burns-eyebrow {
   margin: 0;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--soft-fg);
 }
 
 /* Plain-text switches: no chrome, the active one is solid. */
@@ -115,7 +101,7 @@ body {
   all: unset;
   cursor: pointer;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--soft-fg);
   transition: color 0.2s;
 }
 
@@ -148,7 +134,7 @@ body {
 .burns-count {
   font-size: min(12.4cqi, 20vh);
   white-space: nowrap;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.055em;
   line-height: 0.9;
   font-variant-numeric: tabular-nums;
@@ -160,20 +146,20 @@ body {
   flex-wrap: wrap;
   gap: 6px 14px;
   align-items: baseline;
-  color: var(--muted);
+  color: var(--soft-fg);
   font-size: 14px;
 }
 
 .burns-delta {
   color: var(--up);
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 13px;
 }
 
 .burns-insight {
   margin: 10px 0 0;
-  color: var(--muted);
-  font-family: var(--mono);
+  color: var(--soft-fg);
+  font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.02em;
   opacity: 0.85;
@@ -195,8 +181,7 @@ body {
   height: 36px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  color: var(--muted);
+  color: var(--soft-fg);
   transition:
     background 0.2s,
     opacity 0.25s,
@@ -239,10 +224,8 @@ body {
   background: var(--pop);
   color: var(--fg);
   border: 1px solid var(--line);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
   font-size: 12px;
   padding: 5px 9px;
-  border-radius: 7px;
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
@@ -308,7 +291,6 @@ body {
   height: 0;
   min-width: 0;
   overflow: hidden;
-  border-radius: 3px 3px 1px 1px;
   transition:
     height 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
     opacity 0.25s ease,
@@ -353,7 +335,7 @@ body {
   position: absolute;
   bottom: calc(100% - 22px);
   font-size: 11px;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   transform: translate(-50%, 0);
   padding-bottom: 6px;
   white-space: nowrap;
@@ -383,10 +365,6 @@ body {
   color: var(--fg);
   background: var(--pop);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  box-shadow:
-    0 10px 30px rgb(0 0 0 / 0.08),
-    0 2px 6px rgb(0 0 0 / 0.04);
   pointer-events: none;
   will-change: transform;
   transition: transform 0.22s var(--ease);
@@ -405,7 +383,7 @@ body {
   align-items: baseline;
   gap: 20px;
   margin-bottom: 8px;
-  color: var(--muted);
+  color: var(--soft-fg);
 }
 
 .burns-tip-head b {
@@ -454,7 +432,7 @@ body {
 
 .burns-tip-cost {
   text-align: right;
-  color: var(--muted);
+  color: var(--soft-fg);
 }
 
 .burns-legend-line {
@@ -479,7 +457,6 @@ body {
   gap: 7px;
   align-items: center;
   padding: 4px 8px;
-  border-radius: 6px;
   transition:
     background 0.15s,
     opacity 0.15s;
@@ -493,12 +470,11 @@ body {
 .burns-key i {
   width: 8px;
   height: 8px;
-  border-radius: 2px;
 }
 
 .burns-key small {
-  color: var(--muted);
-  font-family: var(--mono);
+  color: var(--soft-fg);
+  font-family: var(--font-mono);
 }
 
 .burns-key[aria-pressed="false"] {
@@ -506,7 +482,7 @@ body {
 }
 
 .burns-total {
-  color: var(--muted);
+  color: var(--soft-fg);
   cursor: default;
   user-select: none;
 }
@@ -527,12 +503,9 @@ body {
   overflow: hidden;
   background: var(--bg);
   color: var(--fg);
-  border-radius: 16px;
   width: min(560px, calc(100vw - 32px));
   max-height: min(80vh, 720px);
-  box-shadow:
-    0 24px 80px rgb(0 0 0 / 0.25),
-    0 0 0 1px var(--line);
+  box-shadow: 0 0 0 1px var(--line);
   opacity: 0;
   transform: translateY(12px) scale(0.98);
   transition:
@@ -612,7 +585,6 @@ body {
   align-items: center;
   padding: 7px 8px;
   margin: 0 -8px;
-  border-radius: 8px;
   font-size: 13px;
   transition: background 0.15s;
 }
@@ -636,7 +608,6 @@ body {
 
 .burns-track {
   height: 4px;
-  border-radius: 2px;
   background: var(--soft);
   overflow: hidden;
 }
@@ -644,27 +615,25 @@ body {
 .burns-track i {
   display: block;
   height: 100%;
-  border-radius: 2px;
   background: var(--c, var(--other));
   transition: width 0.6s var(--ease);
 }
 
 .burns-row-v,
 .burns-row-c {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 12px;
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
 .burns-row-c {
-  color: var(--muted);
+  color: var(--soft-fg);
 }
 
 .burns-mixbar {
   display: flex;
   height: 10px;
-  border-radius: 5px;
   overflow: hidden;
   gap: 2px;
 }
@@ -696,14 +665,13 @@ body {
 .burns-mixleg b {
   width: 8px;
   height: 8px;
-  border-radius: 2px;
   display: inline-block;
 }
 
 .burns-mixleg span:last-child {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--muted);
+  color: var(--soft-fg);
 }
 
 .burns-sr-only {

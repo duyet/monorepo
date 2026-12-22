@@ -1,5 +1,6 @@
 import "../styles/globals.css";
 
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import Analytics from "@duyet/components/Analytics";
 import ThemeProvider from "@duyet/components/ThemeProvider";
 import {
@@ -78,10 +79,11 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <div className="min-h-screen bg-background text-foreground overflow-x-hidden flex flex-col">
+          <ArtBackground />
+          <div className="min-h-screen text-foreground overflow-x-hidden flex flex-col">
             <SiteHeader currentApp="insights" />
 
-            <main className="mx-auto w-full max-w-[1040px] px-6 py-12 md:py-16 md:px-8 flex-grow">
+            <main className="mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(2.5rem,6vw,4.5rem)] flex-grow">
               <Outlet />
             </main>
 

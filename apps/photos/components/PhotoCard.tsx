@@ -130,12 +130,12 @@ export default function PhotoCard({
       {/* Always visible caption and location */}
       <div className="p-3">
         {photo.description && (
-          <h3 className="mb-1.5 line-clamp-4 text-xs font-medium leading-5 text-neutral-900 dark:text-neutral-100">
+          <h3 className="mb-1.5 line-clamp-4 text-xs font-medium leading-5 text-foreground">
             {photo.description}
           </h3>
         )}
         {location && (
-          <p className="flex min-w-0 items-center gap-1.5 text-[11px] text-neutral-600 dark:text-neutral-400">
+          <p className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted-foreground">
             <span
               className="shrink-0 text-sm"
               role="img"

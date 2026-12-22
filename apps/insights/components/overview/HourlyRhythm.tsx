@@ -25,7 +25,7 @@ function HourlyRhythm({
             Activity by hour of day
           </h3>
         </div>
-        <span className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-xs">
+        <span className="font-mono text-[var(--rd-text-3)] text-xs">
           UTC · token volume
         </span>
       </div>

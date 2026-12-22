@@ -86,16 +86,16 @@ export default function LazyImage({
     <div ref={imgRef} className="relative w-full">
       {hasError ? (
         <div
-          className="flex items-center justify-center bg-gray-100 dark:bg-gray-800"
+          className="flex items-center justify-center bg-muted"
           style={{ aspectRatio: `${width}/${height}` }}
         >
           <div className="text-center">
-            <AlertCircle className="mx-auto h-8 w-8 text-gray-400" />
-            <p className="mt-2 text-sm text-gray-500">Failed to load image</p>
+            <AlertCircle className="mx-auto h-8 w-8 text-[var(--rd-text-3)]" />
+            <p className="mt-2 text-sm text-muted-foreground">Failed to load image</p>
             <button
               onClick={handleRetry}
               aria-label="Retry loading image"
-              className="mt-2 rounded bg-gray-200 px-3 py-1 text-xs text-gray-700 hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
+              className="mt-2 rounded bg-muted px-3 py-1 text-xs text-foreground hover:bg-muted"
             >
               Retry
             </button>

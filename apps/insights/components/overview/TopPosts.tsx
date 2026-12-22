@@ -35,7 +35,7 @@ function TopPosts({
             Most-read pages
           </h3>
         </div>
-        <span className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-xs">
+        <span className="font-mono text-[var(--rd-text-3)] text-xs">
           unique visitors · 30d
         </span>
       </div>
@@ -49,13 +49,13 @@ function TopPosts({
               href={`${blogUrl || "https://blog.duyet.net"}${r.path}`}
             >
               <span
-                className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-xs w-[22px]"
+                className="font-mono text-[var(--rd-text-3)] text-xs w-[22px]"
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="min-w-0">
                 <span
-                  className="font-[var(--font-mono)] text-[13.5px] block truncate"
+                  className="font-mono text-[13.5px] block truncate"
                 >
                   {r.path}
                 </span>
@@ -70,7 +70,7 @@ function TopPosts({
                 </div>
               </span>
               <span
-                className="font-[var(--font-mono)] text-sm font-semibold"
+                className="font-mono text-sm font-semibold"
               >
                 {formatNumber(r.visitors)}
               </span>

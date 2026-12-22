@@ -1,3 +1,4 @@
+import { tw } from "@duyet/components/editorial/tw";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AIPercentageChart } from "../../components/AIPercentageChart";
@@ -16,18 +17,18 @@ export function Page() {
   const days = DATE_RANGES.find((range) => range.value === period)?.days ?? 365;
 
   return (
-    <main className="relative z-10 px-5 pb-16 pt-8 sm:px-8 lg:px-10">
-      <div className="mx-auto max-w-[1360px]">
-        <header className="mb-10 pt-8 lg:pt-12">
+    <main className="relative z-10">
+      <div className="w-full">
+        <header className={tw.pageHead}>
           <div className="grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
             <div>
-              <p className="mb-5 text-xs font-mono uppercase tracking-widest text-muted-foreground">
+              <p className={tw.eyebrow}>
                 AI code signal
               </p>
-              <h1 className="max-w-5xl text-balance text-3xl font-semibold tracking-tight md:text-4xl">
+              <h1 className={tw.pageTitle}>
                 Measuring how much code is written with AI.
               </h1>
-              <p className="mt-6 max-w-3xl text-pretty text-lg leading-8 text-muted-foreground">
+              <p className={tw.lead}>
                 Percentage of code written by AI across all repositories,
                 detected via co-author signatures and email patterns.
               </p>
@@ -38,10 +39,10 @@ export function Page() {
 
         <section className="mb-8 grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.9fr)] lg:items-end">
           <div>
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+            <p className={tw.eyebrow}>
               Detected via co-author signatures and email patterns
             </p>
-            <h2 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+            <h2 className={tw.secTitle}>
               Repository-level signal, not a vanity counter.
             </h2>
           </div>

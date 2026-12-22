@@ -27,7 +27,7 @@ export function SuggestionsAndChat({
             {suggestions.map((card) => (
               <li
                 key={card.id}
-                className="rounded-[10px] border border-[var(--rd-line)] bg-[var(--rd-bg-sub)] px-4 py-3"
+                className="border border-[var(--rd-line)] bg-[var(--rd-bg-sub)] px-4 py-3"
               >
                 <div className="font-medium">{card.title}</div>
                 <p className="mt-1 text-sm text-[var(--rd-text-2)]">

@@ -68,15 +68,15 @@ export function GraphSearchBox({
           }
         }}
         placeholder="Highlight nodes…"
-        className="h-8 w-full rounded-md border border-zinc-700 bg-zinc-900 px-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-zinc-500"
+        className="h-8 w-full rounded-md border border-border bg-card px-2 text-xs text-foreground placeholder:text-[var(--rd-text-3)] focus:outline-none focus:ring-1 focus:ring-ring"
       />
       {query.trim() && (
-        <p className="mt-1 text-[10px] font-mono text-zinc-500">
+        <p className="mt-1 text-[10px] font-mono text-[var(--rd-text-3)]">
           {matchCount} match{matchCount === 1 ? "" : "es"}
         </p>
       )}
       {showSuggestions && suggestions.length > 0 && (
-        <ul className="absolute left-0 right-0 top-9 z-20 max-h-56 overflow-y-auto rounded-md border border-zinc-700 bg-zinc-900 shadow-lg">
+        <ul className="absolute left-0 right-0 top-9 z-20 max-h-56 overflow-y-auto rounded-md border border-border bg-card ">
           {suggestions.map((n, i) => (
             <li key={n.id}>
               <button
@@ -84,8 +84,8 @@ export function GraphSearchBox({
                 onMouseDown={(e) => e.preventDefault()}
                 onMouseEnter={() => onActiveSuggestionChange(i)}
                 onClick={() => onSelect(n.id)}
-                className={`flex w-full items-center gap-2 px-2 py-1.5 text-left text-xs text-zinc-200 hover:bg-zinc-800 ${
-                  i === activeSuggestion ? "bg-zinc-800" : ""
+                className={`flex w-full items-center gap-2 px-2 py-1.5 text-left text-xs text-foreground hover:bg-muted ${
+                  i === activeSuggestion ? "bg-muted" : ""
                 }`}
               >
                 <span

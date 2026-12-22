@@ -217,7 +217,7 @@ export function KeyboardHelpButton({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      className="fixed bottom-6 right-6 z-40 rounded-full border border-border bg-card p-3 transition-all hover:scale-105 hover:bg-accent"
+      className="fixed bottom-6 right-6 z-40 border border-border bg-card p-3 transition-colors hover:bg-accent"
       aria-label="Show keyboard shortcuts"
     >
       <Info className="h-4 w-4 text-muted-foreground" />

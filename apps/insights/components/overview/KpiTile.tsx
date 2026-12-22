@@ -20,7 +20,7 @@ function KpiTile({ t }: { t: KpiTileData }) {
       <div className="flex justify-between items-center">
         <span className="rd-eyebrow text-[10.5px]">{t.k}</span>
         <span
-          className={`font-[var(--font-mono)] text-[11.5px] ${goodTrend ? "text-[var(--rd-ok)]" : "text-[var(--rd-text-3)]"}`}
+          className={`font-mono text-[11.5px] ${goodTrend ? "text-[var(--rd-ok)]" : "text-[var(--rd-text-3)]"}`}
         >
           {t.trend}
         </span>
@@ -43,7 +43,7 @@ function KpiTile({ t }: { t: KpiTileData }) {
       ) : (
         <div className="h-[34px]" />
       )}
-      <div className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[11.5px]">
+      <div className="font-mono text-[var(--rd-text-3)] text-[11.5px]">
         {t.sub}
       </div>
     </div>

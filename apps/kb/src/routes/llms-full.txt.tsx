@@ -61,7 +61,7 @@ export const Route = createFileRoute("/llms-full/txt")({
 function LlmsFullTxtPage() {
   const { text } = Route.useLoaderData();
   return (
-    <main className="mx-auto max-w-4xl px-4 sm:px-6 py-12">
+    <main className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(2.5rem,6vw,4.5rem)]">
       <pre className="text-xs font-mono whitespace-pre-wrap break-words text-foreground leading-relaxed">
         {text}
       </pre>

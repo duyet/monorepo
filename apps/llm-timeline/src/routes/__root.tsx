@@ -1,4 +1,5 @@
 import "../globals.css";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import "../animations.css";
 
 import Analytics from "@duyet/components/Analytics";
@@ -22,7 +23,7 @@ import { ogImageUrl, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/og";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 bg-background">
+    <div className="flex min-h-screen items-center justify-center px-4">
       <div className="max-w-md text-center">
         <h1 className="mb-4 text-6xl font-bold text-foreground">
           404
@@ -56,12 +57,12 @@ export const Route = createRootRoute({
       { name: "robots", content: "follow, index" },
       {
         name: "theme-color",
-        content: "#ffffff",
+        content: "#faf9f5",
         media: "(prefers-color-scheme: light)",
       },
       {
         name: "theme-color",
-        content: "#0d0e0c",
+        content: "#141413",
         media: "(prefers-color-scheme: dark)",
       },
       { title: SITE_TITLE },
@@ -100,7 +101,8 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
+          <ArtBackground />
+          <div className="min-h-screen overflow-x-hidden text-foreground">
             <SiteHeader currentApp="llm-timeline" />
             <main className="relative z-10">
               <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pb-16 pt-6">

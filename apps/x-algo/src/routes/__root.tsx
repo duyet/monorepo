@@ -1,5 +1,6 @@
 import "../styles.css";
 
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import Analytics from "@duyet/components/Analytics";
 import {
   duyetFaviconHeadLinks,
@@ -61,12 +62,12 @@ export const Route = createRootRoute({
       { name: "twitter:creator", content: "@_duyet" },
       {
         name: "theme-color",
-        content: "#ffffff",
+        content: "#faf9f5",
         media: "(prefers-color-scheme: light)",
       },
       {
         name: "theme-color",
-        content: "#0d0e0c",
+        content: "#141413",
         media: "(prefers-color-scheme: dark)",
       },
     ],
@@ -90,7 +91,8 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <div className="min-h-screen bg-background text-foreground">
+          <ArtBackground />
+          <div className="min-h-screen text-foreground">
             <SiteHeader
               currentApp="x-algo"
               localNav={[
@@ -101,7 +103,7 @@ function RootComponent() {
               ]}
             />
             <main className="relative z-10">
-              <div className="mx-auto max-w-[1080px] px-5 pb-20 pt-6 sm:px-8">
+              <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pb-20">
                 <Outlet />
               </div>
             </main>

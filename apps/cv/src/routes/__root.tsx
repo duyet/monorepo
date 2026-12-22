@@ -1,5 +1,6 @@
 import "../app.css";
 
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import {
   duyetFaviconHeadLinks,
   duyetFontHeadLinks,
@@ -79,7 +80,7 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center">
       <div className="text-center">
-        <h1 className="text-4xl font-bold">404</h1>
+        <h1 className="text-2xl font-medium">404</h1>
         <p className="mt-2 text-muted-foreground">Page not found</p>
         <a href="/" className="mt-4 inline-block text-sm underline">
           Go home
@@ -129,12 +130,13 @@ function RootComponent() {
       </head>
       <body suppressHydrationWarning>
         <ThemeProvider>
+          <ArtBackground />
           <main>
             <Container className="mb-20 mt-10 min-h-screen max-w-3xl md:mt-20">
               <Outlet />
             </Container>
           </main>
-          <div className="print:hidden">
+          <div className="font-sans print:hidden">
             <Header
               logo={false}
               containerClassName="max-w-3xl"
@@ -143,7 +145,7 @@ function RootComponent() {
               shortText="CV"
             />
           </div>
-          <SiteFooter className="print:hidden" owner="Duyet Le" />
+          <SiteFooter className="font-sans print:hidden" owner="Duyet Le" />
           <Analytics />
         </ThemeProvider>
         <Scripts />

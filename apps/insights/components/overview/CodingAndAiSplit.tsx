@@ -32,7 +32,7 @@ function ShareCard({
             {title}
           </h3>
         </div>
-        <span className="rd-chip font-[var(--font-mono)] text-[11px]">
+        <span className="rd-chip font-mono text-[11px]">
           {badge}
         </span>
       </div>

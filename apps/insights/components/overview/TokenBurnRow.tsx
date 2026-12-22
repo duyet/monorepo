@@ -25,7 +25,7 @@ function BurnTile({
       <div className="text-[clamp(1.6rem,3vw,2.4rem)] font-semibold tracking-[-0.04em] leading-none">
         {value}
       </div>
-      <div className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-[11.5px]">
+      <div className="font-mono text-[var(--rd-text-3)] text-[11.5px]">
         {sub}
       </div>
     </div>

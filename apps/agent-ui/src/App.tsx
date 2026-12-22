@@ -88,7 +88,7 @@ function ChatScreen() {
   );
 
   return (
-      <div className="flex min-h-dvh flex-col overflow-x-hidden bg-background text-foreground">
+      <div className="flex min-h-dvh flex-col overflow-x-hidden">
       <SiteHeader
         currentApp={AGENT_APP_ID}
         localNav={AGENT_NAV}
@@ -123,7 +123,7 @@ function ChatScreen() {
 
           {!isSignedIn ? (
             <SignedOut>
-              <div className="flex flex-col items-start gap-3 rounded-2xl border p-4">
+              <div className="flex flex-col items-start gap-3 border bg-card p-4">
                 <p className="text-sm text-muted-foreground">
                   Sign in to send a message. The chat surface above stays
                   visible either way.
@@ -146,7 +146,7 @@ function ChatScreen() {
                     variant="ghost"
                     size="sm"
                     onClick={resetSession}
-                    className="rounded-full text-muted-foreground"
+                    className="text-muted-foreground"
                   >
                     New chat
                   </Button>

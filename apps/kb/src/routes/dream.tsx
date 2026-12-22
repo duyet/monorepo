@@ -1,3 +1,4 @@
+import { tw } from "@duyet/components/editorial/tw";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute } from "@tanstack/react-router";
 import { getDreamContent } from "../../lib/content";
@@ -36,12 +37,12 @@ function DreamPage() {
   const { html, lastDream } = Route.useLoaderData();
 
   return (
-    <main className="mx-auto max-w-3xl px-4 sm:px-6 py-12">
+    <main className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] py-[clamp(2.5rem,6vw,4.5rem)]">
       <div className="mb-8">
         <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-3">
           Knowledge Base
         </p>
-        <h1 className="text-3xl font-bold tracking-tight mb-2">Dream</h1>
+        <h1 className={`${tw.pageTitle} !mb-2`}>Dream</h1>
         <p className="text-muted-foreground text-sm leading-relaxed">
           Memory consolidation protocol — the maintenance pass that keeps the KB
           compact and retrievable.

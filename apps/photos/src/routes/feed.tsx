@@ -1,3 +1,4 @@
+import { tw } from "@duyet/components/editorial/tw";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import Container from "@duyet/components/Container";
 import { ogHeadLinks, ogMeta } from "@duyet/config/og";
@@ -53,7 +54,7 @@ function FeedPage() {
     return (
       <Container>
         <div className="flex min-h-[400px] items-center justify-center">
-          <div className="max-w-md rounded-2xl bg-white p-8 text-center dark:bg-[#1a1a1a]">
+          <div className="max-w-md rounded-2xl border border-border bg-card p-8 text-center">
             <div className="mb-4 flex justify-center">
               {error instanceof RateLimitError ? (
                 <svg
@@ -85,7 +86,7 @@ function FeedPage() {
                 </svg>
               )}
             </div>
-            <h3 className="mb-2 text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+            <h3 className="mb-2 text-xl font-semibold text-foreground">
               {error instanceof RateLimitError
                 ? "API Rate Limit Reached"
                 : error instanceof NetworkError
@@ -94,7 +95,7 @@ function FeedPage() {
                     ? "Service Configuration Error"
                     : "Unable to Load Photos"}
             </h3>
-            <p className="mb-6 text-neutral-600 dark:text-neutral-400">
+            <p className="mb-6 text-muted-foreground">
               {error.message}
             </p>
             <RetryButton />
@@ -116,14 +117,14 @@ function FeedPage() {
 
       <div className="w-full">
         <Container className="py-12">
-          <header className="mb-8 text-center" aria-labelledby="feed-heading">
+          <header className="mb-8" aria-labelledby="feed-heading">
             <h1
               id="feed-heading"
-              className="mb-4 font-serif text-4xl font-bold leading-tight text-neutral-900 dark:text-neutral-100 md:text-5xl"
+              className={tw.pageTitle}
             >
               Photo Stream
             </h1>
-            <p className="mx-auto max-w-2xl text-lg leading-relaxed text-neutral-700 dark:text-neutral-300">
+            <p className={tw.lead}>
               My latest photos, newest first. Each image tells a story—a moment
               captured, a place remembered, a feeling preserved. For more
               photos, explore the{" "}

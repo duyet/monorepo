@@ -57,12 +57,12 @@ function YearPage() {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
         <div className="text-center">
-          <p className="text-[#1a1a1a]/60 dark:text-[#f8f8f2]/60">
+          <p className="text-muted-foreground">
             Failed to load photos. Please try again later.
           </p>
           <Link
             to="/"
-            className="mt-4 inline-block rounded-lg bg-[#1a1a1a]/10 px-4 py-2 transition-colors hover:bg-[#1a1a1a]/20 dark:bg-white/10 dark:hover:bg-white/20"
+            className="mt-4 inline-block rounded-lg bg-muted px-4 py-2 transition-colors hover:bg-border"
           >
             Back to all photos
           </Link>
@@ -81,15 +81,15 @@ function YearPage() {
       <Container>
         <div className="flex min-h-[400px] items-center justify-center">
           <div className="text-center">
-            <p className="mb-2 text-lg font-medium text-neutral-700 dark:text-neutral-300">
+            <p className="mb-2 text-lg font-medium text-foreground">
               No photos from {year}
             </p>
-            <p className="mb-6 text-neutral-500 dark:text-neutral-400">
+            <p className="mb-6 text-muted-foreground">
               There are no photos in the gallery from this year.
             </p>
             <a
               href="/"
-              className="inline-block rounded-lg bg-[#1a1a1a]/10 px-4 py-2 transition-colors hover:bg-[#1a1a1a]/20 dark:bg-white/10 dark:hover:bg-white/20"
+              className="inline-block rounded-lg bg-muted px-4 py-2 transition-colors hover:bg-border"
             >
               Back to all photos
             </a>

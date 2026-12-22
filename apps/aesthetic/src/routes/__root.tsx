@@ -1,5 +1,7 @@
+import { tw } from "@duyet/components/editorial/tw";
 import "../styles.css";
 
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import Analytics from "@duyet/components/Analytics";
 import {
   duyetFaviconHeadLinks,
@@ -25,7 +27,7 @@ function NotFoundComponent() {
   return (
     <div className="flex min-h-[50vh] items-center justify-center">
       <div className="text-center">
-        <h1 className="font-display text-5xl">404</h1>
+        <h1 className={tw.pageTitle}>404</h1>
         <p className="mt-2 text-muted-foreground">Page not found</p>
         <Link to="/" className="mt-4 inline-block text-sm underline">
           Back to the archive
@@ -52,12 +54,12 @@ export const Route = createRootRoute({
       }),
       {
         name: "theme-color",
-        content: "#f5efe3",
+        content: "#faf9f5",
         media: "(prefers-color-scheme: light)",
       },
       {
         name: "theme-color",
-        content: "#14110d",
+        content: "#141413",
         media: "(prefers-color-scheme: dark)",
       },
     ],
@@ -87,7 +89,8 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <div className="paper-grain flex min-h-dvh flex-col bg-background text-foreground">
+          <ArtBackground />
+          <div className="flex min-h-dvh flex-col text-foreground">
             <a
               href="#main"
               className="sr-only z-[1000] rounded-md bg-primary px-3 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:left-3 focus:top-3"

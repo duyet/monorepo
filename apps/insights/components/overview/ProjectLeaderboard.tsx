@@ -31,7 +31,7 @@ function ProjectLeaderboard({ projects }: { projects: ProjectRank[] }) {
             Where the work happened
           </h3>
         </div>
-        <span className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-xs">
+        <span className="font-mono text-[var(--rd-text-3)] text-xs">
           top projects by tokens · 30d
         </span>
       </div>
@@ -44,13 +44,13 @@ function ProjectLeaderboard({ projects }: { projects: ProjectRank[] }) {
               className="rd-row grid-cols-[auto_1fr_auto] gap-[18px] items-center"
             >
               <span
-                className="font-[var(--font-mono)] text-[var(--rd-text-3)] text-xs w-[22px]"
+                className="font-mono text-[var(--rd-text-3)] text-xs w-[22px]"
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="min-w-0">
                 <span
-                  className="font-[var(--font-mono)] text-[13.5px] block truncate"
+                  className="font-mono text-[13.5px] block truncate"
                 >
                   {item.name}
                 </span>
@@ -65,7 +65,7 @@ function ProjectLeaderboard({ projects }: { projects: ProjectRank[] }) {
                 </div>
               </span>
               <span
-                className="font-[var(--font-mono)] text-sm font-semibold"
+                className="font-mono text-sm font-semibold"
               >
                 {formatCompact(item.tokens)}
               </span>

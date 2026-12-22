@@ -1,5 +1,6 @@
 import { ClerkProvider } from "@clerk/clerk-react";
 import { SiteHeader } from "@duyet/components";
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import { ThemeProvider } from "~/components/ThemeProvider";
 import { ChatConversation } from "~/components/chatbot/chat";
 import { PromptForm } from "~/components/chatbot/prompt-form";
@@ -26,7 +27,7 @@ bootWindow.__CF_ENTRY_RAN__ = true;
 
 function AuthUnavailable() {
   return (
-    <div className="flex min-h-dvh flex-col bg-background text-foreground">
+    <div className="flex min-h-dvh flex-col">
       <SiteHeader
         currentApp={AGENT_APP_ID}
         localNav={AGENT_NAV}
@@ -40,7 +41,7 @@ function AuthUnavailable() {
           onSelectSuggestion={() => {}}
         />
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-2 px-6 pb-6">
-          <div className="flex flex-col items-start gap-3 rounded-2xl border p-4">
+          <div className="flex flex-col items-start gap-3 border bg-card p-4">
             <p className="text-sm text-muted-foreground">
               Sign in to send a message. The chat surface above stays visible
               either way.
@@ -62,6 +63,7 @@ if (!alreadyBooted) {
   createRoot(rootElement).render(
     <StrictMode>
       <ThemeProvider>
+        <ArtBackground />
         {canUseClerk ? (
           <ClerkProvider publishableKey={publishableKey}>
             <App />

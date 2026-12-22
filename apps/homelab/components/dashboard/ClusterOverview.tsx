@@ -41,9 +41,9 @@ export function ClusterOverview() {
   const stats = useClusterStats();
 
   return (
-    <div className="grid grid-cols-2 gap-px overflow-hidden border border-white/10 bg-white/10 sm:grid-cols-3 lg:grid-cols-5">
+    <div className="grid grid-cols-2 gap-px overflow-hidden border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
       {statCards.map((card) => (
-        <div key={card.key} className="min-w-0 bg-[#101114] p-5">
+        <div key={card.key} className="min-w-0 bg-card p-5">
           <p className="text-[12px] text-muted-foreground">{card.label}</p>
           <p className="mt-2 font-mono text-[28px] font-semibold leading-none tracking-tight tabular-nums text-foreground">
             {card.value(stats)}

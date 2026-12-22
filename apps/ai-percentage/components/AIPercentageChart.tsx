@@ -102,7 +102,7 @@ export function AIPercentageChart({ days = 365 }: AIPercentageChartProps) {
               })
               .join(" ")}
             fill="none"
-            stroke="oklch(70.5% 0.213 47.604)"
+            stroke="var(--rd-accent)"
             strokeWidth="2"
             strokeOpacity="0.8"
           />
@@ -121,7 +121,7 @@ export function AIPercentageChart({ days = 365 }: AIPercentageChartProps) {
               })
               .join(" ")}
             fill="none"
-            stroke="#2563eb"
+            stroke="var(--rd-text-3)"
             strokeWidth="2"
             strokeOpacity="0.8"
           />
@@ -130,11 +130,11 @@ export function AIPercentageChart({ days = 365 }: AIPercentageChartProps) {
 
       <div className="mt-4 flex items-center justify-center gap-6 text-xs">
         <div className="flex items-center gap-2">
-          <div className="h-3 w-3 rounded-full bg-accent" />
+          <div className="h-3 w-3 bg-[var(--rd-accent)]" />
           <span className="text-muted-foreground">AI Code</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="h-3 w-3 rounded-full bg-blue-600" />
+          <div className="h-3 w-3 bg-[var(--rd-text-3)]" />
           <span className="text-muted-foreground">Human Code</span>
         </div>
       </div>

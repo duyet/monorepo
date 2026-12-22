@@ -1,5 +1,6 @@
 import "../styles.css";
 
+import { ArtBackground } from "@duyet/components/editorial/ArtBackground";
 import Analytics from "@duyet/components/Analytics";
 import {
   duyetFaviconHeadLinks,
@@ -52,12 +53,12 @@ export const Route = createRootRoute({
       }),
       {
         name: "theme-color",
-        content: "#ffffff",
+        content: "#faf9f5",
         media: "(prefers-color-scheme: light)",
       },
       {
         name: "theme-color",
-        content: "#0d0e0c",
+        content: "#141413",
         media: "(prefers-color-scheme: dark)",
       },
     ],
@@ -81,7 +82,8 @@ function RootComponent() {
       </head>
       <body>
         <ThemeProvider>
-          <div className="flex min-h-dvh flex-col bg-background text-foreground">
+          <ArtBackground />
+          <div className="flex min-h-dvh flex-col text-foreground">
             <SiteHeader currentApp="tip" />
             <main className="relative z-10 flex flex-1 flex-col">
               <Outlet />

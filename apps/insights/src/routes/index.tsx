@@ -53,7 +53,7 @@ function IndexPage() {
   const model = buildOverviewModel(data);
 
   return (
-    <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-[clamp(44px,6vw,76px)] pb-[clamp(56px,8vw,96px)]">
+    <div className="pb-[clamp(2.5rem,6vw,4.5rem)]">
       <OverviewHeader generatedAt={model.generatedAt} />
 
       <KpiTiles kpis={model.kpis} />

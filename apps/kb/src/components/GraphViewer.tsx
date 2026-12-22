@@ -197,9 +197,9 @@ export function GraphViewer() {
         )}
 
         {/* Controls overlay */}
-        <div className="absolute left-3 top-3 z-10 flex max-w-[min(100%,22rem)] flex-col gap-2 rounded-lg border border-zinc-700/60 bg-zinc-900/85 p-3 text-zinc-100 backdrop-blur dark:border-zinc-700/60 dark:bg-zinc-900/85">
+        <div className="absolute left-3 top-3 z-10 flex max-w-[min(100%,22rem)] flex-col gap-2 rounded-lg border border-border bg-card p-3 text-foreground">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-mono uppercase tracking-widest text-zinc-400">
+            <span className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
               Graph{" "}
               {data ? `· ${data.nodes.length}n / ${data.edges.length}e` : ""}
             </span>
@@ -209,7 +209,7 @@ export function GraphViewer() {
                 aria-pressed={view === "3d"}
                 onClick={() => setView((v) => (v === "2d" ? "3d" : "2d"))}
                 title="Toggle 2D/3D view"
-                className="text-xs text-zinc-200 hover:text-zinc-100"
+                className="text-xs text-foreground hover:text-foreground"
               >
                 {view === "2d" ? "3D" : "2D"}
               </button>
@@ -218,14 +218,14 @@ export function GraphViewer() {
                 aria-pressed={panelEnabled}
                 onClick={() => setPanelEnabled((v) => !v)}
                 title="Toggle the read panel shown when clicking a node"
-                className={`text-xs ${panelEnabled ? "text-zinc-200" : "text-zinc-500 line-through"} hover:text-zinc-100`}
+                className={`text-xs ${panelEnabled ? "text-foreground" : "text-[var(--rd-text-3)] line-through"} hover:text-foreground`}
               >
                 read panel
               </button>
               <button
                 type="button"
                 onClick={() => setControlsOpen((v) => !v)}
-                className="text-xs text-zinc-400 hover:text-zinc-100"
+                className="text-xs text-muted-foreground hover:text-foreground"
               >
                 {controlsOpen ? "collapse" : "customize"}
               </button>
@@ -267,7 +267,7 @@ export function GraphViewer() {
             onResetCamera={resetCamera}
           />
 
-          <p className="text-[10px] font-mono text-zinc-500">
+          <p className="text-[10px] font-mono text-[var(--rd-text-3)]">
             scroll zoom · drag canvas · drag nodes · hover neighbors
             <span ref={refs.hoverHint} />
           </p>
