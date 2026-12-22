@@ -12,8 +12,7 @@ import { tw } from "@/lib/tw";
 const MARKS =
   "polygon(0 100%, 0 46%, 18% 0, 40% 0, 28% 44%, 44% 44%, 44% 100%, 56% 100%, 56% 46%, 74% 0, 96% 0, 84% 44%, 100% 44%, 100% 100%)";
 
-const CARD =
-  "group block bg-[var(--rd-surface)] text-inherit no-underline transition-colors hover:bg-[var(--rd-surface-2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rd-ring)]";
+const CARD = `${tw.card} group block text-inherit no-underline transition-colors hover:bg-[var(--rd-surface-2)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rd-ring)]`;
 const TITLE =
   "font-medium text-[var(--rd-text)] decoration-[var(--rd-text-4)] underline-offset-[3px] group-hover:underline";
 

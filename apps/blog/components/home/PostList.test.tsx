@@ -134,6 +134,7 @@ describe("PostList quote posts", () => {
       "What I said back then."
     );
     expect(card?.textContent).toMatch(/earlier$/);
+    expect(card?.getAttribute("href")).toContain(earlier.slug);
   });
 
   test("shows no link for a post that quotes nothing", () => {
