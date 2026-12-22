@@ -9,7 +9,7 @@ use std::thread;
 
 use flate2::Compression;
 use flate2::write::GzEncoder;
-use minisign::{KeyPair, PublicKeyBox};
+use minisign::{KeyAlgorithm, KeyPair, PublicKeyBox};
 use sha2::{Digest, Sha256};
 use tempfile::TempDir;
 
@@ -118,7 +118,8 @@ fn sign_sums(sk: &minisign::SecretKey, sums: &[u8]) -> String {
 }
 
 fn keypair() -> (minisign::SecretKey, String) {
-    let KeyPair { pk, sk } = KeyPair::generate_unencrypted_keypair().unwrap();
+    // Ed25519, like the release key in `minisign.pub`.
+    let KeyPair { pk, sk } = KeyPair::generate_unencrypted_keypair(KeyAlgorithm::Ed25519).unwrap();
     let pk_box: PublicKeyBox = pk.to_box().unwrap();
     (sk, pk_box.to_string())
 }
