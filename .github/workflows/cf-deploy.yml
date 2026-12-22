@@ -17,8 +17,8 @@ on:
       - 'scripts/sync-failure-summary.ts'
   schedule:
     # After the day's collectors: WakaTime 00:00, Cloudflare 01:00,
-    # PostHog 03:00, LLM Timeline 06:00 UTC. The matrix schedule event
-    # republishes the data-baked Pages apps.
+    # PostHog 03:00 UTC. The matrix schedule event republishes the data-baked
+    # Pages apps. LLM Timeline pulls its data in this workflow.
     - cron: '0 8 * * *'
   workflow_dispatch:
     inputs:
@@ -196,6 +196,13 @@ jobs:
         env:
           CLICKHOUSE_HOST: ${{ secrets.CLICKHOUSE_HOST }}
           CLICKHOUSE_PORT: ${{ vars.CLICKHOUSE_PORT }}
+
+      # Pull the models at build time, on every deploy of this app. main only
+      # takes pull requests, so a job can not push the data. If a source is
+      # down, this job stops and the site keeps its last data.
+      - name: Sync LLM Timeline data
+        if: matrix.app == 'llm-timeline'
+        run: pnpm -C apps/llm-timeline run sync
 
       - name: Deploy to Cloudflare Pages
         run: |

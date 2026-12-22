@@ -124,7 +124,7 @@ When the user asks for Tailscale / tailnet / remote access to a local Vite app:
 - Cloudflare Pages production deploys happen on pushes to `main`; PRs receive preview deploys.
 - Production is GitHub `main`, not this checkout. Local `main` can sit many commits ahead of `origin/main`. A local `cf:deploy --prod` from that checkout publishes those commits, and the next push to GitHub `main` rebuilds the older tree and rolls the site back (this wiped the long "I don't read code anymore" post on 2026-10-01). `scripts/cf-deploy.ts` refuses `--prod` outside GitHub Actions unless `HEAD` is already on `origin/main` and `apps/` plus `packages/` are clean. Before merging any PR that triggers `cf-deploy.yml`, check `git log origin/main..HEAD -- apps packages`. Blog or app commits in that list are not in the deploy.
 - Pages CI (`cf-deploy.yml`, `cf-deploy-preview.yml`) discovers deployable apps at runtime via `scripts/cf-pages-apps.ts`: any `apps/*` with `pages_build_output_dir` in `wrangler.toml` and a `cf:deploy:prod` script is included. Do not hardcode the app list in the workflow. New Pages apps (for example `kb`) deploy automatically when their tree or `packages/**` changes.
-- A scheduled daily job (cron `0 8 * * *` in `.github/workflows/cf-deploy.yml`, after the WakaTime, Cloudflare, PostHog, and LLM Timeline collectors) rebuilds the data-baked Pages apps: `ai-percentage`, `burns`, `home`, `insights`, `llm-timeline`, and `photos`.
+- A scheduled daily job (cron `0 8 * * *` in `.github/workflows/cf-deploy.yml`, after the WakaTime, Cloudflare, and PostHog collectors) rebuilds the data-baked Pages apps: `ai-percentage`, `burns`, `home`, `insights`, `llm-timeline`, and `photos`.
 - Pages vs Worker topology, lockfile-based rebuilds, and the agent-ui ↔ agent-api race: [`docs/ai/deploy-topology.md`](deploy-topology.md).
 - Deploy workflows run type checks, tests, and lint before deploy jobs.
 - App-level `cf:deploy:prod` scripts are authoritative when present.
@@ -144,7 +144,7 @@ When the user asks for Tailscale / tailnet / remote access to a local Vite app:
 - `apps/cv`: `pnpm run preview` validates production output locally.
 - `apps/data-sync`: use `pnpm run sync <name>`, `pnpm run sync:all`, `pnpm run migrate:*`, and `pnpm run cleanup:dry-run`.
 - `apps/kb`: `pnpm run build` runs the content prebuild and must preserve article `links` frontmatter in `public/k/*.md` for knowledge-graph and LLM consumers.
-- `apps/llm-timeline`: use `pnpm run sync`, `pnpm run sync:dry`, `pnpm run rss`, `pnpm run llms-txt`, and `pnpm run sitemap` for content generation.
+- `apps/llm-timeline`: use `pnpm run sync`, `pnpm run sync:dry`, `pnpm run rss`, `pnpm run llms-txt`, and `pnpm run sitemap` for content generation. Every production deploy runs `sync` first, so the site is newer than the committed `lib/data.ts`, which is only the copy for local and preview builds. To refresh the site by hand: `gh workflow run cf-deploy.yml --ref main -f app=llm-timeline`.
 - `apps/ai-percentage`: refresh data through `apps/data-sync` with `pnpm run sync ai-code-percentage`.
 
 ## Rust/WASM Modules

@@ -73,25 +73,19 @@ async function main() {
 
   console.log(`Fetching from ${sources.length} source(s)...\n`);
 
-  // Fetch all sources
+  // Fetch all sources. One that fails stops the sync: without it, thousands of
+  // models would disappear from the site. Use --no-{name} to leave one out.
   const results = [];
   for (let i = 0; i < sources.length; i++) {
     const source = sources[i];
     console.log(`${i + 1}. Fetching from ${source.label}...`);
 
-    try {
-      const models = await source.fetch({ verbose: isVerbose });
-      console.log(`   ${models.length} models\n`);
-      results.push({ source, models });
-    } catch (err) {
-      console.error(`   Warning: Failed to fetch ${source.label}: ${err}`);
-      console.error(`   Continuing without this source...\n`);
+    const models = await source.fetch({ verbose: isVerbose });
+    if (models.length === 0) {
+      throw new Error(`${source.label} returned no models`);
     }
-  }
-
-  if (results.length === 0) {
-    console.error("No data fetched from any source — aborting");
-    process.exit(1);
+    console.log(`   ${models.length} models\n`);
+    results.push({ source, models });
   }
 
   // Merge
