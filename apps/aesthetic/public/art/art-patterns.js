@@ -665,6 +665,71 @@ function cascade(env) {
     const u = 0.5 + 0.44 * sin(t * 0.07 + 0.9), q = rate(u), X = u * w, Q = []; let x = 0.4; for (let k = 0; k < 400; k++) x = q * x * (1 - x); for (let k = 0; k < 24; k++) { x = q * x * (1 - x); Q.push(Yof(x) * h) } ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.2 * U; seg(ctx, X, 0, X, h); ctx.lineWidth = 0.8 * U; for (let k = 1; k < 9; k++) { ctx.beginPath(); ctx.ellipse(X, (Q[k] + Q[k - 1]) / 2, abs(Q[k] - Q[k - 1]) * 0.24, abs(Q[k] - Q[k - 1]) / 2, 0, (k % 2 ? -PI : 0) / 2 + (k % 2 ? 0 : PI / 2), (k % 2 ? PI : 0) / 2 + (k % 2 ? 0 : PI * 1.5)); ctx.stroke() } ctx.strokeStyle = "#1c1916"; for (const y of Q) disc(ctx, X, y, 4.2 * U, pal.accent, 1.2 * U); dust(ctx) }
 }
 
+/* ---------- press ---------- */
+/* Anthropic-ish print language: warm paper, clay and ink, marks made by hand */
+function pressDither(env) {
+  const { w, h, pal, r, n, U } = stage(env), step = max(3, 3.4 * U), ox = w * (0.3 + r() * 0.4), oy = h * (0.3 + r() * 0.4), rad = min(w, h) * (0.3 + r() * 0.16), bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], warm = [pal.accent, pal.soft, pal.flat[1]]
+  const back = sheet(env, (x) => {
+    for (let y = step / 2; y < h; y += step) for (let u = step / 2; u < w; u += step) {
+      const d = hypot(u - ox, y - oy) / rad + n(u * 0.012, y * 0.012) * 0.34
+      if (d > 1) continue
+      const v = 1 - d, th = (bayer[(floor(y / step) % 4) * 4 + (floor(u / step) % 4)] + 0.5) / 16
+      if (v < th) continue
+      x.fillStyle = warm[v > 0.62 ? 0 : v > 0.3 ? 1 : 2]; x.beginPath(); x.arc(u, y, step * (0.2 + v * 0.28), 0, TAU); x.fill()
+    }
+  }, 1.4)
+  return (ctx, t) => {
+    back(ctx)
+    ctx.fillStyle = alpha(pal.accent, 0.5); ctx.beginPath(); ctx.arc(ox + cos(t * 0.2) * rad * 0.5, oy + sin(t * 0.2) * rad * 0.5, 2.4 * U, 0, TAU); ctx.fill()
+  }
+}
+function pressHatch(env) {
+  const { w, h, pal, r, n, U } = stage(env), cx = w / 2, cy = h / 2, R = min(w, h) * 0.36, tilt = (r() - 0.5) * 0.6
+  const pts = Array.from({ length: 140 }, (_, i) => { const a = (i / 140) * TAU, rr = R * (0.82 + 0.28 * n(cos(a) * 1.2 + 5, sin(a) * 1.2, 1.7)); return [cos(a) * rr, sin(a) * rr] })
+  const back = sheet(env, (x) => {
+    x.save(); x.translate(cx, cy); x.rotate(tilt)
+    poly(x, pts); x.fillStyle = pal.soft; x.fill()
+    x.save(); x.clip()
+    for (let y = -R * 1.5; y < R * 1.5; y += 4.2 * U) {
+      x.beginPath()
+      for (let u = -R * 1.5; u <= R * 1.5; u += 5 * U) { const yy = y + n(u * 0.02, y * 0.02, 3) * 9; u === -R * 1.5 ? x.moveTo(u, yy) : x.lineTo(u, yy) }
+      x.strokeStyle = pal.ink; x.lineWidth = (0.35 + 1.5 * (0.5 + 0.5 * n(0, y * 0.02, 9))) * U; x.stroke()
+    }
+    for (let k = 0; k < 3; k++) {
+      x.save(); x.rotate(PI / 4 + k * 0.9)
+      for (let u = -R * 2; u < R * 2; u += 7 * U) {
+        const band = smooth(0.1, 0.9, 0.5 + 0.5 * n(u * 0.01, k * 7, 2)); if (band < 0.35) continue
+        x.beginPath(); x.moveTo(u, -R * 1.6); x.lineTo(u, R * 1.6); x.strokeStyle = alpha(pal.accent, band * 0.45); x.lineWidth = 1.2 * U; x.stroke()
+      }
+      x.restore()
+    }
+    x.restore()
+    poly(x, pts); x.strokeStyle = pal.ink; x.lineWidth = 1.8 * U; x.stroke()
+    x.restore()
+  }, 1.6)
+  return (ctx, t) => {
+    back(ctx)
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt); ctx.strokeStyle = alpha(pal.accent, 0.55); ctx.lineWidth = 1.1 * U
+    for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(0, 0, R * (0.45 + k * 0.22), t * 0.15 + k, t * 0.15 + k + 1.1); ctx.stroke() }
+    ctx.restore()
+  }
+}
+function pressStipple(env) {
+  const { w, h, pal, r, n, U } = stage(env), cx = w / 2, cy = h / 2, R = min(w, h) * 0.38, dots = []
+  for (let i = 0; i < 14000; i++) {
+    const x = r() * w, y = r() * h, d = hypot(x - cx, y - cy) / R
+    if (d > 1.05) continue
+    if (r() > (1 - d) * 0.9 + 0.45 * n(x * 0.01, y * 0.01, 2.7)) continue
+    dots.push([x, y, 0.5 + r() * 1.3])
+  }
+  const back = sheet(env, (x) => { x.fillStyle = pal.ink; for (const [a, b, s] of dots) { x.beginPath(); x.arc(a, b, s * U, 0, TAU); x.fill() } }, 1.8)
+  return (ctx, t) => {
+    back(ctx)
+    ctx.strokeStyle = alpha(pal.accent, 0.6); ctx.lineWidth = 1.1 * U
+    for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(cx, cy, R * (0.4 + k * 0.24), sin(t * 0.1 + k) - 0.6, sin(t * 0.1 + k) + 1.7); ctx.stroke() }
+  }
+}
+
 /* colours for all of the maths families */
 const TONES = {
   Straw: { paper: "#f3ead0", ink: "#1a1814", accent: "#c4522b", flat: ["#ecc95f", "#e5d6ae", "#8ba6c0", "#d9793f"] },
@@ -747,6 +812,13 @@ export const PATTERNS = {
     lorenz: { name: "Lorenz", make: lorenz, note: "Three equations for weather. The path never repeats." },
     silk: { name: "Silk", make: silk, note: "One point hopping more than a million times, counted like light on film." },
     cascade: { name: "Cascade", make: cascade, note: "One answer splits into two, four, eight, then chaos." } }, palettes: tones("Slate", "Madder", "Dusk", "Straw", "Night") },
+  press: { name: "Press", still: 6, variants: {
+    dither: { name: "Dither", make: pressDither, note: "A soft form printed as a field of dots." },
+    hatch: { name: "Hatch", make: pressHatch, note: "Engraved lines swelling over a hand-drawn form." },
+    stipple: { name: "Stipple", make: pressStipple, note: "Ink dots gathered where the form turns dark." } }, palettes: {
+    Paper: { paper: "#f0eee6", ink: "#1f1e1b", accent: "#d97757", soft: "#e8d4b8", flat: ["#d97757", "#8a9a7a", "#c9a227", "#8a7f6f"] },
+    Clay: { paper: "#efe3d3", ink: "#241c15", accent: "#c15f3c", soft: "#ddc6a8", flat: ["#c15f3c", "#7f8f6a", "#c9a227", "#6f6255"] },
+    Night: { paper: "#1c1b18", ink: "#efe9dc", accent: "#e08a5f", soft: "#3a3730", flat: ["#e08a5f", "#6f8a7a", "#b7a45c", "#8a8074"] } } },
 }
 
 /* ====================  RUNNING IT  ==================== */

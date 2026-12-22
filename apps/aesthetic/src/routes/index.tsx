@@ -21,6 +21,7 @@ const CODE_FAMILIES = [
   ["field", "Field"],
   ["tiling", "Tiling"],
   ["chaos", "Chaos"],
+  ["press", "Press"],
 ] as const;
 
 const CODE_ASPECTS = [
