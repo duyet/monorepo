@@ -14,7 +14,7 @@ let artModule: Promise<ArtModule> | null = null;
  * it stays framework-free and is only fetched when a card is on screen.
  * Bump the version whenever the engine changes: the file's URL is stable.
  */
-const ART_URL = "/art/art-patterns.js?v=2";
+const ART_URL = "/art/art-patterns.js?v=4";
 
 function loadArt(): Promise<ArtModule> {
   if (!artModule) {

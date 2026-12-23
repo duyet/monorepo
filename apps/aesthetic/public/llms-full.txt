@@ -1,6 +1,6 @@
 # Aesthetic - full catalog
 
-255 images from https://aesthetic.duyet.net. Each section has a description, tags, palette, size, score, source and download links.
+259 images from https://aesthetic.duyet.net. Each section has a description, tags, palette, size, score, source and download links.
 
 ## Intricate vintage textile pattern
 
@@ -1049,6 +1049,21 @@
 - image: https://aesthetic.duyet.net/p/unseenai-photo-6-f5d3da.webp
 - thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-6-f5d3da-thumb.webp
 
+## @vextral_vex · photo 3
+
+- id: `vextral-vex-photo-3-76a4e2`
+- description: Textured rust-orange ground with a tiny figure at the edge.
+- tags: ochre, emerald, x
+- palette: #904b1a, #6d3c1b, #5a7969, #794219, #a7561b
+- size: 1146 x 2047
+- score: 72/100 (resolution 96, sharpness 53, color 81, vintage 58, pattern 80)
+- source: X · @vextral_vex
+- creator: Vextral
+- license: © the author
+- source URL: https://x.com/vextral_vex/status/2135695001820791183
+- image: https://aesthetic.duyet.net/p/vextral-vex-photo-3-76a4e2.webp
+- thumbnail: https://aesthetic.duyet.net/p/vextral-vex-photo-3-76a4e2-thumb.webp
+
 ## Aqua Indian Print
 
 - id: `aqua-indian-print-49b910`
@@ -1797,6 +1812,21 @@
 - image: https://aesthetic.duyet.net/p/rezamilani-photo-1-b20ec9.webp
 - thumbnail: https://aesthetic.duyet.net/p/rezamilani-photo-1-b20ec9-thumb.webp
 
+## @vextral_vex · photo 4
+
+- id: `vextral-vex-photo-4-51e0d5`
+- description: Orange sky above rippled blue water with a lone figure.
+- tags: rose, teal, x
+- palette: #264a54, #af4f2a, #cf592e, #1d3d44, #f16632
+- size: 1146 x 2047
+- score: 68/100 (resolution 96, sharpness 26, color 100, vintage 43, pattern 94)
+- source: X · @vextral_vex
+- creator: Vextral
+- license: © the author
+- source URL: https://x.com/vextral_vex/status/2135695001820791183
+- image: https://aesthetic.duyet.net/p/vextral-vex-photo-4-51e0d5.webp
+- thumbnail: https://aesthetic.duyet.net/p/vextral-vex-photo-4-51e0d5-thumb.webp
+
 ## Thirteen-patch block quilt with Japanesque backing fabric
 
 - id: `thirteen-patch-block-quilt-with-japanesq-e95feb`
@@ -2454,6 +2484,21 @@
 - source URL: https://x.com/unseenai/status/2135290631740113067
 - image: https://aesthetic.duyet.net/p/unseenai-photo-5-ab24ad.webp
 - thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-5-ab24ad-thumb.webp
+
+## @vextral_vex · photo 2
+
+- id: `vextral-vex-photo-2-2f3b7f`
+- description: Hazy golden sea with a floating blue diamond platform and a tiny figure.
+- tags: ochre, teal, x
+- palette: #12312e, #32443c, #cd9668, #edae73, #515344
+- size: 1146 x 2047
+- score: 63/100 (resolution 96, sharpness 21, color 70, vintage 47, pattern 97)
+- source: X · @vextral_vex
+- creator: Vextral
+- license: © the author
+- source URL: https://x.com/vextral_vex/status/2135695001820791183
+- image: https://aesthetic.duyet.net/p/vextral-vex-photo-2-2f3b7f.webp
+- thumbnail: https://aesthetic.duyet.net/p/vextral-vex-photo-2-2f3b7f-thumb.webp
 
 ## Vintage Wallpaper
 
@@ -3171,6 +3216,21 @@
 - source URL: https://x.com/unseenai/status/2135623233638395968
 - image: https://aesthetic.duyet.net/p/unseenai-photo-5-8e823f.webp
 - thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-5-8e823f-thumb.webp
+
+## @vextral_vex · photo 1
+
+- id: `vextral-vex-photo-1-16c8aa`
+- description: Minimal green-to-cream horizon with a small crescent moon.
+- tags: emerald, ochre, x
+- palette: #cebaa9, #162e1d, #143723, #d9c6b5, #174b2f
+- size: 1146 x 2047
+- score: 56/100 (resolution 96, sharpness 22, color 43, vintage 41, pattern 98)
+- source: X · @vextral_vex
+- creator: Vextral
+- license: © the author
+- source URL: https://x.com/vextral_vex/status/2135695001820791183
+- image: https://aesthetic.duyet.net/p/vextral-vex-photo-1-16c8aa.webp
+- thumbnail: https://aesthetic.duyet.net/p/vextral-vex-photo-1-16c8aa-thumb.webp
 
 ## Tile
 

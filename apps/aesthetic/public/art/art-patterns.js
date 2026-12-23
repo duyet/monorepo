@@ -730,6 +730,343 @@ function pressStipple(env) {
   }
 }
 
+/* ---------- vista ---------- */
+/* Rolling country after the landscape photographs: layered hills, a big
+   sky, one tree and a very small figure. */
+function vistaTree(ctx, x, y, size, pal, t, n) {
+  ctx.strokeStyle = pal.ink;
+  ctx.lineWidth = max(1, size * 0.09);
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x + sin(t * 0.1) * size * 0.06, y - size);
+  ctx.stroke();
+  ctx.fillStyle = alpha(pal.flat[3], 0.85);
+  ctx.beginPath();
+  for (let a = 0; a <= TAU + 0.01; a += 0.2) {
+    const rad = size * (0.42 + 0.16 * n(cos(a) + 5, sin(a), 2));
+    const px = x + cos(a) * rad;
+    const py = y - size + sin(a) * rad * 0.7;
+    a ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+  }
+  ctx.closePath();
+  ctx.fill();
+}
+function vistaHills(env) {
+  const { w, h, pal, r, n, U } = stage(env);
+  const horizon = h * (0.38 + r() * 0.14);
+  const sunX = w * (0.15 + r() * 0.7);
+  const sunY = horizon * (0.3 + r() * 0.45);
+  const layers = Array.from({ length: 5 }, (_, i) => ({
+    base: horizon + (h - horizon) * (i / 4) ** 1.5,
+    amp: h * (0.025 + i * 0.012),
+    freq: 0.5 + r() * 0.8,
+    phase: r() * TAU,
+    col: mix(pal.flat[0], pal.flat[1], (i / 4) * 0.7),
+  }));
+  const clouds = Array.from({ length: 4 }, () => ({
+    x: r() * w,
+    y: horizon * (0.15 + r() * 0.55),
+    s: 0.5 + r() * 0.9,
+    v: 1.5 + r() * 5,
+  }));
+  const tree = { x: w * (0.15 + r() * 0.7), layer: 2 + floor(r() * 2), s: 0.6 + r() * 0.7 };
+  const figure = { x: w * (0.25 + r() * 0.5), layer: 3 };
+  const grass = Array.from({ length: round(w * 0.7) }, () => ({
+    x: r() * w,
+    y: h * (0.8 + r() * 0.2),
+    l: 3 + r() * 8,
+    a: (r() - 0.5) * 0.6,
+  }));
+  return (ctx, t) => {
+    const sky = ctx.createLinearGradient(0, 0, 0, horizon);
+    sky.addColorStop(0, pal.paper);
+    sky.addColorStop(1, mix(pal.paper, "#ffffff", 0.55));
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+    const glow = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, h * 0.32);
+    glow.addColorStop(0, alpha(pal.accent, 0.45));
+    glow.addColorStop(1, alpha(pal.accent, 0));
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, horizon);
+    for (const c of clouds) {
+      const x = ((c.x + t * c.v) % (w + 200)) - 100;
+      ctx.fillStyle = alpha("#ffffff", 0.45);
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath();
+        ctx.ellipse(x + i * 24 * c.s, c.y + sin(i * 2 + c.x) * 5, (26 - i * 3) * c.s, 9 * c.s, 0, 0, TAU);
+        ctx.fill();
+      }
+    }
+    layers.forEach((layer, i) => {
+      const ys = [];
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 6) {
+        const y = layer.base + sin(x * 0.0045 * layer.freq + layer.phase + t * 0.04) * layer.amp + n(x * 0.0035, i * 9.3, t * 0.02) * layer.amp * 0.9;
+        ys.push([x, y]);
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fillStyle = layer.col;
+      ctx.fill();
+      ctx.beginPath();
+      ys.forEach(([x, y], j) => (j ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      ctx.strokeStyle = alpha(mix(layer.col, "#ffffff", 0.3), 0.4);
+      ctx.lineWidth = U;
+      ctx.stroke();
+      const at = ys[floor(tree.x / 6)]?.[1] ?? layer.base;
+      if (i === tree.layer) vistaTree(ctx, tree.x, at, tree.s * h * 0.08, pal, t, n);
+      if (i === figure.layer) {
+        const y = ys[floor(figure.x / 6)]?.[1] ?? layer.base;
+        ctx.strokeStyle = pal.ink;
+        ctx.lineWidth = 2 * U;
+        ctx.beginPath();
+        ctx.moveTo(figure.x, y);
+        ctx.lineTo(figure.x, y - 10 * U);
+        ctx.stroke();
+      }
+    });
+    ctx.strokeStyle = alpha(pal.accent, 0.7);
+    ctx.lineWidth = U;
+    for (const g of grass) {
+      ctx.beginPath();
+      ctx.moveTo(g.x, g.y);
+      ctx.lineTo(g.x + sin(g.a + t * 0.4) * g.l * 0.3, g.y - g.l);
+      ctx.stroke();
+    }
+  };
+}
+function vistaCoast(env) {
+  const { w, h, pal, r, n, U } = stage(env);
+  const horizon = h * (0.4 + r() * 0.1);
+  const shore = h * (0.62 + r() * 0.08);
+  const sunX = w * (0.2 + r() * 0.6);
+  const sunY = horizon * (0.3 + r() * 0.4);
+  const peakX = w * (0.2 + r() * 0.6);
+  const peakH = h * (0.05 + r() * 0.07);
+  const flowers = Array.from({ length: round(w * 0.5) }, () => ({
+    x: r() * w,
+    y: shore + r() * (h - shore),
+    s: 0.8 + r() * 1.6,
+    gold: r() < 0.7,
+  }));
+  return (ctx, t) => {
+    const sky = ctx.createLinearGradient(0, 0, 0, horizon);
+    sky.addColorStop(0, pal.paper);
+    sky.addColorStop(1, mix(pal.paper, "#ffffff", 0.6));
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+    const glow = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, h * 0.3);
+    glow.addColorStop(0, alpha(pal.accent, 0.5));
+    glow.addColorStop(1, alpha(pal.accent, 0));
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, horizon + 2);
+    ctx.beginPath();
+    ctx.moveTo(0, horizon);
+    for (let x = 0; x <= w; x += 8) ctx.lineTo(x, horizon - peakH * Math.exp(-(((x - peakX) / (w * 0.22)) ** 2)) * (0.85 + 0.15 * n(x * 0.01, 2)));
+    ctx.lineTo(w, horizon + 4);
+    ctx.lineTo(0, horizon + 4);
+    ctx.closePath();
+    ctx.fillStyle = mix(pal.sea, pal.ink, 0.25);
+    ctx.fill();
+    ctx.fillStyle = pal.sea;
+    ctx.fillRect(0, horizon + 2, w, shore - horizon);
+    for (let i = 0; i < 90; i++) {
+      const y = horizon + 4 + ((i * 37) % max(1, shore - horizon - 6));
+      const x = (i * 211 + t * (6 + (i % 5))) % w;
+      ctx.strokeStyle = alpha("#ffffff", 0.18 + (i % 4) * 0.05);
+      ctx.lineWidth = U;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + 10 + (i % 7) * 4, y);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(0, shore);
+    for (let x = 0; x <= w; x += 6) {
+      const y = shore + sin(x * 0.006 + 1) * 6 + n(x * 0.004, 5, t * 0.03) * 9;
+      ctx.lineTo(x, y);
+    }
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fillStyle = mix(pal.flat[0], pal.flat[1], 0.45);
+    ctx.fill();
+    for (const f of flowers) {
+      ctx.fillStyle = f.gold ? alpha(pal.accent, 0.85) : alpha("#ffffff", 0.8);
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.s * U, 0, TAU);
+      ctx.fill();
+    }
+    ctx.strokeStyle = alpha(pal.flat[3], 0.6);
+    ctx.lineWidth = U;
+    for (let i = 0; i < round(w * 0.5); i++) {
+      const x = ((i * 97 + t * 3) % w);
+      const y = shore + ((i * 53) % max(1, h - shore));
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + sin(i + t * 0.3) * 3, y - 5);
+      ctx.stroke();
+    }
+  };
+}
+
+/* ---------- horizon ---------- */
+/* Minimal film stills: a split horizon, a moon or a floating plane, and a
+   very small figure, after the vextral_vex photographs. */
+const horizonDust = (env, line, above, below) =>
+  film(env, (S, W, H, s) => {
+    for (let j = 0, i = 0; j < H; j++)
+      for (let x = 0; x < W; x++, i++) S[i] = j * s < line ? above : below;
+  }, 0.9);
+function horizonMoon(env) {
+  const { w, h, pal, r, U } = stage(env);
+  const line = h * (0.45 + r() * 0.22);
+  const moonX = w * (0.25 + r() * 0.5);
+  const moonY = line * (0.2 + r() * 0.5);
+  const moonR = min(w, h) * (0.02 + r() * 0.02);
+  const dust = horizonDust(env, line, 0.2, 0.5);
+  return (ctx, t) => {
+    const sky = ctx.createLinearGradient(0, 0, 0, line);
+    sky.addColorStop(0, pal.flat[0]);
+    sky.addColorStop(1, mix(pal.flat[1], pal.paper, 0.35));
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, line);
+    ctx.fillStyle = mix(pal.paper, pal.flat[1], 0.22);
+    ctx.fillRect(0, line, w, h - line);
+    ctx.strokeStyle = alpha(pal.paper, 0.45);
+    for (let y = line + 6; y < h; y += 5 + (y - line) * 0.06) {
+      ctx.lineWidth = U * (0.35 + ((y - line) / h) * 1.2);
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y + sin(y * 0.05 + t * 0.1) * 1.5);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = pal.accent;
+    ctx.lineWidth = moonR * 0.45;
+    ctx.beginPath();
+    ctx.arc(moonX, moonY, moonR, -PI * 0.65, PI * 0.65);
+    ctx.stroke();
+    dust(ctx);
+  };
+}
+function horizonFloat(env) {
+  const { w, h, pal, r, U } = stage(env);
+  const line = h * (0.42 + r() * 0.16);
+  const cx = w * (0.35 + r() * 0.3);
+  const cy = line + h * 0.08;
+  const size = min(w, h) * (0.18 + r() * 0.1);
+  const dust = horizonDust(env, line, 0.15, 0.45);
+  return (ctx, t) => {
+    const sky = ctx.createLinearGradient(0, 0, 0, line);
+    sky.addColorStop(0, mix(pal.flat[1], pal.paper, 0.15));
+    sky.addColorStop(1, pal.flat[0]);
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, line);
+    const sea = ctx.createLinearGradient(0, line, 0, h);
+    sea.addColorStop(0, mix(pal.flat[0], pal.ink, 0.1));
+    sea.addColorStop(1, mix(pal.flat[0], pal.ink, 0.55));
+    ctx.fillStyle = sea;
+    ctx.fillRect(0, line, w, h - line);
+    ctx.strokeStyle = alpha(pal.paper, 0.25);
+    for (let y = line + 4; y < h; y += 7) {
+      ctx.lineWidth = U * (0.4 + ((y - line) / h) * 1.1);
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w, y + sin(y * 0.04 + t * 0.15) * 2);
+      ctx.stroke();
+    }
+    const bob = sin(t * 0.2) * 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - size * 0.22 + bob);
+    ctx.lineTo(cx + size, cy + bob);
+    ctx.lineTo(cx, cy + size * 0.22 + bob);
+    ctx.lineTo(cx - size, cy + bob);
+    ctx.closePath();
+    ctx.fillStyle = mix(pal.flat[1], pal.paper, 0.25);
+    ctx.fill();
+    ctx.strokeStyle = alpha(pal.paper, 0.6);
+    ctx.lineWidth = U;
+    ctx.stroke();
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 2 * U;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - size * 0.04 + bob);
+    ctx.lineTo(cx, cy - size * 0.04 - 9 * U + bob);
+    ctx.stroke();
+    dust(ctx);
+  };
+}
+function horizonDune(env) {
+  const { w, h, pal, r, n, U } = stage(env);
+  const figureX = w * (0.3 + r() * 0.4);
+  const dust = horizonDust(env, h * 0.35, 0.55, 0.35);
+  return (ctx, t) => {
+    ctx.fillStyle = pal.flat[0];
+    ctx.fillRect(0, 0, w, h);
+    for (let k = 0; k < 4; k++) {
+      const col = mix(pal.flat[0], pal.flat[1], 0.18 + k * 0.22);
+      ctx.strokeStyle = alpha(col, 0.55);
+      ctx.lineWidth = U * (0.5 + k * 0.45);
+      for (let i = 0; i < 60; i++) {
+        ctx.beginPath();
+        for (let x = -20; x <= w + 20; x += 14) {
+          const y =
+            h * (0.12 + k * 0.24) +
+            i * 4.5 +
+            n(x * 0.004 + k, i * 0.05, t * 0.02) * 34;
+          x === -20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+    ctx.strokeStyle = pal.paper;
+    ctx.lineWidth = 2 * U;
+    ctx.beginPath();
+    ctx.moveTo(figureX, h * 0.94);
+    ctx.lineTo(figureX, h * 0.94 - 9 * U);
+    ctx.stroke();
+    dust(ctx);
+  };
+}
+function horizonTide(env) {
+  const { w, h, pal, r, U } = stage(env);
+  const line = h * (0.3 + r() * 0.15);
+  const figureX = w * (0.3 + r() * 0.4);
+  const figureY = line + (h - line) * (0.3 + r() * 0.3);
+  const dust = horizonDust(env, line, 0.2, 0.4);
+  return (ctx, t) => {
+    ctx.fillStyle = mix(pal.flat[0], pal.accent, 0.35);
+    ctx.fillRect(0, 0, w, line);
+    ctx.fillStyle = pal.flat[1];
+    ctx.fillRect(0, line, w, h - line);
+    ctx.strokeStyle = alpha(pal.paper, 0.35);
+    for (let y = line + 3; y < h; y += 4 + (y - line) * 0.03) {
+      ctx.lineWidth = U * (0.4 + ((y - line) / h) * 1.6);
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 8) {
+        const yy = y + sin(x * 0.03 + y * 0.2 + t * 0.2) * 1.4;
+        x ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy);
+      }
+      ctx.stroke();
+    }
+    ctx.strokeStyle = pal.ink;
+    ctx.lineWidth = 2 * U;
+    ctx.beginPath();
+    ctx.moveTo(figureX, figureY);
+    ctx.lineTo(figureX, figureY - 10 * U);
+    ctx.stroke();
+    ctx.strokeStyle = alpha(pal.ink, 0.35);
+    ctx.lineWidth = U;
+    ctx.beginPath();
+    ctx.moveTo(figureX, figureY);
+    ctx.lineTo(figureX - 12 * U, figureY + 2 * U);
+    ctx.stroke();
+    dust(ctx);
+  };
+}
+
 /* colours for all of the maths families */
 const TONES = {
   Straw: { paper: "#f3ead0", ink: "#1a1814", accent: "#c4522b", flat: ["#ecc95f", "#e5d6ae", "#8ba6c0", "#d9793f"] },
@@ -819,6 +1156,21 @@ export const PATTERNS = {
     Paper: { paper: "#f0eee6", ink: "#1f1e1b", accent: "#d97757", soft: "#e8d4b8", flat: ["#d97757", "#8a9a7a", "#c9a227", "#8a7f6f"] },
     Clay: { paper: "#efe3d3", ink: "#241c15", accent: "#c15f3c", soft: "#ddc6a8", flat: ["#c15f3c", "#7f8f6a", "#c9a227", "#6f6255"] },
     Night: { paper: "#1c1b18", ink: "#efe9dc", accent: "#e08a5f", soft: "#3a3730", flat: ["#e08a5f", "#6f8a7a", "#b7a45c", "#8a8074"] } } },
+  vista: { name: "Vista", still: 6, variants: {
+    hills: { name: "Hills", make: vistaHills, note: "Layered hills, a big sky and one small figure." },
+    coast: { name: "Coast", make: vistaCoast, note: "Sea, a far mountain and a meadow of flowers." } }, palettes: {
+    Verdant: { paper: "#cfe0ee", ink: "#1f241c", accent: "#e0b34a", soft: "#e8dcc0", sea: "#6f93a8", flat: ["#4d6b3a", "#8fae5f", "#d9c46a", "#2f4a2c"] },
+    Terra: { paper: "#f0d9c2", ink: "#2a1d14", accent: "#c96a3f", soft: "#efe6d2", sea: "#8a9a8f", flat: ["#7a6a3f", "#b09a5a", "#d9a441", "#4d3d2a"] },
+    Dusk: { paper: "#2b2f45", ink: "#f0e6d2", accent: "#e08a5f", soft: "#3d3a33", sea: "#33465a", flat: ["#2f4a3c", "#4d6b4a", "#c9a25a", "#1c2a22"] } } },
+  horizon: { name: "Horizon", still: 8, variants: {
+    moon: { name: "Moon", make: horizonMoon, note: "A split horizon under one thin crescent." },
+    float: { name: "Float", make: horizonFloat, note: "A plane hovering over a hazy sea." },
+    dune: { name: "Dune", make: horizonDune, note: "Wind-written ground with a figure at the edge." },
+    tide: { name: "Tide", make: horizonTide, note: "A flat sky over rippled water." } }, palettes: {
+    Verdant: { paper: "#e9e2d4", ink: "#10231a", accent: "#cfe3d6", soft: "#3f6b4f", flat: ["#1f4a32", "#7fa88d"] },
+    Amber: { paper: "#f2e4cf", ink: "#2a1c12", accent: "#e8b98a", soft: "#c96a3f", flat: ["#c96a3f", "#e8c9a0"] },
+    Tide: { paper: "#dde6ea", ink: "#10202b", accent: "#e8f0f2", soft: "#4a7f9a", flat: ["#d9581f", "#3f6f8f"] },
+    Rust: { paper: "#ead9c4", ink: "#2a160c", accent: "#e8b07a", soft: "#a8552a", flat: ["#a8552a", "#d98a4a"] } } },
 }
 
 /* ====================  RUNNING IT  ==================== */

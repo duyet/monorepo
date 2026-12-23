@@ -9630,6 +9630,158 @@
           "teal"
         ]
       }
+    },
+    {
+      "id": "vextral-vex-photo-1-16c8aa",
+      "title": "@vextral_vex · photo 1",
+      "image": "/p/vextral-vex-photo-1-16c8aa.webp",
+      "thumb": "/p/vextral-vex-photo-1-16c8aa-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "source": {
+        "kind": "x",
+        "name": "X · @vextral_vex",
+        "url": "https://x.com/vextral_vex/status/2135695001820791183",
+        "creator": "Vextral",
+        "license": "© the author"
+      },
+      "sourceUrl": "https://x.com/vextral_vex/status/2135695001820791183/photo/1",
+      "hash": "a8c43862ff059922",
+      "phash": "0001111008102c8f",
+      "collectedAt": "2026-12-23T12:37:58.101Z",
+      "rating": {
+        "score": 56,
+        "resolution": 96,
+        "sharpness": 22,
+        "color": 43,
+        "vintage": 41,
+        "pattern": 98,
+        "palette": [
+          "#cebaa9",
+          "#162e1d",
+          "#143723",
+          "#d9c6b5",
+          "#174b2f"
+        ],
+        "tags": [
+          "emerald",
+          "ochre"
+        ]
+      }
+    },
+    {
+      "id": "vextral-vex-photo-2-2f3b7f",
+      "title": "@vextral_vex · photo 2",
+      "image": "/p/vextral-vex-photo-2-2f3b7f.webp",
+      "thumb": "/p/vextral-vex-photo-2-2f3b7f-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "source": {
+        "kind": "x",
+        "name": "X · @vextral_vex",
+        "url": "https://x.com/vextral_vex/status/2135695001820791183",
+        "creator": "Vextral",
+        "license": "© the author"
+      },
+      "sourceUrl": "https://x.com/vextral_vex/status/2135695001820791183/photo/2",
+      "hash": "4378b5cf27450c7b",
+      "phash": "ffffffbfffffffff",
+      "collectedAt": "2026-12-23T12:37:59.288Z",
+      "rating": {
+        "score": 63,
+        "resolution": 96,
+        "sharpness": 21,
+        "color": 70,
+        "vintage": 47,
+        "pattern": 97,
+        "palette": [
+          "#12312e",
+          "#32443c",
+          "#cd9668",
+          "#edae73",
+          "#515344"
+        ],
+        "tags": [
+          "ochre",
+          "teal"
+        ]
+      }
+    },
+    {
+      "id": "vextral-vex-photo-3-76a4e2",
+      "title": "@vextral_vex · photo 3",
+      "image": "/p/vextral-vex-photo-3-76a4e2.webp",
+      "thumb": "/p/vextral-vex-photo-3-76a4e2-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "source": {
+        "kind": "x",
+        "name": "X · @vextral_vex",
+        "url": "https://x.com/vextral_vex/status/2135695001820791183",
+        "creator": "Vextral",
+        "license": "© the author"
+      },
+      "sourceUrl": "https://x.com/vextral_vex/status/2135695001820791183/photo/3",
+      "hash": "b96bd09022103d20",
+      "phash": "0010113efcf0bc8a",
+      "collectedAt": "2026-12-23T12:38:00.487Z",
+      "rating": {
+        "score": 72,
+        "resolution": 96,
+        "sharpness": 53,
+        "color": 81,
+        "vintage": 58,
+        "pattern": 80,
+        "palette": [
+          "#904b1a",
+          "#6d3c1b",
+          "#5a7969",
+          "#794219",
+          "#a7561b"
+        ],
+        "tags": [
+          "ochre",
+          "emerald"
+        ]
+      }
+    },
+    {
+      "id": "vextral-vex-photo-4-51e0d5",
+      "title": "@vextral_vex · photo 4",
+      "image": "/p/vextral-vex-photo-4-51e0d5.webp",
+      "thumb": "/p/vextral-vex-photo-4-51e0d5-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "source": {
+        "kind": "x",
+        "name": "X · @vextral_vex",
+        "url": "https://x.com/vextral_vex/status/2135695001820791183",
+        "creator": "Vextral",
+        "license": "© the author"
+      },
+      "sourceUrl": "https://x.com/vextral_vex/status/2135695001820791183/photo/4",
+      "hash": "ff190616d80cd665",
+      "phash": "f1f8ff3f7f6f5719",
+      "collectedAt": "2026-12-23T12:38:01.557Z",
+      "rating": {
+        "score": 68,
+        "resolution": 96,
+        "sharpness": 26,
+        "color": 100,
+        "vintage": 43,
+        "pattern": 94,
+        "palette": [
+          "#264a54",
+          "#af4f2a",
+          "#cf592e",
+          "#1d3d44",
+          "#f16632"
+        ],
+        "tags": [
+          "rose",
+          "teal"
+        ]
+      }
     }
   ]
 }

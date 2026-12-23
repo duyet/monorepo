@@ -1,8 +1,8 @@
 {
   "name": "Aesthetic",
   "url": "https://aesthetic.duyet.net",
-  "generatedAt": "2026-12-23T12:13:07.364Z",
-  "count": 255,
+  "generatedAt": "2026-12-23T12:38:02.753Z",
+  "count": 259,
   "note": "Every image keeps its source, creator and license. Credit the creator and keep the license when reusing an image.",
   "images": [
     {
@@ -2662,6 +2662,44 @@
       "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-6-f5d3da-thumb.webp"
     },
     {
+      "id": "vextral-vex-photo-3-76a4e2",
+      "title": "@vextral_vex · photo 3",
+      "description": "Textured rust-orange ground with a tiny figure at the edge.",
+      "tags": [
+        "ochre",
+        "emerald",
+        "x"
+      ],
+      "palette": [
+        "#904b1a",
+        "#6d3c1b",
+        "#5a7969",
+        "#794219",
+        "#a7561b"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 72,
+      "rating": {
+        "score": 72,
+        "resolution": 96,
+        "sharpness": 53,
+        "color": 81,
+        "vintage": 58,
+        "pattern": 80
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @vextral_vex",
+        "url": "https://x.com/vextral_vex/status/2135695001820791183",
+        "creator": "Vextral",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-23T12:38:00.487Z",
+      "image": "https://aesthetic.duyet.net/p/vextral-vex-photo-3-76a4e2.webp",
+      "thumb": "https://aesthetic.duyet.net/p/vextral-vex-photo-3-76a4e2-thumb.webp"
+    },
+    {
       "id": "aqua-indian-print-49b910",
       "title": "Aqua Indian Print",
       "description": "Bright turquoise Indian block print with golden floral motifs and ornamental borders.",
@@ -4557,6 +4595,44 @@
       "thumb": "https://aesthetic.duyet.net/p/rezamilani-photo-1-b20ec9-thumb.webp"
     },
     {
+      "id": "vextral-vex-photo-4-51e0d5",
+      "title": "@vextral_vex · photo 4",
+      "description": "Orange sky above rippled blue water with a lone figure.",
+      "tags": [
+        "rose",
+        "teal",
+        "x"
+      ],
+      "palette": [
+        "#264a54",
+        "#af4f2a",
+        "#cf592e",
+        "#1d3d44",
+        "#f16632"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 68,
+      "rating": {
+        "score": 68,
+        "resolution": 96,
+        "sharpness": 26,
+        "color": 100,
+        "vintage": 43,
+        "pattern": 94
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @vextral_vex",
+        "url": "https://x.com/vextral_vex/status/2135695001820791183",
+        "creator": "Vextral",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-23T12:38:01.557Z",
+      "image": "https://aesthetic.duyet.net/p/vextral-vex-photo-4-51e0d5.webp",
+      "thumb": "https://aesthetic.duyet.net/p/vextral-vex-photo-4-51e0d5-thumb.webp"
+    },
+    {
       "id": "thirteen-patch-block-quilt-with-japanesq-e95feb",
       "title": "Thirteen-patch block quilt with Japanesque backing fabric",
       "description": "Diamond patchwork quilt in blue, rose and cream squares.",
@@ -6225,6 +6301,44 @@
       "collectedAt": "2026-12-22T10:52:40.052Z",
       "image": "https://aesthetic.duyet.net/p/unseenai-photo-5-ab24ad.webp",
       "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-5-ab24ad-thumb.webp"
+    },
+    {
+      "id": "vextral-vex-photo-2-2f3b7f",
+      "title": "@vextral_vex · photo 2",
+      "description": "Hazy golden sea with a floating blue diamond platform and a tiny figure.",
+      "tags": [
+        "ochre",
+        "teal",
+        "x"
+      ],
+      "palette": [
+        "#12312e",
+        "#32443c",
+        "#cd9668",
+        "#edae73",
+        "#515344"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 63,
+      "rating": {
+        "score": 63,
+        "resolution": 96,
+        "sharpness": 21,
+        "color": 70,
+        "vintage": 47,
+        "pattern": 97
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @vextral_vex",
+        "url": "https://x.com/vextral_vex/status/2135695001820791183",
+        "creator": "Vextral",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-23T12:37:59.288Z",
+      "image": "https://aesthetic.duyet.net/p/vextral-vex-photo-2-2f3b7f.webp",
+      "thumb": "https://aesthetic.duyet.net/p/vextral-vex-photo-2-2f3b7f-thumb.webp"
     },
     {
       "id": "vintage-wallpaper-f3c5aa",
@@ -8034,6 +8148,44 @@
       "collectedAt": "2026-12-23T08:07:14.993Z",
       "image": "https://aesthetic.duyet.net/p/unseenai-photo-5-8e823f.webp",
       "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-5-8e823f-thumb.webp"
+    },
+    {
+      "id": "vextral-vex-photo-1-16c8aa",
+      "title": "@vextral_vex · photo 1",
+      "description": "Minimal green-to-cream horizon with a small crescent moon.",
+      "tags": [
+        "emerald",
+        "ochre",
+        "x"
+      ],
+      "palette": [
+        "#cebaa9",
+        "#162e1d",
+        "#143723",
+        "#d9c6b5",
+        "#174b2f"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 56,
+      "rating": {
+        "score": 56,
+        "resolution": 96,
+        "sharpness": 22,
+        "color": 43,
+        "vintage": 41,
+        "pattern": 98
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @vextral_vex",
+        "url": "https://x.com/vextral_vex/status/2135695001820791183",
+        "creator": "Vextral",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-23T12:37:58.101Z",
+      "image": "https://aesthetic.duyet.net/p/vextral-vex-photo-1-16c8aa.webp",
+      "thumb": "https://aesthetic.duyet.net/p/vextral-vex-photo-1-16c8aa-thumb.webp"
     },
     {
       "id": "tile-f00056",
