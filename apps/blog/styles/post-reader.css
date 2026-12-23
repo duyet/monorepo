@@ -504,6 +504,53 @@
   }
 }
 
+/* A table of figures: framed, aligned numbers, the label of each row kept
+ * while the table scrolls. Bold a cell in the post to mark the value to read. */
+.post-reader .typeset .post-table--matrix {
+  border: 1px solid var(--reader-line);
+  border-radius: 10px;
+  background: var(--rd-surface);
+}
+.post-reader .typeset .post-table--matrix table {
+  font-variant-numeric: tabular-nums;
+}
+.post-reader .typeset .post-table--matrix :is(th, td) {
+  padding: 0.7rem 1rem;
+}
+.post-reader .typeset .post-table--matrix th {
+  padding-top: 0.7rem;
+  background: color-mix(in srgb, var(--rd-text) 4%, var(--rd-surface));
+  border-bottom: 1px solid var(--reader-ink);
+  white-space: nowrap;
+}
+.post-reader .typeset .post-table--matrix tbody td {
+  border-bottom: 1px solid var(--reader-line);
+}
+.post-reader .typeset .post-table--matrix tbody tr:last-child td {
+  border-bottom: 0;
+}
+.post-reader .typeset .post-table--matrix tbody td:not(:first-child) {
+  text-align: right;
+}
+.post-reader .typeset .post-table--matrix tbody td:first-child {
+  color: var(--reader-ink);
+  font-weight: 500;
+}
+.post-reader .typeset .post-table--matrix tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--rd-text) 2.5%, transparent);
+}
+.post-reader .typeset .post-table--matrix tbody tr:hover {
+  background: color-mix(in srgb, var(--reader-accent) 7%, transparent);
+}
+.post-reader .typeset .post-table--matrix strong {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--reader-accent) 15%, transparent);
+  color: var(--reader-ink);
+  font-weight: 500;
+}
+
 /* ```prompt blocks: agent prompts, not code. Wrap long lines instead of
  * horizontal-scrolling, and let the leading slash-command (.hljs-built_in)
  * carry the only colour — the rest renders as plain body text. */
@@ -699,12 +746,69 @@
 }
 
 /* Footnotes / asides */
-.post-reader .typeset aside,
-.post-reader .typeset .footnotes,
-.post-reader .typeset section.footnotes {
+.post-reader .typeset aside {
   font-size: 0.875em;
   color: var(--reader-muted);
   margin-top: 3em;
+}
+
+/* remark-gfm emits section[data-footnotes] with a numbered list and a
+ * back-link per note. Lay them out like margin notes under the post. */
+.post-reader .typeset .footnotes,
+.post-reader .typeset section.footnotes,
+.post-reader .typeset section[data-footnotes] {
+  margin-top: 3.5em;
+  padding-top: 1.5em;
+  border-top: 1px solid var(--reader-line);
+  font-size: 0.875em;
+  color: var(--reader-muted);
+}
+.post-reader .typeset .footnotes h2,
+.post-reader .typeset section[data-footnotes] h2 {
+  margin: 0 0 1.25em;
+  font-family: var(--reader-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--reader-ink);
+}
+.post-reader .typeset .footnotes ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: footnote;
+}
+.post-reader .typeset .footnotes li {
+  position: relative;
+  padding-left: 2.4rem;
+  line-height: 1.6;
+}
+.post-reader .typeset .footnotes li::before {
+  counter-increment: footnote;
+  content: counter(footnote, decimal-leading-zero);
+  position: absolute;
+  top: 0.1em;
+  left: 0;
+  font-family: var(--reader-mono);
+  font-size: 0.75em;
+  color: var(--reader-muted);
+}
+.post-reader .typeset .footnotes li p {
+  margin: 0;
+}
+.post-reader .typeset .footnotes [data-footnote-backref] {
+  margin-left: 0.3em;
+  color: var(--reader-muted);
+  text-decoration: none;
+}
+.post-reader .typeset sup a[data-footnote-ref] {
+  padding: 0 0.15em;
+  font-family: var(--reader-mono);
+  font-size: 0.72em;
+  color: var(--reader-accent);
+  text-decoration: none;
 }
 
 /* ----------- Code blocks ------------------------------------------ */

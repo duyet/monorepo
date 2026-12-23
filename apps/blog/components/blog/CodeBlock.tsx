@@ -62,6 +62,7 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
   const { copied, copy } = useClipboard();
   const preRef = useRef<HTMLPreElement>(null);
   const language = extractLanguage(className);
+  const isPrompt = language?.toLowerCase() === "prompt";
 
   const handleCopy = async () => {
     if (preRef.current) {
@@ -84,7 +85,9 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
             "bg-muted",
             "text-muted-foreground",
             "border border-border",
-            "select-none"
+            "select-none",
+            isPrompt &&
+              "border-[color-mix(in_srgb,var(--rd-accent,#d97757)_30%,transparent)] bg-[color-mix(in_srgb,var(--rd-accent,#d97757)_12%,transparent)] text-[var(--rd-accent,#d97757)]"
           )}
         >
           {language}
@@ -101,6 +104,11 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
           "overflow-x-auto",
           "text-sm",
           language && "pt-10",
+          isPrompt && [
+            "font-serif text-[0.95rem] leading-[1.8] whitespace-pre-wrap",
+            "bg-[color-mix(in_srgb,var(--rd-accent,#d97757)_4%,var(--rd-surface))]",
+            "border-[color-mix(in_srgb,var(--rd-accent,#d97757)_25%,var(--rd-border))]",
+          ],
           className
         )}
         {...props}
@@ -117,7 +125,7 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
           "hover:text-muted-foreground",
           "hover:bg-muted",
           "transition-all duration-200",
-          "opacity-0 group-hover:opacity-100",
+          isPrompt ? "opacity-100" : "opacity-0 group-hover:opacity-100",
           "focus:opacity-100"
         )}
         aria-label="Copy code"

@@ -1,7 +1,7 @@
 import { cn } from "@duyet/libs/utils";
 import type { MDXComponents } from "mdx/types";
-import { TABLE_CLASS } from "@/lib/post-media";
 import { AnnotatedDiff, SideBySideDiff } from "./blog/AnnotatedDiff";
+import { BlogTable } from "./blog/BlogTable";
 import { Callout } from "./blog/Callout";
 import { CardGrid } from "./blog/CardGrid";
 import { ChartGrid, StatGrid } from "./blog/ChartGrid";
@@ -108,9 +108,5 @@ export const mdxComponents: MDXComponents = {
   pre: LazyCodeBlock,
   Image,
   img: Image,
-  table: (props) => (
-    <div className={TABLE_CLASS}>
-      <table {...props} />
-    </div>
-  ),
+  table: BlogTable,
 };

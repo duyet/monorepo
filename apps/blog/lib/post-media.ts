@@ -29,11 +29,39 @@ function layoutImages(run: string): string {
   });
 }
 
+/** A cell that reads as a number, a percentage, an Elo or a currency value. */
+const NUMERIC = /^[\s$€£¥]?[-–−]?[\d][\d.,\s]*%?$/;
+
+/**
+ * Markdown tables of figures get the matrix treatment (aligned numbers,
+ * highlighted labels). Prose tables keep the quiet editorial rules.
+ */
+function isMatrixTable(table: string): boolean {
+  const rows = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)]
+    .map((match) => match[1])
+    .slice(1);
+  const cells = rows.flatMap((row) =>
+    [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)]
+      .map((match) =>
+        match[1]
+          .replace(/<[^>]+>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim()
+      )
+      .slice(1)
+  );
+  if (cells.length < 4) return false;
+  return (
+    cells.filter((cell) => NUMERIC.test(cell)).length / cells.length >= 0.5
+  );
+}
+
 export function layoutPostMedia(html: string): string {
   return html
     .replace(IMAGE_RUN, layoutImages)
     .replace(
       /<table\b[\s\S]*?<\/table>/gi,
-      (table) => `<div class="${TABLE_CLASS}">${table}</div>`
+      (table) =>
+        `<div class="${TABLE_CLASS}${isMatrixTable(table) ? " post-table--matrix" : ""}">${table}</div>`
     );
 }
