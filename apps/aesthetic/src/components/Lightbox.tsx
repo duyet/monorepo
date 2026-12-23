@@ -1,10 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import twinsData from "../data/twins.json";
 import { formatDimensions, type Pattern } from "../lib/patterns";
+import { CodeCanvas } from "./CodeArt";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 const LIKE_KEY = "aesthetic:likes";
+
+type Twin = {
+  pattern: string;
+  variant: string;
+  seed: number;
+  palette: Record<string, unknown>;
+};
+
+const twins = twinsData as Record<string, Twin>;
 
 function readLikes(): string[] {
   try {
@@ -182,6 +193,12 @@ export function Lightbox({
   const returnFocusRef = useRef<HTMLElement | null>(null);
   const [failedId, setFailedId] = useState<string | null>(null);
   const [loadedIds, setLoadedIds] = useState<Set<string>>(() => new Set());
+  const [view, setView] = useState<"photo" | "code">("photo");
+  const patternId = pattern?.id;
+
+  useEffect(() => {
+    setView("photo");
+  }, [patternId]);
 
   const handleKey = useCallback(
     (event: KeyboardEvent) => {
@@ -247,6 +264,7 @@ export function Lightbox({
   if (!pattern) return null;
 
   const fullLoaded = loadedIds.has(pattern.id);
+  const twin = twins[pattern.id];
 
   return (
     <div
@@ -298,45 +316,60 @@ export function Lightbox({
             </>
           )}
 
-          {/* The thumb is already in cache from the grid, so it paints at once
-              and fixes the box; the full image fades in over it. */}
-          <div className="relative flex max-h-full max-w-full items-center justify-center">
-            <img
-              src={pattern.thumb}
-              alt=""
-              aria-hidden="true"
-              width={pattern.width}
-              height={pattern.height}
-              className="max-h-full w-auto max-w-full object-contain"
-            />
-            {failedId !== pattern.id && (
-              <img
-                key={pattern.id}
-                src={pattern.image}
-                alt={pattern.title}
-                width={pattern.width}
-                height={pattern.height}
-                decoding="async"
-                onLoad={() =>
-                  setLoadedIds((ids) => new Set(ids).add(pattern.id))
-                }
-                onError={() => setFailedId(pattern.id)}
-                className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-200 ${
-                  fullLoaded ? "opacity-100" : "opacity-0"
-                }`}
+          {view === "code" && twin ? (
+            <div className="absolute inset-0">
+              <CodeCanvas
+                pattern={twin.pattern}
+                variant={twin.variant}
+                palette={twin.palette}
+                seed={twin.seed}
+                grain={0.55}
+                className="block h-full w-full"
               />
-            )}
-          </div>
+            </div>
+          ) : (
+            <>
+              {/* The thumb is already in cache from the grid, so it paints at
+                  once and fixes the box; the full image fades in over it. */}
+              <div className="relative flex max-h-full max-w-full items-center justify-center">
+                <img
+                  src={pattern.thumb}
+                  alt=""
+                  aria-hidden="true"
+                  width={pattern.width}
+                  height={pattern.height}
+                  className="max-h-full w-auto max-w-full object-contain"
+                />
+                {failedId !== pattern.id && (
+                  <img
+                    key={pattern.id}
+                    src={pattern.image}
+                    alt={pattern.title}
+                    width={pattern.width}
+                    height={pattern.height}
+                    decoding="async"
+                    onLoad={() =>
+                      setLoadedIds((ids) => new Set(ids).add(pattern.id))
+                    }
+                    onError={() => setFailedId(pattern.id)}
+                    className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-200 ${
+                      fullLoaded ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                )}
+              </div>
 
-          {failedId === pattern.id && (
-            <a
-              href={pattern.source.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="absolute inset-x-0 bottom-0 flex justify-center p-4 text-xs text-white/80 underline underline-offset-2"
-            >
-              Full image failed · Original ↗
-            </a>
+              {failedId === pattern.id && (
+                <a
+                  href={pattern.source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="absolute inset-x-0 bottom-0 flex justify-center p-4 text-xs text-white/80 underline underline-offset-2"
+                >
+                  Full image failed · Original ↗
+                </a>
+              )}
+            </>
           )}
         </div>
 
@@ -362,6 +395,18 @@ export function Lightbox({
               {pattern.source.creator ? ` · ${pattern.source.creator}` : ""}
               {pattern.source.license ? ` · ${pattern.source.license}` : ""}
             </p>
+            {twin && (
+              <button
+                type="button"
+                onClick={() =>
+                  setView((value) => (value === "code" ? "photo" : "code"))
+                }
+                aria-pressed={view === "code"}
+                className="rounded-full px-3 py-2 text-xs text-white/70 transition hover:bg-white/10 hover:text-white"
+              >
+                {view === "code" ? "Photo" : "Code"}
+              </button>
+            )}
             <LikeButton id={pattern.id} />
             <a
               href={pattern.source.url}

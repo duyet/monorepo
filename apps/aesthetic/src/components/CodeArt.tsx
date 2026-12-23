@@ -26,22 +26,26 @@ function loadArt(): Promise<ArtModule> {
   return artModule;
 }
 
-export function CodeArt({
+/** A bare seeded canvas, sized by its parent. */
+export function CodeCanvas({
   pattern,
+  variant,
+  palette,
   seed,
   grain,
-  label,
-  aspect = "aspect-[4/5]",
+  className,
+  onError,
 }: {
   pattern: string;
+  variant?: string;
+  /** A palette name, or a palette object built from an image's colors. */
+  palette?: string | Record<string, unknown>;
   seed: number;
   grain: number;
-  label: string;
-  /** Tailwind aspect class; varies the card's height in the masonry. */
-  aspect?: string;
+  className?: string;
+  onError?: () => void;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -51,23 +55,59 @@ export function CodeArt({
     loadArt()
       .then((art) => {
         if (!alive) return;
-        stop = art.draw(canvas, { pattern, seed, grain, animate: true });
+        stop = art.draw(canvas, {
+          pattern,
+          variant,
+          palette,
+          seed,
+          grain,
+          animate: true,
+        });
       })
       .catch(() => {
-        if (alive) setFailed(true);
+        if (alive) onError?.();
       });
     return () => {
       alive = false;
       stop?.();
     };
-  }, [pattern, seed, grain]);
+  }, [pattern, variant, palette, seed, grain, onError]);
+
+  return (
+    <span aria-hidden="true" className={className ?? "block h-full w-full"}>
+      <canvas ref={canvasRef} className="block h-full w-full" />
+    </span>
+  );
+}
+
+export function CodeArt({
+  pattern,
+  seed,
+  grain,
+  label,
+  aspect = "aspect-[4/5]",
+  palette,
+}: {
+  pattern: string;
+  seed: number;
+  grain: number;
+  label: string;
+  /** Tailwind aspect class; varies the card's height in the masonry. */
+  aspect?: string;
+  palette?: string | Record<string, unknown>;
+}) {
+  const [failed, setFailed] = useState(false);
 
   return (
     <figure className="mb-1 min-w-0 break-inside-avoid">
       <div className={`relative ${aspect} overflow-hidden bg-muted`}>
-        <span aria-hidden="true" className="block h-full">
-          <canvas ref={canvasRef} className="block h-full w-full" />
-        </span>
+        <CodeCanvas
+          pattern={pattern}
+          seed={seed}
+          grain={grain}
+          palette={palette}
+          onError={() => setFailed(true)}
+        />
         {failed && (
           <span className="absolute inset-0 flex items-center justify-center p-4 text-center text-xs text-muted-foreground">
             Art unavailable
