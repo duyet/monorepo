@@ -1,8 +1,8 @@
 {
   "name": "Aesthetic",
   "url": "https://aesthetic.duyet.net",
-  "generatedAt": "2026-12-22T16:29:39.187Z",
-  "count": 237,
+  "generatedAt": "2026-12-23T08:07:17.687Z",
+  "count": 243,
   "note": "Every image keeps its source, creator and license. Credit the creator and keep the license when reusing an image.",
   "images": [
     {
@@ -1301,6 +1301,44 @@
       "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-4-b2fc33-thumb.webp"
     },
     {
+      "id": "unseenai-photo-1-57058a",
+      "title": "@unseenai · photo 1",
+      "description": "Tiny figure on swirling orange sand dunes under a blue sky.",
+      "tags": [
+        "ochre",
+        "teal",
+        "x"
+      ],
+      "palette": [
+        "#264775",
+        "#2b568a",
+        "#ed8f37",
+        "#f4aa51",
+        "#cf7430"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 74,
+      "rating": {
+        "score": 74,
+        "resolution": 96,
+        "sharpness": 53,
+        "color": 100,
+        "vintage": 48,
+        "pattern": 87
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135623233638395968",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-23T08:07:09.098Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-1-57058a.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-1-57058a-thumb.webp"
+    },
+    {
       "id": "vintage-wallpaper-8422a8",
       "title": "Vintage Wallpaper",
       "description": "Cream wallpaper scattered with orange and yellow starburst flowers.",
@@ -2283,6 +2321,44 @@
       "collectedAt": "2026-12-21T08:18:11.108Z",
       "image": "https://aesthetic.duyet.net/p/somewhere-beyond-midjourney-v9-2-4-5b0950.webp",
       "thumb": "https://aesthetic.duyet.net/p/somewhere-beyond-midjourney-v9-2-4-5b0950-thumb.webp"
+    },
+    {
+      "id": "unseenai-photo-6-f5d3da",
+      "title": "@unseenai · photo 6",
+      "description": "Golden dunes under a blue sky with a glowing arc and a distant figure.",
+      "tags": [
+        "teal",
+        "ochre",
+        "x"
+      ],
+      "palette": [
+        "#333629",
+        "#396ca6",
+        "#4678b0",
+        "#90afd1",
+        "#4e462d"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 72,
+      "rating": {
+        "score": 72,
+        "resolution": 96,
+        "sharpness": 53,
+        "color": 96,
+        "vintage": 42,
+        "pattern": 91
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135623233638395968",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-23T08:07:16.262Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-6-f5d3da.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-6-f5d3da-thumb.webp"
     },
     {
       "id": "aqua-indian-print-49b910",
@@ -7129,6 +7205,43 @@
       "thumb": "https://aesthetic.duyet.net/p/floral-kaleidoscope-with-midjourney-9-2--a82aa4-thumb.webp"
     },
     {
+      "id": "unseenai-photo-2-f79360",
+      "title": "@unseenai · photo 2",
+      "description": "Abstract red textured field crossed by a vertical band.",
+      "tags": [
+        "rose",
+        "x"
+      ],
+      "palette": [
+        "#4b1d1a",
+        "#6f231c",
+        "#b02b22",
+        "#3a1b19",
+        "#8b261e"
+      ],
+      "width": 1024,
+      "height": 2048,
+      "score": 58,
+      "rating": {
+        "score": 58,
+        "resolution": 85,
+        "sharpness": 37,
+        "color": 87,
+        "vintage": 17,
+        "pattern": 90
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135623233638395968",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-23T08:07:10.755Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-2-f79360.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-2-f79360-thumb.webp"
+    },
+    {
       "id": "folk-embroidery-from-kalotaszeg-2-fba615",
       "title": "Folk embroidery from Kalotaszeg 2",
       "description": "Vivid red folk embroidery with raised chain-stitched rows.",
@@ -7430,6 +7543,44 @@
       "collectedAt": "2026-12-21T16:19:22.336Z",
       "image": "https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-cde94d.webp",
       "thumb": "https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-cde94d-thumb.webp"
+    },
+    {
+      "id": "unseenai-photo-5-8e823f",
+      "title": "@unseenai · photo 5",
+      "description": "Tiny figure on rolling green hills.",
+      "tags": [
+        "emerald",
+        "teal",
+        "x"
+      ],
+      "palette": [
+        "#192e17",
+        "#2a5424",
+        "#15488c",
+        "#274c1c",
+        "#38692b"
+      ],
+      "width": 1024,
+      "height": 2048,
+      "score": 56,
+      "rating": {
+        "score": 56,
+        "resolution": 85,
+        "sharpness": 38,
+        "color": 67,
+        "vintage": 25,
+        "pattern": 85
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135623233638395968",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-23T08:07:14.993Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-5-8e823f.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-5-8e823f-thumb.webp"
     },
     {
       "id": "tile-f00056",
@@ -8182,6 +8333,44 @@
       "thumb": "https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-bf3fb8-thumb.webp"
     },
     {
+      "id": "unseenai-photo-3-61b2a3",
+      "title": "@unseenai · photo 3",
+      "description": "Dark blue mountain under stars with a tiny glowing figure.",
+      "tags": [
+        "teal",
+        "indigo",
+        "x"
+      ],
+      "palette": [
+        "#1c3052",
+        "#181717",
+        "#1b396b",
+        "#1a2436",
+        "#181c26"
+      ],
+      "width": 1024,
+      "height": 2048,
+      "score": 52,
+      "rating": {
+        "score": 52,
+        "resolution": 85,
+        "sharpness": 40,
+        "color": 50,
+        "vintage": 29,
+        "pattern": 74
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135623233638395968",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-23T08:07:12.534Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-3-61b2a3.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-3-61b2a3-thumb.webp"
+    },
+    {
       "id": "i-am-lost-midjourney-9-2-4-f2a037",
       "title": "I am lost Midjourney 9 (2/4)",
       "description": "Dark petal-like shapes floating over a red glowing field.",
@@ -8630,6 +8819,44 @@
       "collectedAt": "2026-12-22T16:29:34.956Z",
       "image": "https://aesthetic.duyet.net/p/unseenai-photo-4-9cac4c.webp",
       "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-4-9cac4c-thumb.webp"
+    },
+    {
+      "id": "unseenai-photo-4-ad16b3",
+      "title": "@unseenai · photo 4",
+      "description": "Small figure on a dark ridge beside a bright beam of light.",
+      "tags": [
+        "ochre",
+        "indigo",
+        "x"
+      ],
+      "palette": [
+        "#1a1717",
+        "#181b25",
+        "#1c2332",
+        "#231c15",
+        "#2d2419"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 47,
+      "rating": {
+        "score": 47,
+        "resolution": 96,
+        "sharpness": 31,
+        "color": 24,
+        "vintage": 30,
+        "pattern": 73
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135623233638395968",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-23T08:07:13.777Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-4-ad16b3.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-4-ad16b3-thumb.webp"
     },
     {
       "id": "i-am-lost-midjourney-9-1-4-75cf49",

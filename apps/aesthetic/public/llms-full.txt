@@ -1,6 +1,6 @@
 # Aesthetic - full catalog
 
-237 images from https://aesthetic.duyet.net. Each section has a description, tags, palette, size, score, source and download links.
+243 images from https://aesthetic.duyet.net. Each section has a description, tags, palette, size, score, source and download links.
 
 ## Intricate vintage textile pattern
 
@@ -511,6 +511,21 @@
 - image: https://aesthetic.duyet.net/p/unseenai-photo-4-b2fc33.webp
 - thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-4-b2fc33-thumb.webp
 
+## @unseenai · photo 1
+
+- id: `unseenai-photo-1-57058a`
+- description: Tiny figure on swirling orange sand dunes under a blue sky.
+- tags: ochre, teal, x
+- palette: #264775, #2b568a, #ed8f37, #f4aa51, #cf7430
+- size: 1146 x 2047
+- score: 74/100 (resolution 96, sharpness 53, color 100, vintage 48, pattern 87)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135623233638395968
+- image: https://aesthetic.duyet.net/p/unseenai-photo-1-57058a.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-1-57058a-thumb.webp
+
 ## Vintage Wallpaper
 
 - id: `vintage-wallpaper-8422a8`
@@ -898,6 +913,21 @@
 - source URL: https://x.com/remvze/status/2133134800466653255
 - image: https://aesthetic.duyet.net/p/somewhere-beyond-midjourney-v9-2-4-5b0950.webp
 - thumbnail: https://aesthetic.duyet.net/p/somewhere-beyond-midjourney-v9-2-4-5b0950-thumb.webp
+
+## @unseenai · photo 6
+
+- id: `unseenai-photo-6-f5d3da`
+- description: Golden dunes under a blue sky with a glowing arc and a distant figure.
+- tags: teal, ochre, x
+- palette: #333629, #396ca6, #4678b0, #90afd1, #4e462d
+- size: 1146 x 2047
+- score: 72/100 (resolution 96, sharpness 53, color 96, vintage 42, pattern 91)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135623233638395968
+- image: https://aesthetic.duyet.net/p/unseenai-photo-6-f5d3da.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-6-f5d3da-thumb.webp
 
 ## Aqua Indian Print
 
@@ -2812,6 +2842,21 @@
 - image: https://aesthetic.duyet.net/p/floral-kaleidoscope-with-midjourney-9-2--a82aa4.webp
 - thumbnail: https://aesthetic.duyet.net/p/floral-kaleidoscope-with-midjourney-9-2--a82aa4-thumb.webp
 
+## @unseenai · photo 2
+
+- id: `unseenai-photo-2-f79360`
+- description: Abstract red textured field crossed by a vertical band.
+- tags: rose, x
+- palette: #4b1d1a, #6f231c, #b02b22, #3a1b19, #8b261e
+- size: 1024 x 2048
+- score: 58/100 (resolution 85, sharpness 37, color 87, vintage 17, pattern 90)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135623233638395968
+- image: https://aesthetic.duyet.net/p/unseenai-photo-2-f79360.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-2-f79360-thumb.webp
+
 ## Folk embroidery from Kalotaszeg 2
 
 - id: `folk-embroidery-from-kalotaszeg-2-fba615`
@@ -2931,6 +2976,21 @@
 - source URL: https://x.com/unseenai/status/2135039308989890936
 - image: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-cde94d.webp
 - thumbnail: https://aesthetic.duyet.net/p/2027-green-gradients-testing-water-drops-cde94d-thumb.webp
+
+## @unseenai · photo 5
+
+- id: `unseenai-photo-5-8e823f`
+- description: Tiny figure on rolling green hills.
+- tags: emerald, teal, x
+- palette: #192e17, #2a5424, #15488c, #274c1c, #38692b
+- size: 1024 x 2048
+- score: 56/100 (resolution 85, sharpness 38, color 67, vintage 25, pattern 85)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135623233638395968
+- image: https://aesthetic.duyet.net/p/unseenai-photo-5-8e823f.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-5-8e823f-thumb.webp
 
 ## Tile
 
@@ -3232,6 +3292,21 @@
 - image: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-bf3fb8.webp
 - thumbnail: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-bf3fb8-thumb.webp
 
+## @unseenai · photo 3
+
+- id: `unseenai-photo-3-61b2a3`
+- description: Dark blue mountain under stars with a tiny glowing figure.
+- tags: teal, indigo, x
+- palette: #1c3052, #181717, #1b396b, #1a2436, #181c26
+- size: 1024 x 2048
+- score: 52/100 (resolution 85, sharpness 40, color 50, vintage 29, pattern 74)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135623233638395968
+- image: https://aesthetic.duyet.net/p/unseenai-photo-3-61b2a3.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-3-61b2a3-thumb.webp
+
 ## I am lost Midjourney 9 (2/4)
 
 - id: `i-am-lost-midjourney-9-2-4-f2a037`
@@ -3411,6 +3486,21 @@
 - source URL: https://x.com/unseenai/status/2135387322673742253
 - image: https://aesthetic.duyet.net/p/unseenai-photo-4-9cac4c.webp
 - thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-4-9cac4c-thumb.webp
+
+## @unseenai · photo 4
+
+- id: `unseenai-photo-4-ad16b3`
+- description: Small figure on a dark ridge beside a bright beam of light.
+- tags: ochre, indigo, x
+- palette: #1a1717, #181b25, #1c2332, #231c15, #2d2419
+- size: 1146 x 2047
+- score: 47/100 (resolution 96, sharpness 31, color 24, vintage 30, pattern 73)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2135623233638395968
+- image: https://aesthetic.duyet.net/p/unseenai-photo-4-ad16b3.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-4-ad16b3-thumb.webp
 
 ## I am lost Midjourney 9 (1/4)
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T16:29:39.187Z",
+  "generatedAt": "2026-12-23T08:07:17.687Z",
   "patterns": [
     {
       "id": "intricate-vintage-textile-pattern-5516e6",
@@ -1229,6 +1229,42 @@
       "collectedAt": "2026-12-20T18:24:28.919Z"
     },
     {
+      "id": "unseenai-photo-1-57058a",
+      "title": "@unseenai · photo 1",
+      "image": "/p/unseenai-photo-1-57058a.webp",
+      "thumb": "/p/unseenai-photo-1-57058a-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#264775",
+        "#2b568a",
+        "#ed8f37",
+        "#f4aa51",
+        "#cf7430"
+      ],
+      "tags": [
+        "ochre",
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135623233638395968",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 74,
+        "resolution": 96,
+        "sharpness": 53,
+        "color": 100,
+        "vintage": 48,
+        "pattern": 87
+      },
+      "collectedAt": "2026-12-23T08:07:09.098Z"
+    },
+    {
       "id": "vintage-wallpaper-8422a8",
       "title": "Vintage Wallpaper",
       "image": "/p/vintage-wallpaper-8422a8.webp",
@@ -2159,6 +2195,42 @@
         "pattern": 53
       },
       "collectedAt": "2026-12-21T08:18:11.108Z"
+    },
+    {
+      "id": "unseenai-photo-6-f5d3da",
+      "title": "@unseenai · photo 6",
+      "image": "/p/unseenai-photo-6-f5d3da.webp",
+      "thumb": "/p/unseenai-photo-6-f5d3da-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#333629",
+        "#396ca6",
+        "#4678b0",
+        "#90afd1",
+        "#4e462d"
+      ],
+      "tags": [
+        "teal",
+        "ochre",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135623233638395968",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 72,
+        "resolution": 96,
+        "sharpness": 53,
+        "color": 96,
+        "vintage": 42,
+        "pattern": 91
+      },
+      "collectedAt": "2026-12-23T08:07:16.262Z"
     },
     {
       "id": "aqua-indian-print-49b910",
@@ -6749,6 +6821,41 @@
       "collectedAt": "2026-12-22T16:29:23.128Z"
     },
     {
+      "id": "unseenai-photo-2-f79360",
+      "title": "@unseenai · photo 2",
+      "image": "/p/unseenai-photo-2-f79360.webp",
+      "thumb": "/p/unseenai-photo-2-f79360-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": [
+        "#4b1d1a",
+        "#6f231c",
+        "#b02b22",
+        "#3a1b19",
+        "#8b261e"
+      ],
+      "tags": [
+        "rose",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135623233638395968",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 58,
+        "resolution": 85,
+        "sharpness": 37,
+        "color": 87,
+        "vintage": 17,
+        "pattern": 90
+      },
+      "collectedAt": "2026-12-23T08:07:10.755Z"
+    },
+    {
       "id": "folk-embroidery-from-kalotaszeg-2-fba615",
       "title": "Folk embroidery from Kalotaszeg 2",
       "image": "/p/folk-embroidery-from-kalotaszeg-2-fba615.webp",
@@ -7034,6 +7141,42 @@
         "pattern": 97
       },
       "collectedAt": "2026-12-21T16:19:22.336Z"
+    },
+    {
+      "id": "unseenai-photo-5-8e823f",
+      "title": "@unseenai · photo 5",
+      "image": "/p/unseenai-photo-5-8e823f.webp",
+      "thumb": "/p/unseenai-photo-5-8e823f-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": [
+        "#192e17",
+        "#2a5424",
+        "#15488c",
+        "#274c1c",
+        "#38692b"
+      ],
+      "tags": [
+        "emerald",
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135623233638395968",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 56,
+        "resolution": 85,
+        "sharpness": 38,
+        "color": 67,
+        "vintage": 25,
+        "pattern": 85
+      },
+      "collectedAt": "2026-12-23T08:07:14.993Z"
     },
     {
       "id": "tile-f00056",
@@ -7746,6 +7889,42 @@
       "collectedAt": "2026-12-21T16:23:28.975Z"
     },
     {
+      "id": "unseenai-photo-3-61b2a3",
+      "title": "@unseenai · photo 3",
+      "image": "/p/unseenai-photo-3-61b2a3.webp",
+      "thumb": "/p/unseenai-photo-3-61b2a3-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": [
+        "#1c3052",
+        "#181717",
+        "#1b396b",
+        "#1a2436",
+        "#181c26"
+      ],
+      "tags": [
+        "teal",
+        "indigo",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135623233638395968",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 52,
+        "resolution": 85,
+        "sharpness": 40,
+        "color": 50,
+        "vintage": 29,
+        "pattern": 74
+      },
+      "collectedAt": "2026-12-23T08:07:12.534Z"
+    },
+    {
       "id": "i-am-lost-midjourney-9-2-4-f2a037",
       "title": "I am lost \nMidjourney 9 (2/4)",
       "image": "/p/i-am-lost-midjourney-9-2-4-f2a037.webp",
@@ -8170,6 +8349,42 @@
         "pattern": 77
       },
       "collectedAt": "2026-12-22T16:29:34.956Z"
+    },
+    {
+      "id": "unseenai-photo-4-ad16b3",
+      "title": "@unseenai · photo 4",
+      "image": "/p/unseenai-photo-4-ad16b3.webp",
+      "thumb": "/p/unseenai-photo-4-ad16b3-thumb.webp",
+      "width": 1146,
+      "height": 2047,
+      "palette": [
+        "#1a1717",
+        "#181b25",
+        "#1c2332",
+        "#231c15",
+        "#2d2419"
+      ],
+      "tags": [
+        "ochre",
+        "indigo",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2135623233638395968",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 47,
+        "resolution": 96,
+        "sharpness": 31,
+        "color": 24,
+        "vintage": 30,
+        "pattern": 73
+      },
+      "collectedAt": "2026-12-23T08:07:13.777Z"
     },
     {
       "id": "i-am-lost-midjourney-9-1-4-75cf49",
