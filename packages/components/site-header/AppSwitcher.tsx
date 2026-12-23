@@ -57,11 +57,11 @@ export function AppSwitcher({ currentApp = "home" }: { currentApp?: AppKey }) {
       {open && (
         <div
           role="menu"
-          className="absolute top-full left-0 z-50 mt-1 max-h-[min(80vh,44rem)] w-[min(calc(100vw-2.5rem),26rem)] overflow-y-auto bg-[var(--rd-surface)] p-4"
+          className="absolute top-full left-0 z-50 mt-1 max-h-[min(80vh,44rem)] w-[min(calc(100vw-2.5rem),26rem)] overflow-y-auto bg-[var(--rd-surface)] p-4 shadow-xl"
         >
           {CATEGORY_ORDER.map((category) => (
             <div key={category} className="mb-4 last:mb-0">
-              <p className="m-0 mb-1 text-[0.8125rem] text-[var(--rd-text-3)]">
+              <p className="m-0 mb-1 text-[0.8125rem] font-medium text-[var(--rd-text-2)]">
                 {category}
               </p>
               <div className="grid grid-cols-2 gap-x-5">
@@ -73,11 +73,11 @@ export function AppSwitcher({ currentApp = "home" }: { currentApp?: AppKey }) {
                     title={app.blurb}
                     aria-current={app.key === currentApp ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className="group/app flex h-8 items-center gap-2 text-[0.875rem] text-[var(--rd-text-2)] no-underline hover:text-[var(--rd-text)] aria-[current=page]:text-[var(--rd-text)] max-md:h-11"
+                    className="group/app flex h-8 items-center gap-2 text-[0.875rem] text-[var(--rd-text)] no-underline hover:text-[var(--rd-text)] aria-[current=page]:text-[var(--rd-text)] max-md:h-11"
                   >
                     <AppGlyph
                       appKey={app.key}
-                      className="h-4 w-4 shrink-0 text-[var(--rd-text-3)] group-hover/app:text-current"
+                      className="h-4 w-4 shrink-0 text-[var(--rd-text-2)] group-hover/app:text-[var(--rd-text)]"
                     />
                     <span className="truncate">{app.name}</span>
                   </a>
