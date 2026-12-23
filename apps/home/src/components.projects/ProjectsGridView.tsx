@@ -14,7 +14,7 @@ export function ProjectsGridView({
           <CategoryHeader category={category} count={entries.length} />
           <div className="grid gap-x-5 gap-y-8 pt-2 sm:grid-cols-2">
             {entries.map((item) => (
-              <ProjectCardRow key={item.name} item={item} />
+              <ProjectCardRow key={item.href} item={item} />
             ))}
           </div>
         </section>

@@ -410,7 +410,7 @@ export const apps: AppItem[] = [
     tags: ["Infra"],
   },
   {
-    name: "ccusage → ClickHouse",
+    name: "Summa",
     href: "https://github.com/duyet/ccusage-import",
     host: "github.com",
     utmContent: "ccusage_import_bento",

@@ -15,7 +15,7 @@ export function ProjectsListView({
     return (
       <div>
         {items.map((item) => (
-          <ProjectListRow key={item.name} item={item} />
+          <ProjectListRow key={item.href} item={item} />
         ))}
       </div>
     );
@@ -28,7 +28,7 @@ export function ProjectsListView({
           <CategoryHeader category={category} count={entries.length} />
           <div>
             {entries.map((item) => (
-              <ProjectListRow key={item.name} item={item} />
+              <ProjectListRow key={item.href} item={item} />
             ))}
           </div>
         </section>

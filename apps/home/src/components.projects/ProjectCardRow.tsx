@@ -1,7 +1,7 @@
 import type { AppItem } from "../data/projects";
 import { tw } from "../lib/tw";
 import { listingPath } from "./filter-utils";
-import { ProjectThumb } from "./ProjectThumb";
+import { ProjectLogo, ProjectThumb } from "./ProjectThumb";
 import { isExternalHref, projectHref } from "./project-href";
 
 export function ProjectCardRow({ item }: { item: AppItem }) {
@@ -15,9 +15,12 @@ export function ProjectCardRow({ item }: { item: AppItem }) {
       className="group block min-w-0 text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--rd-ring)]"
     >
       <ProjectThumb item={item} className="aspect-[5/3]" />
-      <span className="mt-3 flex items-baseline justify-between gap-3">
-        <span className="truncate text-[0.9375rem] leading-[1.4] font-medium text-[var(--rd-text)] decoration-[var(--rd-text-4)] underline-offset-[3px] group-hover:underline">
-          {listingPath(item)}
+      <span className="mt-3 flex items-center justify-between gap-3">
+        <span className="flex min-w-0 items-center gap-1.5">
+          <ProjectLogo item={item} className="size-3.5" />
+          <span className="truncate text-[0.9375rem] leading-[1.4] font-medium text-[var(--rd-text)] decoration-[var(--rd-text-4)] underline-offset-[3px] group-hover:underline">
+            {listingPath(item)}
+          </span>
         </span>
         <span className={tw.rowMeta}>
           {item.domain?.split("/")[0] ?? item.host}

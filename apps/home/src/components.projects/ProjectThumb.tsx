@@ -4,6 +4,37 @@ import { PROJECT_ART } from "../data/project-art";
 import type { AppItem } from "../data/projects";
 import { stillUrl } from "../lib/stills";
 
+/**
+ * The project's own logo, inline beside its name. Decorative: the name
+ * follows it in the same row.
+ */
+export function ProjectLogo({
+  item,
+  className,
+}: {
+  item: AppItem;
+  className?: string;
+}) {
+  const art = PROJECT_ART[item.name];
+  if (!art) return null;
+  return (
+    <span
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-[3px]",
+        className
+      )}
+      style={art.plate ? { backgroundColor: art.plate } : undefined}
+    >
+      <img
+        src={`/logos/${art.logo}`}
+        alt=""
+        loading="lazy"
+        className="block size-full object-contain p-px"
+      />
+    </span>
+  );
+}
+
 /** The project's own logo on art in the project's own colors. */
 export function ProjectThumb({
   item,

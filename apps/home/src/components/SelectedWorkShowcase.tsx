@@ -55,7 +55,7 @@ export function SelectedWorkShowcase({
 
       {featured.map(({ item, tag, label, line }) => (
         <a
-          key={item.name}
+          key={item.href}
           href={hrefOf(item, "selected")}
           target="_blank"
           rel="noopener noreferrer"
@@ -73,7 +73,7 @@ export function SelectedWorkShowcase({
       <p className="m-0 mt-3 text-[0.8125rem] leading-[1.7] text-[var(--rd-text-3)] max-sm:leading-[2.2]">
         Also:{" "}
         {more.map((item, i) => (
-          <span key={item.name}>
+          <span key={item.href}>
             {i > 0 ? ", " : ""}
             <a
               href={hrefOf(item, "more")}

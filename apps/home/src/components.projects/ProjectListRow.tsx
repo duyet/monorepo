@@ -2,7 +2,7 @@ import { Row } from "@duyet/components/editorial/Row";
 import type { AppItem } from "../data/projects";
 import { tw } from "../lib/tw";
 import { listingPath } from "./filter-utils";
-import { ProjectThumb } from "./ProjectThumb";
+import { ProjectLogo, ProjectThumb } from "./ProjectThumb";
 import { isExternalHref, projectHref } from "./project-href";
 
 export function ProjectListRow({ item }: { item: AppItem }) {
@@ -17,7 +17,12 @@ export function ProjectListRow({ item }: { item: AppItem }) {
     >
       <ProjectThumb item={item} small className="h-12 w-[4.5rem]" />
       <Row
-        title={listingPath(item)}
+        title={
+          <span className="inline-flex min-w-0 items-center gap-1.5 align-middle">
+            <ProjectLogo item={item} className="size-3.5" />
+            <span className="min-w-0 truncate">{listingPath(item)}</span>
+          </span>
+        }
         desc={item.description}
         meta={item.domain?.split("/")[0] ?? item.host}
       />

@@ -1,5 +1,10 @@
 @import "@duyet/components/styles.css";
 
+/* A little more breathing room than the shared default on the home page. */
+:root {
+  --rd-pad: clamp(20px, 4vw, 28px);
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @source "./**/*.{ts,tsx}";
