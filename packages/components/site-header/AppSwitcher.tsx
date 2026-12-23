@@ -4,6 +4,7 @@ import { cn } from "@duyet/libs/utils";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { APPS, CATEGORY_ORDER } from "./apps";
+import { AppGlyph } from "./AppGlyph";
 import { DuyetMark } from "./DuyetMark";
 import type { AppKey } from "./types";
 
@@ -74,7 +75,10 @@ export function AppSwitcher({ currentApp = "home" }: { currentApp?: AppKey }) {
                     onClick={() => setOpen(false)}
                     className="group/app flex h-8 items-center gap-2 text-[0.875rem] text-[var(--rd-text-2)] no-underline hover:text-[var(--rd-text)] aria-[current=page]:text-[var(--rd-text)] max-md:h-11"
                   >
-                    <app.Icon className="h-4 w-4 shrink-0 text-[var(--rd-text-3)] group-hover/app:text-current" />
+                    <AppGlyph
+                      appKey={app.key}
+                      className="h-4 w-4 shrink-0 text-[var(--rd-text-3)] group-hover/app:text-current"
+                    />
                     <span className="truncate">{app.name}</span>
                   </a>
                 ))}

@@ -157,6 +157,277 @@ const GLYPHS = {
       />
     );
   },
+  /** Concentric arcs, each opening at a different angle. */
+  arcs: (seed, n) => {
+    const count = Math.max(3, Math.min(n, 7));
+    return Array.from({ length: count }, (_, i) => {
+      const radius = 8 + (42 * i) / (count - 1);
+      const from = rand(seed, i) * TAU;
+      const sweep = TAU * (0.25 + 0.5 * rand(seed, i + 9));
+      const [x0, y0] = [
+        50 + radius * Math.cos(from),
+        50 + radius * Math.sin(from),
+      ];
+      const [x1, y1] = [
+        50 + radius * Math.cos(from + sweep),
+        50 + radius * Math.sin(from + sweep),
+      ];
+      return (
+        <path
+          key={i}
+          d={`M${r(x0)} ${r(y0)}A${r(radius)} ${r(radius)} 0 ${sweep > Math.PI ? 1 : 0} 1 ${r(x1)} ${r(y1)}`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.6"
+        />
+      );
+    });
+  },
+  /** A modular grid of squares, some inked. */
+  grid: (seed, _n) => {
+    const cells = 5;
+    const cell = 100 / cells;
+    return Array.from({ length: cells * cells }, (_, i) => {
+      const k = rand(seed, i);
+      if (k < 0.45) return null;
+      return (
+        <rect
+          key={i}
+          x={r((i % cells) * cell + 1)}
+          y={r(Math.floor(i / cells) * cell + 1)}
+          width={r(cell - 2)}
+          height={r(cell - 2)}
+          fill="currentColor"
+          opacity={r(0.35 + k * 0.65)}
+        />
+      );
+    });
+  },
+  /** Tilted orbits, each with a dot riding it. */
+  orbit: (seed, n) => {
+    const count = Math.max(2, Math.min(n, 5));
+    return Array.from({ length: count }, (_, i) => {
+      const radius = 12 + (34 * i) / (count - 1);
+      const a = rand(seed, i) * TAU;
+      const tilt = rand(seed, i + 40) * 180;
+      return (
+        <g key={i}>
+          <ellipse
+            cx="50"
+            cy="50"
+            rx={r(radius)}
+            ry={r(radius * (0.45 + 0.4 * rand(seed, i + 20)))}
+            transform={`rotate(${r(tilt)} 50 50)`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+          />
+          <circle
+            cx={r(50 + radius * Math.cos(a))}
+            cy={r(50 + radius * Math.sin(a))}
+            r="4"
+            fill="currentColor"
+          />
+        </g>
+      );
+    });
+  },
+  /** Petals round a center. */
+  bloom: (seed, n) => {
+    const count = Math.max(5, Math.min(n + 4, 12));
+    return Array.from({ length: count }, (_, i) => {
+      const a = (i / count) * TAU + rand(seed, i) * 0.3;
+      const reach = 26 + rand(seed, i + 30) * 12;
+      const cx = 50 + Math.cos(a) * reach * 0.5;
+      const cy = 50 + Math.sin(a) * reach * 0.5;
+      return (
+        <ellipse
+          key={i}
+          cx={r(cx)}
+          cy={r(cy)}
+          rx={r(reach * 0.45)}
+          ry={r(7 + rand(seed, i) * 3)}
+          transform={`rotate(${r((a * 180) / Math.PI)} ${r(cx)} ${r(cy)})`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+        />
+      );
+    });
+  },
+  /** A stair of blocks climbing out of a corner. */
+  steps: (seed, n) => {
+    const count = Math.max(3, Math.min(n, 9));
+    return Array.from({ length: count }, (_, i) => {
+      const height = 10 + i * (70 / count);
+      return (
+        <rect
+          key={i}
+          x={r(8 + i * (84 / count))}
+          y={r(92 - height)}
+          width={r(84 / count - 1)}
+          height={r(height)}
+          fill="currentColor"
+          opacity={r(0.25 + (i / count) * 0.75)}
+        />
+      );
+    });
+  },
+  /** A honeycomb, some cells inked. */
+  hex: (seed, _n) => {
+    const rows = 4;
+    const cols = 4;
+    const size = 12;
+    const dx = size * 1.5;
+    const dy = size * Math.sqrt(3);
+    return Array.from({ length: rows * cols }, (_, i) => {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const cx = 20 + col * dx;
+      const cy = 20 + row * dy + (col % 2 ? dy / 2 : 0);
+      const points = Array.from({ length: 6 }, (_, k) => {
+        const a = (k / 6) * TAU;
+        return `${r(cx + size * Math.cos(a))},${r(cy + size * Math.sin(a))}`;
+      }).join(" ");
+      return rand(seed, i) < 0.5 ? (
+        <polygon key={i} points={points} fill="currentColor" opacity="0.75" />
+      ) : (
+        <polygon
+          key={i}
+          points={points}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+        />
+      );
+    });
+  },
+  /** A comet: a bright head and a bent tail. */
+  comet: (seed, _n) => {
+    const angle = rand(seed, 1) * TAU;
+    const tail = 30 + rand(seed, 2) * 18;
+    const head = [68, 34];
+    const bend = (rand(seed, 3) - 0.5) * 24;
+    const d = Array.from({ length: 24 }, (_, i) => {
+      const t = i / 23;
+      const x =
+        head[0] +
+        Math.cos(angle) * tail * t -
+        Math.sin(angle) * bend * Math.sin(t * Math.PI);
+      const y =
+        head[1] +
+        Math.sin(angle) * tail * t +
+        Math.cos(angle) * bend * Math.sin(t * Math.PI);
+      return `${i ? "L" : "M"}${r(x)} ${r(y)}`;
+    }).join("");
+    return (
+      <>
+        <path
+          d={d}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={r(1.5 + 4 * rand(seed, 4))}
+          strokeLinecap="round"
+        />
+        <circle
+          cx={head[0]}
+          cy={head[1]}
+          r={r(6 + 5 * rand(seed, 5))}
+          fill="currentColor"
+        />
+      </>
+    );
+  },
+  /** An eye: almond, iris and a catchlight. */
+  eye: (seed, _n) => {
+    const open = 0.55 + rand(seed, 1) * 0.35;
+    const iris = 14 + rand(seed, 2) * 8;
+    return (
+      <>
+        <path
+          d={`M8 50Q50 ${r(50 - 46 * open)} 92 50Q50 ${r(50 + 46 * open)} 8 50Z`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.6"
+        />
+        <circle
+          cx="50"
+          cy="50"
+          r={r(iris)}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+        />
+        <circle cx="50" cy="50" r={r(iris * 0.42)} fill="currentColor" />
+        <circle
+          cx={r(50 + iris * 0.35)}
+          cy={r(50 - iris * 0.35)}
+          r="2.4"
+          fill="currentColor"
+        />
+      </>
+    );
+  },
+  /** Loops crossing like a knot. */
+  knot: (seed, n) => {
+    const count = Math.max(2, Math.min(n, 6));
+    return Array.from({ length: count }, (_, i) => {
+      const radius = 18 + (26 * i) / (count - 1);
+      return (
+        <ellipse
+          key={i}
+          cx="50"
+          cy="50"
+          rx={r(radius)}
+          ry={r(radius * 0.5)}
+          transform={`rotate(${r((rand(seed, i) - 0.5) * 120 + i * 30)} 50 50)`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={r(2 + rand(seed, i + 5))}
+          opacity={r(0.5 + rand(seed, i + 9) * 0.5)}
+        />
+      );
+    });
+  },
+  /** A wandering path on a grid, drawn as one line. */
+  maze: (seed, _n) => {
+    const size = 8;
+    const cell = 100 / size;
+    let x = 0;
+    let y = 0;
+    const d = [`M${r(cell / 2)} ${r(cell / 2)}`];
+    const seen = new Set(["0,0"]);
+    for (let step = 0; step < 60; step++) {
+      const options = [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ].filter(([dx, dy]) => {
+        const nx = x + dx;
+        const ny = y + dy;
+        return (
+          nx >= 0 && ny >= 0 && nx < size && ny < size && !seen.has(`${nx},${ny}`)
+        );
+      });
+      if (options.length === 0) break;
+      const [dx, dy] =
+        options[Math.floor(rand(seed, step) * options.length)] ?? options[0];
+      x += dx;
+      y += dy;
+      seen.add(`${x},${y}`);
+      d.push(`L${r((x + 0.5) * cell)} ${r((y + 0.5) * cell)}`);
+    }
+    return (
+      <path
+        d={d.join("")}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinejoin="round"
+      />
+    );
+  },
 } satisfies Record<string, Draw>;
 
 export type GlyphName = keyof typeof GLYPHS;
