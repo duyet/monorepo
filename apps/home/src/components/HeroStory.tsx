@@ -14,8 +14,9 @@ export function HeroStory() {
         latest models.
       </p>
       <p className="m-0">
-        Almost anything is buildable now. Agents do a lot of the making. I still
-        decide what is worth shipping, and I still keep the clusters steady.
+        Later I shipped more of the work fully through coding agents. Most of
+        the time now goes to keeping them autonomous, self-improving, and
+        monitored.
       </p>
       <p className="m-0">
         On the side I try a lot of ideas. Some run well. Some die quickly. I
