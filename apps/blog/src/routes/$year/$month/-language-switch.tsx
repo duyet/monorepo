@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { tw } from "@/lib/tw";
 import type { ArticleLang } from "@/lib/translation";
+import { tw } from "@/lib/tw";
 
 const quiet =
   "text-[var(--rd-text-3)] no-underline hover:text-[var(--rd-text)]";
@@ -78,10 +78,7 @@ export function LanguageSwitch({
     );
 
   return (
-    <nav
-      aria-label="Language"
-      className="ml-auto inline-flex items-baseline gap-1.5"
-    >
+    <nav aria-label="Language" className="inline-flex items-baseline gap-1.5">
       {vi}
       <span aria-hidden="true" className="text-[var(--rd-text-4)]">
         /

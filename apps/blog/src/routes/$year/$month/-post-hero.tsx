@@ -79,30 +79,34 @@ export function PostHero({
 
   return (
     <header className="pt-12">
-      <h1 className="relative left-1/2 w-[min(52rem,calc(100vw-1rem))] -translate-x-1/2 text-center text-[clamp(1.5rem,3.1vw,1.75rem)] font-medium leading-[0.98] tracking-[-0.045em] text-balance text-[var(--rd-text)]">
+      <h1 className="mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)] text-center text-[clamp(1.5rem,3.1vw,1.75rem)] font-medium leading-[1.2] tracking-[-0.025em] text-balance text-[var(--rd-text)]">
         {post.title}
       </h1>
 
-      <div className={`${tw.wrap} ${tw.heroMeta} mb-0`}>
-        <span>
-          {date} ·{" "}
-          <Link
-            to="/category/$category/"
-            params={{ category: getSlug(post.category) }}
-            className="text-inherit no-underline hover:text-[var(--rd-text)]"
-          >
-            {post.category}
-          </Link>
-          {readingTime ? ` · ${readingTime}` : null}
-        </span>
-        {showLanguage ? (
-          <LanguageSwitch
-            lang={lang}
-            year={parts.year}
-            month={parts.month}
-            slug={parts.slug}
-            child={parts.child}
-          />
+      <div className={`${tw.wrap} relative`}>
+        <p className={`${tw.heroMeta} mb-0 justify-center text-center`}>
+          <span>
+            {date} ·{" "}
+            <Link
+              to="/category/$category/"
+              params={{ category: getSlug(post.category) }}
+              className="text-inherit no-underline hover:text-[var(--rd-text)]"
+            >
+              {post.category}
+            </Link>
+            {readingTime ? ` · ${readingTime}` : null}
+          </span>
+        </p>
+        {showLanguage && parts ? (
+          <div className="mt-1 flex justify-center sm:absolute sm:top-0 sm:right-0 sm:mt-0">
+            <LanguageSwitch
+              lang={lang}
+              year={parts.year}
+              month={parts.month}
+              slug={parts.slug}
+              child={parts.child}
+            />
+          </div>
         ) : null}
       </div>
 

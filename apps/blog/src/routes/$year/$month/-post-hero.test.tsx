@@ -81,7 +81,7 @@ describe("PostHero", () => {
     expect(queryByText("Comment on X ↗")).toBeNull();
   });
 
-  it("centers a title wider than the column and leaves updates to the changelog", () => {
+  it("centers the title at the page size and leaves updates to the changelog", () => {
     const { container, queryByText } = render(
       <PostHero
         post={{
@@ -99,7 +99,8 @@ describe("PostHero", () => {
     const title = container.querySelector("h1");
     expect(title?.textContent).toBe("I am building anyrouter.dev");
     expect(title?.className).toContain("text-center");
-    expect(title?.className).toContain("52rem");
+    expect(title?.className).toContain("1.75rem");
+    expect(title?.className).not.toContain("52rem");
     expect(queryByText(/updated/i)).toBeNull();
   });
 
