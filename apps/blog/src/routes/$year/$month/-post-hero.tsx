@@ -123,7 +123,7 @@ export function PostHero({ post }: { post: LoadedPost }) {
         />
       ) : (
         <PostCover
-          post={{ slug: post.slug }}
+          post={post}
           size="lead"
           className="mt-6 aspect-[5/2] w-full"
         />

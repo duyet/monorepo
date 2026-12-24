@@ -9,6 +9,9 @@
  *   og/note-ax.png                            one per quick note
  *   og/index.png                              the site-wide default card
  *
+ * The card of a post without a thumbnail shows its plate instead, and
+ * `generate-covers.ts` writes it.
+ *
  * Route `head()` functions point `og:image` at exactly these paths — the
  * mapping is shared via `lib/og.ts` so the two can never drift.
  *
@@ -422,7 +425,9 @@ async function main(): Promise<void> {
   if (wantsNotes) {
     for (const note of notes) cards.push(noteCard(note));
   }
-  for (const post of selectPosts(posts, flags)) cards.push(postCard(post));
+  for (const post of selectPosts(posts, flags)) {
+    if (post.thumbnail?.trim()) cards.push(postCard(post));
+  }
 
   let cache: Cache = {};
   if (!flags.force && existsSync(CACHE_FILE)) {
@@ -473,7 +478,10 @@ async function main(): Promise<void> {
   // visitor forever. Filtered runs never prune.
   let pruned = 0;
   if (unrestricted) {
-    const keep = new Set(cards.map((c) => c.out));
+    const keep = new Set([
+      ...cards.map((c) => c.out),
+      ...posts.map((post) => postCard(post).out),
+    ]);
     for (const file of await readdir(OG_DIR)) {
       if (!file.endsWith(".png")) continue;
       const full = join(OG_DIR, file);

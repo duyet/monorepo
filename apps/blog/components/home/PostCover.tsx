@@ -2,12 +2,12 @@ import { ArtCanvas } from "@duyet/components/art/ArtCanvas";
 import { artFor } from "@duyet/components/art/arts";
 import type { Post } from "@duyet/interfaces";
 import { cn } from "@duyet/libs/utils";
-import { type CoverSize, coverUrl } from "@/lib/covers";
+import { type CoverSize, coverUrl, plateUrl } from "@/lib/covers";
 import { useBrokenImage } from "@/lib/hooks/use-broken-image";
 
 /**
- * The post's own cover. A post without one, or with one that no longer loads,
- * gets a drawn picture that is always the same for it.
+ * The post's own cover, or its plate when it has none. A picture that does not
+ * load gives way to art drawn in the browser.
  */
 export function PostCover({
   post,
@@ -23,7 +23,7 @@ export function PostCover({
   const { broken, image } = useBrokenImage();
   const thumbnail = post.thumbnail?.trim();
 
-  if (!thumbnail || broken) {
+  if (broken) {
     return (
       <ArtCanvas
         art={artFor(post.slug)}
@@ -36,7 +36,7 @@ export function PostCover({
   return (
     <img
       {...image}
-      src={coverUrl(thumbnail, size)}
+      src={thumbnail ? coverUrl(thumbnail, size) : plateUrl(post.slug, size)}
       alt=""
       loading={loading}
       className={cn("block bg-[var(--rd-surface)] object-cover", className)}
