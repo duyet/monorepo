@@ -1,4 +1,6 @@
 import { Reveal } from "@duyet/components";
+import { ArtCanvas } from "@duyet/components/art/ArtCanvas";
+import { type ArtName, SITE_ARTS } from "@duyet/components/art/arts";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
@@ -12,14 +14,13 @@ import {
 import { ElsewhereCards } from "../components/about/ElsewhereCards";
 import { ExpertiseGrid } from "../components/about/ExpertiseGrid";
 import { VibeCodingBento } from "../components/about/VibeCodingBento";
-import { HeroStory } from "../components/HeroStory";
 import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
 import { tw } from "../lib/tw";
 
-const contentLastModified = "2026-09-13";
+const contentLastModified = "2026-12-24";
 
 const ABOUT_TITLE = "About Duyet | Senior Data & AI Engineer";
-const ABOUT_DESCRIPTION = `Senior Data & AI Engineer with ${experienceYears} of experience building scalable data infrastructure, AI/ML platforms, and distributed systems.`;
+const ABOUT_DESCRIPTION = `Senior Data & AI Engineer with ${experienceYears} of experience building data platforms, data warehouses, observability, and AI agent workflows.`;
 
 const profilePageJsonLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -37,10 +38,13 @@ const profilePageJsonLd = JSON.stringify({
       "https://linkedin.com/in/duyet",
       "https://blog.duyet.net",
     ],
-    description: `Senior Data & AI Engineer with ${experienceYears} of experience building scalable data infrastructure, AI/ML platforms, and distributed systems. Expertise in modern data warehousing, real-time processing, and cloud-native architectures.`,
+    description: ABOUT_DESCRIPTION,
     knowsAbout: [
+      "Data Platform",
+      "Data Warehouse",
+      "Observability",
+      "AI Agent Workflows",
       "Data Engineering",
-      "AI/ML Infrastructure",
       "Platform Engineering",
       "LlamaIndex",
       "AI SDK",
@@ -102,20 +106,47 @@ export const Route = createFileRoute("/about")({
   }),
 });
 
+/** A short picture between blocks, so the sections stay easy to tell apart. */
+function AboutBand({ name }: { name: ArtName }) {
+  return (
+    <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-10">
+      <ArtCanvas
+        art={SITE_ARTS[name]}
+        look="band"
+        play="hover"
+        className="h-16 sm:h-24"
+      />
+    </div>
+  );
+}
+
 function AboutPage() {
   return (
     <div>
-      {/* Intro */}
       <section>
         <div className={`${tw.wrap} pt-12`}>
           <Reveal>
-            <div className="min-w-0 max-w-[46rem]">
+            <div className="min-w-0 max-w-[40rem]">
               <p className={tw.eyebrow}>About</p>
               <h1 className={`${tw.pageTitle} mb-7`}>
-                I build data platforms, and the AI agents that run on top of
-                them.
+                Data platforms, warehouses, and the workflows on top.
               </h1>
-              <HeroStory />
+              <div className={tw.story}>
+                <p className="m-0">
+                  I&apos;m Duyet. I build the data platform and the warehouse it
+                  feeds, then the observability that shows whether that system
+                  is healthy.
+                </p>
+                <p className="m-0">
+                  On top of the warehouse I design AI agent workflows: routing,
+                  evaluation, and a loop that keeps running. I still steer the
+                  architecture and review the result.
+                </p>
+                <p className="m-0">
+                  The rest is small, sharp tools with clean interfaces. They
+                  stay narrow so each one is easy to use.
+                </p>
+              </div>
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href="https://cv.duyet.net"
@@ -134,10 +165,11 @@ function AboutPage() {
         </div>
       </section>
 
-      {/* Focus & stack */}
-      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
+      <AboutBand name="slide" />
+
+      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-8">
         <Reveal>
-          <div className="grid gap-5">
+          <div className="grid gap-8 sm:grid-cols-2">
             <article>
               <h2 className={tw.secTitle}>Focus</h2>
               <p className={`${tw.leadBare} mt-1 mb-0`}>{focus}</p>
@@ -150,15 +182,17 @@ function AboutPage() {
         </Reveal>
       </section>
 
-      {/* Agents */}
-      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
+      <AboutBand name="gauge" />
+
+      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-8">
         <Reveal>
           <VibeCodingBento techStack={techStack} />
         </Reveal>
       </section>
 
-      {/* Expertise */}
-      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
+      <AboutBand name="circuit" />
+
+      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-8">
         <Reveal>
           <ExpertiseGrid
             expertise={expertise}
@@ -167,8 +201,9 @@ function AboutPage() {
         </Reveal>
       </section>
 
-      {/* Elsewhere */}
-      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
+      <AboutBand name="garden" />
+
+      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-8">
         <Reveal>
           <ElsewhereCards elsewhere={elsewhere} />
         </Reveal>

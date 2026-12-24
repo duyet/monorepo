@@ -8,13 +8,10 @@ interface TechStackGroup {
 }
 
 function VibeCodingBento({ techStack }: { techStack: TechStackGroup[] }) {
-  const agents = techStack.find((g) => g.g === "Coding agents");
-  const kit = techStack.filter((g) => g.g !== "Coding agents");
-
   return (
     <div>
       <header className="mb-[0.85rem] flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
-        <h2 className={tw.secTitle}>Agentic Engineering</h2>
+        <h2 className={tw.secTitle}>AI agent workflows</h2>
         <a
           className={tw.link}
           href={addUtmParams(
@@ -29,29 +26,12 @@ function VibeCodingBento({ techStack }: { techStack: TechStackGroup[] }) {
         </a>
       </header>
       <p className="m-0 text-[0.9375rem] leading-[1.6] text-[var(--rd-text-2)]">
-        Most of what ships here is written with coding agents. I describe
-        intent, review diffs, and keep the architecture honest; they do the
-        typing, the searching, and a lot of the grunt work.
+        Workflows that sit on the warehouse: routing, evaluation, and a loop
+        that keeps running. I still steer the architecture and review the
+        result.
       </p>
-      {agents ? (
-        <ul className="mt-3 mb-0 flex list-none flex-wrap items-baseline gap-y-[0.35rem] p-0">
-          {agents.items.map((name, i) => (
-            <li
-              key={name}
-              className="text-[0.9375rem] font-medium text-[var(--rd-text)]"
-            >
-              {i > 0 ? (
-                <span className="mx-[0.7rem] font-sans text-[0.9rem] text-[var(--rd-text-4)]">
-                  ·
-                </span>
-              ) : null}
-              {name}
-            </li>
-          ))}
-        </ul>
-      ) : null}
       <div className="mt-5 grid gap-1.5">
-        {kit.map((group) => (
+        {techStack.map((group) => (
           <div
             key={group.g}
             className="grid gap-x-4 sm:grid-cols-[8.5rem_minmax(0,1fr)]"

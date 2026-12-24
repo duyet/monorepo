@@ -4,7 +4,7 @@ import { addUtmParams } from "../../../app/lib/utm";
 const experienceYears = "8+ years";
 
 const focus =
-  "Data pipelines, warehouses, and observability. Agent workflows, model routing, evaluation, and usage analytics. Small, sharp tools with clean interfaces.";
+  "Data platforms and data warehouses. Observability that shows whether they are healthy. AI agent workflows on top of that data. Small, sharp tools with clean interfaces.";
 
 const stack =
   "Python, Rust, TypeScript · Spark, Airflow, ClickHouse, BigQuery, Kafka · Kubernetes, AWS, GCP, Cloudflare · LlamaIndex, AI SDK, LangGraph.";
@@ -36,19 +36,38 @@ const elsewhere = [
   },
 ];
 
-const expertise = DEFAULT_AREAS.map((a) => ({
-  area: a.title,
-  yr: `${a.years} yr`,
-  desc: a.description,
-  tools: a.tags,
-}));
+/** About-page wording. Shared area cards stay as they are. */
+const ABOUT_COPY: Record<string, string> = {
+  "Data Engineering":
+    "Data platforms and the warehouse they feed. Pipelines from raw events into tables people can query, with ClickHouse as the OLAP layer.",
+  "DevOps & Observability":
+    "The signals that say whether the platform is healthy: logs, traces, and usage, kept close to the warehouse.",
+  "AI Agent Engineering":
+    "AI agent workflows on that data. Routing, evaluation, and a loop that keeps running after the first demo.",
+  "Frontend & UI":
+    "Small, sharp tools with clean interfaces. Narrow on purpose, so the page stays easy to read.",
+};
+
+const ABOUT_ORDER = [
+  "Data Engineering",
+  "DevOps & Observability",
+  "AI Agent Engineering",
+  "Frontend & UI",
+  "Cloud Infrastructure",
+  "Backend & APIs",
+  "Open Source",
+];
+
+const expertise = [...DEFAULT_AREAS]
+  .sort((a, b) => ABOUT_ORDER.indexOf(a.title) - ABOUT_ORDER.indexOf(b.title))
+  .map((a) => ({
+    area: a.title,
+    yr: `${a.years} yr`,
+    desc: ABOUT_COPY[a.title] ?? a.description,
+    tools: a.tags.filter((tag) => !/claude|codex|grok/i.test(tag)),
+  }));
 
 const techStack = [
-  {
-    g: "Coding agents",
-    icon: "bot",
-    items: ["Claude", "Codex", "Grok Build", "Grok Bot"],
-  },
   {
     g: "Languages",
     icon: "code",
@@ -75,15 +94,8 @@ const techStack = [
   {
     g: "AI & Agents",
     icon: "bot",
-    items: ["LangGraph", "LlamaIndex", "AI SDK", "Claude API"],
+    items: ["LangGraph", "LlamaIndex", "AI SDK"],
   },
 ];
 
-export {
-  elsewhere,
-  experienceYears,
-  expertise,
-  focus,
-  stack,
-  techStack,
-};
+export { elsewhere, experienceYears, expertise, focus, stack, techStack };

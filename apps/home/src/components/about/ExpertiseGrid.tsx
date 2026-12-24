@@ -19,12 +19,16 @@ function ExpertiseGrid({ expertise, experienceYears }: ExpertiseGridProps) {
     <div>
       <SectionHead eyebrow="Capabilities" title="Areas of expertise" />
       <p className="m-0 mb-6 text-[0.9375rem] leading-[1.6] text-[var(--rd-text-2)]">
-        {experienceYears} of delivery across data, AI, and platform engineering
-        — here&apos;s where the time actually went.
+        {experienceYears} across data platforms, the warehouse, observability,
+        and the tools on top.
       </p>
       <div className="grid gap-7">
         {expertise.map((e, i) => (
-          <Reveal key={e.area} delay={i * 50} className="flex flex-col">
+          <Reveal
+            key={e.area}
+            delay={i * 50}
+            className="flex flex-col border-t border-[var(--rd-border-2)] pt-5"
+          >
             <div className="flex items-baseline justify-between gap-3">
               <h3 className="m-0 text-[0.9375rem] font-medium">{e.area}</h3>
               <span className="font-mono text-[var(--rd-text-3)] text-xs shrink-0">
