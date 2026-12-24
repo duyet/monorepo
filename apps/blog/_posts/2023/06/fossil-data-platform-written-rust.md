@@ -12,7 +12,7 @@ tags:
   - Fossil
 slug: /2023/06/fossil-data-platform-written-rust
 thumbnail: /media/2023/06/fossil-data-platform-written-rust/bench-2.png
-description: My data engineering team at Fossil recently released some of Rust-based components of our Data Platform after faced performance and maintenance challenges of the old Python codebase. I would like to share the insights and lessons learned during the process of migrating Fossil's Data Platform from Python to Rust.
+description: My data engineering team at Fossil recently released some Rust-based components of our Data Platform after facing performance and maintenance challenges of the old Python codebase. I would like to share the insights and lessons learned during the process of migrating Fossil's Data Platform from Python to Rust.
 ---
 
 [Duyet]: https://github.com/duyet
@@ -21,7 +21,7 @@ description: My data engineering team at Fossil recently released some of Rust-b
 [Hung]: https://github.com/hungtg7
 [Duong]: https://github.com/lethanhduong
 
-My data engineering team at Fossil recently released some of Rust-based components of our Data Platform after faced performance and maintenance challenges of the old Python codebase. I would like to share the insights and lessons learned during the process of migrating Fossil's Data Platform from Python to Rust.
+My data engineering team at Fossil recently released some Rust-based components of our Data Platform after facing performance and maintenance challenges of the old Python codebase. I would like to share the insights and lessons learned during the process of migrating Fossil's Data Platform from Python to Rust.
 
 **Authors: [Duyet], [Hieu]**
 
@@ -38,7 +38,7 @@ My data engineering team at Fossil recently released some of Rust-based componen
   - [4. You Don't Always Need Spark](#4-you-dont-always-need-spark)
 - [Team involvement](#team-involvement)
 - [Well, what's next?](#well-whats-next)
-- [The feature of Rust for Data Engineering](#the-feature-of-rust-for-data-engineering)
+- [The future of Rust for Data Engineering](#the-future-of-rust-for-data-engineering)
 - [Where to start?](#where-to-start)
 
 # The Need for Change
@@ -59,9 +59,9 @@ All programming languages cannot solve all problems on their own. We should choo
 
 In the deliberation between Rust and Golang for our next Data Platform, we weighed the advantages of both languages while working with a sizable Python codebase and encountering difficulties. Here are the key reasons why Rust emerged as the preferred choice:
 
-- **Excellent tooling.** No need to struggling with Python virtual environment, pip dependencies management, `PYTHONPATH` or deployment anymore. With **`cargo`**, a powerful package manager, these tasks become streamlined and simplified. Having `cargo fmt`, `cargo clippy`, and `cargo test` Rust's [approach to testing](https://doc.rust-lang.org/rustdoc/documentation-tests.html) all built into the language with well-established community standards means that it's that much easier.
-- Rust follows a strict approach, ensuring that even with suboptimal design, compiled code will function correctly, provided you have comprehensive test coverage. Even you don’t have a good design, your code will always works if it compiled.
-- **The compiler is your best friend.** The error output is very detailed, a lot of contexts, it tells you what causes the error and where you can find the cause. In many cases, it even provides a fix for the error.
+- **Excellent tooling.** No need to struggle with Python virtual environment, pip dependencies management, `PYTHONPATH` or deployment anymore. With **`cargo`**, a powerful package manager, these tasks become streamlined and simplified. Having `cargo fmt`, `cargo clippy`, and `cargo test`, plus Rust's [approach to testing](https://doc.rust-lang.org/rustdoc/documentation-tests.html), all built into the language with well-established community standards means that it's that much easier.
+- Rust follows a strict approach, ensuring that even with suboptimal design, compiled code will function correctly, provided you have comprehensive test coverage. Even if you don't have a good design, your code will always work if it compiles.
+- **The compiler is your best friend.** The error output is very detailed, with a lot of context. It tells you what causes the error and where you can find the cause. In many cases, it even provides a fix for the error.
 - **Unique approach** to memory management, which guarantees memory safety without the overhead of a garbage collector, resulting in a smaller memory footprint and predictable performance, critical factors in data-intensive applications like our Data Platform.
 - You can learn some more at this post [https://blog.duyet.net/2021/11/rust-data-engineering.html](https://blog.duyet.net/2021/11/rust-data-engineering.html)
 
@@ -71,9 +71,9 @@ In the deliberation between Rust and Golang for our next Data Platform, we weigh
 
 Rust's advanced features and strict adherence to memory safety principles can result in a steep learning curve for developers.
 
-You will say: Wtf is [From](https://doc.rust-lang.org/std/convert/trait.From.html), [TryFrom](https://doc.rust-lang.org/std/convert/trait.TryFrom.html), [AsRef](https://doc.rust-lang.org/std/convert/trait.AsRef.html), [Arc](https://doc.rust-lang.org/std/sync/struct.Arc.html), [Pin](https://doc.rust-lang.org/std/pin/struct.Pin.html), [Feature](https://doc.rust-lang.org/std/future/trait.Future.html), …
+You will say: Wtf is [From](https://doc.rust-lang.org/std/convert/trait.From.html), [TryFrom](https://doc.rust-lang.org/std/convert/trait.TryFrom.html), [AsRef](https://doc.rust-lang.org/std/convert/trait.AsRef.html), [Arc](https://doc.rust-lang.org/std/sync/struct.Arc.html), [Pin](https://doc.rust-lang.org/std/pin/struct.Pin.html), [Future](https://doc.rust-lang.org/std/future/trait.Future.html), …
 
-To become proficient, you need to learn the complex language syntax, common idioms, and libraries. This could take weeks or even months of frequent practice. I started with some small projects like [athena-rs](https://github.com/duyet/athena-rs), [grant-rs](https://github.com/duyet/grant-rs), or [glossary-rs](https://github.com/duyet/glossary-rs) at first, and keep learning by building micro project like that until now.
+To become proficient, you need to learn the complex language syntax, common idioms, and libraries. This could take weeks or even months of frequent practice. I started with some small projects like [athena-rs](https://github.com/duyet/athena-rs), [grant-rs](https://github.com/duyet/grant-rs), or [glossary-rs](https://github.com/duyet/glossary-rs) at first, and kept learning by building micro projects like that until now.
 
 **Development Speed**
 
@@ -85,10 +85,10 @@ Rust is known for having relatively longer compile times, especially for larger 
 
 # The plan
 
-My plan revolved around taking an exploratory approach to determine the feasibility and effectiveness of Rust for our Data Platform
+My plan revolved around taking an exploratory approach to determine the feasibility and effectiveness of Rust for our Data Platform.
 
 1. **Initial Prototype**: I took the initiative to delve into Rust and develop a first runnable prototype that would be evaluated against a predefined set of criteria. This prototype aimed to showcase Rust's capabilities and assess its potential in solving our existing problems.
-2. **Evaluation and Team Involvement**: Once I can proved with the team the initial prototype is promising, we intended to involve additional team members in the development process. Their expertise and perspectives would help validate the viability of Rust for our Data Platform.
+2. **Evaluation and Team Involvement**: Once I could prove to the team that the initial prototype was promising, we intended to involve additional team members in the development process. Their expertise and perspectives would help validate the viability of Rust for our Data Platform.
 3. **Become the mainstream**: As the project gained momentum, our plan was to gradually transition the entire team to Rust. This shift would allow us to leverage the distinctive features and advantages of Rust effectively, enabling us to tackle the challenges we had faced.
 
 # The First Benchmark
@@ -111,7 +111,7 @@ The image above displays the recent benchmark results by Hieu of **Data Platform
 
 Moving forward, our focus shifted to further optimizing the code, eliminating unnecessary memory clones, and leveraging Rust's advanced features to unlock even greater efficiency.
 
-The need to ensure backward compatibility with the previous Python-based inline transformation without disrupting the current configuration. I will need FFI to interact with Python (thanks to [PyO3](https://github.com/PyO3/pyo3)) which decreased the performance, but this trade-off is acceptable.
+I need to ensure backward compatibility with the previous Python-based inline transformation without disrupting the current configuration. I will need FFI to interact with Python (thanks to [PyO3](https://github.com/PyO3/pyo3)), which decreased the performance, but this trade-off is acceptable.
 
 ```yaml
 # example config.yaml
@@ -128,8 +128,8 @@ transformations:
 
 # Going Production
 
-For easier to understand, the platform should be configured as shown in the figure below. It runs on Kubernetes with KEDA for fully automated scaling. During peak periods or migration, it can scale up to 1000 pods using Python-based workers.
-Data collector was written in Node.js, now rewritten in Rust thanks to [actix-web](https://actix.rs/).
+To make it easier to understand, the platform should be configured as shown in the figure below. It runs on Kubernetes with KEDA for fully automated scaling. During peak periods or migration, it can scale up to 1000 pods using Python-based workers.
+The data collector was written in Node.js, now rewritten in Rust thanks to [actix-web](https://actix.rs/).
 
 ![Data Engineering Team 2022](/media/2023/06/fossil-data-platform-written-rust/dp-overview.png)
 
@@ -147,11 +147,11 @@ The data collector API was initially developed using Node.js, but it has since b
 
 # Spark and Rust
 
-I planned for doing POCs to explore ways to speed up the Spark cluster and integrated it with `transformation-rs` to use a single codebase for both. Our approach involved these options:
+I planned to do POCs to explore ways to speed up the Spark cluster and integrate it with `transformation-rs` to use a single codebase for both. Our approach involved these options:
 
 ### 1. Create a **Rusty Python Library**
 
-so that an UDF can use call to Rust directly, thanks to [maturin.rs](https://www.maturin.rs) by helping us for building wheels for Python 3.7+ easily.
+so that a UDF can call Rust directly, thanks to [maturin.rs](https://www.maturin.rs) helping us build wheels for Python 3.7+ easily.
 
 maturin will add the native extension as a module in your python folder. Example layout with pyo3 after `maturin develop`:
 
@@ -188,7 +188,7 @@ Checking out [this great post](https://blog.phylum.io/spark-and-rust-how-to-buil
 
 ### 3. DataFusion
 
-Replace Spark by [Ballista: Distributed Scheduler for Apache Arrow DataFusion](https://docs.rs/ballista/latest/ballista/#ballista-distributed-scheduler-for-apache-arrow-datafusion)
+Replace Spark with [Ballista: Distributed Scheduler for Apache Arrow DataFusion](https://docs.rs/ballista/latest/ballista/#ballista-distributed-scheduler-for-apache-arrow-datafusion)
 
 Ballista is a distributed scheduler for Apache Arrow DataFusion, which offers a promising alternative to Spark. It provides an efficient and flexible way to process large datasets using distributed computing. By using Ballista, we can avoid the overhead and high costs associated with Spark and instead leverage the power of Apache Arrow DataFusion to process data efficiently.
 
@@ -198,13 +198,13 @@ While Ballista is still a relatively new technology, it shows great promise and 
 
 ### 4. You Don't Always Need Spark
 
-While Spark is considered an excellent tool for processing very large datasets, we realized that we don't always have such large datasets to work with. Instead of running Spark workers on Kubernetes nodes with **r6i.12xlarge (48 cores - 384 GiB)** spot instances, which resulted in significant overhead and high costs.
+While Spark is considered an excellent tool for processing very large datasets, we realized that we don't always have such large datasets to work with. Running Spark workers on Kubernetes nodes with **r6i.12xlarge (48 cores - 384 GiB)** spot instances resulted in significant overhead and high costs.
 
 We decided to experiment with just running Rust on these huge machines that would allow us to leverage the excellent performance of multiple core processing. By doing so, we hoped to see how Rust could perform on these powerful machines and whether it could be a viable alternative to Spark.
 
 # Team involvement
 
-The decision to adopt Rust for our Data Platform has resulted in the entire team actively engaging with the language. The rest of the team is starting to learn and build with Rust. [Hieu], Uyen, [Khanh], [Hung] and [Duong] are starting to build or rewrite more key components of the Data Platform include the data ingestion API, data transformation workers, [athena-rs](https://github.com/duyet/athena-rs) (AWS Athena Schema Management), [grant-rs](https://github.com/duyet/grant-rs) (Manage Redshift/Postgres privileges in GitOps style), the Kafka configurations management, ...
+The decision to adopt Rust for our Data Platform has resulted in the entire team actively engaging with the language. The rest of the team is starting to learn and build with Rust. [Hieu], Uyen, [Khanh], [Hung] and [Duong] are starting to build or rewrite more key components of the Data Platform, including the data ingestion API, data transformation workers, [athena-rs](https://github.com/duyet/athena-rs) (AWS Athena Schema Management), [grant-rs](https://github.com/duyet/grant-rs) (Manage Redshift/Postgres privileges in GitOps style), the Kafka configurations management, ...
 
 [https://rust-tieng-viet.github.io](https://rust-tieng-viet.github.io/) is one of the documents I could provide for the team at first.
 
@@ -220,7 +220,7 @@ _Data Team 2023_
 
 # Well, what's next?
 
-We need to have continued our efforts to optimize and refine its performance. Furthermore, we are exploring opportunities to leverage the Rust-based Data Platform alongside Apache Spark for batch processing. Investigating the integration possibilities between the Rust-based platform and Apache Spark opens up new avenues for expanding our data engineering capabilities.
+We need to continue our efforts to optimize and refine its performance. Furthermore, we are exploring opportunities to leverage the Rust-based Data Platform alongside Apache Spark for batch processing. Investigating the integration possibilities between the Rust-based platform and Apache Spark opens up new avenues for expanding our data engineering capabilities.
 
 In parallel, we are actively working on ensuring backward compatibility with our previous Python-based Data Platform. This involves rigorous testing of the new Rust-based components with the existing configuration files and datasets.
 
@@ -228,11 +228,11 @@ After all, [Hieu](https://github.com/therealhieu) is leading the rewrite effort 
 
 ![](/media/2023/06/fossil-data-platform-written-rust/whats-next.png)
 
-# The feature of Rust for Data Engineering
+# The future of Rust for Data Engineering
 
 Despite being [the most loved language for seven consecutive years](https://survey.stackoverflow.co/2022/#section-most-loved-dreaded-and-wanted-programming-scripting-and-markup-languages), Rust may still be considered relatively less popular in certain domains. However, I believe that Rust holds tremendous potential, especially for Data Engineering, and can emerge as a new trend in the field.
 
-**More and more data-sensitive and data pipelines application and framework in Rust nowaday.** Let me tell you a few names:
+**More and more data-sensitive data pipeline applications and frameworks in Rust nowadays.** Let me tell you a few names:
 
 - [apache/arrow-datafusion](https://github.com/apache/arrow-datafusion): Apache Arrow DataFusion SQL Query Engine
 - [TimelyDataflow/timely-dataflow](https://github.com/TimelyDataflow/timely-dataflow): A modular implementation of timely dataflow in Rust

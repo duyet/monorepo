@@ -70,7 +70,7 @@ $ cargo build
 
 # Patch dependencies from your Github
 
-Once you've fixed the bug you originally found the next thing you'll want to do is to likely submit that as a pull request to the `uuid` crate itself. Nevertheless, while you wait for your PR to be merged, you may begin using your patch by pushing it to your git repo and updating the `[patch]` section.:
+Once you've fixed the bug you originally found the next thing you'll want to do is to likely submit that as a pull request to the `uuid` crate itself. Nevertheless, while you wait for your PR to be merged, you may begin using your patch by pushing it to your git repo and updating the `[patch]` section:
 
 ```bash
 [patch.crates-io]

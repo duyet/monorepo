@@ -66,7 +66,7 @@ Mình tìm kiếm bộ full Truyện Kiều trên Google, lưu vào file **truye
 
 ## Tách từ sử dụng ngram
 
-Để cho nhanh thay về tokenize tiếng Việt, mình sẽ sử dụng unigram (1-gram) và bigram (2-gram) để tách từ ra.
+Để cho nhanh thay vì tokenize tiếng Việt, mình sẽ sử dụng unigram (1-gram) và bigram (2-gram) để tách từ ra.
 
 Để cho dễ hiểu thì bigram sẽ tách câu sau thành:
 
@@ -157,7 +157,7 @@ PCA giảm vector word từ 100 chiều về 2 chiều, để vẽ lên không g
 
 ## Kết
 
-Word2vec chính xác khi với bộ copus thật lớn. Với ví dụ trên thực sự mục đính chỉ là vui là chính và để hiểu rõ hơn phần nào về NLP với Word2vec. Bạn nào có hứng thú có thể build các bộ Word2vec với dữ liệu cho tiếng Việt, với phần Tokenize và tiền xử lý chuẩn - word2vec sẽ hữu ích rất nhiều.
+Word2vec chính xác với bộ corpus thật lớn. Với ví dụ trên thực sự mục đích chỉ là vui là chính và để hiểu rõ hơn phần nào về NLP với Word2vec. Bạn nào có hứng thú có thể build các bộ Word2vec với dữ liệu cho tiếng Việt, với phần Tokenize và tiền xử lý chuẩn - word2vec sẽ hữu ích rất nhiều.
 
 ### Tổng kết những điểm chính
 

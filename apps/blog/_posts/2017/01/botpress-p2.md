@@ -12,7 +12,7 @@ category: Web
 description: Chatbot với Botpress phần 2
 ---
 
-Tiếp tục phần 2, phần trước [Chatbot với Botpress](https://blog.duyet.net/2017/01/botpress.html#.WIarsRJ97_g) bạn đã có 1 bộ khung cho Bot chỉ với vài thao tác, [kết nối mới Messenger](https://blog.duyet.net/2017/01/botpress.html#KtniviMessenger) với Persistent Menu, Getting Started message, làm quen với postback, Auto response, ... module botpress-analytics để thống kê.
+Tiếp tục phần 2, phần trước [Chatbot với Botpress](https://blog.duyet.net/2017/01/botpress.html#.WIarsRJ97_g) bạn đã có 1 bộ khung cho Bot chỉ với vài thao tác, [kết nối với Messenger](https://blog.duyet.net/2017/01/botpress.html#KtniviMessenger) với Persistent Menu, Getting Started message, làm quen với postback, Auto response, ... module botpress-analytics để thống kê.
 
 Về cơ bản Bot theo cơ chế lắng nghe lệnh (từ khóa) và trả lời. Sau mình sẽ ví dụ đơn giản về cách lập trình cho Bot, làm Bot thông minh hơn khi kết hợp với 1 số service API trí tuệ nhân tạo (Wit.ai, Api.ai, ...)
 
@@ -31,7 +31,7 @@ module.exports = function (bp) {
 ```
 
 Dòng 1: `bp` là biến global context object, từ `bp` ta có thể truy cập đến mọi chức năng của botpress và module api.
-Dòng 2: Botpress sử dụng cơ chế middlewares để xử lý incoming và outcoming tin nhắn (hoặc tương tác). Bạn có thể xem thêm về trang middleware [tại đây](https://docs.botpress.io/middlewares.html).
+Dòng 2: Botpress sử dụng cơ chế middlewares để xử lý incoming và outgoing tin nhắn (hoặc tương tác). Bạn có thể xem thêm về trang middleware [tại đây](https://docs.botpress.io/middlewares.html).
 
 Bây giờ chúng ta thêm vào `index.js` như sau:
 
@@ -150,7 +150,7 @@ Tham số thứ 3 `url` của file đính kèm.
 2. [Generic Template](https://developers.facebook.com/docs/messenger-platform/send-api-reference/generic-template)
 3. [List Template](https://developers.facebook.com/docs/messenger-platform/send-api-reference/list-template)
 4. [Receipt Template](https://developers.facebook.com/docs/messenger-platform/send-api-reference/receipt-template)
-5. [Airline Bording Pass](https://developers.facebook.com/docs/messenger-platform/send-api-reference/airline-boardingpass-template)
+5. [Airline Boarding Pass](https://developers.facebook.com/docs/messenger-platform/send-api-reference/airline-boardingpass-template)
 6. [Airline Checkin](https://developers.facebook.com/docs/messenger-platform/send-api-reference/airline-checkin-template)
 7. [Airline Itinerary](https://developers.facebook.com/docs/messenger-platform/send-api-reference/airline-itinerary-template)
 8. [Airline Flight Update](https://developers.facebook.com/docs/messenger-platform/send-api-reference/airline-update-template)
@@ -198,6 +198,6 @@ Xem phần 1: [Chatbot với Botpress - Phần 1: Init Chatbot](https://blog.duy
 ## Tham khảo
 
 1. [Nodejs - Chatbot với Botpress](https://blog.duyet.net/2017/01/botpress.html)
-2. [Botpress Advanted Topics](https://docs.botpress.io/advanced-topics.html)
+2. [Botpress Advanced Topics](https://docs.botpress.io/advanced-topics.html)
 3. [Botpress Messenger](https://github.com/botpress/botpress-messenger)
 4. [Messenger Platform - Facebook Developers](https://developers.facebook.com/docs/messenger-platform).

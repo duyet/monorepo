@@ -16,7 +16,7 @@ Map-Reduce là một giải pháp! Map-Reduce được phát minh bởi các k�
 
 ![Big Data Cloud Architecture](https://3.bp.blogspot.com/-i_xNRnGm_pY/Vl8HH5-TM0I/AAAAAAAAKKU/K1W4w2i2f5E/s320/big-data-cloud-e1383271750410-460x394.png)
 
-Với máy tính với cấu hình dù rất khoẻ như ở trên thì ta vẫn thấy giới hạn xử lý dữ liệu của nó. Cụ thể máy tính không thể lưu trữ được quá 8TB dữ liệu, không thể đồng thời xử lý được dữ liệu lớn hơn 128GB (kích thước của RAM) và không thể đồng thời xử lý được lớn hơn 18 luồng chương trình.
+Dù máy tính có cấu hình rất khoẻ như ở trên thì ta vẫn thấy giới hạn xử lý dữ liệu của nó. Cụ thể máy tính không thể lưu trữ được quá 8TB dữ liệu, không thể đồng thời xử lý được dữ liệu lớn hơn 128GB (kích thước của RAM) và không thể đồng thời xử lý được lớn hơn 18 luồng chương trình.
 
 ## Giải pháp xử lý song song Map-Reduce
 
@@ -29,12 +29,12 @@ Map-Reduce giải quyết các vấn đề liệt kê ở trên bằng cách:
 
 ### Chia dữ liệu thành nhiều Block
 
-Các kỹ sư Google giải quyết bài toán này bằng giải pháp GFS. GFS là một hệ thống quản lý File phân tán với các chức năng giống như hệ thống File bình thường của Linux như: không gian tên (namespace), tính thừa thãi (redundancy), và tính sẵn sàng (availability). Như đã giới thiệu ở bài viết Các giải pháp BigData, HDFS cũng là một một hệ thống quản lý File phân tán.
+Các kỹ sư Google giải quyết bài toán này bằng giải pháp GFS. GFS là một hệ thống quản lý File phân tán với các chức năng giống như hệ thống File bình thường của Linux như: không gian tên (namespace), tính thừa thãi (redundancy), và tính sẵn sàng (availability). Như đã giới thiệu ở bài viết Các giải pháp BigData, HDFS cũng là một hệ thống quản lý File phân tán.
 
 Đặc điểm của hệ thống File phân tán này là:
 
 - Dùng để quản lý các File có kích thước lớn: kích thước từ trăm GB đến TB
-- Dữ liệu ít khi bị cập nhật ở giữa file (kiểu mở file, đến dữa file, cập nhật) mà thường được đọc học ghi vào cuối File (append).
+- Dữ liệu ít khi bị cập nhật ở giữa file (kiểu mở file, đến giữa file, cập nhật) mà thường được đọc hoặc ghi vào cuối File (append).
 
 ## Mô hình tính toán MapReduce và bài toán Wordcount
 
@@ -61,8 +61,8 @@ Về mặt định nghĩa thuật toán, ta có thể mô tả MR như sau:
 
 Với:
 
-- Map biến mỗi key k thu được bằng thành cặp <k', v'>.
-- Reduce nhận đầu vào là khoá k' và danh sách cách giá trị v' và trả về kết quả là cặp <k', v''>.
+- Map biến mỗi key k thu được thành cặp <k', v'>.
+- Reduce nhận đầu vào là khoá k' và danh sách các giá trị v' và trả về kết quả là cặp <k', v''>.
 
 Ví dụ với hình mô tả ở trên thì Map trả về danh sách: <Bear, 1>, <Bear, 1> còn Reduce nhận kết quả trên và trả về <Bear, 2>.
 
@@ -77,7 +77,7 @@ Một File Input có thể được xử lý bởi nhiều Map/Reduce. Map-Reduc
 - Phân chia dữ liệu
 - lập lịch chạy các thủ tục Map/Reduce trên các máy tính
 - Thực hiện thủ tục Groupby
-- Quản lý hỏng hóc (ví dụ tự động khởi động các thủ tục M/R đang chạy dở thì máy hỏng, quản lý dữ liệu khi máy hỏng)
+- Quản lý hỏng hóc (ví dụ tự động khởi động các thủ tục M/R đang chạy dở khi máy hỏng, quản lý dữ liệu khi máy hỏng)
 - Quản lý giao tiếp giữa các máy tính.
 
 ## Kết

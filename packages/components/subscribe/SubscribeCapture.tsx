@@ -1,10 +1,6 @@
-import {
-  type CSSProperties,
-  type FormEvent,
-  type JSX,
-  useEffect,
-  useState,
-} from "react";
+import { type FormEvent, type JSX, useEffect, useState } from "react";
+import { ArtCanvas } from "../art/ArtCanvas";
+import { SITE_ARTS } from "../art/arts";
 import {
   Dialog,
   DialogContent,
@@ -12,14 +8,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../ui/dialog";
-
-function dither(svg: string): string {
-  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-}
-
-const SUBSCRIBE_DITHER = dither(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="7" height="7"><circle cx="1.2" cy="2" r=".7" fill="#737373"/><circle cx="5" cy="5.2" r=".55" fill="#737373" opacity=".7"/><circle cx="4.5" cy="1.2" r=".45" fill="#737373" opacity=".5"/></svg>`
-);
 
 export const SUBSCRIBE_STORAGE_KEY = "duyet.newsletter.subscribed";
 
@@ -134,20 +122,19 @@ function SubscribeForm({
   );
 }
 
-function SubscribeDitherPanel(): JSX.Element {
+function SubscribeArtPanel(): JSX.Element {
   return (
-    <div
-      aria-hidden
-      className="relative max-sm:hidden min-h-full self-stretch overflow-hidden bg-[color-mix(in_srgb,var(--rd-accent)_18%,var(--rd-accent-bg))] before:pointer-events-none before:absolute before:inset-0 before:bg-[radial-gradient(120%_90%_at_12%_8%,color-mix(in_srgb,var(--rd-accent)_40%,transparent),transparent_72%)] after:pointer-events-none after:absolute after:inset-0 after:bg-repeat after:opacity-25 after:[background-image:var(--subscribe-dither)] after:[mask-image:linear-gradient(to_top,transparent_18%,black_70%)]"
-      style={{ "--subscribe-dither": SUBSCRIBE_DITHER } as CSSProperties}
+    <ArtCanvas
+      art={SITE_ARTS.library}
+      className="max-sm:hidden min-h-[13.5rem] self-stretch"
     >
-      <div className="relative z-10 mt-auto flex min-h-[13.5rem] flex-col justify-end gap-1 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--rd-accent-bg)_92%,transparent)_0%,transparent_58%)] p-5">
-        <p className="text-xs text-[var(--rd-accent-ink)]">duyet.net</p>
-        <p className="text-[1.35rem] leading-[1.05] tracking-[-0.03em] text-[var(--rd-accent-ink)]">
+      <div className="relative z-10 flex min-h-[13.5rem] flex-col justify-end gap-1 bg-[linear-gradient(to_top,rgb(0_0_0/0.55),transparent_62%)] p-5">
+        <p className="text-xs text-white/80">duyet.net</p>
+        <p className="text-[1.35rem] leading-[1.05] tracking-[-0.03em] text-white">
           Get updates
         </p>
       </div>
-    </div>
+    </ArtCanvas>
   );
 }
 
@@ -221,7 +208,7 @@ export function SubscribeCapture({
         className="grid w-[min(540px,calc(100vw-2rem))] gap-0 overflow-hidden border border-[var(--rd-border)] bg-[var(--rd-bg)] p-0 shadow-none sm:max-w-[540px] sm:grid-cols-[minmax(140px,0.42fr)_1fr]"
         showCloseButton
       >
-        <SubscribeDitherPanel />
+        <SubscribeArtPanel />
         <div className="flex flex-col gap-3 p-5 sm:p-6">
           <DialogTitle className="pr-8 text-[15px] font-medium tracking-tight text-[var(--rd-text)]">
             Get updates

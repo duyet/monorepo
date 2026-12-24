@@ -39,9 +39,9 @@ It displays metrics such as Queries/second, CPU usage, Queries running, Merges r
 
 # 2. Monitoring with Prometheus + Grafana
 
-You can configure ClickHouse to export metrics to [Prometheus](https://prometheus.io/). ClickHouse Operator do have a section for this:
+You can configure ClickHouse to export metrics to [Prometheus](https://prometheus.io/). ClickHouse Operator does have a section for this:
 
-1. Step 1: [Setup Prometheus](https://github.com/Altinity/clickhouse-operator/blob/master/docs/prometheus_setup.md) pool data from ClickHouse into Prometheus
+1. Step 1: [Setup Prometheus](https://github.com/Altinity/clickhouse-operator/blob/master/docs/prometheus_setup.md) to pull data from ClickHouse into Prometheus
 2. Step 2: [Setup Grafana](https://github.com/Altinity/clickhouse-operator/blob/master/docs/grafana_setup.md)
 
 They also have a dashboard for ClickHouse Operator Dashboard so you can just need to import it:
@@ -59,7 +59,7 @@ References:
 
 # 3. ClickHouse system tables
 
-You should read these blog post by ClickHouse about [rely on the system tables](https://clickhouse.com/blog/clickhouse-debugging-issues-with-system-tables) to get more insights about running queries and their performance. These contains about some topic like for example: most expensive SELECT queries, average query duration and number of requests, number of SQL queries by client or user, etc.
+You should read these blog posts by ClickHouse about [relying on the system tables](https://clickhouse.com/blog/clickhouse-debugging-issues-with-system-tables) to get more insights about running queries and their performance. These contain topics such as: most expensive SELECT queries, average query duration and number of requests, number of SQL queries by client or user, etc.
 
 - [Essential Monitoring Queries - part 1 - INSERT Queries](https://clickhouse.com/blog/monitoring-troubleshooting-insert-queries-clickhouse)
 - [Essential Monitoring Queries - part 2 - SELECT Queries](https://clickhouse.com/blog/monitoring-troubleshooting-select-queries-clickhouse)

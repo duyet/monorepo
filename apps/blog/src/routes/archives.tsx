@@ -2,6 +2,7 @@ import { PageHero } from "@duyet/components/editorial/PageHero";
 import type { Post } from "@duyet/interfaces";
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactElement } from "react";
+import { ArchiveTimeline } from "@/components/home/ArchiveTimeline";
 import { PostsByYear } from "@/components/home/PostsByYear";
 import { buildListHead } from "@/lib/head";
 import { getPostsByAllYear } from "@/lib/posts";
@@ -50,6 +51,7 @@ function Archives(): ReactElement {
         title="Archive"
         lead={`${totalPosts} posts across ${years.length} years.`}
       />
+      <ArchiveTimeline posts={years.flatMap((year) => postsByYear[year])} />
       <PostsByYear postsByYear={sorted} />
     </div>
   );

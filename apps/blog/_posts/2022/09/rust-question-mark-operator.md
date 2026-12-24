@@ -51,7 +51,7 @@ fn submit_number(i: i32) -> Result<(), Error> {
 }
 ```
 
-However, in that it is very verbose. This is where the question mark operator `?` comes in.
+However, it is very verbose. This is where the question mark operator `?` comes in.
 
 ```rust
 fn main() -> Result<()> {

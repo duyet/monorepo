@@ -67,7 +67,7 @@ Output:
 └──────────┴────┴──────┴──────┴────────┴───────────┴────────┴────────────┴──────────┘
 ```
 
-PM2 sẽ tự động chạy ứng dụng Nodejs, tự động restart khi lỗi. PM2 còn kèm theo nhiều plugin với nhiều chức năng như: cân bằng tải, update source no zero down time (cập nhật mã nguồn mà không làm tắt server), scale (tự động mở rộng khả năng chịu tải), tự động cập nhật source code khi Git được update, ...
+PM2 sẽ tự động chạy ứng dụng Nodejs, tự động restart khi lỗi. PM2 còn kèm theo nhiều plugin với nhiều chức năng như: cân bằng tải, update source zero downtime (cập nhật mã nguồn mà không làm tắt server), scale (tự động mở rộng khả năng chịu tải), tự động cập nhật source code khi Git được update, ...
 Đọc thêm về PM2 tại đây: [https://github.com/Unitech/pm2](https://github.com/Unitech/pm2)
 
 Ví dụ với ứng dụng trên, PM2 chạy ứng dụng ở port 9000, truy cập http://<ip>:9000 để kiểm tra.
@@ -84,7 +84,7 @@ Mở file cấu hình nginx
 sudo nano /etc/nginx/sites-available/default
 ```
 
-Thêm hoặc xóa file cấu hình theo nội dung bên dưới
+Thêm hoặc sửa file cấu hình theo nội dung bên dưới
 
 ```
 server {
@@ -103,7 +103,7 @@ server {
 }
 ```
 
-Với example.com là domain, thay localhost và port 9000 trùng với thông tin trên server của bạn. Sau đó khởi động lại Nginx
+Với example.com là domain, thay localhost và port 9000 cho trùng với thông tin trên server của bạn. Sau đó khởi động lại Nginx
 
 ```
 sudo service nginx restart

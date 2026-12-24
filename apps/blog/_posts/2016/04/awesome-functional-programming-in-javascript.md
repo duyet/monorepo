@@ -47,7 +47,7 @@ A curated list of awesome functional programming in JavaScript. Origin [here](ht
 - [lambdajs](https://github.com/loop-recur/lambdajs) – The full ECMAScript API done a functional way.
 - [fp-dom](https://github.com/fp-dom/) – Making the DOM functional.
 - [trifl](https://github.com/algesten/trifl) – A functional user interface library with unidirectional dataflow and a virtual dom.
-- [funcy](https://github.com/bramstein/funcy) – An experiment in adding functional pattern matching to JavaScript. _Experimental_ ![:triangular_flag_on_post:](https://assets-cdn.github.com/images/icons/emoji/unicode/1f6a9.png)
+- [funcy](https://github.com/bramstein/funcy) – An experiment in adding functional pattern matching to JavaScript. _Experimental_ 🚩
 - [date-fp](http://github.com/cullophid/date-fp) – A functional utility library for working with JavaScript dates. All functions in date-fp are pure, autocurried and will not mutate the date objects they are applied to.
 - [_part_](https://github.com/AutoSponge/_part_) – A micro library that encourages functional programming by making native methods available as partially applied functions.
 - [claire](https://github.com/robotlolita/claire) – A property-based testing library for clearly specifying code invariants and behaviour.
@@ -81,7 +81,7 @@ Use the laws of math instead of always reinventing your own thing. Algebraic!
 
 - [lenses](https://github.com/DrBoolean/lenses) – Composable [kmett](https://github.com/ekmett/lens) style lenses.
 - [optics](https://github.com/flunc/optics) – Profunctor optics (Lens, Prism, iso).
-- [ramda-lens](https://github.com/ramda/ramda-lens) – ![:ram:](https://assets-cdn.github.com/images/icons/emoji/unicode/1f40f.png) ![:mag_right:](https://assets-cdn.github.com/images/icons/emoji/unicode/1f50e.png) Lens library built on Ramda.
+- [ramda-lens](https://github.com/ramda/ramda-lens) – 🐏 🔎 Lens library built on Ramda.
 - [fantasy-lenses](https://github.com/fantasyland/fantasy-lenses) – Composable, immutable getters and setters. (Profunctor lenses WIP)
 - [nanoscope](https://github.com/5outh/nanoscope) – Lenses with dotty support.
 - [partial.lenses](https://github.com/calmm-js/partial.lenses) – Ramda compatible partial lenses. View, insert and update optional data.

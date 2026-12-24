@@ -9,10 +9,10 @@ modified_time: '2015-10-05T20:46:06.959+07:00'
 thumbnail: https://2.bp.blogspot.com/-DBFErnG-8AE/VhJ-z3Y-41I/AAAAAAAADgA/FGCt8naBMKs/s1600/mtyourmind.10001mb.com.png
 slug: /2015/10/github-project-bruteforce-database
 category: Project
-description: A Password dictionaries for hacking, bruteforce, testing ...
+description: Password dictionaries for hacking, bruteforce, testing ...
 ---
 
-A Password dictionaries for hacking, bruteforce, testing ...
+Password dictionaries for hacking, bruteforce, testing ...
 
 ![](https://2.bp.blogspot.com/-DBFErnG-8AE/VhJ-z3Y-41I/AAAAAAAADgA/FGCt8naBMKs/s1600/mtyourmind.10001mb.com.png)
 
@@ -24,20 +24,20 @@ Project: Bruteforce Database
 Github: [https://github.com/duyet/bruteforce-database](https://github.com/duyet/bruteforce-database)
 author: Duyet (@duyet)
 
-- **8-more-passwords.txt** sorting only passwords with more than 8 characters, removed all numeric passes, removed consecutive characters (3 characters or more), removed all lowercase passwords, passwords without a capital letter and also a number (61.682 password).
+- **8-more-passwords.txt** sorting only passwords with more than 8 characters, removed all numeric passwords, removed consecutive characters (3 characters or more), removed all lowercase passwords, passwords without a capital letter and also a number (61.682 passwords).
 - **7-more-passwords.txt** it consists of passwords 7 characters or more, and numeric passwords removed (52.8136 passwords).
-- **1000000_password_seclists.txt** 1.000.000 password from [SecLists](https://github.com/danielmiessler/SecLists)
+- **1000000_password_seclists.txt** 1.000.000 passwords from [SecLists](https://github.com/danielmiessler/SecLists)
 - **bitcoin-brainwallet.lst** bitcoin-brainwallet with 394.748 lines
-- **usernames.txt** collection username of/at US - 403.355 lines
-- **us-cities.txt** list 20.580 cities at US
-- **facebook-firstnames.txt** 4.347.667 of Facebook firstnames.
+- **usernames.txt** collection of usernames in the US - 403.355 lines
+- **us-cities.txt** list of 20.580 cities in the US
+- **facebook-firstnames.txt** 4.347.667 Facebook first names.
 - **2151220-passwords.txt** 2.151.220 passwords from dazzlepod.com
 
 ## How to contribute
 
 1. Fork the project on Github
 2. Create a topic branch for your changes
-3. Ensure that you provide documentation and test coverage for your changes (patches won’t be accepted without)
+3. Ensure that you provide documentation and test coverage for your changes (patches won’t be accepted without them)
 4. Create a pull request on Github (these are also a great place to start a conversation around a patch as early as possible)
 
 ## [https://github.com/duyet/bruteforce-database#license](https://github.com/duyet/bruteforce-database#license)License

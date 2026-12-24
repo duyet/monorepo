@@ -9,14 +9,14 @@ tags:
   - Rust Tiếng Việt
 slug: /2022/08/rust-indoc
 twitterCommentUrl: https://twitter.com/search?q=https%3A%2F%2Fblog.duyet.net%2F2022%2F08%2Frust-indoc.html
-description: indoc là một crate nhỏ nhưng hữu ích giúp canh lề (indented documents). indoc!() macro nhận multiline string và un-indents lúc compile time, xoá tất cả khoảng trắng đầu tiên trên cách dòng dựa theo dòng đầu tiên.
+description: indoc là một crate nhỏ nhưng hữu ích giúp canh lề (indented documents). indoc!() macro nhận multiline string và un-indents lúc compile time, xoá tất cả khoảng trắng đầu tiên trên các dòng dựa theo dòng đầu tiên.
 ---
 
 <div class="noti">Chuỗi bài viết <a href="/tag/rust-tiếng-việt/">Rust Tiếng Việt</a> là một trong những nội dung nằm trong sách <a href="https://rust-tieng-viet.github.io/?utm_source=blog.duyet.net&utm_medium=post&utm_campaign=launch_rust_tieng_viet" target="_blank"><strong>Rust Tiếng Việt</strong></a></div>
 
 [`indoc`] là một crate nhỏ nhưng hữu ích giúp canh lề (indented documents).
 `indoc!()` macro nhận multiline string và un-indents lúc compile time,
-xoá tất cả khoảng trắng đầu tiên trên cách dòng dựa theo dòng đầu tiên.
+xoá tất cả khoảng trắng đầu tiên trên các dòng dựa theo dòng đầu tiên.
 
 File: Cargo.toml
 

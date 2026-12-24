@@ -34,7 +34,7 @@ console.log(x) // undefined x do x chỉ được khai báo trong khối lệnh 
 
 ## Arrow
 
-Arrow là một dạng viết tắt của các function sử dụng dấu =>, giống Java, C# hoặc Coffee Script.
+Arrow là một dạng viết tắt của các function sử dụng dấu =>, giống Java, C# hoặc CoffeeScript.
 
 Tạo hàm bằng arrow: `param => returnValue`
 
@@ -45,7 +45,7 @@ Tạo hàm bằng arrow: `param => returnValue`
 }
 ```
 
-Hữu ích khi lập trình hàm `(funtional programing) [1, 2].map(x => x * 2)`
+Hữu ích khi lập trình hàm `(functional programming) [1, 2].map(x => x * 2)`
 
 ```js
 // Expression bodies
@@ -135,7 +135,7 @@ var obj = {
 ES6 có một chút thay đổi về cú pháp export
 
 ```js
-// Nodejs (AMD) ES5
+// Node.js (CommonJS) ES5
 module.exports = 1
 module.exports = { foo: 'bar' }
 module.exports = ['foo', 'bar']
@@ -163,7 +163,7 @@ export var age = 25
 function sumTwo(a, b) {
   return a + b
 }
-function sumThree(a, b) {
+function sumThree(a, b, c) {
   return a + b + c
 }
 export { sumTwo, sumThree }
@@ -180,7 +180,7 @@ import _ from 'underscore';
 import { sumTwo, sumThree } from 'math/addition'
 import {
   sumTwo as addTwoNumbers,
-  sumThree as sumThreeNumbers} from
+  sumThree as sumThreeNumbers,
 } from 'math/addition'
 import * as util from 'math/addition'
 ```
@@ -339,7 +339,7 @@ ws.add({ data: 42 })
 
 ## Symbols
 
-Các object state sử dụng chuổi để định danh phần tử của mảng, object. Symbols giúp tạo ra để thay thế string. Cái này giống như cú pháp `arr[:name]` trong Ruby.
+Các object state sử dụng chuỗi để định danh phần tử của mảng, object. Symbols giúp tạo ra để thay thế string. Cái này giống như cú pháp `arr[:name]` trong Ruby.
 
 ```js
 var MyClass = (function() {

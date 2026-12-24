@@ -17,7 +17,7 @@ changelog:
 
 I mentioned [OpenClaw](https://openclaw.ai) in my last post as something that finally achieved what I was trying to build with long-running autonomous agents. I've been running ~~Clawdbot~~ → ~~BoltBot~~ → OpenClaw since those early days. It's similar to my `duyetbot-agent` but much better executed - I still can't believe one person built something this complete, with proper design and documentation.
 
-I ran the installation and let it configure itself - pretty good CLI. I deprecated my in-house duyetbot (the Claude Agent SDK version) and replaced it with the OpenClaw engine, giving it life through an SOUL.md that could be me (but then I realized that's better - it should be an assistant, not a virtual avatar).
+I ran the installation and let it configure itself - pretty good CLI. I deprecated my in-house duyetbot (the Claude Agent SDK version) and replaced it with the OpenClaw engine, giving it life through a SOUL.md that could be me (but then I realized that's better - it should be an assistant, not a virtual avatar).
 
 I use OpenClaw pretty basically - mostly I let it:
 - handle cronjobs, sending me daily messages, emails, and a rich website version with things to learn and read

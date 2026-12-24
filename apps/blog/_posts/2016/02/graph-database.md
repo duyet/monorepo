@@ -27,18 +27,18 @@ Dĩ nhiên Graph Database cũng sẽ có những ưu, khuyết điểm, những 
 
 ## Khi nào sử dụng Graph Database
 
-Quay lại CSDL quan hệ, chúng ta đã quá quen với cách biểu diễn theo từng quan hệ truyền thống, nhưng với những bài toán cần nhiều quan hệ việc sử dụng Relation Database để lưu trữ không phải là một giải pháp hay vì :
+Quay lại CSDL quan hệ, chúng ta đã quá quen với cách biểu diễn theo từng quan hệ truyền thống, nhưng với những bài toán cần nhiều quan hệ việc sử dụng Relational Database để lưu trữ không phải là một giải pháp hay vì :
 
 - Việc biểu diễn quan hệ dưới dạng bảng không phải là một cách làm trực quan.
 - Các phép kết bảng thường tốn rất nhiều chi phí, nhất là với lượng dữ liệu phức tạp, lớn hoặc cực lớn.
 
-Graph Database liên kết trực tiếp giữa các thực thể (các đỉnh). Do đó Graph giúp trả lời rất nhiều câu hỏi liên quan đến truy vấn dữ liệu một cách hiệu quả hơn so với Relation Database, đồng thời khả năng trực quan hoá dữ liệu của Graph so với Relation Database cũng tốt hơn rất nhiều.
+Graph Database liên kết trực tiếp giữa các thực thể (các đỉnh). Do đó Graph giúp trả lời rất nhiều câu hỏi liên quan đến truy vấn dữ liệu một cách hiệu quả hơn so với Relational Database, đồng thời khả năng trực quan hoá dữ liệu của Graph so với Relational Database cũng tốt hơn rất nhiều.
 
 ![](https://4.bp.blogspot.com/-fjwcIPd8oCM/VrHNkZLzGMI/AAAAAAAAPEQ/Fu4htLwQhN0/s400/friend-rd.png)
 
 Giả sử ta có một cơ sở dữ liệu quan hệ lưu trữ thông tin người dùng và các bạn bè của họ. Rất phức tạp và tốn nhiều chi phí nếu muốn trả lời các câu hỏi sau:
 
-- Ai là bạn của bạn Alice.
+- Ai là bạn của bạn của Alice.
 - Ai là bạn chung của Alice và Bob.
 - Giả sử Alice không quen Bob, vậy họ phải thông qua những ai để có thể làm quen với nhau một cách nhanh nhất.
 
@@ -46,7 +46,7 @@ Tuy nhiên Graph Database trả lời câu hỏi trên một cách rất trực 
 
 ## Neo4j
 
-Neo4j là một trong những Graph Database phổ biển nhất hiện nay.
+Neo4j là một trong những Graph Database phổ biến nhất hiện nay.
 
 ![](https://3.bp.blogspot.com/-0eUtOmtDumg/VrHSmZ1ejwI/AAAAAAAAPEg/ZZZ0x6kuGTE/s400/neo4j-logo-2015.png)
 

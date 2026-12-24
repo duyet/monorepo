@@ -9,10 +9,10 @@ tags:
   - Data Engineering
 slug: /2023/09/opendal
 thumbnail: /media/2023/09/opendal/opendal-1.png
-description: OpenDAL is a data access layer that allows users to easily and efficiently retrieve data from various storage services in a unified way such as S3, FTP, FS, Google Drive, HDFS, etc. They has been rewritten in Rust for the Core and have a binding from many various language like Python, Node.js, C, etc..
+description: OpenDAL is a data access layer that allows users to easily and efficiently retrieve data from various storage services in a unified way such as S3, FTP, FS, Google Drive, HDFS, etc. It has been rewritten in Rust for the Core and has bindings for many languages like Python, Node.js, C, etc.
 ---
 
-[OpenDAL](https://github.com/apache/incubator-opendal) is a data access layer that allows users to easily and efficiently retrieve data from various storage services in a unified way such as S3, FTP, FS, Google Drive, HDFS, etc. They has been rewritten in Rust for the Core and have a binding from many various language like Python, Node.js, C, etc.
+[OpenDAL](https://github.com/apache/incubator-opendal) is a data access layer that allows users to easily and efficiently retrieve data from various storage services in a unified way such as S3, FTP, FS, Google Drive, HDFS, etc. It has been rewritten in Rust for the Core and has bindings for many languages like Python, Node.js, C, etc.
 
 ![](/media/2023/09/opendal/opendal-1.png)
 
@@ -48,7 +48,7 @@ async fn main() -> Result<()> {
 }
 ```
 
-Look at the [**Configuration**](https://opendal.apache.org/docs/services/s3) section of each service so see the configuration keys to set for the service.
+Look at the [**Configuration**](https://opendal.apache.org/docs/services/s3) section of each service to see the configuration keys to set for the service.
 
 - `root`: Set the work dir for backend.
 - `bucket`: Set the container name for backend.
@@ -83,11 +83,11 @@ async fn main() -> Result<()> {
 }
 ```
 
-Seeing more at the Rust doc https://docs.rs/opendal
+See more in the Rust docs: https://docs.rs/opendal
 
 # Layers
 
-OpenDAL also supporting [`layers`](https://docs.rs/opendal/latest/opendal/layers/index.html) like _logging, prometheus, tracing, timeout, retry, etc_.
+OpenDAL also supports [`layers`](https://docs.rs/opendal/latest/opendal/layers/index.html) like _logging, prometheus, tracing, timeout, retry, etc_.
 
 ```rust
 use opendal::{services, Operator};
@@ -159,7 +159,7 @@ async fn main() -> Result<()> {
 }
 ```
 
-# Example: function support to read CSV file from local/s3/http
+# Example: a function that supports reading a CSV file from local/s3/http
 
 ```rust
 use anyhow::{Context, Result};

@@ -118,7 +118,7 @@ Một nam nhân tham dự triển lãm tin học. Khi vào cửa, gã nói với
 
 "Ta chính là Diệu Thủ Thần Thâu nổi danh trộm cắp như thần. Nói trước với ngươi là ta sẽ không rời triển lãm khi chưa chôm được thứ gì."
 
-Lời nói đó khiến người bảo vệ rất đỗi hoang mang, bởi số thiết bị trong triển lãm trị giá đến trăm vạn lượng vàng. Thế nên người bảo vệ luôn bám sát theo dõi nhất cử nhất động của gã. Tuy nhiên gã chỉ đi thơ thẩn giữa các gian hàng. Thỉnh thoảng gã cười mỉm một cách khó hiểu.
+Lời nói đó khiến người bảo vệ rất đỗi hoang mang, bởi số thiết bị trong triển lãm trị giá đến trăm vạn lượng vàng. Thế nên người bảo vệ luôn bám sát theo dõi nhất cử nhất động của gã. Tuy nhiên gã chỉ đi thơ thẩn giữa các gian hàng. Thỉnh thoảng gã mỉm cười một cách khó hiểu.
 
 Khi gã ra khỏi cửa người bảo vệ liền lôi lại để lục soát nhưng chẳng tìm thấy gì.
 
@@ -144,7 +144,7 @@ Một lập trình viên làm môn khách tại phủ Ngô Vương. Ngô Vương
 
 "Hệ điều hành", lập trình viên đáp.
 
-Ngô Vương nói đầy vẻ nghi ngờ: "Rõ ràng một phần mềm kế toán đơn giản hơn nhiều hơn so với một hệ điều hành."
+Ngô Vương nói đầy vẻ nghi ngờ: "Rõ ràng một phần mềm kế toán đơn giản hơn nhiều so với một hệ điều hành."
 
 "Chưa hẳn", lập trình viên nói, "khi thiết kế phần mềm kế toán, lập trình viên phải đáp ứng yêu cầu của nhiều người khác nhau: phần mềm phải hoạt động ra sao, báo cáo lên như thế nào, đáp ứng điều kiện gì của luật tô thuế. Ngược lại, hệ điều hành không bị hạn chế vì những ý kiến bên ngoài. Lập trình viên chỉ tìm cách đơn giản hài hòa nhất để máy thực hiện bài toán. Đó là lý do vì sao hệ điều hành dễ thiết kế."
 
@@ -367,7 +367,7 @@ Một hôm, Lập Trình Sư đến chỗ đồ đệ. Y đang chúi mũi chơi 
 
 "Ta thấy nó có 3 mức độ: dễ, trung bình, khó," Lập Trình Sư nói. "Nhưng còn một mức độ khác nữa, là mức độ mà nó không chế ngự được con người, và nó cũng không bị con người chế ngự."
 
-"Thưa đại sư," tên đồ đề cầu khẩn, "xin hãy chỉ cho con cách cài đặt mức độ thần bí đó?"
+"Thưa đại sư," tên đồ đệ cầu khẩn, "xin hãy chỉ cho con cách cài đặt mức độ thần bí đó?"
 
 Lập Trình Sư quăng cái Nintendo xuống đất, lấy chân nghiền nát. Và đột nhiên tên đồ đệ lập tức khai sáng.
 

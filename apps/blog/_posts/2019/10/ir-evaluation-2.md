@@ -59,14 +59,14 @@ Một hệ thống tốt sẽ có sự đánh đổi giữa Precision và Recall
 ![Trade off](/media/2019/ir-evaluation/trade-off.png)
 
 - Bạn có thể tăng recall bằng cách tăng số docs trả về.
-- Recall là một hàm không tăng
+- Recall là một hàm không giảm
 - Một hệ thống tìm kiếm trả về toàn bộ docs đạt 100% recall
 
 ## b. AUC
 
 Để đánh giá hệ thống tốt khi đánh đổi giữa Precision và Recall, ta dùng một chỉ số là **AUC (Area under Curve)**: diện tích dưới đường vẽ của Recall-Precision.
 
-Các vẽ đường precision-recall curve:
+Cách vẽ đường precision-recall curve:
 
 - Cho một query, chọn ra top **n** kết quả đúng -> với mỗi **n** ta có một cặp recall/precision
 - Thay đổi **n** ta có một dãy **n** cặp điểm như thế.
@@ -92,7 +92,7 @@ Tính precision tại vị trí thứ **R-th** mà câu query trả về **R** c
 
 ## d. F-Measure
 
-F-Measure ($F_1$ Score) là độ đo bao gồm vừa Precison và Recall, công thức truyền thống F-Measure là [harmonic mean](https://en.wikipedia.org/wiki/Harmonic_mean#Harmonic_mean_of_two_numbers) của precision và recall.
+F-Measure ($F_1$ Score) là độ đo bao gồm vừa Precision và Recall, công thức truyền thống F-Measure là [harmonic mean](https://en.wikipedia.org/wiki/Harmonic_mean#Harmonic_mean_of_two_numbers) của precision và recall.
 
 $$
 {\displaystyle F_{1}=\left({\frac {2}{\mathrm {recall} ^{-1}+\mathrm {precision} ^{-1}}}\right)=2\cdot {\frac {\mathrm {precision} \cdot \mathrm {recall} }{\mathrm {precision} +\mathrm {recall} }}}.

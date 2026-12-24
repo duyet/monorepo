@@ -15,13 +15,15 @@
  */
 
 import {
+  existsSync,
   mkdirSync,
   readdirSync,
   readFileSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import type { Post, Series } from "@duyet/interfaces";
 import { getAllPosts } from "@duyet/libs/getPost";
 import { getAllSeries } from "@duyet/libs/getSeries";
@@ -30,6 +32,11 @@ import {
   markdownToHtml,
 } from "@duyet/libs/markdownToHtml";
 import sanitizeHtml from "sanitize-html";
+import {
+  articleKey,
+  parseTranslation,
+  readingMinutes,
+} from "../lib/translation";
 import { embedXPosts } from "../lib/x-embed";
 
 const PUBLIC_DIR = join(import.meta.dirname!, "..", "public");
@@ -301,4 +308,100 @@ writeFileSync(
 );
 console.log(`  ✓ series-data.json (${seriesData.length} series)`);
 
+await writeEnglishTranslations(
+  new Set(allPostsWithContent.map((post) => post.slug.replace(/\.html$/, ""))),
+  new Map(
+    allPosts.map((post) => [
+      post.slug.replace(/\.html$/, ""),
+      post.date instanceof Date ? post.date.toISOString() : String(post.date),
+    ]),
+  ),
+);
+
 console.log("Posts data generation complete.");
+
+function walkMarkdown(dir: string): string[] {
+  if (!existsSync(dir)) return [];
+  const out: string[] = [];
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) out.push(...walkMarkdown(path));
+    else if (name.endsWith(".md")) out.push(path);
+  }
+  return out;
+}
+
+/**
+ * English siblings live in `_translations/`, outside `_posts`, so they are not
+ * a second post in the archive. This writes the JSON the page loader reads
+ * and a raw `.md` at `/en/...md`.
+ */
+async function writeEnglishTranslations(
+  knownSlugs: Set<string>,
+  dates: Map<string, string>,
+) {
+  const sourceDir = join(import.meta.dirname!, "..", "_translations");
+  const jsonDir = join(PUBLIC_DIR, "posts-en");
+  const markdownDir = join(PUBLIC_DIR, "en");
+  rmSync(jsonDir, { recursive: true, force: true });
+  rmSync(markdownDir, { recursive: true, force: true });
+  mkdirSync(jsonDir, { recursive: true });
+
+  const index: string[] = [];
+  for (const file of walkMarkdown(sourceDir)) {
+    const slug = `/${relative(sourceDir, file).replace(/\\/g, "/").replace(/\.md$/, "")}`;
+    if (!knownSlugs.has(slug)) {
+      console.warn(`  ⚠ translation has no post: ${slug}`);
+      continue;
+    }
+    const parsed = parseTranslation(readFileSync(file, "utf-8"));
+    if (!parsed.title || !parsed.body) {
+      console.warn(`  ⚠ translation missing title or body: ${slug}`);
+      continue;
+    }
+    let html = "";
+    try {
+      html = embedXPosts(await markdownToHtml(parsed.body));
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error(`  ✗ English HTML failed for ${slug}: ${msg}`);
+      process.exit(1);
+    }
+    writeFileSync(
+      join(jsonDir, `${articleKey(slug)}.json`),
+      JSON.stringify({
+        title: parsed.title,
+        description: parsed.description,
+        content: parsed.body,
+        html,
+        readingTime: readingMinutes(parsed.body),
+      }),
+    );
+    const rel = slug.replace(/^\//, "");
+    mkdirSync(join(markdownDir, dirname(rel)), { recursive: true });
+    const date = dates.get(slug)?.slice(0, 10) ?? "";
+    writeFileSync(
+      join(markdownDir, `${rel}.md`),
+      [
+        "---",
+        `title: ${JSON.stringify(parsed.title)}`,
+        `description: ${JSON.stringify(parsed.description)}`,
+        ...(date ? [`date: ${date}`] : []),
+        `url: https://blog.duyet.net/en${slug}`,
+        "---",
+        "",
+        parsed.body,
+        "",
+      ].join("\n"),
+    );
+    index.push(slug);
+  }
+
+  index.sort();
+  writeFileSync(
+    join(PUBLIC_DIR, "posts-en.json"),
+    JSON.stringify(index),
+    "utf-8",
+  );
+  console.log(`  ✓ posts-en.json (${index.length} translations)`);
+}

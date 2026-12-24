@@ -28,7 +28,7 @@ ASF và Tổ chức phần mềm tự do (FSF) đều công nhận giấy phép 
 
 ## 2. Nội dung chính
 
-- Giống như các giấy phép mã nguồn mở khác, giấy phép Apache cho phép người dùng tự do sự dụng phần mềm với bất kì mục đích nào, tự do phân phối, tự do sửa đổi, tự do phân phối bản sửa đổi mình làm (đoạn 3 của giấy phép).
+- Giống như các giấy phép mã nguồn mở khác, giấy phép Apache cho phép người dùng tự do sử dụng phần mềm với bất kì mục đích nào, tự do phân phối, tự do sửa đổi, tự do phân phối bản sửa đổi mình làm (đoạn 3 của giấy phép).
 - Giấy phép Apache không yêu cầu bản sửa đổi của phần mềm phải được phân phối dưới cùng giấy phép với bản gốc, cũng không yêu cầu bản sửa đổi phải được phân phối dưới dạng mã nguồn mở. Giấy phép Apache chỉ yêu cầu có một thông báo nhắc nhở người nhận rằng giấy phép Apache đã được sử dụng trong sản phẩm họ nhận được.
 
 Như vậy, trái ngược với các giấy phép Copyleft, người nhận được những bản sửa đổi của chương trình mang giấy phép Apache cũng không nhất thiết phải nhận toàn bộ những quyền trên. Nói cách khác là họ có nhận được quyền sử dụng chương trình và mã nguồn theo cách họ muốn, kể cả việc giữ lại mã nguồn cho riêng mình (đoạn 4 của giấy phép).
@@ -55,10 +55,10 @@ So với giấy phép BSD, Apache có nội dung chặt chẽ hơn trong các đ
 
 ## 3. Các phần mềm sử dụng giấy phép Apache
 
-Mặc dù có nhiều phần mềm không phải do ASF phát hành cũng mang giấy phép Apache, song nổi tiếng và được sử dụng nhiều nhất vẫn là Apache Server, phần mềm giao tiếp dành cho máy chủ. Ngay từ khi ra đời Apache đã có thể cạnh tranh với chương trình máy chủ của Nescape, và tới nay thì Apache chiếm khoảng hơn 60% thị phần máy chủ thế giới.
+Mặc dù có nhiều phần mềm không phải do ASF phát hành cũng mang giấy phép Apache, song nổi tiếng và được sử dụng nhiều nhất vẫn là Apache Server, phần mềm giao tiếp dành cho máy chủ. Ngay từ khi ra đời Apache đã có thể cạnh tranh với chương trình máy chủ của Netscape, và tới nay thì Apache chiếm khoảng hơn 60% thị phần máy chủ thế giới.
 
 Bên cạnh Apache Server, còn có những phần mềm khác sử dụng giấy phép Apache như:
 
 - Apache Cocoon — một chương trình nền cho ứng dụng web
 - XAMPP — gói ứng dụng web gồm Apache và MySQL
-- Apache Axis2 – Chương tình nền cho dịch vụ web (xử lí được cả ngôn ngữ Java & C)
+- Apache Axis2 – Chương trình nền cho dịch vụ web (xử lí được cả ngôn ngữ Java & C)

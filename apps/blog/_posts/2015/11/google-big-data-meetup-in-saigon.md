@@ -17,7 +17,7 @@ He will be making a trip down to SE Asia in Nov, and would like to organize a me
 
 The meetup in Ho Chi Minh City will tentatively be at:
 
-Time:7pm, on Nov 16th.
+Time: 7pm, on Nov 16th.
 Venue: Fish & Cow, 22b Nguyen Thi Dieu, District 1
 
 Check out Felipe's profile at:

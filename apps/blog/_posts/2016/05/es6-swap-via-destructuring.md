@@ -17,7 +17,7 @@ ES6 có chức năng destructuring có khá nhiều công dụng. Thủ thuật 
 
 ![](https://3.bp.blogspot.com/-ASmcHtbRZj4/V0fa2A-pCEI/AAAAAAAAWDs/AP5UfzkG1icZUj4TCv68Nr4hu5SK04zxACK4B/s1600/swap-es-duyetdev.com.png)
 
-Đặt 2 biến cần hoán đổi vào mảng, và tiến hành "destructuring" và 1 mảng có cùng tham số.
+Đặt 2 biến cần hoán đổi vào mảng, và tiến hành "destructuring" vào 1 mảng có cùng tham số.
 
 ```js
 ;[a, b] = [b, a]

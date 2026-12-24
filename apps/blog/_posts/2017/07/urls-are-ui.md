@@ -15,7 +15,7 @@ URLs are UI - mình đã nghe cái này nhiều và từ lâu rồi. Điều nà
 
 [![](https://2.bp.blogspot.com/-Be1T1kU3SNE/WXDK8fI25CI/AAAAAAAAmP8/hNT-xyX6Z6cwW1qoAEx6D3WaW5nYZ8vTQCK4BGAYYCw/s640/funny-newspaper-URL-job-application.jpg)](https://2.bp.blogspot.com/-Be1T1kU3SNE/WXDK8fI25CI/AAAAAAAAmP8/hNT-xyX6Z6cwW1qoAEx6D3WaW5nYZ8vTQCK4BGAYYCw/s1600/funny-newspaper-URL-job-application.jpg)
 
-Như J[akob Nielsen nói năm 1999](https://www.nngroup.com/articles/url-as-ui/), hay [Tim Berners-Lee](https://www.w3.org/Provider/Style/URI), URL góp phần tăng trải nghiệm người dùng, là một phần của UI, thường có tính chất như:
+Như [Jakob Nielsen nói năm 1999](https://www.nngroup.com/articles/url-as-ui/), hay [Tim Berners-Lee](https://www.w3.org/Provider/Style/URI), URL góp phần tăng trải nghiệm người dùng, là một phần của UI, thường có tính chất như:
 
 - domain name dễ nhớ và dễ đọc
 - URL ngắn
@@ -53,7 +53,7 @@ Những ai là lập trình viên đều có thể thông cảm với URL của 
 
 ## Kết
 
-Tóm lại, URL cũng là một phần khá là qua trọng trong trải nghiệm người dùng. Khi thiết kế, bạn cũng nên chú ý một chút đến URL của mình, đảm bảo các tiêu chí ngắn gọn, dễ nhớ, không thay đổi, ...
+Tóm lại, URL cũng là một phần khá là quan trọng trong trải nghiệm người dùng. Khi thiết kế, bạn cũng nên chú ý một chút đến URL của mình, đảm bảo các tiêu chí ngắn gọn, dễ nhớ, không thay đổi, ...
 
 Tham khảo
 

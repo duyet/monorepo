@@ -23,18 +23,18 @@ $ npm install static-html-server -g
 
 ## Folder tree structure
 
-I created a project directory structure is as follows:
+I created a project directory structure as follows:
 
 - index.html
 - style.css
 
-With path is: ~/project/test-static-server
+The path is: ~/project/test-static-server
 
 ![](https://2.bp.blogspot.com/-6e-BntuJcuY/VccJShY74fI/AAAAAAAACtQ/AEgG4pJeriE/s1600/test-html-server.png)
 
 ## Start server
 
-I started server by using:
+I started the server by using:
 
 ```
 $ static-html-server -p 8888 -r ~/project/test-static-server
@@ -45,7 +45,7 @@ And with:
 - -p 8888 is the port of static server, by default is 7788.
 - -r ~/project/test-static-server is the path to root folder project, default is current folder location.
 
-Open your browser and enter to location: http://localhost:8888
+Open your browser and enter the location: http://localhost:8888
 
 Result is:
 

@@ -78,7 +78,7 @@ Task Failed.
 
 # 3. Config Slack alert cho từng DAG
 
-Với mỗi DAG muốn alert, ta thêm thuộc tính `on_failure_callback` cho mỗi DAG. Ví dụ như dưới dây:
+Với mỗi DAG muốn alert, ta thêm thuộc tính `on_failure_callback` cho mỗi DAG. Ví dụ như dưới đây:
 
 `example_dag.py`
 

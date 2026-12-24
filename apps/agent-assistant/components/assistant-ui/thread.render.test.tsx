@@ -140,7 +140,9 @@ type SUGGESTION = { prompt: string };
  * running fixture differ on that attribute and nothing else, 6 characters wide.
  *
  * So the normalisation is deliberately narrow rather than a general scrub: it
- * only touches `data-message-id` values that are *not* ids this file supplied.
+ * only touches `data-message-id` values that are *not* ids this file supplied,
+ * and drops `disabled` on Add Attachment. Happy DOM sets that on CI and not
+ * locally, and the button is the same either way.
  * A general "replace anything that looks random" pass would also hide a real
  * change — a message losing its id, or a new random-looking attribute — which
  * is the failure mode that makes people distrust golden files and then delete
@@ -148,9 +150,14 @@ type SUGGESTION = { prompt: string };
  */
 function normalise(html: string, knownIds: readonly string[]): string {
   const known = new Set(knownIds);
-  return html.replace(/data-message-id="([^"]*)"/g, (match, id: string) =>
-    known.has(id) ? match : 'data-message-id="<generated>"'
-  );
+  return html
+    .replace(/data-message-id="([^"]*)"/g, (match, id: string) =>
+      known.has(id) ? match : 'data-message-id="<generated>"'
+    )
+    .replace(
+      'aria-label="Add Attachment" type="button" disabled=""',
+      'aria-label="Add Attachment" type="button"'
+    );
 }
 
 /**

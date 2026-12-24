@@ -25,7 +25,7 @@ DAGs have configurations that improve efficiency:
 - `max_active_tasks`: Overrides [max_active_tasks_per_dag](https://airflow.apache.org/docs/apache-airflow/stable/configurations-ref.html#config-core-max-active-tasks-per-dag).
 - `max_active_runs`: Overrides [max_active_runs_per_dag](https://airflow.apache.org/docs/apache-airflow/stable/configurations-ref.html#config-core-max-active-runs-per-dag).
 
-Operators or tasks also have configurations that improves efficiency and scheduling priority:
+Operators or tasks also have configurations that improve efficiency and scheduling priority:
 
 - `max_active_tis_per_dag`: This parameter controls the number of concurrent running task instances across `dag_runs` per task.
 - `pool`: See [Pools](https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/pools.html#concepts-pool).

@@ -10,10 +10,10 @@ modified_time: '2016-03-01T12:14:08.804+07:00'
 thumbnail: https://1.bp.blogspot.com/-3yYbNqRb-g4/VaUEdtFF9QI/AAAAAAAACm0/yuduSPkQak8/s1600/git.png
 slug: /2015/07/su-dung-git-stash-hieu-qua
 category: Git
-description: Git là công cụ cực kì hiệu quả để quản lý source code và cũng cực kì phổ biến khi gần như mọi công ty hay team develope sử dụng. Bài viết sau của bạn Lê Việt Tú đăng trên Kipalog hướng dẫn cách sử dụng Git stash một cách hiệu quả.
+description: Git là công cụ cực kì hiệu quả để quản lý source code và cũng cực kì phổ biến khi gần như mọi công ty hay team developer sử dụng. Bài viết sau của bạn Lê Việt Tú đăng trên Kipalog hướng dẫn cách sử dụng Git stash một cách hiệu quả.
 ---
 
-Git là công cụ cực kì hiệu quả để quản lý source code và cũng cực kì phổ biến khi gần như mọi công ty hay team develope sử dụng. Bài viết sau của bạn Lê Việt Tú đăng trên [Kipalog](http://kipalog.com/posts/Su-dung-git-stash-hieu-qua) hướng dẫn cách sử dụng Git stash một cách hiệu quả.
+Git là công cụ cực kì hiệu quả để quản lý source code và cũng cực kì phổ biến khi gần như mọi công ty hay team developer sử dụng. Bài viết sau của bạn Lê Việt Tú đăng trên [Kipalog](http://kipalog.com/posts/Su-dung-git-stash-hieu-qua) hướng dẫn cách sử dụng Git stash một cách hiệu quả.
 
 ![](https://1.bp.blogspot.com/-3yYbNqRb-g4/VaUEdtFF9QI/AAAAAAAACm0/yuduSPkQak8/s640/git.png)
 
@@ -36,9 +36,9 @@ Sau khi đã git stash 1 hoặc vài lần, bạn có thể xem lại danh sách
 
 ```
 $ git stash list
-stash@{0}: WIP on <branch-name>: <lastest commit>
-stash@{1}: WIP on <branch-name>: <lastest commit>
-stash@{2}: WIP on <branch-name>: <lastest commit>
+stash@{0}: WIP on <branch-name>: <latest commit>
+stash@{1}: WIP on <branch-name>: <latest commit>
+stash@{2}: WIP on <branch-name>: <latest commit>
 
 ```
 

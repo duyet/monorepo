@@ -39,7 +39,7 @@ Firefox OS không sử dụng trình duyệt Firefox, mà chỉ ghi tên chươn
 ### Giao diện tìm kiếm
 
 ![Screenshot](https://1.bp.blogspot.com/-i28Pkhw5OhE/VkdjERRlgZI/AAAAAAAAF1Y/4mHNGZjFAbA/s640/Screenshot_2015-11-14-23-14-07_org.mozilla.b2gdroid.png)
-Điểm hay của Firefox OS là bạn có thể truy cập web bất kì chỗ nào của hệ điều hành, chỉ cần nhập địa chỉ Web tại khung tìm kiếm, hoặc icon shotcut trên màn hình.
+Điểm hay của Firefox OS là bạn có thể truy cập web bất kì chỗ nào của hệ điều hành, chỉ cần nhập địa chỉ Web tại khung tìm kiếm, hoặc icon shortcut trên màn hình.
 
 ### Giao diện cuộc gọi
 

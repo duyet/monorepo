@@ -20,7 +20,7 @@ description: cargo-edit là công cụ mở rộng của cargo cho phép có t
 
 [`cargo-edit`](https://github.com/killercup/cargo-edit) là công cụ mở rộng của `cargo` cho phép có thêm một số tính năng quản lý dependencies giống như `npm` hoặc `yarn`.
 
-Ví dụ như  `cargo add` sẽ hoạt động giống `npm install`hoặc `yarn` để cài packages, thay vì edit `Cargo.toml` thủ công như trước đây (trong Rust "packages" được gọi là "crates").
+Ví dụ như  `cargo add` sẽ hoạt động giống `npm install` hoặc `yarn` để cài packages, thay vì edit `Cargo.toml` thủ công như trước đây (trong Rust "packages" được gọi là "crates").
 
 Một số lệnh mà cargo-edit hỗ trợ là:
 

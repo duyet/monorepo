@@ -136,7 +136,7 @@ I will keep improving this. Live table: [docs.anyrouter.dev/features/pricing](ht
 
 There is a lot more to build than I thought (landing, api, mcp, admin, email, blog, dashboard, playground, etc), and tons of model catalogs and upstreams to maintain. I don't have the time (or tokens) to do all of it myself.
 
-**Build:** I started the codebase from scratch with a plan and the docs. Instead of jumping straight into generating code, I generated the docs I expect end users to read first, all API specs, etc. Using Opus and Fable to analyze and generate a large number of epics and tasks. Then ran a large number of [goal and loop](/2026/06/goal-and-loop/) sessions with any coding subscription I have (claude, opencode, ZAI, commandcode, antigravity) to build toward them. Fable rewrite and fix the most of hardest logic (routing algo, payment, etc). This works really well for me: I can see the progress in the docs, and the role pivots me into a product owner and a user instead of a coder. GitHub issues turned out to be a good place to track everything — bug reports, epics, and so on.
+**Build:** I started the codebase from scratch with a plan and the docs. Instead of jumping straight into generating code, I generated the docs I expect end users to read first, all API specs, etc. Using Opus and Fable to analyze and generate a large number of epics and tasks. Then ran a large number of [goal and loop](/2026/06/goal-and-loop/) sessions with any coding subscription I have (claude, opencode, ZAI, commandcode, antigravity) to build toward them. Fable rewrites and fixes most of the hardest logic (routing algo, payment, etc). This works really well for me: I can see the progress in the docs, and the role pivots me into a product owner and a user instead of a coder. GitHub issues turned out to be a good place to track everything — bug reports, epics, and so on.
 
 Every night, a scheduled agent sandbox runs more goal-and-loop sessions to build toward the docs and address as many GitHub issues as possible. That's the continuous self-improvement. I also keep Claude Code or Codex at hand for customization, adjustments, or correcting things myself.
 
@@ -155,7 +155,7 @@ I think this is the right way I've found so far to self-improve and manage a lar
 </div>
 
 
-The UI and UX keep changing over time. I never read the code and have no idea what is behind it, but I don't care by trust thousands of realistic test cases and smoke tests to keep it stable.
+The UI and UX keep changing over time. I never read the code and have no idea what is behind it, but I don't care, because I trust thousands of realistic test cases and smoke tests to keep it stable.
 
 # The SDK & CLI
 

@@ -25,7 +25,7 @@ Mình quyết định move blog sang nền tảng [Gatsby](https://gatsbyjs.org)
 
 - Nhanh, và siêu nhanh
 - Dễ tùy chỉnh, làm việc với React và GraphQL
-- Blog editor cũng chỉnh là Code Editor, giờ đây mình có thể sử dụng VSCode để viết bài.
+- Blog editor cũng chính là Code Editor, giờ đây mình có thể sử dụng VSCode để viết bài.
 - Git: Version control cho toàn bộ blog.
 - Sử dụng Markdown thay cho công cụ WYSIWYG/HTML.
   - Markdown đơn giản và dễ đọc.

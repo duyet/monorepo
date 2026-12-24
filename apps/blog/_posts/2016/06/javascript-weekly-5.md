@@ -20,7 +20,7 @@ Preact cho những ai muốn sử dụng các chức năng core của React ch�
 ## [Preact: A Fast, 3KB React Alternative with the same ES6 API](http://saveto.co/4C9qiB)
 
 JASON MILLER
-PReact là một phiên bản react rút gọn nhất có thể, chỉ giữ lại những chức năng cốt lõi. thư viện chỉ 3KB nên rất nhẹ, hỗ trợ ES6 classs.
+Preact là một phiên bản react rút gọn nhất có thể, chỉ giữ lại những chức năng cốt lõi. thư viện chỉ 3KB nên rất nhẹ, hỗ trợ ES6 class.
 
 ## [Angular 2 Release Candidate 2 Available](http://saveto.co/fcldB4)
 
@@ -35,7 +35,7 @@ JAMES SINCLAIR
 ## [A Gentle Explanation of the 'this' Keyword](http://saveto.co/NlUkeG)
 
 DMITRI PAVLUTIN
-Một bài viết cực kì chuyên sâu về tử khóa this trong Javascript. Qua bài này bạn sẽ biết được nhiều điều bí ẩn của 'this' trong các trường hợp khác nhau.
+Một bài viết cực kì chuyên sâu về từ khóa this trong Javascript. Qua bài này bạn sẽ biết được nhiều điều bí ẩn của 'this' trong các trường hợp khác nhau.
 
 ## [Learn D3.js Basics By Planting A Vegetable Garden](http://saveto.co/gWuUVQ)
 

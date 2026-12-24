@@ -108,7 +108,7 @@ if let Some(fox) = index {
 
 Option là standard library, do đã được [preludes](https://learning-rust.github.io/docs/d7.std_primitives_and_preludes.html#Preludes) nên chúng ta không cần khai báo trước khi sử dụng. Ngoài enum [Option](https://doc.rust-lang.org/std/option/enum.Option.html) thì các variant của nó cũng đã được preludes sẵn như [Some](https://doc.rust-lang.org/std/option/enum.Option.html#variant.Some) và [None](https://doc.rust-lang.org/std/option/enum.Option.html#variant.None).
 
-Ví dụ, ta có một function tính giá trị chia hai số, đôi khi sẽ không tìm ra được kết quả, ta sử dụng Some nhu sau:
+Ví dụ, ta có một function tính giá trị chia hai số, đôi khi sẽ không tìm ra được kết quả, ta sử dụng Some như sau:
 
 ```rust
 fn divide(numerator: f64, denominator: f64) -> Option<f64> {

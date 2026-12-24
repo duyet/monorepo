@@ -51,7 +51,7 @@ server {
 
 ```
 
-This config will add CORS support for all request from localhost and sub.duyet.net
+This config will add CORS support for all requests from localhost and sub.duyet.net.
 
 ## Resource
 

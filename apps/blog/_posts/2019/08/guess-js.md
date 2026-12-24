@@ -18,7 +18,7 @@ Guess.js là một tập các thư viện và công cụ giúp sử dụng dữ 
 
 > **Note (2025)**: Guess.js project không còn được maintain tích cực. Modern frameworks như Next.js, Remix đã tích hợp sẵn các tính năng tương tự thông qua prefetching và code splitting tự động. Bài viết này giữ lại để tham khảo về ý tưởng ML-driven bundling.
 
-Preloading tài nguyên là một cách hay để cải thiệu hiệu năng trang. Tuy nhiên preloading mọi thứ sẽ khiến lãng phí băng thông, đặt biệt là với mobile, guess.js sẽ giúp bạn điều này.
+Preloading tài nguyên là một cách hay để cải thiện hiệu năng trang. Tuy nhiên preloading mọi thứ sẽ khiến lãng phí băng thông, đặc biệt là với mobile, guess.js sẽ giúp bạn điều này.
 
 ![Guess.js](https://4.bp.blogspot.com/-Gjsnx_YH4HM/XU2UV2DlnnI/AAAAAAABFVM/LjDl6ilxQeYPzQgs_acID9VEwy4L62QsACK4BGAYYCw/s400/guess.png)
 
@@ -28,7 +28,7 @@ Bạn có thể xem thông báo ra mắt chính thức của Guess.js bởi Addy
 
 # Cài đặt Guess.js vào Gatsby
 
-Với plugin [gatsby-plugin-guess-js](https://www.gatsbyjs.org/packages/gatsby-plugin-guess-js/) Guess.js sẽ tự động dữ liệu từ Google Analytics lúc build để tạo model predict, trang nào có xác suất được người dùng bấm vào nhiều nhất từ trang hiện tại.
+Với plugin [gatsby-plugin-guess-js](https://www.gatsbyjs.org/packages/gatsby-plugin-guess-js/) Guess.js sẽ tự động lấy dữ liệu từ Google Analytics lúc build để tạo model predict, trang nào có xác suất được người dùng bấm vào nhiều nhất từ trang hiện tại.
 
 Plugin sẽ làm 2 việc:
 

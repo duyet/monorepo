@@ -34,14 +34,14 @@ Howler là thư viện audio sử dụng Web Audio API, nhưng có thể sử d�
 ## [Build a Music Streaming App with Electron, React and ES6](http://saveto.co/goHnrM)
 
 WERN ANCHETA
-Bài hướng dẫn đầy đủ sẽ hướng dẫn bạn cách xây dựng 1 ứng dụng Desktop/GUI (trình nghe nhạc) bằng các công nghệ mới nhất của Web. Ứng dụng sử dụng React của Facebook và Election từ Github.
+Bài hướng dẫn đầy đủ sẽ hướng dẫn bạn cách xây dựng 1 ứng dụng Desktop/GUI (trình nghe nhạc) bằng các công nghệ mới nhất của Web. Ứng dụng sử dụng React của Facebook và Electron từ Github.
 
 [![](https://2.bp.blogspot.com/--c3p6Gn5YeU/V5HRrH3iaNI/AAAAAAAAaJs/Oq-cs27gxT0-S3EfkuPs_5TXNrPjpY8pgCK4B/s400/1456922655electron-soundcloud.png)](http://saveto.co/goHnrM)
 
 ## [How To Use Arguments and Parameters in ES6](http://saveto.co/FWIht5)
 
 SMASHING MAGAZINE
-Qua bài viết trên bạn sẽ biết cách tận dụng Arg và Paramerters trong Javascritpt ES6.
+Qua bài viết trên bạn sẽ biết cách tận dụng Arg và Parameters trong Javascript ES6.
 
 Xem thêm: [ES6 - ép sử dụng tham số trong function](https://blog.duyet.net/2016/05/es6-ep-su-dung-tham-so-trong-function.html)
 

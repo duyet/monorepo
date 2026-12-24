@@ -35,9 +35,9 @@ I was thinking of publishing it for general use, but it still needs a lot of wor
 > Claude consistently runs for minutes, hours, and days at a time (using Stop hooks)
 > https://x.com/simonw/status/2004916070973645242
 
-I've also put my agent source code folder under its loop, to build a self-improving coding agent. I want to see how possible it is to have an agent that codes itself. It's not as good as expected with many issues, but it's still something I want to achieve
+I've also put my agent source code folder under its loop, to build a self-improving coding agent. I want to see how possible it is to have an agent that codes itself. It's not as good as expected with many issues, but it's still something I want to achieve.
 
-- bad execution loop and bad plan will generate broken agent and stops infinite loops
+- a bad execution loop and a bad plan will generate a broken agent and stop infinite loops
 - reflection mechanism, need to extract the failure, error pattern, root cause to enhance the codebase itself
 - better context engineering and long-term memory improvement
 - code safety, detect potentially dangerous operations, monitoring and rollback, etc
@@ -117,7 +117,7 @@ It looks like a real enterprise now - the agents keep reassigning tickets back a
 
 ![Claude Github Action](/media/2026/01/ai/claude_github_action.jpg)
 
-Something else you can try for maximize automation that [Claude Code Action](https://github.com/anthropics/claude-code-action) which is Claude Agent SDK that running on Github Actions.
+Something else you can try to maximize automation is the [Claude Code Action](https://github.com/anthropics/claude-code-action), the Claude Agent SDK running on GitHub Actions.
 The best part is I'm running Claude GitHub Actions with OpenRouter at no cost by using free models. I have an OpenRouter preset that can switch between SOTA free models automatically.
 
 ```yaml

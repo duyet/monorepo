@@ -11,9 +11,9 @@ category: Linux
 description: Cách cài đặt Oracle 12c trên Ubuntu 15.04
 ---
 
-This tutorial show How to Install Oracle 12C on Ubuntu 15.04. Ubuntu like systems are not in the list of Oracle 12c Database Supported OS, so you should be careful and use it at most for Development and not as Production Database Server
+This tutorial shows How to Install Oracle 12C on Ubuntu 15.04. Ubuntu like systems are not in the list of Oracle 12c Database Supported OS, so you should be careful and use it at most for Development and not as Production Database Server
 
-Following is the summarized steps of How to Install Oracle 12c on Ubuntu 15.04
+Following are the summarized steps of How to Install Oracle 12c on Ubuntu 15.04
 
 1. Oracle Installation Prerequisites
 2. Install Oracle 12c on Ubuntu
@@ -41,7 +41,7 @@ IP-address  fully-qualified-machine-name machine-name
 3. Server Memory Minimum Requirements
    Ensure that your system meets the following memory requirements:
    Minimum: 1 GB of RAM
-   Recommended: 2 GB of RAM or moreSwap Space Requirement for Linux
+   Recommended: 2 GB of RAM or more. Swap Space Requirement for Linux
 
 4. If RAM size is between 1 GB to 2 GB then Swap space should be 1.5 times of the RAM
 5. If RAM size is between 2 GB to 16 GB then Swap space should be equal to the size of the RAM
@@ -49,7 +49,7 @@ IP-address  fully-qualified-machine-name machine-name
 
 ## 3. Install Prerequisites packages
 
-1. Open a command prompt by pressing CTRL + ALT + t and run following command as a root / root equivalent user to downloads the package lists from the repositories and updates them to get information on the newest versions of packages and their dependencies. It will do this for all repositories and PPAs.
+1. Open a command prompt by pressing CTRL + ALT + t and run following command as a root / root equivalent user to download the package lists from the repositories and updates them to get information on the newest versions of packages and their dependencies. It will do this for all repositories and PPAs.
 
 ```
 sudo apt-get update
@@ -113,7 +113,7 @@ sudo passwd oracle
 
 ## 5. Configuring Kernel Parameters and Resource Limits
 
-1. Make ourself as Red Hat by running following command as root/ root equivalent user
+1. Make ourselves as Red Hat by running following command as root/ root equivalent user
 
 ```
 echo 'Red Hat Linux release 6' | sudo tee -a /etc/redhat-release
@@ -181,7 +181,7 @@ done
 
 ## 6. Downloading Software
 
-Login as a oracle user as we are going to install database using oracle user.
+Login as an oracle user as we are going to install database using oracle user.
 Go to following link to download Oracle 12c.
 [Download Oracle 12c Enterprise Edition](http://www.oracle.com/technetwork/database/enterprise-edition/downloads/index.html)
 Check Accept License Agreement radio button and Download 2 files.
@@ -192,7 +192,7 @@ Download the file to /u01/binaries.
 
 ## 7. Unpack Files
 
-Login as a oracle user and open a terminal by pressing CTRL + ALT + T
+Login as an oracle user and open a terminal by pressing CTRL + ALT + T
 Go to **/u01/binaries** folder using following command
 
 ```
@@ -215,11 +215,11 @@ chown -Rf oracle:dba /u01/binaries
 
 ## Install Oracle 12c on Ubuntu
 
-1. Login as a oracle user and start installation using following command
+1. Login as an oracle user and start installation using following command
 
 ```
 cd /u01/binaries/database
 /u01/binaries/database/runInstaller -ignoreSysPrereqs
 ```
 
-2. In the **Configure Security Updates** unchecked **I wish to receive security updates via My Oracle Support** and Click **Next**I have skipped Oracle Support Password provision as I don’t want to receive updates.
+2. In the **Configure Security Updates** unchecked **I wish to receive security updates via My Oracle Support** and Click **Next**. I have skipped Oracle Support Password provision as I don’t want to receive updates.

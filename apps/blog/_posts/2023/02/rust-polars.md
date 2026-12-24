@@ -30,7 +30,7 @@ To use Polars in a Rust project, you need to add it as a dependency in your `Car
 polars = "0.24.3"
 ```
 
-Or just using the `cargo add`:
+Or just use `cargo add`:
 
 ```bash
 $ cargo add polars
@@ -45,7 +45,7 @@ $ cargo add polars --features=lazy,random,strings,is_in
 
 # Create a DataFrame
 
-There are many ways to construct a Polars DataFrame, like using Reader or construct manually. See more at [the documentation](https://docs.rs/polars/latest/polars/docs/eager/index.html).
+There are many ways to construct a Polars DataFrame, like using a Reader or constructing manually. See more at [the documentation](https://docs.rs/polars/latest/polars/docs/eager/index.html).
 
 Example of using macro `df![]`:
 
@@ -89,7 +89,7 @@ fn main() -> Result<()> {
 
 Let's start by creating a simple DataFrame with some sample data. I will use my `numstat_parser` crate to parse the path to `Vec<Numstat>`.
 
-`rayon` is the great crate will help speed up by convert iter to parallel processing, just to replace the `.iter()` to `.par_iter()`.
+`rayon` is a great crate that will help speed things up by converting iterators to parallel processing; just replace `.iter()` with `.par_iter()`.
 
 ```rust
 use anyhow::{bail, Context, Result};
@@ -180,7 +180,7 @@ shape: (2, 2)
 └─────────────┴────────┘
 ```
 
-Another example, to query to 5 languages with `.limit(5)`:
+Another example, to query the top 5 languages with `.limit(5)`:
 
 ```rust
 let result = df
@@ -221,7 +221,7 @@ Polars is a powerful Rust library for data engineering and analysis. With its in
 
 In this blog post, I have demonstrated how to install and use Polars to process data, query a DataFrame, and visualize data using simple examples.
 
-I hope this blog post has been helpful in introducing you to Polars and giving you some ideas on how to use it in your own data engineering projects. For more document of usage you can see at some links below:
+I hope this blog post has been helpful in introducing you to Polars and giving you some ideas on how to use it in your own data engineering projects. For more documentation, see the links below:
 
 - https://github.com/duyet/git-insights-rs/tree/master
 - https://docs.rs/polars/latest/polars/index.html

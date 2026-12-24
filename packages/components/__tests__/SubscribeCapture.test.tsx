@@ -1,10 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import {
-  createContext,
-  useContext,
-  type JSX,
-  type ReactNode,
-} from "react";
+import { createContext, type JSX, type ReactNode, useContext } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   SUBSCRIBE_STORAGE_KEY,
@@ -114,6 +109,7 @@ describe("SubscribeCapture", () => {
     fireEvent.click(screen.getByRole("button", { name: "Subscribe" }));
     expect(screen.getByRole("heading", { name: "Get updates" })).toBeTruthy();
     expect(screen.getByPlaceholderText("you@example.com")).toBeTruthy();
+    expect(document.querySelector("[data-slot=art]")).not.toBeNull();
   });
 
   it("hides the button after a stored subscription", () => {
@@ -129,7 +125,7 @@ describe("SubscribeCapture", () => {
     // was unsound and only compiled because tsc never saw this file.
     const fetchMock = vi.fn(
       async (_input: RequestInfo | URL, _init?: RequestInit) =>
-        new Response(JSON.stringify({ ok: true }), { status: 200 }),
+        new Response(JSON.stringify({ ok: true }), { status: 200 })
     );
     vi.stubGlobal("fetch", fetchMock);
     render(<SubscribeCapture variant="inline" source="blog" />);
@@ -145,7 +141,7 @@ describe("SubscribeCapture", () => {
       source: "blog",
     });
     await waitFor(() =>
-      expect(screen.queryByPlaceholderText("you@example.com")).toBeNull(),
+      expect(screen.queryByPlaceholderText("you@example.com")).toBeNull()
     );
     expect(localStorage.getItem(SUBSCRIBE_STORAGE_KEY)).toBe("1");
   });

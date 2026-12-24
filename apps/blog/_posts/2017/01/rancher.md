@@ -21,7 +21,7 @@ Rancher giúp quản lý Docker bằng UI Web một cách tiện dụng, mọi t
 
 Trang chủ: [http://rancher.com](http://rancher.com/)
 
-Mình đang dùng cái này, khá là hay và mạnh, Rancher có thể quản lý các container trên Cluster lớn, Docker Swarm, Mesos hay Kubernete. Kết nối các Host trên EC2, Linode, Azure ... bằng API. Quản lý kết nối giữa các Container, port, metric monitor, ...
+Mình đang dùng cái này, khá là hay và mạnh, Rancher có thể quản lý các container trên Cluster lớn, Docker Swarm, Mesos hay Kubernetes. Kết nối các Host trên EC2, Linode, Azure ... bằng API. Quản lý kết nối giữa các Container, port, metric monitor, ...
 
 Cài đặt:
 

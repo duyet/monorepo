@@ -11,10 +11,10 @@ tags:
 modified_time: '2018-10-31T23:23:57.689+07:00'
 thumbnail: https://3.bp.blogspot.com/-msPb3Y2WcN8/W9nW7gASaMI/AAAAAAAA04w/P9xEh3pGAN8pRsJmaTgFHqssjUToQHo3wCLcBGAs/s1080/deep-learning-web-app.png
 slug: /2018/07/deploy-deep-learning-model-as-web-service-api
-description: Trong bài này mình sẽ hướng dẫn deploy 1 model Deep learning, cụ thể là Keras dưới dạng một web service API. Sử dụng Flask framework python và Redis server như một Messeage Queue.
+description: Trong bài này mình sẽ hướng dẫn deploy 1 model Deep learning, cụ thể là Keras dưới dạng một web service API. Sử dụng Flask framework python và Redis server như một Message Queue.
 ---
 
-Trong bài này mình sẽ hướng dẫn deploy 1 model Deep learning, cụ thể là Keras dưới dạng một web service API. Sử dụng Flask framework python và Redis server như một Messeage Queue. Cấu trúc hệ thống sẽ như sau:
+Trong bài này mình sẽ hướng dẫn deploy 1 model Deep learning, cụ thể là Keras dưới dạng một web service API. Sử dụng Flask framework python và Redis server như một Message Queue. Cấu trúc hệ thống sẽ như sau:
 
 ![](https://3.bp.blogspot.com/-msPb3Y2WcN8/W9nW7gASaMI/AAAAAAAA04w/P9xEh3pGAN8pRsJmaTgFHqssjUToQHo3wCLcBGAs/s640/deep-learning-web-app.png)
 
@@ -115,7 +115,7 @@ Trong `worker.py` mình sử dụng mô hình pre-trained [ResNet50](https://ker
 
 [![](https://2.bp.blogspot.com/-sY7FkoETCwE/W1ISXjDWZDI/AAAAAAAAxZY/fWLlDgMBsYUqbdq2P9S1S6-IPk50ZExmQCLcBGAs/s1600/p1.PNG)](https://github.com/duyet/deep-learning-web-app/blob/master/worker.py#L20)[https://github.com/duyet/deep-learning-web-app/blob/master/worker.py#L20](https://github.com/duyet/deep-learning-web-app/blob/master/worker.py#L20)
 
-Worker sẽ load danh sách ảnh trong queue ra, theo batch (số lượng ảnh worker có thể xử lý dùng 1 lúc), với từng ảnh chúng ta decode base64 để có được ảnh gốc khung màu đỏ. Chạy `model.predict()` và lưu kết quả vào redis theo `KEY=<ID>`.
+Worker sẽ load danh sách ảnh trong queue ra, theo batch (số lượng ảnh worker có thể xử lý cùng 1 lúc), với từng ảnh chúng ta decode base64 để có được ảnh gốc khung màu đỏ. Chạy `model.predict()` và lưu kết quả vào redis theo `KEY=<ID>`.
 
 [![](https://3.bp.blogspot.com/-SggMg0bZpc0/W1IV6zx-EoI/AAAAAAAAxZw/UzLguNzjCcUoeOS-BaqK9xwlNlkl2VoMgCLcBGAs/s1600/p3.PNG)](https://github.com/duyet/deep-learning-web-app/blob/master/worker.py#L56-L57)
 

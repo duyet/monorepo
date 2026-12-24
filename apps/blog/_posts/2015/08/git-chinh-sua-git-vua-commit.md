@@ -18,10 +18,9 @@ Cách để thêm file vào commit gần đây nhất, hoặc chỉnh sửa comm
 ## Sửa commit message
 
 ```bash
-$ git add <files>$đ git commit -m
 $ git commit -m "implement feature A"
 
-# Change commit messsageđ
+# Change commit message
 $ git commit --amend
 ```
 

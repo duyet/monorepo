@@ -23,7 +23,7 @@ Hệ thống quản trị diễn đàn Xenforo giúp người quản trị đi�
 
 ## 1. Trang quản trị chung
 
-Sau khi đăng nhập vào tài khoản quản trị, giao diện hiển trị trang quản trị chung, giúp truy cập đến các chức năng quản lý khác nhau.
+Sau khi đăng nhập vào tài khoản quản trị, giao diện hiển thị trang quản trị chung, giúp truy cập đến các chức năng quản lý khác nhau.
 
 Gồm các mục chính:
 
@@ -73,7 +73,7 @@ Các tùy chọn về các yêu cầu khi đăng ký thành viên diễn đàn.
 
 ## 3. Quản lý thành viên
 
-Truy cập trang quản lý thành từ trang tổng quan
+Truy cập trang quản lý thành viên từ trang tổng quan
 
 [![](https://1.bp.blogspot.com/-IkqKuN5GsQw/V1PP4COgO4I/AAAAAAAAXKA/7S-AhwH8lDMZaymSIHgv_H3F09P9-GGTACLcB/s640/Selection_016.png)](https://1.bp.blogspot.com/-IkqKuN5GsQw/V1PP4COgO4I/AAAAAAAAXKA/7S-AhwH8lDMZaymSIHgv_H3F09P9-GGTACLcB/s1600/Selection_016.png)
 
@@ -95,7 +95,7 @@ Nhấp vào 1 thành viên, sẽ hiện ra thông tin chi tiết của thành vi
 Mỗi thành viên có thể thuộc 1 hoặc nhiều nhóm, mỗi nhóm có một số quyền được quản trị viên thiết lập.
 
 [![](https://2.bp.blogspot.com/-youiGri-irk/V1PU3BymnGI/AAAAAAAAXK0/kv0Jq4Pchwk8lykADkPEVNhmUjCFbVy2wCLcB/s640/Selection_020.png)](https://2.bp.blogspot.com/-youiGri-irk/V1PU3BymnGI/AAAAAAAAXK0/kv0Jq4Pchwk8lykADkPEVNhmUjCFbVy2wCLcB/s1600/Selection_020.png)
-Chọn vào 1 nhóm và tiến hành phân quyền. Có 3 chế độ cho mỗi quyền: No (Không thiết lập, quyền này có thể được đè), Allow (Được phép) và Nerver (Không được phép).
+Chọn vào 1 nhóm và tiến hành phân quyền. Có 3 chế độ cho mỗi quyền: No (Không thiết lập, quyền này có thể được đè), Allow (Được phép) và Never (Không được phép).
 
 [![](https://2.bp.blogspot.com/-4nxYPkz1y_k/V1PV1z8EXRI/AAAAAAAAXLA/0zmH4m9Na-8xnSc3ED3fIwU8HKRl5hgqQCLcB/s640/Selection_021.png)](https://2.bp.blogspot.com/-4nxYPkz1y_k/V1PV1z8EXRI/AAAAAAAAXLA/0zmH4m9Na-8xnSc3ED3fIwU8HKRl5hgqQCLcB/s1600/Selection_021.png)
 

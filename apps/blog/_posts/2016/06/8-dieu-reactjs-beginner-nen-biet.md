@@ -11,7 +11,7 @@ modified_time: '2016-06-26T18:04:26.960+07:00'
 thumbnail: https://1.bp.blogspot.com/-KtYQVNUSOhM/V25BbTCHiII/AAAAAAAAYQk/-9QPfR5wy5ImvMrLutGZEklZSuz-0IZkgCK4B/s1600/1-MG736zGtLMBbSkhwu4D3cA.png
 slug: /2016/06/8-dieu-reactjs-beginner-nen-biet
 category: Javascript
-description: Mình bắt đầu nghiên cứu và sử dụng React.js một thời gian. Phải nói React và React Native là một trong nghệ của tương lai, sẽ phát triển mạnh.
+description: Mình bắt đầu nghiên cứu và sử dụng React.js một thời gian. Phải nói React và React Native là một công nghệ của tương lai, sẽ phát triển mạnh.
 ---
 
 > **Note:** This article is from 2016 and reflects React best practices from that era. Many patterns described here are now outdated:
@@ -21,7 +21,7 @@ description: Mình bắt đầu nghiên cứu và sử dụng React.js một th�
 > - Modern React favors hooks over class components
 > - Redux is less commonly used now (Context API, Zustand, etc. are popular alternatives)
 
-Mình bắt đầu nghiên cứu và sử dụng [React.js](https://facebook.github.io/react/index.html) một thời gian. Phải nói React và React Native là một trong nghệ của tương lai, sẽ phát triển mạnh.
+Mình bắt đầu nghiên cứu và sử dụng [React.js](https://facebook.github.io/react/index.html) một thời gian. Phải nói React và React Native là một công nghệ của tương lai, sẽ phát triển mạnh.
 
 Có một số điểm và kinh nghiệm khi các bạn mới học React hoặc Redux nên biết qua.
 
@@ -33,9 +33,9 @@ React không phải là một MVC framework như những framework khác. Đây 
 
 ## 2. Hãy giữ Components luôn nhỏ gọn
 
-Bất cứ lập trình giỏi nào cũng đều biết, giữ cho function/class càng nhỏ gọn thì sẽ càng dễ hiểu và dễ bảo trì. Với React cũng vậy, và Components nhỏ sẽ đúng với tinh thần Thinking in React, chia các phần thành các Component nhỏ nhất có thể, để có thể tái sử dụng và hiệu năng cao. Độ chia nhỏ tùy thuộc và mức độ của Team nữa.
+Bất cứ lập trình viên giỏi nào cũng đều biết, giữ cho function/class càng nhỏ gọn thì sẽ càng dễ hiểu và dễ bảo trì. Với React cũng vậy, và Components nhỏ sẽ đúng với tinh thần Thinking in React, chia các phần thành các Component nhỏ nhất có thể, để có thể tái sử dụng và hiệu năng cao. Độ chia nhỏ tùy thuộc vào mức độ của Team nữa.
 
-Ví dụ với với Components hiển thị danh sách bài viết liên quan ở cuối:
+Ví dụ với Components hiển thị danh sách bài viết liên quan ở cuối:
 
 ```javascript
 const LatestPostsComponent = (props) => (
@@ -52,7 +52,7 @@ const LatestPostsComponent = (props) => (
 )
 ```
 
-`<LastestPostsComponent />` chỉ chứa 1 thẻ `<h1>` và mỗi `posts` được truyền cho components khác `<PostPreview />`
+`<LatestPostsComponent />` chỉ chứa 1 thẻ `<h1>` và mỗi `posts` được truyền cho components khác `<PostPreview />`
 
 ## 3. Write functional components
 
@@ -123,7 +123,7 @@ ListOfNumbers.propTypes = {
 }
 ```
 
-Trong môi trường developments, nếu chúng ta truyền vào cho `props` sai kiểu dữ liệu, hoặc quên truyền dữ liệu cho `props`. React sẽ báo lỗi, và chúng ta phải kiểm tra bằng tay.
+Trong môi trường development, nếu chúng ta truyền vào cho `props` sai kiểu dữ liệu, hoặc quên truyền dữ liệu cho `props`. React sẽ báo lỗi, và chúng ta phải kiểm tra bằng tay.
 Ở ví dụ trên, `props.className` phải có kiểu `string` và `isRequired` (bắt buộc phải có), tương tự `numbers` phải là một `array` của `number`
 
 ## 7. Sử dụng JSX, ES6, Babel, Webpack, và NPM
@@ -135,7 +135,7 @@ Trong môi trường developments, nếu chúng ta truyền vào cho `props` sai
 Cuối cùng các trình Dev Tools của Redux và React sử dụng rất tốt, giúp chúng ta nhanh chóng Debug và tìm ra lỗi trong ứng dụng.
 
 [React dev tools](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en) có thể inspect ngược lại các Components của React, trạng thái các Props và State của từng Component.
-Redux Dev Tools còn [hay hơn](https://www.youtube.com/watch?v=xsSnOQynTHs), giúp bạn quan sát được trạng thái actions, lý do thay đổi State, và back lại state trước. Tải vê Redux Dev Tools ở [Github](https://github.com/gaearon/redux-devtools) hoặc [Chrome Web Store](https://chrome.google.com/webstore/detail/redux-devtools/lmhkpmbekcpmknklioeibfkpmmfibljd?hl=en).
+Redux Dev Tools còn [hay hơn](https://www.youtube.com/watch?v=xsSnOQynTHs), giúp bạn quan sát được trạng thái actions, lý do thay đổi State, và back lại state trước. Tải về Redux Dev Tools ở [Github](https://github.com/gaearon/redux-devtools) hoặc [Chrome Web Store](https://chrome.google.com/webstore/detail/redux-devtools/lmhkpmbekcpmknklioeibfkpmmfibljd?hl=en).
 
 [![](https://4.bp.blogspot.com/-VTtgxf13hdo/V24_YXHeb3I/AAAAAAAAYQM/kOlnn_Izy446MH_zpAmgJQfngN1__PWMgCK4B/s1600/react-dev-tools.jpg)](https://4.bp.blogspot.com/-VTtgxf13hdo/V24_YXHeb3I/AAAAAAAAYQM/kOlnn_Izy446MH_zpAmgJQfngN1__PWMgCK4B/s1600/react-dev-tools.jpg)
 

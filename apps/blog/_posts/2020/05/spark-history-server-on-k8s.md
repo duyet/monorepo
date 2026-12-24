@@ -11,10 +11,10 @@ tags:
 
 thumbnail: https://2.bp.blogspot.com/-BOTA2PWkjBY/XtIGGKlRVGI/AAAAAAABZ0g/xvQ-OCIjSHM6gIkKeXn1ORPG1m32mCkiQCK4BGAYYCw/s1600/spark-history-server.png
 slug: /2020/05/spark-history-server-on-k8s
-description: The problem with running Spark on Kubernetes is the logs go away once the job completes. Spark has tool called the Spark History Server that provides a UI for your past Spark jobs. In this post, I will show you how to use Spark History Server on Kubernetes.
+description: The problem with running Spark on Kubernetes is the logs go away once the job completes. Spark has a tool called the Spark History Server that provides a UI for your past Spark jobs. In this post, I will show you how to use Spark History Server on Kubernetes.
 ---
 
-The problem with running Spark on Kubernetes is the logs go away once the job completes. Spark has tool called the Spark History Server that provides a UI for your past Spark jobs. When you running [Spark with Livy on Kubernetes](/2020/05/spark-on-k8s.html) or direct `spark-submit`, `Spark Driver` keeps event logs while running, but after a Spark application is finished `Spark Driver` exits, so these are lost unless you enable event logging and set a folder where the logs are placed. One option is to start `Spark History Server`, and point it to the same log directory so you'll be able to reach your application logs post-execution
+The problem with running Spark on Kubernetes is the logs go away once the job completes. Spark has a tool called the Spark History Server that provides a UI for your past Spark jobs. When you're running [Spark with Livy on Kubernetes](/2020/05/spark-on-k8s.html) or direct `spark-submit`, `Spark Driver` keeps event logs while running, but after a Spark application is finished `Spark Driver` exits, so these are lost unless you enable event logging and set a folder where the logs are placed. One option is to start `Spark History Server`, and point it to the same log directory so you'll be able to reach your application logs post-execution.
 
 In this post, I will show you how to use Spark History Server on Kubernetes.
 
@@ -115,11 +115,11 @@ service:
   annotations: {}
 ```
 
-For details about installing the chart to use others storage, see configurations options [here](https://github.com/helm/charts/tree/master/stable/spark-history-server#configurations).
+For details about installing the chart to use other storage, see configuration options [here](https://github.com/helm/charts/tree/master/stable/spark-history-server#configurations).
 
 **Viewing the UI:** After the chart is successfully installed, a message would be printed out to the console with details about how to access the UI. Depending on what `service.type` is specified, different instructions would be presented on the console. Valid `service.type` values are `LoadBalancer`, `NodePort` and `ClusterIP`.
 
-From above config, you should able to access the UI via: `http://[nodeIp]:18080`
+From above config, you should be able to access the UI via: `http://[nodeIp]:18080`
 
 ![](/media/2020/spark-history-server/spark-history-server.png)
 

@@ -21,7 +21,7 @@ Phiên bản stable PHP hiện nay đang được sử dụng là phiên bản P
 
 Zend engine đã tạo ra sức mạnh cho PHP từ năm 1999 khi nó được giới thiệu với bản phát hành mới PHP 4. Zend - bạn đừng nhầm lẫn với Zend Framework - là một engine thực thi mã nguồn mở được viết bằng C để thông dịch ngôn ngữ PHP. Loạt PHP 5.X hiện tại sử dụng Zend Engine II tăng cường chức năng của engine ban đầu, bổ sung thêm một mô hình đối tượng mở rộng và nâng cao hiệu suất thực thi đáng kể cho ngôn ngữ này.
 
-PHP 7 có một phiên bản engine hoàn toàn mới có tên gọi là[PHP#NG (Next Generation).](https://wiki.php.net/phpng)
+PHP 7 có một phiên bản engine hoàn toàn mới có tên gọi là [PHP NG (Next Generation).](https://wiki.php.net/phpng)
 
 ## 2. Tốc độ nhanh gấp hai lần
 
@@ -65,7 +65,7 @@ Toán tử spaceship này trả về 0 nếu cả hai toán hạng bằng nhau, 
 
 Bạn đã bao giờ muốn ngăn chặn các giá trị trả về không mong muốn bằng cách khai báo giá trị trả về của một function? Vâng, bản PHP 7 mới này cho phép các lập trình viên nâng cao chất lượng code của họ với sự giúp đỡ của các khai báo kiểu trả về. Giống Hack Lang của Facebook.
 
-Hình dưới đây mô tả một trường hợp rất đơn giản mà function foo() chắc chắc trả về một mảng.
+Hình dưới đây mô tả một trường hợp rất đơn giản mà function foo() chắc chắn trả về một mảng.
 
 [![](https://1.bp.blogspot.com/-2zHjiawNYrA/VdeFywqBqEI/AAAAAAAACw4/ttrGtND4lEo/s1600/return-type-declarations.jpg)](https://1.bp.blogspot.com/-2zHjiawNYrA/VdeFywqBqEI/AAAAAAAACw4/ttrGtND4lEo/s1600/return-type-declarations.jpg)
 

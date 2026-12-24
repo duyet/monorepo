@@ -76,7 +76,7 @@ Bài toán này giống như ai đó đưa cho bạn một đống hồ sơ và 
 
 Vậy chúng ta có thể làm gì với data này? Với người mới bắt đầu, bạn có thể có một thuật toán để tự động chia dữ liệu thành các nhóm thị trường khác nhau. *Có thể bạn sẽ tìm ra rằng người mua nhà ở khu vực gần trường đại học thích mua nhà nhỏ với nhiều phòng ngủ, nhưng người mua nhà ở vùng ngoại ô thích nhà có 3 phòng ngủ hơn, diện tích lớn hơn.* Biết được những loại khách hàng này sẽ giúp ích rất nhiều tới chiến lược kinh doanh.
 
-Một điều thú vị nữa là bạn có thể làm là tự động xác định các ngôi nhà đặc biệt khác biệt (outlier). Bạn có thể tập trung những người bán hàng giỏi nhất vào những ngôi nhà thuộc dạng outlier này (biệt thự lớn, giá trị cao), vì mức hoa hồng sẽ cao hơn.
+Một điều thú vị nữa bạn có thể làm là tự động xác định các ngôi nhà đặc biệt khác biệt (outlier). Bạn có thể tập trung những người bán hàng giỏi nhất vào những ngôi nhà thuộc dạng outlier này (biệt thự lớn, giá trị cao), vì mức hoa hồng sẽ cao hơn.
 
 Supervised learning sẽ được tập trung giới thiệu ở những phần còn lại của bài viết này, nhưng không có nghĩa là unsupervised learning vô dụng hơn hoặc không thú vị bằng. Thực tế, unsupervised learning ngày càng quan trọng hơn bởi vì nó có thể được áp dụng mà không cần có nhãn (label) mà vẫn cho được kết quả đúng.
 
@@ -182,17 +182,17 @@ Tiếp đến ta lấy tổng đó chia cho 500 để lấy trung bình độ ch
 
 Nếu bạn có được cost bằng 0 nếu thay đổi các weights, function của bạn sẽ hoàn hảo. Có nghĩa là trong mọi trường hợp, function sẽ đoán chính xác giá của mọi ngôi nhà được đưa vào theo dữ liệu.
 
-Và đây cùng là nhiệm vụ của chúng ta: làm sao để có được cost thấp nhất có thể bằng cách thử các weights khác nhau.
+Và đây cũng là nhiệm vụ của chúng ta: làm sao để có được cost thấp nhất có thể bằng cách thử các weights khác nhau.
 
 **Bước 3:** Lặp lại bước 2 với **mọi tổ hợp weights có thể có**. Tìm ra tổ hợp nào giúp ta có được cost gần 0 nhất. Một khi bạn tìm ra được tập weights này, bài toán được giải quyết!
 
 Thật đơn giản đúng không? Bạn lấy một vài dòng dữ liệu, thực hiện 3 bước đơn giản và bạn có được chương trình có thể đoán được giá của mọi căn nhà.
 
-Nhưng khoan, hay xem lại. Có một vài điều sẽ khiến bạn ngạc nhiên:
+Nhưng khoan, hãy xem lại. Có một vài điều sẽ khiến bạn ngạc nhiên:
 
-1.  Phương pháp "ngớ ngẫn" trên có thể vượt lên đánh bại các chuyên gia.
-2.  Function của bạn có được một cách ngớ ngẫn. Nó không biết "square feet" hay "bedrooms" là gì. Tất cả những gì nó biết là tìm ra con số để có được kết quả đúng.
-3.  Bạn cũng sẽ không biết tại sao các weights đó lại giúp function trả về kết qủa đúng. Vì thế bạn cũng sẽ không thể hiểu để chứng minh rằng nó hoạt động chính xác.
+1.  Phương pháp "ngớ ngẩn" trên có thể vượt lên đánh bại các chuyên gia.
+2.  Function của bạn có được một cách ngớ ngẩn. Nó không biết "square feet" hay "bedrooms" là gì. Tất cả những gì nó biết là tìm ra con số để có được kết quả đúng.
+3.  Bạn cũng sẽ không biết tại sao các weights đó lại giúp function trả về kết quả đúng. Vì thế bạn cũng sẽ không thể hiểu để chứng minh rằng nó hoạt động chính xác.
 4.  Tưởng tượng rằng thay vì bạn truyền giá trị cho các tham số "sqft" hay "num_of_bedrooms", predict function có thể nhận một mảng các con số. Ví dụ như mỗi con số là độ sáng của pixel ảnh được chụp từ camera gắn ở trước xe hơi của bạn. Chương trình thay vì dự đoán giá nhà, bạn có thể sẽ có chương trình "degrees_to_turn_steering_wheel" (điều chỉnh vô lăng xe hơi). Bạn mới vừa viết ra chương trình để xe hơi tự lái!!
 
 Thật điên rồi đúng không :v
@@ -237,7 +237,7 @@ Vì vậy, nếu chúng ta đạo hàm cost function, tính giá trị tại đi
 
 ## Những thứ có thể bị skip qua nhanh
 
-Thuật toán 3 bước được giới thiệu ở trên được gọi là **multivariate linear regression**. Bạn có thể ước lượng được biểu thức để có thể fit tất cả dòng dữ liệu đang có. Sau đó bạn dùng biểu thức để đoán giá của những căn nhà khác, dựa vào giá của những căn có trong dữ liệu qúa khứ. Đây là một ý tưởng rất tuyệt, và có thể triển khai được trong thực tế.
+Thuật toán 3 bước được giới thiệu ở trên được gọi là **multivariate linear regression**. Bạn có thể ước lượng được biểu thức để có thể fit tất cả dòng dữ liệu đang có. Sau đó bạn dùng biểu thức để đoán giá của những căn nhà khác, dựa vào giá của những căn có trong dữ liệu quá khứ. Đây là một ý tưởng rất tuyệt, và có thể triển khai được trong thực tế.
 
 Nhưng ý tưởng tôi đã trình bày chỉ đúng với trường hợp đơn giản, sẽ có vài ngoại lệ. Vì giá nhà đất không phải lúc nào cũng theo một đường, một quy luật cố định.
 
@@ -256,7 +256,7 @@ Ví dụ, bạn xây dựng mô hình dự đoán giá nhà dựa vào các lo�
 
 ![](https://1.bp.blogspot.com/-xXiF8XbGbto/WZ_y2OzLlZI/AAAAAAAAmxI/svEAy3KMragCxXKGxF0sYLZDVBkHv_rAQCK4BGAYYCw/s1600/1-N6pxRoVoEoedFELL2HdxbA.png)
 
-Vì vậy hãy nhớ nếu một chuyên gia **không** thể sử dụng dữ liệu của giải quyết vấn đề, thì máy tính cũng vậy.
+Vì vậy hãy nhớ nếu một chuyên gia **không** thể sử dụng dữ liệu để giải quyết vấn đề, thì máy tính cũng vậy.
 
 ## Làm thế nào để tìm hiểu nhiều hơn về Machine Learning
 

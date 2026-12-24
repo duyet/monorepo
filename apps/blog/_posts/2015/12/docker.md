@@ -35,7 +35,7 @@ Mỗi máy ảo chứa ứng dụng, kèm theo các thư viện và hệ điều
 
 ![What is Docker diagram](https://4.bp.blogspot.com/-LAeYmjceju4/VnZXDlR9hNI/AAAAAAAAMGk/be31bdghXhM/s1600/what-is-docker-diagram.png)
 
-Mỗi containers chứa ứng dụng gồm chứa các thư viện riêng, nhưng kernel được chia sẻ với các containers khác. Mỗi kernel được chạy trong các môi trường độc lập với nhau. Docker infrastructure chạy được trên mọi máy tính, đám mây hay nền tảng nào. Vì vậy bạn có thể vận chuyển ứng dụng đến bất cứ đâu và không cần phải quan tâm đến môi trường phát triển, thiếu thư viện, ...
+Mỗi container chứa ứng dụng gồm các thư viện riêng, nhưng kernel được chia sẻ với các containers khác. Mỗi kernel được chạy trong các môi trường độc lập với nhau. Docker infrastructure chạy được trên mọi máy tính, đám mây hay nền tảng nào. Vì vậy bạn có thể vận chuyển ứng dụng đến bất cứ đâu và không cần phải quan tâm đến môi trường phát triển, thiếu thư viện, ...
   
   
   
@@ -44,7 +44,7 @@ Tóm lại, docker:
 - Docker rất tốt tại việc xây dựng và chia sẻ Disk Image qua Docker Hub
 - Docker là một phần mềm quản lý cơ sở hạ tầng.
 - Docker làm việc tuyệt vời với các công cụ quản lý file config (vd: Chef, Puppet)
-- Docker sử dụng các storage driver (btrfs, overlay2, v.v.) để quản lý file hệ thống và có thể được chia sẻ với user khác. (Như cách hoạt động của Git). Hiện nay, overlay2 là driver phổ biến nhất.
+- Docker sử dụng các storage driver (btrfs, overlay2, v.v.) để quản lý hệ thống file và có thể được chia sẻ với user khác. (Như cách hoạt động của Git). Hiện nay, overlay2 là driver phổ biến nhất.
 - Docker có một bộ kho trung tâm của các Disk Images (có thể được public hoặc private), điều này cho phép bạn dễ dàng chạy trên nhiều hệ điều hành khác nhau (Ubuntu, Centos, Fedora, Gentoo).
 
 ## Khi nào thì sử dụng Docker
@@ -106,18 +106,18 @@ docker ps -a       # liệt kê các container đã tắt
 
 Nếu một container đã tắt (không xuất hiện khi dùng lệnh docker ps nữa, chúng ta có thể chạy lệnh docker ps -a để lấy ID hoặc NAME của nó, sau đó dùng lệnh sau để khởi động và truy cập lại vào đó)
 
-````bash
+```bash
 docker start <ID hoặc NAME>
 docker exec -it <ID hoặc NAME> /bin/bash
-``` 
+```
 
 ### Xoá một container
 
-Nếu một container đã hết giá trị lợi dụng, dù nó đã tắt nhưng nó vẫn chiếm một phần dung lượng trên máy tính, để xoá nó đi, chúng ta dùng lệnh
+Nếu một container đã hết giá trị sử dụng, dù nó đã tắt nhưng nó vẫn chiếm một phần dung lượng trên máy tính, để xoá nó đi, chúng ta dùng lệnh
 
 ```bash
 docker rm <ID hoặc NAME>
-````
+```
 
 Nếu container đang chạy, bạn cũng có thể xoá nhưng phải thêm tham số -f vào sau rm để force remove:
 
@@ -138,7 +138,7 @@ docker rmi -f <ID hoặc NAME>  # force remove
 
 Sự thật là Docker đang dần thay đổi nhiều lập trình viên và đặc biệt là các admin cách làm việc của họ.
 
-Và cộng đồng Docker đang phát triển rất mạnh. Vậy hãy dành chút thời gian và thử dùng Docker và bạn sẽ cảm thấy sự tuyệt vời của Docker qua chính trải nghiệm của mình..
+Và cộng đồng Docker đang phát triển rất mạnh. Vậy hãy dành chút thời gian và thử dùng Docker và bạn sẽ cảm thấy sự tuyệt vời của Docker qua chính trải nghiệm của mình.
 
 Có thời gian mình sẽ chia sẻ một số Image docker hay sử dụng.  
 Đây là một bài viết về cách deploy Apache Spark, deploy số máy vài chục hoặc vài trăm node chỉ với vài bước đơn giản: [https://blog.duyet.net/2015/12/apache-spark-on-docker.html](https://blog.duyet.net/2015/12/apache-spark-on-docker.html)
@@ -149,4 +149,4 @@ Tham khảo:
 - Docker Hub - [https://hub.docker.com/](https://hub.docker.com/)
 - Kubernetes (container orchestration) - [https://kubernetes.io/](https://kubernetes.io/)
 
-**Lưu ý (2025)**: Bài viết này được viết năm 2015. Docker vẫn là công cụ thiết yếu trong 2025, nhưng ekosystem đã phát triển đáng kể với container orchestration (Kubernetes, Docker Swarm), CI/CD pipelines, và cloud-native development. Các khái niệm cơ bản vẫn áp dụng được.
+**Lưu ý (2025)**: Bài viết này được viết năm 2015. Docker vẫn là công cụ thiết yếu trong 2025, nhưng ecosystem đã phát triển đáng kể với container orchestration (Kubernetes, Docker Swarm), CI/CD pipelines, và cloud-native development. Các khái niệm cơ bản vẫn áp dụng được.

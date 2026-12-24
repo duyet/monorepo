@@ -155,7 +155,7 @@ pipelines:
               yarn build
 ```
 
-or [folder block style](https://yaml.org/spec/1.2/spec.html#id2796251):
+or [folded block style](https://yaml.org/spec/1.2/spec.html#id2796251):
 
 ```yaml
 pipelines:

@@ -9,10 +9,10 @@ tags:
   - Data Engineering
 thumbnail: https://1.bp.blogspot.com/-ON0KTUqotAs/X-chcnFmhtI/AAAAAAABzmA/-kBwGuYyCS44Q16FCHL23iio9WUm6Ux9wCLcBGAsYHQ/s0/duyet-airflow-taskflow-api.png
 slug: /2020/12/airflow-taskflow-api
-description: Chú trọng vào việc đơn giản hóa và rõ ràng cách viết Airflow DAG, cách trao đổi thông tin giữa các tasks, Airflow 2.0 ra mắt Taskflow API cho phép viết đơn giản và gọn gàng hơn so với cách truyền thống, đặc biệt vào các pipelines sử dụng PythonOperators.
+description: Chú trọng vào việc đơn giản hóa và rõ ràng cách viết Airflow DAG, cách trao đổi thông tin giữa các tasks, Airflow 2.0 ra mắt Taskflow API cho phép viết đơn giản và gọn gàng hơn so với cách truyền thống, đặc biệt với các pipelines sử dụng PythonOperators.
 ---
 
-Chú trọng vào việc đơn giản hóa và rõ ràng cách viết Airflow DAG, cách trao đổi thông tin giữa các tasks, Airflow 2.0 ra mắt Taskflow API cho phép viết đơn giản và gọn gàng hơn so với cách truyền thống, đặc biệt vào các pipelines sử dụng PythonOperators.
+Chú trọng vào việc đơn giản hóa và rõ ràng cách viết Airflow DAG, cách trao đổi thông tin giữa các tasks, Airflow 2.0 ra mắt Taskflow API cho phép viết đơn giản và gọn gàng hơn so với cách truyền thống, đặc biệt với các pipelines sử dụng PythonOperators.
 
 Sau đây là ví dụ khi sử dụng cách viết mới Taskflow API trong Airflow 2.0:
 
@@ -119,7 +119,7 @@ def extract():
 Outputs và inputs sẽ được gửi qua lại giữa các tasks sử dụng [XCom](https://airflow.apache.org/docs/apache-airflow/stable/concepts.html#concepts-xcom).
 Output return từ function task, được sử dụng để làm input cho các tasks tiếp theo. Với cách này, input và output, mối quan hệ giữa các task sẽ tường minh hơn.
 
-Sử dụng `@task(multiple_outputs=True)` để tách ra nhiều giá trị XCom nếu task task trả về một dictionaries, lists hoặc tuples.
+Sử dụng `@task(multiple_outputs=True)` để tách ra nhiều giá trị XCom nếu task trả về một dictionaries, lists hoặc tuples.
 
 Ví dụ:
 

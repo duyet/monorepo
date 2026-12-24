@@ -22,7 +22,7 @@ Các tác giả của cuốn sách là **Erich Gamma**, **Richard Helm**, **Ralp
 
 | STT | Tên | Mục đích | Tần suất sử dụng |
 | --- | --- | --- | --- |
-| 1 | Abstract Factory | Cung cấp một interface cho việc tạo lập các đối tượng (có liên hệ với nhau) mà không cần qui định lớp khi hay xác định lớp cụ thể (concrete) tạo mỗi đối tượng. | cao |
+| 1 | Abstract Factory | Cung cấp một interface cho việc tạo lập các đối tượng (có liên hệ với nhau) mà không cần qui định lớp cụ thể (concrete) tạo mỗi đối tượng. | cao |
 | 2 | Builder | Tách rời việc xây dựng (construction) một đối tượng phức tạp khỏi biểu diễn của nó sao cho cùng một tiến trình xây dựng có thể tạo được các biểu diễn khác nhau. | trung bình thấp |
 | 3 | Factory Method | Định nghĩa Interface để sinh ra đối tượng nhưng để cho lớp con quyết định lớp nào được dùng để sinh ra đối tượng. Factory method cho phép một lớp chuyển quá trình khởi tạo đối tượng cho lớp con. | cao |
 | 4 | Prototype | Qui định loại của các đối tượng cần tạo bằng cách dùng một đối tượng mẫu, tạo mới nhờ vào sao chép đối tượng mẫu này. | trung bình |
@@ -37,7 +37,7 @@ Các tác giả của cuốn sách là **Erich Gamma**, **Richard Helm**, **Ralp
 | 8 | Composite | Tổ chức các đối tượng theo cấu trúc phân cấp dạng cây; tất cả các đối tượng trong cấu trúc được thao tác theo một cách thuần nhất như nhau. Tạo quan hệ thứ bậc bao gộp giữa các đối tượng — client có thể xem đối tượng bao gộp và bị bao gộp như nhau, tăng khả năng tổng quát hoá trong code. | cao trung bình |
 | 9 | Decorator | Gán thêm trách nhiệm cho đối tượng (mở rộng chức năng) vào lúc chạy (dynamically). | trung bình |
 | 10 | Facade | Cung cấp một interface thuần nhất cho một tập hợp các interface trong một "hệ thống con" (subsystem). Nó định nghĩa 1 interface cao hơn các interface có sẵn để làm cho hệ thống con dễ sử dụng hơn. | cao |
-| 11 | Flyweight | Sử dụng việc chia sẻ để thao tác hiệu quả trên một số lượng lớn đối tượng "cở nhỏ" (chẳng hạn paragraph, dòng, cột, ký tự…). | thấp |
+| 11 | Flyweight | Sử dụng việc chia sẻ để thao tác hiệu quả trên một số lượng lớn đối tượng "cỡ nhỏ" (chẳng hạn paragraph, dòng, cột, ký tự…). | thấp |
 | 12 | Proxy | Cung cấp đối tượng đại diện cho một đối tượng khác để hỗ trợ hoặc kiểm soát quá trình truy xuất đối tượng đó. Đối tượng thay thế gọi là proxy. | cao trung bình |
 
 ### Nhóm Behavioral (nhóm tương tác)

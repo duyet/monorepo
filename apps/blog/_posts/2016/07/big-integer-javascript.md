@@ -86,7 +86,7 @@ bigInt(3).square() // => 9
 a.equals(b) // false
 a.eq(b) // false
 
-// Even number
+// Odd number
 a.isOdd() // true|false
 
 // Positive number

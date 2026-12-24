@@ -26,7 +26,7 @@ Trước mình đã từng bày cách Sync lồng các thư mục của Drive v�
 
 Trước hết đăng ký: **https://www.multcloud.com**
 
-Cách thức hoạt động khá đơn giản, Multicloud sẽ connect tất cả các Cloud, Database, dịch vụ lưu trữ lại bằng Third Party App, từ đó có thể thao tác dữ liệu xuyên qua các cloud này.
+Cách thức hoạt động khá đơn giản, Multcloud sẽ connect tất cả các Cloud, Database, dịch vụ lưu trữ lại bằng Third Party App, từ đó có thể thao tác dữ liệu xuyên qua các cloud này.
 
 Đầu tiên Connect, chọn Add Cloud Drives ở bên trái, chọn Cloud và tiến hành connect theo hướng dẫn.
 

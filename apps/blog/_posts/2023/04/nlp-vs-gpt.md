@@ -45,17 +45,17 @@ Named Entity Recognition (NER) involves identifying and extracting named entitie
 
 # My Old Thesis Work: Skill extraction and Skill2vec
 
-Back to my old thesis work on skill extraction and skill2vec models. Skill extraction involves identifying skills mentioned in a person's resume or CV, which can then be used to match job openings. I used word2vec models to extract similar skills to help HR systems find relevant skills. GPT's language generation capabilities, it can perform skill extraction and matching tasks without the need for separate word2vec models. This allows for faster and more accurate matching of skills, making the process much more efficient. Hmm
+Back to my old thesis work on skill extraction and skill2vec models. Skill extraction involves identifying skills mentioned in a person's resume or CV, which can then be used to match job openings. I used word2vec models to extract similar skills to help HR systems find relevant skills. With GPT's language generation capabilities, it can perform skill extraction and matching tasks without the need for separate word2vec models. This allows for faster and more accurate matching of skills, making the process much more efficient. Hmm
 
-![Asking ChatGPT to analyzing a JD](/media/2023/04/nlp-vs-gpt/nlp-vs-gpt-5.png)
+![Asking ChatGPT to analyze a JD](/media/2023/04/nlp-vs-gpt/nlp-vs-gpt-5.png)
 
 And the response:
 
 ![](/media/2023/04/nlp-vs-gpt/nlp-vs-gpt-6.png)
 
-![Let see my old paper about query top 5 relevant skills](/media/2023/04/nlp-vs-gpt/nlp-vs-gpt-7.png)
+![Let's see my old paper about query top 5 relevant skills](/media/2023/04/nlp-vs-gpt/nlp-vs-gpt-7.png)
 
-Let see [my old paper](https://arxiv.org/pdf/1707.09751.pdf) about query top 5 relevant skills
+Let's see [my old paper](https://arxiv.org/pdf/1707.09751.pdf) about query top 5 relevant skills
 
 And now with ChatGPT
 

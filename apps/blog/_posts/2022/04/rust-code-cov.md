@@ -36,7 +36,7 @@ default.profraw
 ```
 
 Which will produce a `default.profraw` in the current directory,
-if you have many binary or multiple projects, the file will be overwritten,
+if you have many binaries or multiple projects, the file will be overwritten,
 so please read [the document here](https://doc.rust-lang.org/stable/rustc/instrument-coverage.html#running-the-instrumented-binary-to-generate-raw-coverage-profiling-data)
 to modify the output file name by using environment variables.
 
@@ -84,7 +84,7 @@ The annotated report will be like this:
 
 ## All in one script for code coverage
 
-Here is the script that constructs all the steps above, used by my most projects https://github.com/duyet/cov-rs
+Here is the script that constructs all the steps above, used by most of my projects https://github.com/duyet/cov-rs
 
 ```bash
 bash <(curl -s https://raw.githubusercontent.com/duyet/cov-rs/master/cov.sh)

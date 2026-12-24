@@ -19,7 +19,7 @@ Please come join us for some great learning and discussion on the future of comp
 ![](https://3.bp.blogspot.com/-KJbSfLPwRLk/Vd6ypB6Zy5I/AAAAAAAACyg/BwwX8fLMNzE/s400/Google-CloudPlatform_VerticalLockup.png)
 
 *GCPUG (Google Cloud Platform User Group) is a group for Cloud users, fans, experts and scholars.
-*GDG (Google Developer Group) is developer community by the developers, for the developers with a shared interest in Google technologies
+*GDG (Google Developer Group) is a developer community by the developers, for the developers with a shared interest in Google technologies
 
 ## Cities/Dates/Start Time/Venues
 
@@ -59,7 +59,7 @@ Google’s MapReduce has been the most important innovation in the Big Data indu
 
 Kazunori Sato, Developer Advocate
 
-Kazunori Sato is a Developer Advocate at Cloud Platform team, Google Inc. He works as an advocate for Google Cloud Platform developer communities in Asia for, such as GCP User Group (GCPUG), #bq_sushi, and gcp ja night. He also supports Big Data product launch such as Cloud Dataflow and BigQuery.
+Kazunori Sato is a Developer Advocate at Cloud Platform team, Google Inc. He works as an advocate for Google Cloud Platform developer communities in Asia, such as GCP User Group (GCPUG), #bq_sushi, and gcp ja night. He also supports Big Data product launch such as Cloud Dataflow and BigQuery.
 
 Shinji Tanaka, Google Developer Expert
 

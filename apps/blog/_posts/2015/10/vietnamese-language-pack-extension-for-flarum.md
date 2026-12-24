@@ -20,7 +20,7 @@ Flarum is the next-generation forum software that makes online discussion fun. I
 
 Building for Flarum 0.1.0-beta.2
 
-To set up your Flarum forum with a fully working vietnamese language, please follow this procedure:
+To set up your Flarum forum with a fully working Vietnamese language, please follow this procedure:
 
 1. Download [Vietnamese Language Extension](https://github.com/duyet/flarum-vietnamese-extension/archive/master.zip) and unpack it on your machine.
 2. Navigate to the extensions/ directory of your Flarum installation.
@@ -34,5 +34,5 @@ Source code at Github: [https://github.com/duyet/flarum-vietnamese-extension](ht
 
 1. Fork the project on Github
 2. Create a topic branch for your changes
-3. Ensure that you provide documentation and test coverage for your changes (patches won’t be accepted without)
+3. Ensure that you provide documentation and test coverage for your changes (patches won’t be accepted without them)
 4. Create a pull request on Github (these are also a great place to start a conversation around a patch as early as possible)

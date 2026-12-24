@@ -97,4 +97,4 @@ c.queue([
 
 ## Ghi chú
 
-Bài viết gốc được viết để hướng dẫn các kỹ thuật crawling cơ bản. Project tham khảo hoàn chỉnh với các ví dụ thực tế có sẵn trên GitHub. Để tìm hiểu thêm về các kỹ thuật crawling hiện đại, bạn có thể tham khảo thêm các công cụ và thư viện được nhắc đến ở phần lưới ứuc ở trên.
+Bài viết gốc được viết để hướng dẫn các kỹ thuật crawling cơ bản. Project tham khảo hoàn chỉnh với các ví dụ thực tế có sẵn trên GitHub. Để tìm hiểu thêm về các kỹ thuật crawling hiện đại, bạn có thể tham khảo thêm các công cụ và thư viện được nhắc đến ở phần lưu ý ở trên.

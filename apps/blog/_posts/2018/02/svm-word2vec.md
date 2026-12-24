@@ -9,10 +9,10 @@ modified_time: '2018-02-25T17:57:41.371+07:00'
 thumbnail: https://1.bp.blogspot.com/-1c0fyuos0NM/WpKQLj0AcCI/AAAAAAAAqn8/1z5hCc1pfmYWZVbSiveudFpVxaUel6sMACLcBGAs/s1600/SVM%2Bwith%2BWord2vec%2B%2528Figure%2529.png
 slug: /2018/02/svm-word2vec
 category: Machine Learning
-description: Trong chuỗi bài viết này mình sử sử dụng thuật toán SVM để phân lớp sentiment (cảm xúc) cho văn bản, kết hợp với ứng dụng Word2vec để biểu diễn các text dưới dạng vector.
+description: Trong chuỗi bài viết này mình sử dụng thuật toán SVM để phân lớp sentiment (cảm xúc) cho văn bản, kết hợp với ứng dụng Word2vec để biểu diễn các text dưới dạng vector.
 ---
 
-Trong chuỗi bài viết này mình sử sử dụng thuật toán SVM để phân lớp sentiment (cảm xúc) cho văn bản, kết hợp với ứng dụng Word2vec để biểu diễn các text dưới dạng vector.
+Trong chuỗi bài viết này mình sử dụng thuật toán SVM để phân lớp sentiment (cảm xúc) cho văn bản, kết hợp với ứng dụng Word2vec để biểu diễn các text dưới dạng vector.
 
 Bằng cách sử dụng 1 tập văn bản đã được gán nhãn sẵn. Mỗi câu được vector hóa sử dụng Word2vec ([xem lại Kiều2vec](https://blog.duyet.net/2017/04/nlp-truyen-kieu-word2vec.html)). Được minh họa như hình dưới đây:
 
@@ -21,13 +21,13 @@ Bằng cách sử dụng 1 tập văn bản đã được gán nhãn sẵn. Mỗ
 Các bước sẽ thực hiện:
 
 1. Vector hóa từng câu văn bản:
-   - Tách từ cho từng câu. (E.g. `"Duyệt đẹp trai quá"` ==> [ `"Duyệt"`, `"đẹp"`, `"trai"`, `"quá"` ]
-   - Lọc bỏ stopwords (e.g. [ `"Duyệt"`, `"đẹp"`, `"trai"`, `"quá"` ] ==> [ `"Duyệt"`, `"đẹp"`, `"trai"` ]
+   - Tách từ cho từng câu. (E.g. `"Duyệt đẹp trai quá"` ==> [ `"Duyệt"`, `"đẹp"`, `"trai"`, `"quá"` ])
+   - Lọc bỏ stopwords (e.g. [ `"Duyệt"`, `"đẹp"`, `"trai"`, `"quá"` ] ==> [ `"Duyệt"`, `"đẹp"`, `"trai"` ])
    - Dùng Word2vec model (retrain) để biến mỗi từ thành 1 vector:
 
    ```
    "đẹp" => [0.1123, 0.234, 0.256, 0.001, ...]
-   "train" => [0.542, 0.124, 0.232, 0.124, ...]
+   "trai" => [0.542, 0.124, 0.232, 0.124, ...]
    ```
 
    Các vector này có số chiều cố định và giống nhau (phụ thuộc vào mô hình word2vec).

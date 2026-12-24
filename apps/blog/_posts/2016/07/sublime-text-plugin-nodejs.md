@@ -38,7 +38,7 @@ Cài đặt:
 
 1. Nhấn `Ctrl+Shift+P` hoặc `Cmd+Shift+P` trên Linux/Windows/OS X
 2. Gõ `install`, chọn `Package Control: Install Package`
-3. Gõ `node`, chọn `Nodejs `
+3. Gõ `node`, chọn `Nodejs`
 
 ## [Java​Script & Node​JS Snippets](https://packagecontrol.io/packages/JavaScript%20%26%20NodeJS%20Snippets)
 

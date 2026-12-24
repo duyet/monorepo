@@ -10,7 +10,20 @@ function getPostRoutes(): string[] {
   const posts = JSON.parse(readFileSync(dataPath, "utf-8")) as Array<{
     slug: string;
   }>;
-  return posts.map((p) => p.slug.replace(/\.html$/, ""));
+  const routes = posts.map((p) => p.slug.replace(/\.html$/, ""));
+  // English mirrors are optional. They appear once a translation file exists.
+  let english: string[] = [];
+  try {
+    english = JSON.parse(
+      readFileSync(resolve(__dirname, "public/posts-en.json"), "utf-8")
+    ) as string[];
+  } catch {
+    english = [];
+  }
+  return [
+    ...routes,
+    ...english.map((slug) => `/en${slug.replace(/\.html$/, "")}`),
+  ];
 }
 
 export default defineConfig({

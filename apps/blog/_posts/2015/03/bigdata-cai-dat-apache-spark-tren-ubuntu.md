@@ -102,7 +102,7 @@ $ cd spark-1.3.0
 $ sbt/sbt assembly
 ```
 
-Ăn miếng nước, uống miếng bánh, đợi 1 vài (chục) phút để SBT build.
+Ăn miếng bánh, uống miếng nước, đợi 1 vài (chục) phút để SBT build.
 
 ## Test thử
 
@@ -118,7 +118,7 @@ Kết quả 3.14634, hệ thống của bạn đã sẵn sàng chinh chiến.
 
 Một khi bạn đã viết xong vài thuật toán nho nhỏ trên API của Spark, đây là lúc chạy trên Spark. Spark-Submit là một script (bin/spark-submit), giúp bạn submit chương trình của bạn lên Spark và chạy. Bạn có thể Submit file Jar nếu viết app bằng Java, đường dẫn file .py nếu viết bằng python, ...
 
-Trong thư mục Spark mặc định có chứa nhiều file ví dụ trong thư mục examples, bằng ngôn cả ngôn ngữ Java, Scala và Python.
+Trong thư mục Spark mặc định có chứa nhiều file ví dụ trong thư mục examples, bằng các ngôn ngữ Java, Scala và Python.
 
 Thử nhé, submit thuật toán tính số PI
 

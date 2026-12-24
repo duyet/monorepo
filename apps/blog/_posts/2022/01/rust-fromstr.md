@@ -25,7 +25,7 @@ pub trait FromStr {
 }
 ```
 
-Thường phương thức `from_str` của `FromStr` thường được ngầm định
+Phương thức `from_str` của `FromStr` thường được ngầm định
 sử dụng thông qua phương thức [parse](https://doc.rust-lang.org/nightly/std/primitive.str.html#method.parse)
 của [str](https://doc.rust-lang.org/nightly/std/primitive.str.html). Ví dụ:
 
@@ -95,7 +95,7 @@ fn print(color: &str, text: &str) { ... }
 print("Foobar", "blue");
 ```
 
-Thay vì đó mà hãy sử dụng enum:
+Thay vì đó hãy sử dụng enum:
 
 ```rust
 enum Color { Red, Green, CornflowerBlue }

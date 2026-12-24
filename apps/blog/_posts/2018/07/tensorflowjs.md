@@ -10,10 +10,10 @@ modified_time: '2018-07-20T12:57:01.378+07:00'
 thumbnail: https://1.bp.blogspot.com/-WBy6evaOwH8/W1CvMUBZFXI/AAAAAAAAxYI/pa6D8MlcTsQ-VQuwCHAyNcJvMf8RteCLgCK4BGAYYCw/s1600/tensorflowjs.png
 slug: /2018/07/tensorflowjs
 category: Machine Learning
-description: Với TensorFlow.js, không những có thể chạy models machine learning, mà chúng ta còn có thể training trực tiếp ngay trên browser. Trong bài viết ngắn gọn này, mình sẽ giới thiệu cách sử dụng cơ bản và nhanh nhất để bắt đầu với Tensorflow.js.
+description: Với TensorFlow.js, không những có thể chạy models machine learning, mà chúng ta còn có thể training trực tiếp ngay trên browser. Trong bài viết ngắn gọn này, mình sẽ giới thiệu cách sử dụng cơ bản và nhanh nhất để bắt đầu với TensorFlow.js.
 ---
 
-Với TensorFlow.js, không những có thể chạy models machine learning, mà chúng ta còn có thể training trực tiếp ngay trên browser. Trong bài viết ngắn gọn này, mình sẽ giới thiệu cách sử dụng cơ bản và nhanh nhất để bắt đầu với Tensorflow.js.
+Với TensorFlow.js, không những có thể chạy models machine learning, mà chúng ta còn có thể training trực tiếp ngay trên browser. Trong bài viết ngắn gọn này, mình sẽ giới thiệu cách sử dụng cơ bản và nhanh nhất để bắt đầu với TensorFlow.js.
 
 ![](https://1.bp.blogspot.com/-WBy6evaOwH8/W1CvMUBZFXI/AAAAAAAAxYI/pa6D8MlcTsQ-VQuwCHAyNcJvMf8RteCLgCK4BGAYYCw/s1600/tensorflowjs.png)
 
@@ -42,7 +42,7 @@ Phiên bản mới nhất tại thời điểm này là 0.12.3, bạn nên check
 
 #### Bài toán hồi quy đơn giản
 
-Bây giờ đã load được Tensorflow.js, mình thử một bài toán đơn giản.  
+Bây giờ đã load được TensorFlow.js, mình thử một bài toán đơn giản.  
 Giả sử chúng ta có phương trình
 
 **f(x): y = 2x - 1**
@@ -76,7 +76,7 @@ const xs = tf.tensor2d([-1, 0, 1, 2, 3, 4], [6, 1])
 const ys = tf.tensor2d([-3, -1, 1, 3, 5, 7], [6, 1])
 ```
 
-Để train model mình sử dụng `fit()`, đưa tập `Xs` và `Ys`, set số `epochs` (số lần lăp qua toàn bộ data)
+Để train model mình sử dụng `fit()`, đưa tập `Xs` và `Ys`, set số `epochs` (số lần lặp qua toàn bộ data)
 
 ```js
 await model.fit(xs, ys, { epochs: 500 })
@@ -135,7 +135,7 @@ Sau đây là source code đầy đủ của toàn bộ chương trình trên:
 </html>
 ```
 
-Cuối cùng mình đã giới thiệu qua cách train một model rất đơn giản với Tensorflow.js, từ đây bạn đã có thể xây dựng ứng dụng deep learning ngay trên trình duyệt rồi.
+Cuối cùng mình đã giới thiệu qua cách train một model rất đơn giản với TensorFlow.js, từ đây bạn đã có thể xây dựng ứng dụng deep learning ngay trên trình duyệt rồi.
 
 #### References
 

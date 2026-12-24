@@ -36,7 +36,7 @@ are conveniently omitted. As you can see, the `eggs` will be normalized as a lex
 `to_tsquery()`, which accepts a list of words that will be checked against
 the normalized vector we created with `to_tsvector()`.
 
-The `@@` operator to check if `tsquery` matches `tsvector`, it's returns true (`t`) if matched,
+The `@@` operator to check if `tsquery` matches `tsvector`, it returns true (`t`) if matched,
 otherwise returns false (`f`).
 
 Let's see some queries below:
@@ -86,7 +86,7 @@ t
 ```
 
 Use the proximity symbol `<->` for searching for terms that are a certain "distance" apart.
-For example, search the phase `green egg`, `green` is followed immediately by a match for `egg`.
+For example, search the phrase `green egg`, `green` is followed immediately by a match for `egg`.
 
 ```sql
 select to_tsvector("the green eggs and ham") @@ to_tsquery("green <-> egg")
@@ -98,7 +98,7 @@ select to_tsvector("the green eggs and ham") @@ to_tsquery("green <-> egg")
 t
 ```
 
-For example, search for the phase `egg [1 word] ham`, find `egg` and `ham` within 2 words of each other:
+For example, search for the phrase `egg [1 word] ham`, find `egg` and `ham` within 2 words of each other:
 
 ```sql
 select to_tsvector("the green eggs and ham") @@ to_tsquery("egg <1> ham")
@@ -111,7 +111,7 @@ t
 ```
 
 Use the negation symbol `!` to find phrases which **don't** contain a search term.
-For example, search for the phase that have `egg` but not `ham`:
+For example, search for the phrase that has `egg` but not `ham`:
 
 ```sql
 select to_tsvector("the green eggs and ham") @@ to_tsquery("egg & !ham")

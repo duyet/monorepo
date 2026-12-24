@@ -28,7 +28,7 @@ Nguồn ảnh từ Zing. Danh sách các chính trị gia có liên quan. Hiện
 
 ICIJ đã huy động một đội ngũ nhà báo cùng các chuyên gia dữ liệu hàng đầu giúp sàng lọc cũng như giải thích dữ liệu.
 
-Toàn bộ số dữ liệu là 2.6TB, họ xây dựng hẳn một hệ thống máy tính hiện đại, có thể sánh ngang với mạng lưới của các cơ quan tình báo, hãng luật hay những tập đoàn lớn, để phục vụ cho công tác xử lý, phân tích, đánh giá thông tin. Dữ liệu phân tích chủ yếu là Email, Database, các file PDF và hình ảnh. Họ còn sử dụng hệ thống [Nuix](http://www.nuix.com/), sử dụng OCR (optical character recognition) để nhận diện thông tin trong hình ảnh. Tất cả mọi thông tin sẽ được chuyển đổi hết thành searchable , tức là có thể tìm kiếm được thông qua công cụ máy tính. Dữ liệu sẽ được Index đánh chỉ mục, giúp cho các nhà báo có thể tra cứu dễ dàng (giống hệ thống tìm kiếm Google).
+Toàn bộ số dữ liệu là 2.6TB, họ xây dựng hẳn một hệ thống máy tính hiện đại, có thể sánh ngang với mạng lưới của các cơ quan tình báo, hãng luật hay những tập đoàn lớn, để phục vụ cho công tác xử lý, phân tích, đánh giá thông tin. Dữ liệu phân tích chủ yếu là Email, Database, các file PDF và hình ảnh. Họ còn sử dụng hệ thống [Nuix](http://www.nuix.com/), sử dụng OCR (optical character recognition) để nhận diện thông tin trong hình ảnh. Tất cả mọi thông tin sẽ được chuyển đổi hết thành searchable, tức là có thể tìm kiếm được thông qua công cụ máy tính. Dữ liệu sẽ được Index đánh chỉ mục, giúp cho các nhà báo có thể tra cứu dễ dàng (giống hệ thống tìm kiếm Google).
 
 Xem thêm tại đây: [http://panamapapers.sueddeutsche.de/articles/56febff0a1bb8d3c3495adf4/](http://panamapapers.sueddeutsche.de/articles/56febff0a1bb8d3c3495adf4/)
 [Quyền lực của tờ báo phanh phui bê bối Hồ sơ Panama](http://vnexpress.net/tin-tuc/the-gioi/tu-lieu/quyen-luc-cua-to-bao-phanh-phui-be-boi-ho-so-panama-3382045.html)
@@ -45,7 +45,7 @@ Xem thêm tại đây: [http://panamapapers.sueddeutsche.de/articles/56febff0a1b
 
 Những công ty ma này núp dưới hình dạng của một doanh nghiệp hợp pháp nhưng không có hoạt động gì ngoài quản lý tiền nhưng che đậy thân phận của người sở hữu. Tuy nhiên, trụ sở của những công ty ma thường đặt ở những nơi nhà chức trách khó tìm ra chủ sở hữu trong trường hợp họ muốn.
 
-Các khách hàng cũng cần một trung tâm tài chính nước ngoài, cái thường được gọi là Thiên đường thuế. Nó thường là các quốc đảo nhỏ, với rất nhiều ngân hàng bí mật cùng mức thuế thấp hoặc không tồn tại trên giấy tờ giao dịch. Những cái tên điển hình là quần đảo Bristish Virgin, Bahamas, Panama…. Nó giúp rửa các khoản tiền phi pháp từ tham nhũng, trốn thuế, buôn bán ma túy….
+Các khách hàng cũng cần một trung tâm tài chính nước ngoài, cái thường được gọi là Thiên đường thuế. Nó thường là các quốc đảo nhỏ, với rất nhiều ngân hàng bí mật cùng mức thuế thấp hoặc không tồn tại trên giấy tờ giao dịch. Những cái tên điển hình là quần đảo British Virgin, Bahamas, Panama…. Nó giúp rửa các khoản tiền phi pháp từ tham nhũng, trốn thuế, buôn bán ma túy….
 
 ## Rửa tiền là gì?
 
@@ -61,7 +61,7 @@ Sắp đến sẽ là Việt Nam chăng !?
 
 Có quá nhiều kế hay trong các cách làm giàu, bài học từ những người giàu nhất thế giới. Muốn giàu không chỉ giỏi mà còn phải khôn ngoan.
 
-Một khía cạnh khác phải bàn là bảo mật thông tin cá nhân, cấp thiết nhưng không phải ai cũng chú trọng, đến khi thấy hậu quả mới vỡ lỡ ra bảo mật thông tin nó quan trọng đến cỡ nào.
+Một khía cạnh khác phải bàn là bảo mật thông tin cá nhân, cấp thiết nhưng không phải ai cũng chú trọng, đến khi thấy hậu quả mới vỡ lẽ ra bảo mật thông tin nó quan trọng đến cỡ nào.
 
 Tham khảo thêm, còn cập nhật dài dài:
 

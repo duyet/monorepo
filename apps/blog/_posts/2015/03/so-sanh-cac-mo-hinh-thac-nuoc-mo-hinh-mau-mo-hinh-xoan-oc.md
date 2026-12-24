@@ -21,7 +21,7 @@ description: Phân tích so sánh chi tiết ba mô hình phát triển phần m
 
 Đây là bài viết từ năm 2015 tập trung vào ba mô hình phát triển phần mềm kinh điển (Waterfall, Prototype, Spiral). Các mô hình này vẫn còn giá trị trong giáo dục và tham khảo lịch sử, tuy nhiên trong thực tế hiện đại (2025), ngành công nghiệp phần mềm đã chuyển dịch sang các phương pháp agile (Scrum, Kanban) và DevOps.
 
-Bài viết có nhập xứ:
+Bài viết có ích ở:
 
 - Là nền tảng hiểu biết về sự phát triển của các mô hình SDLC
 - Cung cấp cái nhìn tổng quát về ưu nhược điểm của từng mô hình

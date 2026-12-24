@@ -18,12 +18,12 @@ Nay vnTokenizer vừa ra mắt phiên bản 5.0 (tên là Vitk) hỗ trợ chạ
 
 ## Chuẩn bị
 
-Yêu cần Ubuntu, cài đặt sẵn
+Yêu cầu Ubuntu, cài đặt sẵn
 
 - Java Development Kit ([JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html)), version 7.0 hoặc mới hơn.
 - [Apache Maven](http://maven.apache.org/) version 3.0 hoặc mới hơn.
 
-Download [Apache Spark](https://spark.apache.org/) bản prebuilt. Giải nén bỏ và đặt tại `~/spark`
+Download [Apache Spark](https://spark.apache.org/) bản prebuilt. Giải nén ra và đặt tại `~/spark`
 
 ```bash
 cd ~ && wget http://d3kbcqa49mib13.cloudfront.net/spark-1.6.1-bin-hadoop2.6.tgz
@@ -45,7 +45,7 @@ Sau khi build thành công, file `vn.vitk-2.0.jar` được đặt trong thư m�
 
 Vitk có chạy ở chế độ stand-alone cluster hoặc cluster thật. Ở chế độ cluster, mỗi máy cần truy cập đến thư mục chung chứa dữ liệu trong thư mục /dat của Vitk.
 
-Sử dụng chức năng network file system (NFS) của Unix để mount thư mục /vi.vitk/dat và /export/dat
+Sử dụng chức năng network file system (NFS) của Unix để mount thư mục ~/vn.vitk/dat và /export/dat
 Ở chế độ stand-alone chỉ cần làm như sau
 
 ```bash

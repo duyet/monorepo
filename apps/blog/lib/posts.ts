@@ -10,6 +10,11 @@
 
 import type { CategoryCount, Post, Series, TagCount } from "@duyet/interfaces";
 import { getSlug } from "@duyet/libs/getSlug";
+import {
+  canonicalSlug,
+  englishJsonPath,
+  type EnglishArticle,
+} from "./translation";
 
 const isServer = typeof window === "undefined";
 
@@ -108,6 +113,37 @@ export async function fetchPostContent(slug: string): Promise<PostContent> {
   const data = await readPublicJson<PostContent>(`posts-content/${key}.json`);
   contentCache.set(normalizedSlug, data);
   return data;
+}
+
+let englishSlugCache: Set<string> | null = null;
+const englishCache = new Map<string, EnglishArticle>();
+
+/** Slugs that have an English file. Missing index means none, not a crash. */
+export async function fetchEnglishSlugs(): Promise<Set<string>> {
+  if (englishSlugCache) return englishSlugCache;
+  try {
+    const list = await readPublicJson<string[]>("posts-en.json");
+    englishSlugCache = new Set(list.map((slug) => canonicalSlug(slug)));
+  } catch {
+    englishSlugCache = new Set();
+  }
+  return englishSlugCache;
+}
+
+export async function fetchEnglishArticle(
+  slug: string,
+): Promise<EnglishArticle | null> {
+  const clean = canonicalSlug(slug);
+  if (!(await fetchEnglishSlugs()).has(clean)) return null;
+  const cached = englishCache.get(clean);
+  if (cached) return cached;
+  try {
+    const data = await readPublicJson<EnglishArticle>(englishJsonPath(clean));
+    englishCache.set(clean, data);
+    return data;
+  } catch {
+    return null;
+  }
 }
 
 export async function fetchAllSeries(): Promise<Series[]> {

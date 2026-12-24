@@ -50,7 +50,7 @@ sudo /opt/lampp/lampp restart
 
 ## Linux/Ubuntu x64
 
-XAMPP được biên dịch ở dạng 32bit, vì thế nếu bạn dùng Linux/Ubunut x64 bạn cần biên dịch APC 32 bit.
+XAMPP được biên dịch ở dạng 32bit, vì thế nếu bạn dùng Linux/Ubuntu x64 bạn cần biên dịch APC 32 bit.
 
 Đầu tiên cài đặt thư viện 32-bit development
 

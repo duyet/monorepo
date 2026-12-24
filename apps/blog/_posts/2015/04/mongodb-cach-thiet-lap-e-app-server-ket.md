@@ -99,7 +99,7 @@ $ sudo service mongod restart
 
 ## 2. IpTables Firewall
 
-Nếu bạn có đặt tường lửa, hãy thiết lập lại sao cho tường lửa cho phép kết nối thông qua Port của của MongoDb (mặc định là 27017)
+Nếu bạn có đặt tường lửa, hãy thiết lập lại sao cho tường lửa cho phép kết nối thông qua Port của MongoDb (mặc định là 27017)
 
 Ở đây mình sử dụng iptables để thiết lập kết nối đến trên Ubuntu
 

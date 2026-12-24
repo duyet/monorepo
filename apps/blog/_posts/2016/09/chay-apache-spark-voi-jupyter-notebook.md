@@ -26,7 +26,7 @@ Truy cập trang chủ ([https://spark.apache.org/downloads.html](https://spark.
 wget http://d3kbcqa49mib13.cloudfront.net/spark-1.6.2-bin-hadoop2.6.tgz
 ```
 
-Giải nén và khởi động Spark Standard Alone (hoặc Cluster).
+Giải nén và khởi động Spark Standalone (hoặc Cluster).
 
 ```bash
 tar -xzvf spark-1.6.2-bin-hadoop2.6.tgz
@@ -79,6 +79,6 @@ PYSPARK_DRIVER_PYTHON=ipython PYSPARK_DRIVER_PYTHON_OPTS='notebook' pyspark \
 
 [![](https://2.bp.blogspot.com/-s4p2Ew5LjI8/V-Dh92C3axI/AAAAAAAAd98/oUmUpv4w9UUwPdnjdNLFIlcCNDOT-VBPgCLcB/s1600/duyetdev%2540duyetdev%253A%2B%257E-spark-1.6.2-bin-hadoop2.6_004.png)](https://2.bp.blogspot.com/-s4p2Ew5LjI8/V-Dh92C3axI/AAAAAAAAd98/oUmUpv4w9UUwPdnjdNLFIlcCNDOT-VBPgCLcB/s1600/duyetdev%2540duyetdev%253A%2B%257E-spark-1.6.2-bin-hadoop2.6_004.png)
 
-Tùy chỉnh các tham số tùy theo thực tế. Truy cập vào IPython Notebook và sử dụng: `http://notebook-ip:1234`
+Tùy chỉnh các tham số tùy theo thực tế. Truy cập vào IPython Notebook và sử dụng: `http://notebook-ip:1603`
 
 [![](https://2.bp.blogspot.com/--_gZr8Eizx8/V-DmB-nFxWI/AAAAAAAAd-E/9wdevAO6Bl8yIX4YA7RNYPnw5DftnKYSACLcB/s1600/%2528Busy%2529%2Bspark-hello%2B-%2BGoogle%2BChrome_005.png)](https://2.bp.blogspot.com/--_gZr8Eizx8/V-DmB-nFxWI/AAAAAAAAd-E/9wdevAO6Bl8yIX4YA7RNYPnw5DftnKYSACLcB/s1600/%2528Busy%2529%2Bspark-hello%2B-%2BGoogle%2BChrome_005.png)

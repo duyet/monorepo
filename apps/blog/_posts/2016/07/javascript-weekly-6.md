@@ -31,7 +31,7 @@ D3.js là một thư viện rất nổi tiếng trong thế giới Web Visualiza
 ## [anime.js: A New JavaScript Animation Library](http://saveto.co/oeCFFL)
 
 JULIAN GARNIER
-Thư viện tạo hiệu ứng để presented, linh hoạt và gọn nhẹ. Cùng với đó là [10 ví dụ trên CodePen](http://saveto.co/12pGQb) để bạn có thể tìm hiểu cách sử dụng dễ dàng.
+Thư viện tạo hiệu ứng linh hoạt và gọn nhẹ. Cùng với đó là [10 ví dụ trên CodePen](http://saveto.co/12pGQb) để bạn có thể tìm hiểu cách sử dụng dễ dàng.
 
 [![](https://3.bp.blogspot.com/-gI9TGyhuIFQ/V3WsTI4nzUI/AAAAAAAAYqw/Nhfi7oHiMxA2DH5Dk5pbnmzWtf16K10kwCK4B/s1600/anime-js-duyetdev-weekly-6.png)](https://3.bp.blogspot.com/-gI9TGyhuIFQ/V3WsTI4nzUI/AAAAAAAAYqw/Nhfi7oHiMxA2DH5Dk5pbnmzWtf16K10kwCK4B/s1600/anime-js-duyetdev-weekly-6.png)
 

@@ -15,7 +15,7 @@ thumbnail: /media/2024/03/clickhouse-k8s/clickhouse-operator.png
 description: Complete guide to deploying ClickHouse on Kubernetes using the Altinity ClickHouse Operator. Learn how to set up your first single-node cluster, configure persistent storage, manage users, and customize ClickHouse versions. Includes practical examples and best practices from production experience managing clusters with trillions of rows.
 ---
 
-ClickHouse has been both exciting and incredibly challenging based on my experience migrating and scaling from Iceberg to ClickHouse, zero to a large cluster of trillions of rows. I have had to deal with many of use cases and resolve issues such as table corruption, excessive data parts, slow start-up times, converting tables from `ReplacingMergeTree` to `ReplicatedReplacingMergeTree`, managing _clickhouse-keeper_, etc.
+ClickHouse has been both exciting and incredibly challenging based on my experience migrating and scaling from Iceberg to ClickHouse, zero to a large cluster of trillions of rows. I have had to deal with many use cases and resolve issues such as table corruption, excessive data parts, slow start-up times, converting tables from `ReplacingMergeTree` to `ReplicatedReplacingMergeTree`, managing _clickhouse-keeper_, etc.
 
 I have been trying to take notes every day for myself, although it takes time to publish them as a series of blog posts. I hope I can do so on this [ClickHouse on Kubernetes](/tag/clickhouse-on-kubernetes) series.
 
@@ -25,7 +25,7 @@ There are many ways to deploy **ClickHouse on Kubernetes**. You can install it u
 
 # 1. clickhouse-operator
 
-You can install the [clickhouse operator](https://github.com/Altinity/clickhouse-operator)) via apply directly [clickhouse-operator-install-bundle.yaml](https://github.com/Altinity/clickhouse-operator/blob/master/deploy/operator/clickhouse-operator-install-bundle.yaml) but I recommend install it via helm so you can its config if needed.
+You can install the [clickhouse operator](https://github.com/Altinity/clickhouse-operator) by applying [clickhouse-operator-install-bundle.yaml](https://github.com/Altinity/clickhouse-operator/blob/master/deploy/operator/clickhouse-operator-install-bundle.yaml) directly, but I recommend installing it via Helm so you can change its config if needed.
 
 ```bash
 helm repo add clickhouse-operator https://docs.altinity.com/clickhouse-operator
@@ -83,7 +83,7 @@ NAME      CLUSTERS   HOSTS   STATUS      HOSTS-COMPLETED   AGE
 single    1          1       Completed                     35s
 ```
 
-Checking if the pods and services is ready:
+Checking if the pods and services are ready:
 
 ```bash
 $ kubectl get po -n clickhouse
@@ -91,7 +91,7 @@ NAME                          READY   STATUS   RESTARTS  AGE
 chi-single-clickhouse-0-0-0   1/1     Running  0         66s
 ```
 
-ClickHouse Operator also create Services point to your single pod:
+ClickHouse Operator also creates Services that point to your single pod:
 
 ```bash
 $ kubectl get svc -n clickhouse
@@ -103,8 +103,8 @@ chi-single-clickhouse-0-0   ClusterIP      None             <none>        9000/T
 
 You can access your first ClickHouse via port-forward:
 
-- **8123**, using for access via HTTP and JDBC, for example access playground: http://localhost:8123/play
-- **9000**, native port, using for `clickhouse-client` command line
+- **8123**, used for access via HTTP and JDBC, for example the playground: http://localhost:8123/play
+- **9000**, native port, used for the `clickhouse-client` command line
 
 ```bash
 $ kubectl port-forward svc/clickhouse-single 8123 -n clickhouse
@@ -126,7 +126,7 @@ clickhouse client --host localhost --port 8123 --user duyet
 
 ![](/media/2024/03/clickhouse-k8s/clickhouse-k8s-2.png)
 
-Internal Kubernetes apps can also access via Services name.
+Internal Kubernetes apps can also access it via the service name.
 
 Check out the example [01-single.yaml](https://github.com/duyet/clickhouse-on-kubernetes-examples/blob/main/01-single.yaml)
 
@@ -169,7 +169,7 @@ Check out the example [02-single-custom-version.yaml](https://github.com/duyet/c
 
 ### 2.2. Persistent Volume
 
-The simple spec above do not have PVC so data will be deleted on each restart!. You can define the `volumeClaimTemplates` for data and/or logs. Depends on your Kubernetes cluster and Cloud Provider, you can even specify the `storageClass` or `accessModes`.
+The simple spec above does not have a PVC, so data will be deleted on each restart. You can define the `volumeClaimTemplates` for data and/or logs. Depending on your Kubernetes cluster and cloud provider, you can even specify the `storageClass` or `accessModes`.
 
 ```yaml
 # File: clickhouse-single.yaml
@@ -220,13 +220,13 @@ spec:
               storage: 100Mi
 ```
 
-Applying again **clickhouse-operator** will create two new PVCs and attach it into your pod.
+Applying again, **clickhouse-operator** will create two new PVCs and attach them to your pod.
 
 ![](/media/2024/03/clickhouse-k8s/clickhouse-k8s-3.png)
 
 Check out the example [03-with-pvc.yaml](https://github.com/duyet/clickhouse-on-kubernetes-examples/blob/main/03-with-pvc.yaml)
 
-### 2.3. Store User Password in separated Secrets
+### 2.3. Store User Password in separate Secrets
 
 You can store the password in separate Secrets for easier management or version it in your own way. Check the [example manifest here](https://github.com/Altinity/clickhouse-operator/blob/master/docs/chi-examples/05-settings-01-overview.yaml) and [here](https://github.com/duyet/clickhouse-on-kubernetes-examples/blob/main/04-ref-password-from-secrets.yaml).
 

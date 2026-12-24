@@ -1,5 +1,5 @@
 ---
-title: 'Nodejs - Tạo static server đơn giản với Nodejs '
+title: 'Nodejs - Tạo static server đơn giản với Nodejs'
 date: '2015-08-09'
 author: Duyet
 tags:
@@ -41,7 +41,7 @@ $ static-html-server -p 8888 -r ~/project/test-static-server
 
 Với
 
-- -p 8888 là port của server .
+- -p 8888 là port của server.
 - -r ~/project/test-static-server là đường dẫn đến thư mục gốc của project.
 
 Mở trình duyệt và truy cập http://localhost:8888

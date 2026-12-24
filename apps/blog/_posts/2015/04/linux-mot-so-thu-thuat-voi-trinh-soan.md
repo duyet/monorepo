@@ -29,8 +29,8 @@ Lệnh
 
 ## Chọn theo cột / dòng
 
-Ấn v và dùng phím di chuyển (jkhl) để chọn vùng text theo dòng
-Ấn Ctrl+v và dùng phím di chuyển (jkhl) để chọn vùng text theo cột
+Ấn v và dùng phím di chuyển (jkhl) để chọn vùng text theo dòng.
+Ấn Ctrl+v và dùng phím di chuyển (jkhl) để chọn vùng text theo cột.
 
 ## Di chuyển cả một cột
 

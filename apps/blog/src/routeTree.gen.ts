@@ -29,6 +29,8 @@ import { Route as SeriesSlugRouteImport } from './routes/series/$slug'
 import { Route as TagTagRouteImport } from './routes/tag/$tag'
 import { Route as YearMonthSlugIndexRouteImport } from './routes/$year/$month/$slug/index'
 import { Route as YearMonthSlugChildRouteImport } from './routes/$year/$month/$slug/$child'
+import { Route as EnYearMonthSlugIndexRouteImport } from './routes/en/$year/$month/$slug/index'
+import { Route as EnYearMonthSlugChildRouteImport } from './routes/en/$year/$month/$slug/$child'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -130,6 +132,16 @@ const YearMonthSlugChildRoute = YearMonthSlugChildRouteImport.update({
   path: '/$year/$month/$slug/$child',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnYearMonthSlugIndexRoute = EnYearMonthSlugIndexRouteImport.update({
+  id: '/en/$year/$month/$slug/',
+  path: '/en/$year/$month/$slug/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnYearMonthSlugChildRoute = EnYearMonthSlugChildRouteImport.update({
+  id: '/en/$year/$month/$slug/$child',
+  path: '/en/$year/$month/$slug/$child',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -152,6 +164,8 @@ export interface FileRoutesByFullPath {
   '/tag/$tag': typeof TagTagRoute
   '/$year/$month/$slug/$child': typeof YearMonthSlugChildRoute
   '/$year/$month/$slug/': typeof YearMonthSlugIndexRoute
+  '/en/$year/$month/$slug/$child': typeof EnYearMonthSlugChildRoute
+  '/en/$year/$month/$slug/': typeof EnYearMonthSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -174,6 +188,8 @@ export interface FileRoutesByTo {
   '/tag/$tag': typeof TagTagRoute
   '/$year/$month/$slug/$child': typeof YearMonthSlugChildRoute
   '/$year/$month/$slug': typeof YearMonthSlugIndexRoute
+  '/en/$year/$month/$slug/$child': typeof EnYearMonthSlugChildRoute
+  '/en/$year/$month/$slug': typeof EnYearMonthSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -197,6 +213,8 @@ export interface FileRoutesById {
   '/tag/$tag': typeof TagTagRoute
   '/$year/$month/$slug/$child': typeof YearMonthSlugChildRoute
   '/$year/$month/$slug/': typeof YearMonthSlugIndexRoute
+  '/en/$year/$month/$slug/$child': typeof EnYearMonthSlugChildRoute
+  '/en/$year/$month/$slug/': typeof EnYearMonthSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -221,6 +239,8 @@ export interface FileRouteTypes {
     | '/tag/$tag'
     | '/$year/$month/$slug/$child'
     | '/$year/$month/$slug/'
+    | '/en/$year/$month/$slug/$child'
+    | '/en/$year/$month/$slug/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -243,6 +263,8 @@ export interface FileRouteTypes {
     | '/tag/$tag'
     | '/$year/$month/$slug/$child'
     | '/$year/$month/$slug'
+    | '/en/$year/$month/$slug/$child'
+    | '/en/$year/$month/$slug'
   id:
     | '__root__'
     | '/'
@@ -265,6 +287,8 @@ export interface FileRouteTypes {
     | '/tag/$tag'
     | '/$year/$month/$slug/$child'
     | '/$year/$month/$slug/'
+    | '/en/$year/$month/$slug/$child'
+    | '/en/$year/$month/$slug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -286,6 +310,8 @@ export interface RootRouteChildren {
   TagTagRoute: typeof TagTagRoute
   YearMonthSlugChildRoute: typeof YearMonthSlugChildRoute
   YearMonthSlugIndexRoute: typeof YearMonthSlugIndexRoute
+  EnYearMonthSlugChildRoute: typeof EnYearMonthSlugChildRoute
+  EnYearMonthSlugIndexRoute: typeof EnYearMonthSlugIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -430,6 +456,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof YearMonthSlugChildRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/$year/$month/$slug/': {
+      id: '/en/$year/$month/$slug/'
+      path: '/en/$year/$month/$slug'
+      fullPath: '/en/$year/$month/$slug/'
+      preLoaderRoute: typeof EnYearMonthSlugIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/$year/$month/$slug/$child': {
+      id: '/en/$year/$month/$slug/$child'
+      path: '/en/$year/$month/$slug/$child'
+      fullPath: '/en/$year/$month/$slug/$child'
+      preLoaderRoute: typeof EnYearMonthSlugChildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -475,16 +515,9 @@ const rootRouteChildren: RootRouteChildren = {
   TagTagRoute: TagTagRoute,
   YearMonthSlugChildRoute: YearMonthSlugChildRoute,
   YearMonthSlugIndexRoute: YearMonthSlugIndexRoute,
+  EnYearMonthSlugChildRoute: EnYearMonthSlugChildRoute,
+  EnYearMonthSlugIndexRoute: EnYearMonthSlugIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

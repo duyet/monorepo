@@ -6,6 +6,12 @@ import { Link } from "@tanstack/react-router";
 import { postParams } from "@/lib/post-params";
 import { tw } from "@/lib/tw";
 
+/** Day and month, plus the year when the post is not from the current year. */
+export function postListDate(date: Date, now = new Date()): string {
+  const sameYear = date.getFullYear() === now.getFullYear();
+  return dateFormat(date, sameYear ? "dd MMM" : "dd MMM yyyy");
+}
+
 /** Posts as rows, one block per year with the year above it. Newest first. */
 export function PostsByYear({
   postsByYear,
@@ -50,7 +56,7 @@ export function PostsByYear({
                 <Row
                   title={post.title}
                   desc={post.category}
-                  meta={dateFormat(new Date(post.date), "dd MMM")}
+                  meta={postListDate(new Date(post.date))}
                 />
               </Link>
             ))}

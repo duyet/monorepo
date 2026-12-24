@@ -95,7 +95,7 @@ function test(fruit, quantity) {
 }
 ```
 
-## 3. Sử dụng tham số mặc định trong function (default function parameters) và Detructuring
+## 3. Sử dụng tham số mặc định trong function (default function parameters) và Destructuring
 
 Ví dụ với đoạn code sau, trong ES5 chắc hẳn bạn đã từng phải rất khó chịu khi luôn phải check xem giá trị của tham số trong function có phải là null / undefined hay không.
 
@@ -146,10 +146,10 @@ test({}) // unknown
 test({ name: 'apple', color: 'red' }) // apple
 ```
 
-Trong ví dụ trên, chúng ta muốn in fruit name ra nếu tồn tại, ngược lại in `'unknown'`. Chúng ta có thể tránh việc sử dụng `fruit && fruit.name` bằng cách sử dụng default function parameter và destructing.
+Trong ví dụ trên, chúng ta muốn in fruit name ra nếu tồn tại, ngược lại in `'unknown'`. Chúng ta có thể tránh việc sử dụng `fruit && fruit.name` bằng cách sử dụng default function parameter và destructuring.
 
 ```js
-// destructing - get name property only
+// destructuring - get name property only
 // assign default empty object {}
 function test({ name } = {}) {
   console.log(name || 'unknown')
@@ -161,7 +161,7 @@ test({}) // unknown
 test({ name: 'apple', color: 'red' }) // apple
 ```
 
-Khi cần thuộc tính name trong object `fruit`, ta destruct sử dụng `{name}`, sau đó sử dụng biến `name` trong function thay vì `fruit.name`
+Khi cần thuộc tính name trong object `fruit`, ta destructure bằng `{name}`, sau đó sử dụng biến `name` trong function thay vì `fruit.name`
 
 ## 4. Sử dụng Map / Object Literal thay vì lệnh switch
 
@@ -202,7 +202,7 @@ function test(color) {
 }
 ```
 
-Mặc khác bạn có thể sử dụng [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) trong Javascript ES2015 (cho phép lưu trữ key-value):
+Mặt khác bạn có thể sử dụng [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) trong Javascript ES2015 (cho phép lưu trữ key-value):
 
 ```js
 function test(color) {
@@ -275,7 +275,7 @@ function test() {
 }
 ```
 
-`Array.some` kiểm tra array xem có ít nhất 1 phần tử nào đó điều kiện hay không.
+`Array.some` kiểm tra array xem có ít nhất 1 phần tử nào đó thỏa điều kiện hay không.
 
 ```js
 function test() {

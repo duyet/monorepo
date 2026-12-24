@@ -39,7 +39,7 @@ Shuffle files and cached data are migrated to another executor. We can also conf
 
 # How to enable this?
 
-We need to config the the **Spark configs** to turn it on
+We need to config the **Spark configs** to turn it on
 
 - `spark.decommission.enabled`: When decommission enabled, Spark will try its best to shutdown the executor gracefully.
 - `spark.storage.decommission.rddBlocks.enabled`: Whether to transfer RDD blocks during block manager decommissioning
@@ -47,9 +47,9 @@ We need to config the the **Spark configs** to turn it on
 - `spark.storage.decommission.enabled`: Whether to decommission the block manager when decommissioning executor.
 - `spark.storage.decommission.fallbackStorage.path`: The location for fallback storage during block manager decommissioning. For example, `s3a://spark-storage/`. In case of empty, fallback storage is disabled. The storage should be managed by TTL because Spark will not clean it up.
 
-Please referring to the [source code](https://github.com/apache/spark/blob/2e31e2c5f30742c312767f26b17396c4ecfbef72/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1954) to look at the other available configurations.
+Please refer to the [source code](https://github.com/apache/spark/blob/2e31e2c5f30742c312767f26b17396c4ecfbef72/core/src/main/scala/org/apache/spark/internal/config/package.scala#L1954) to look at the other available configurations.
 
-Install **Node Termination Event Handler** to the Kubernetes Cluster. Please looking into projects for:
+Install **Node Termination Event Handler** to the Kubernetes Cluster. Please look into projects for:
 
 - AWS: https://github.com/aws/aws-node-termination-handler
 - GCP: https://github.com/GoogleCloudPlatform/k8s-node-termination-handler

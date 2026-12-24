@@ -15,7 +15,7 @@ slug: /2020/05/spark-on-k8s
 description: Spark can run on clusters managed by Kubernetes. This feature makes use of native Kubernetes scheduler that has been added to Spark.
 ---
 
-Most of the big data applications need multiple services likes HDFS, YARN, Spark and their clusters.
+Most of the big data applications need multiple services like HDFS, YARN, Spark and their clusters.
 Solutions like EMR, Databricks etc help us to simplify the deployment. But then users will be locked into those specific services. These distributed systems require a cluster-management system to handle tasks such as checking node health and scheduling jobs. With the Apache Spark, you can run it like a scheduler YARN, Mesos, standalone mode or now Kubernetes, which is now experimental.
 
 There are many ways to deploy Spark Application on Kubernetes:
@@ -78,11 +78,11 @@ $ helm repo add spark-operator https://googlecloudplatform.github.io/spark-on-k8
 $ helm install spark-operator spark-operator/spark-operator --namespace spark-operator --create-namespace
 ```
 
-This will install the Kubernetes Operator for Apache Spark into the namespace `spark-operator`. The operator by default watches and handles SparkApplications in every namespaces.
+This will install the Kubernetes Operator for Apache Spark into the namespace `spark-operator`. The operator by default watches and handles SparkApplications in every namespace.
 
 ![](/media/2020/spark-on-k8s/spark-operator-architecture-diagram.png)
 
-To config the Spark Application, we defines an YAML file:
+To configure the Spark Application, we define a YAML file:
 
 ```yaml
 # spark-pi.yaml
@@ -141,7 +141,7 @@ Refs:
 ## 3. Using Livy
 
 Apache Livy is a service that enables easy interaction with a Spark cluster over a REST interface.
-The cons is that Livy is written for Yarn. But Yarn is just Yet Another resource manager with containers abstraction adaptable to the Kubernetes concepts. Under the hood Livy parses POSTed configs and does `spark-submit` for you, bypassing other defaults configured for the Livy server.
+The con is that Livy is written for Yarn. But Yarn is just Yet Another resource manager with containers abstraction adaptable to the Kubernetes concepts. Under the hood Livy parses POSTed configs and does `spark-submit` for you, bypassing other defaults configured for the Livy server.
 
 The high-level architecture of Livy on Kubernetes is the same as for Yarn.
 
@@ -195,7 +195,7 @@ or the Livy REST API:
 k exec livy-0 -- curl -s http://localhost:8998/batches/$BATCH_ID | jq
 ```
 
-With Livy, we can easy to integrate with [Apache Airflow](/tag/airflow/) to manage Spark Jobs on Kubernetes at scale.
+With Livy, we can easily integrate with [Apache Airflow](/tag/airflow/) to manage Spark Jobs on Kubernetes at scale.
 
 Refs: https://github.com/jahstreet/spark-on-kubernetes-helm
 
@@ -204,5 +204,5 @@ Refs: https://github.com/jahstreet/spark-on-kubernetes-helm
 Since `spark-submit` is built into Apache Spark, it’s easy to use and has well-documented configuration options. It is particularly well-suited for submitting Spark jobs in an isolated manner in development or production, and it allows you to build your own tooling around it if that serves your purposes. You could use it to integrate directly with a job flow tool (e.g. [Apache AirFlow](https://github.com/apache/airflow/blob/master/airflow/contrib/operators/spark_submit_operator.py), Apache Livy). Although easy to use, spark-submit lacks functionalities like supporting basic operations for job management.
 
 If you want to manage your Spark jobs with one tool in a declarative way with some unique management and monitoring features, the Operator is the best available solution.
-You can manage your Spark Jobs by [GitOps workflows](https://www.weave.works/technologies/gitops/) like the Fluxcd does.
+You can manage your Spark Jobs by [GitOps workflows](https://www.weave.works/technologies/gitops/) like Fluxcd does.
 It saves you effort in monitoring the status of jobs, looking for logs, and keeping track of job versions. This last point is especially crucial if you have a lot of users and many jobs run in your cluster at any given time.

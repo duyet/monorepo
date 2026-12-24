@@ -95,7 +95,7 @@ Let’s explore a few of these evolving elements below.
 
 ## 1. Minimal texture
 
-Designers will expand from stark background styles to include a more pale or almost unnoticeable texture with a aesthetic plan that is minimal in every other way. This breakaway from a purely minimalist style still has roots in simplicity, but with a little more visual variety.
+Designers will expand from stark background styles to include a more pale or almost unnoticeable texture with an aesthetic plan that is minimal in every other way. This breakaway from a purely minimalist style still has roots in simplicity, but with a little more visual variety.
 
 ![](https://4.bp.blogspot.com/-cOwBQG-OpdQ/VXCCks0dSxI/AAAAAAAACiA/CsTfcNzKiDg/s1600/ezorzi-520x302.png)
 

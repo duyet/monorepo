@@ -27,7 +27,7 @@ Batch layer sẽ tính toán bộ data lại một lần nữa, vào cuối mỗ
 được chính xác và tối ưu hóa để lưu trữ lâu dài.
 
 Hệ thống được triển khai trên Kubernetes Cluster bao gồm nhiều thành phần.
-Một số thành phần có thể kể đến như: _API Ingession_, [_CDC_](https://debezium.io),
+Một số thành phần có thể kể đến như: _API Ingestion_, [_CDC_](https://debezium.io),
 [_Kafka Connector_](https://docs.confluent.io/platform/current/connect/index.html),
 các _Parser_ và _Transformer_ xử lý raw data.
 [**Apache Airflow**](https://airflow.apache.org/) và [**Apache Spark**](https://spark.apache.org/)
@@ -91,11 +91,11 @@ team bắt đầu nghĩ đến việc deploy Spark Jobs trên Kubernetes thay v�
   - [Request/Limit](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/): điều chỉnh hay giới hạn resources (mem, cpu), số lượng Pod cho mỗi Spark Application.
   - [Namespace](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/): Kubernetes Namespace còn cho phép phân quyền cho các team, các môi trường với lượng resources xác định nữa (e.g. namespace: `data-prod`, `data-stag`, `data-dev`, …)
   - Tận dụng được [Kubernetes Autoscaler](https://github.com/kubernetes/autoscaler) và có khả năng scale-to-zero.
-  - [Node Selector và Affinity](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/): cho phép chọn loại Node tùy theo tính chất của Jobs đó, ví dụ một số Jobs cần nhiều Mem, trong khi một khố Jobs khác cần nhiều CPU.
+  - [Node Selector và Affinity](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/): cho phép chọn loại Node tùy theo tính chất của Jobs đó, ví dụ một số Jobs cần nhiều Mem, trong khi một số Jobs khác cần nhiều CPU.
 
 # 2. Spark on Kubernetes - Livy
 
-Kể từ 2.3.x là Spark đã hỗ trợ chạy trên cluster quản lý bởi Kubernetes. Chúng ta có thể submit một Spark Application bất kỳ trực tiếp bằng cách sử dụng `spark-submit` trên comand line, chỉ cần thay `--master` đến địa chỉ của Kubernetes `k8s://<api_server_host>:<k8s-apiserver-port>`
+Kể từ 2.3.x là Spark đã hỗ trợ chạy trên cluster quản lý bởi Kubernetes. Chúng ta có thể submit một Spark Application bất kỳ trực tiếp bằng cách sử dụng `spark-submit` trên command line, chỉ cần thay `--master` đến địa chỉ của Kubernetes `k8s://<api_server_host>:<k8s-apiserver-port>`
 
 Ví dụ để chạy Spark Pi trên Cluster mode, hãy xem ví dụ sau:
 
@@ -118,7 +118,7 @@ Nhu cầu để có thể submit một loạt jobs hàng ngày, team sử dụng
 
 Team sử dụng Livy, đây là một service cho phép tương tác với Spark Cluster thông qua RESTful API. Livy đã từng được sử dụng trên EMR, ở Kubernetes chỉ cần deploy Livy thông qua Helm một cách dễ dàng. Xem thêm cách cài đặt Livy ở đây. Để trigger Livy có nhiều cách, team sử dụng Airflow như là một scheduler, có nhiều loại DAGs tùy vào tính chất của mỗi Jobs, các DAG sẽ trigger Livy, theo dõi trạng thái của Jobs đó cũng thông qua API, retry hoặc alert khi cần thiết. DAG cũng có nhiệm vụ kiểm tra dữ liệu (data validation) kết quả đầu ra (output) cho mỗi jobs.
 
-Tuy nhiên lại có một số điểm hạn chế như do delay từ Airflow Scheduler, Livy cũng dễ bị stuck. Nếu một jobs chạy lâu nhưng Livy bị restart thì Jobs đó cũng bị ảnh hưởng theo. Team quyết định nâng cấp.
+Tuy nhiên lại có một số điểm hạn chế như do delay từ Airflow Scheduler, Livy cũng dễ bị stuck. Nếu một job chạy lâu nhưng Livy bị restart thì Jobs đó cũng bị ảnh hưởng theo. Team quyết định nâng cấp.
 
 # 3. Spark on Kubernetes - Apache Spark Operator
 
@@ -142,7 +142,7 @@ Spark Operator là một Kubernetes Operator được thiết kế cho Spark nh�
 
 Để tìm hiểu thêm bạn có thể xem qua về [Design](https://github.com/GoogleCloudPlatform/spark-on-k8s-operator/blob/master/docs/design.md), [API Specification](https://github.com/GoogleCloudPlatform/spark-on-k8s-operator/blob/master/docs/user-guide.md), và [User Guide](https://github.com/GoogleCloudPlatform/spark-on-k8s-operator/blob/master/docs/user-guide.md) trên Github.
 
-Ví dụ để cài đặt Spark Operator trên namespace `spark-jobs` thông qua Helm chart, ở đây mình bật tính năng `webhook`. Tùy vào hệ thống quản lý của bạn mà có thể cài đặt thông quan FluxCD hay ArgoCD, ở đây mình sử dụng `helm` cli đơn giản cho việc minh họa:
+Ví dụ để cài đặt Spark Operator trên namespace `spark-jobs` thông qua Helm chart, ở đây mình bật tính năng `webhook`. Tùy vào hệ thống quản lý của bạn mà có thể cài đặt thông qua FluxCD hay ArgoCD, ở đây mình sử dụng `helm` cli đơn giản cho việc minh họa:
 
 ```bash
 helm repo add spark-operator https://googlecloudplatform.github.io/spark-on-k8s-operator
@@ -155,7 +155,7 @@ helm install spark-operator \
 
 ## 3.2. Spark Submit Worker
 
-Một `SparkApplication` có về cơ bản là một resource CRD, có thể được apply vào cluster bằng `kubectl`, như ví dụ dưới đây:
+Một `SparkApplication` về cơ bản là một resource CRD, có thể được apply vào cluster bằng `kubectl`, như ví dụ dưới đây:
 
 ```yaml
 # spark-pi.yaml
@@ -212,7 +212,7 @@ Spark Jobs UI hay Spark Jobs Dashboard là một Web UI để quản lý Spark J
 - Liệt kê mọi Spark Jobs artifacts
 - Xem nội dung của từng Spark Application YAML files
 - Xem thông tin status của mỗi Scheduled Spark Application như là `scheduleStatus`, `lastRun`, `nextRun`, ...
-- Kiểm tra nhanh dữ liệu output (basic data validation) cho mỗi jobs theo interval của Jobs đó. Ví dụ một jobs theo ngày (daily), UI sẽ kiểm tra mỗi ngày xem có data của ngày hôm đó có hợp lệ không.
+- Kiểm tra nhanh dữ liệu output (basic data validation) cho mỗi job theo interval của Jobs đó. Ví dụ một job theo ngày (daily), UI sẽ kiểm tra mỗi ngày xem data của ngày hôm đó có hợp lệ không.
 - Thống kê cơ bản như số Jobs đang chạy, đang pending, số lượng Jobs lỗi, resources (CPU/Memory) sử dụng, …
 - Backfill: có thể trigger chạy lại cho một hoặc nhiều jobs, một ngày hoặc nhiều ngày.
 
@@ -251,7 +251,7 @@ helm install stable/spark-history-server \
 
 # 4. Performance Tuning on Kubernetes
 
-Có rất nhiều tối ưu được được thực hiện do tính chất Spark trên Kubernetes + AWS sẽ có chút khác biệt với Spark trên YARN.
+Có rất nhiều tối ưu được thực hiện do tính chất Spark trên Kubernetes + AWS sẽ có chút khác biệt với Spark trên YARN.
 Một số có thể kể đến mà bạn có thể xem thêm ở đây
 [Spark on Kubernetes Performance Tuning](/2021/04/spark-kubernetes-performance-tuning.html) hoặc dễ dàng tìm kiếm trên Google:
 

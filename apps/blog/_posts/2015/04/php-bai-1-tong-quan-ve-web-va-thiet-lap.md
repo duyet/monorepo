@@ -42,7 +42,7 @@ Vậy theo như trên, thì để có 1 trang web hoàn chỉnh chúng ta cần 
 - Ngôn ngữ PHP để xử lý.
 - Ngôn ngữ để truy vấn cơ sở dữ liệu (chúng ta sẽ được học MySQL)
 - Ngôn ngữ cấu trúc siêu văn bản HTML (là kết quả trả về cho trình duyệt do PHP xử lý tạo ra)
-- Một chút CSS (để định dang màu sắc, bố cục, … trang web), Javascript.
+- Một chút CSS (để định dạng màu sắc, bố cục, … trang web), Javascript.
 
 Sau đây là các khái niệm cơ bản:
 
@@ -71,13 +71,13 @@ Sau đây là các khái niệm cơ bản:
 
 ## Cách cài đặt Web Server trên máy Localhost
 
-Một Web Server được cấu thành từ hiều thứ như Apache, PHP, MySQL, …. được cài đặt trên Server.
+Một Web Server được cấu thành từ nhiều thứ như Apache, PHP, MySQL, …. được cài đặt trên Server.
 
 Để thuận tiện học thiết kế web, chúng ta cài đặt máy tính của mình chương trình web server để máy tính của mình trở thành một localhost nhằm upload các website và xem các trang web. Sau đây mình sẽ hướng dẫn sử dụng bộ công cụ XAMPP để tạo 1 localhost.
 
 ## Cài đặt XAMPP trên Windows
 
-Do đa số mọi người sử dụng Window, còn ai sử dụng Linux thì các bạn contacts mình hoặc đợi bài hướng dẫn chi tiết sau nha.
+Do đa số mọi người sử dụng Windows, còn ai sử dụng Linux thì các bạn contacts mình hoặc đợi bài hướng dẫn chi tiết sau nha.
 
 XAMPP là 1 bộ cài sẵn PHP + Apache + MySQL + Perl, chỉ cần cài XAMPP vào là đã có ngay 1 Web Server để học PHP.
 

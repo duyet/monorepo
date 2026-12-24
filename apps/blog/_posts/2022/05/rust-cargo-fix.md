@@ -24,7 +24,7 @@ $ cargo fix
 ```
 
 For example from
-[The edition book](https://doc.rust-lang.org/edition-guide/editions/transitioning-an-existing-project-to-a-new-edition.html), transitioning from the 2015 edition to the 2018 edition. This code bellow uses an anonymous parameter, that `i32`, This is [not supported in Rust 2018](https://doc.rust-lang.org/edition-guide/rust-2018/trait-fn-parameters.html), so this would fail to compile.
+[The edition book](https://doc.rust-lang.org/edition-guide/editions/transitioning-an-existing-project-to-a-new-edition.html), transitioning from the 2015 edition to the 2018 edition. This code below uses an anonymous parameter, that `i32`. This is [not supported in Rust 2018](https://doc.rust-lang.org/edition-guide/rust-2018/trait-fn-parameters.html), so this would fail to compile.
 
 ```rust
 trait Foo {

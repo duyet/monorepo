@@ -12,7 +12,7 @@ description: Mặc dù hiện nay MXH đang thay thế dần nền tảng bloggi
 
 Mặc dù hiện nay MXH đang thay thế dần nền tảng blogging, blog có dấu hiệu đang chết dần, thì vẫn có hàng trăm nghìn người đang sử dụng blog trong năm qua. Theo thống kê của The Next Web, có 20 nền tảng được blogger hay publisher chọn dùng nhiều nhất trong năm 2015.
 
-Trong danh sách này dĩ nhiên là sẽ có Wordpress, một nền tảng vô cùng phổ biến hiện nay.
+Trong danh sách này dĩ nhiên là sẽ có WordPress, một nền tảng vô cùng phổ biến hiện nay.
 Ghost đang dần phát triển, Ghost là nền tảng Blog được xây dựng trên Nodejs, với phong cách thiết kế tối giản nhất có thể, nhưng đầy đủ và cực kì chuyên nghiệp.
 
 Sau đây là danh sách:

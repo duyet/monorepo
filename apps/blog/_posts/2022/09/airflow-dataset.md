@@ -10,10 +10,10 @@ tags:
 slug: /2022/09/airflow-dataset
 thumbnail: https://i.imgur.com/oESqHNY.png
 twitterCommentUrl: https://twitter.com/search?q=https%3A%2F%2Fblog.duyet.net%2F2022%2F09%2Fairflow-dataset.html
-description: Airflow since 2.4, in addition to scheduling DAGs based upon time, they can also be scheduled based upon a task updating a dataset. This will change the way you schedule DAGs.
+description: Since Airflow 2.4, in addition to scheduling DAGs based upon time, they can also be scheduled based upon a task updating a dataset. This will change the way you schedule DAGs.
 ---
 
-Airflow since 2.4, in addition to scheduling DAGs based upon time, they can also be scheduled based upon a task updating a dataset. This will change the way you schedule DAGs.
+Since Airflow 2.4, in addition to scheduling DAGs based upon time, they can also be scheduled based upon a task updating a dataset. This will change the way you schedule DAGs.
 
 An Airflow dataset is a stand-in for a logical grouping of data. Datasets may be updated by upstream “producer” tasks, and dataset updates contribute to scheduling downstream “consumer” DAGs.
 
@@ -61,7 +61,7 @@ dataset = Dataset('s3://dag/output.txt')
 dataset = Dataset('/tmp/output.txt')
 ```
 
-Airflow makes no assumptions about the data represented by the URI's content or location. It is treated as a string, therefore using regular expressions (e.g., input `d+.csv`) or file glob patterns (e.g., input `2022*.csv`) to construct several datasets from a single declaration would failed. It is not necessary for the identifier to be an absolute URI; it can be a scheme-less, relative URI, or even a simple path or string:
+Airflow makes no assumptions about the data represented by the URI's content or location. It is treated as a string, therefore using regular expressions (e.g., input `\d+.csv`) or file glob patterns (e.g., input `2022*.csv`) to construct several datasets from a single declaration would fail. It is not necessary for the identifier to be an absolute URI; it can be a scheme-less, relative URI, or even a simple path or string:
 
 ```python
 # invalid datasets:

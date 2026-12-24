@@ -14,7 +14,7 @@ category: Javascript
 description:
 ---
 
-Javascript Weekly #9: Date-DNS, chi tiết về các bản cập nhật mới của V8, React và Angular.
+Javascript Weekly #9: date-fns, chi tiết về các bản cập nhật mới của V8, React và Angular.
 
 ![](https://2.bp.blogspot.com/-3n1yGifwJdY/WEtxXVdp38I/AAAAAAAAgt4/ijum1QPHo6ENxNmPawMuGeKyxKfw2tfEACLcB/s1600/Screenshot%2Bfrom%2B2016-12-10%2B10-06-59.png)
 
@@ -22,7 +22,7 @@ Javascript Weekly #9: Date-DNS, chi tiết về các bản cập nhật mới c�
 
 ![](https://3.bp.blogspot.com/-yLDLAdbx6Og/WEtt2bAUIoI/AAAAAAAAgtY/GX4RTsrbst4kkRpLzvt2b69VfZxF1ODRwCK4B/s320/14921202.png)
 
-date-fns là thư viện cực kỳ mạnh xử lý datetime trong JS. Được ví như "lodash for dates", thư viện này có hơn 140 hàm khác nhau để tương tác và xử lý thời gian cực mạnh (như e.g. distanceinWords, addDays, isSameWeek, differenceInHours, ...)
+date-fns là thư viện cực kỳ mạnh xử lý datetime trong JS. Được ví như "lodash for dates", thư viện này có hơn 140 hàm khác nhau để tương tác và xử lý thời gian cực mạnh (như e.g. distanceInWords, addDays, isSameWeek, differenceInHours, ...)
 LESHA KOSS ET AL.
 
 ## [What's New in V8 5.6, Now in Beta](http://v8project.blogspot.com/2016/12/v8-release-56.html?utm_source=duyetdev.com&utm_medium=blog)
@@ -42,5 +42,5 @@ Angular 1.6 mới ra mắt kèm theo nhiều cải tiến mới. Để tận d�
 
 ![](https://2.bp.blogspot.com/-YBprkUHpWlw/WEtwYLcstlI/AAAAAAAAgt0/mek0Pr9mFA078DpQZSsMIk3c6n0DhEFLQCLcB/s1600/Screenshot%2Bfrom%2B2016-12-10%2B10-02-40.png)
 
-React Native hiện đang phát triển rất mạnh mẽ, được nhiều lập trình viên Mobile hướng đến. Những ai mới muốn học đòi hỏi phải thiết lập cấu hình và devices phức tạp. React Native Express giúp bạn học React Native trực tiếp ngay trên Website nhanh chóng mà không cần phải cấu hình gì cả.
+React Native hiện đang phát triển rất mạnh mẽ, được nhiều lập trình viên Mobile hướng đến. Những ai mới muốn học phải thiết lập cấu hình và devices phức tạp. React Native Express giúp bạn học React Native trực tiếp ngay trên Website nhanh chóng mà không cần phải cấu hình gì cả.
 REACT NATIVE EXPRESS

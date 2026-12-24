@@ -10,12 +10,12 @@ tags:
   - ClickHouse on Kubernetes
 slug: /2024/05/clickhouse-mergetree
 thumbnail: /media/2024/05/clickhouse-mergetree-parts-merge.png
-description: After starting this series ClickHouse on Kubernetes, you can now configure your first single-node ClickHouse server. Let's dive into creating your first table and understanding the basic concepts behind the ClickHouse engine, its data storage, and some cool features
+description: After starting this series ClickHouse on Kubernetes, you can now configure your first single-node ClickHouse server. Let's dive into creating your first table and understanding the basic concepts behind the ClickHouse engine, its data storage, and some cool features.
 twitterCommentUrl: https://x.com/search?q=https%3A%2F%2Fblog.duyet.net%2F2024%2F05%2Fclickhouse-mergetree.html
 ---
 
 After starting this series [ClickHouse on Kubernetes](https://blog.duyet.net/2024/03/clickhouse-on-kubernetes.html), you can now configure your first single-node ClickHouse server.
-Let's dive into creating your first table and understanding the basic concepts behind the ClickHouse engine, its data storage, and some cool features
+Let's dive into creating your first table and understanding the basic concepts behind the ClickHouse engine, its data storage, and some cool features.
 
 - [Creating a Basic Table](#creating-a-basic-table)
 - [MergeTree Engine](#mergetree-engine)
@@ -104,7 +104,7 @@ SELECT * FROM events;
 └─────────────────────┴────────────┴─────────┴────────────┴───────┘
 ```
 
-`event_date` is automatic assign by the `DEFAULT toDate(event_time)`. It is also possible to use `DEFAULT` keyword to insert default values:
+`event_date` is automatically assigned by the `DEFAULT toDate(event_time)`. It is also possible to use `DEFAULT` keyword to insert default values:
 
 ```sql
 INSERT INTO events VALUES (now(), DEFAULT, 333, 'click', '/insights')
@@ -139,7 +139,7 @@ WHERE database = 'default' AND table = 'events'
 
 ![](/media/2024/05/clickhouse-mergetree-table-parts.png)
 
-Data is not merged yet, there is many to make it happens like `OPTIMIZE` table:
+Data is not merged yet. There are many ways to make it happen, like `OPTIMIZE` table:
 
 ```sql
 OPTIMIZE TABLE default.events FINAL
@@ -147,7 +147,7 @@ OPTIMIZE TABLE default.events FINAL
 
 ![](/media/2024/05/clickhouse-mergetree-table-parts-after-merged.png)
 
-ClickHouse will merge into new part `202405_1_2_1` mark it as **active** part, and **inactive** will be clean up later.
+ClickHouse will merge into the new part `202405_1_2_1`, mark it as the **active** part, and **inactive** parts will be cleaned up later.
 
 ### Insert by FORMAT
 
@@ -179,7 +179,7 @@ Some common formats for Input and Output data
 
 # UNDROP 🤯
 
-Like every other database engine, you can DROP one or more tables, but you can even `UNDROP` them within up to 8 minutes (by default, can be adjusted using the `database_atomic_delay_before_drop_table_sec` setting).
+Like every other database engine, you can DROP one or more tables, but you can even `UNDROP` them for up to 8 minutes (by default, can be adjusted using the `database_atomic_delay_before_drop_table_sec` setting).
 
 ```sql
 DROP TABLE events;
@@ -265,7 +265,7 @@ SELECT event_type, COUNT() FROM events GROUP BY 1;
 
 The value is repeated. Consider using [`Enum`](https://clickhouse.com/docs/en/sql-reference/data-types/enum) when you have a handful of unique values or [`LowCardinality`](https://clickhouse.com/docs/en/sql-reference/data-types/lowcardinality) when you have up to 10,000 unique values (e.g. `click`, `pageview`,...) of a column.
 
-Let’s look at how `event_type` column are stored
+Let’s look at how the `event_type` column is stored
 
 ```sql
 SELECT
@@ -314,7 +314,7 @@ ORDER BY column ASC
 └────────────┴────────────────────────┴────────────┴──────────────┴─────────────┴───────────┘
 ```
 
-The storage size has been reduced **x7 times**, and compressed is just now only **151 KiB**. In some case you even get better compr_ratio. This also improved query performance:
+The storage size has been reduced **7×**, and the compressed size is now only **151 KiB**. In some cases you even get a better compr_ratio. This also improved query performance:
 
 ```diff
 SELECT event_type, COUNT() FROM events GROUP BY 1;
