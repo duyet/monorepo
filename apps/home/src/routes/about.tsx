@@ -1,8 +1,7 @@
 import { Reveal } from "@duyet/components";
-import { ArtCanvas } from "@duyet/components/art/ArtCanvas";
-import { type ArtName, SITE_ARTS } from "@duyet/components/art/arts";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { AtelierMark } from "../components/about/AtelierMark";
 import {
   elsewhere,
   experienceYears,
@@ -106,27 +105,15 @@ export const Route = createFileRoute("/about")({
   }),
 });
 
-/** A short picture between blocks, so the sections stay easy to tell apart. */
-function AboutBand({ name }: { name: ArtName }) {
-  return (
-    <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-10">
-      <ArtCanvas
-        art={SITE_ARTS[name]}
-        look="band"
-        play="hover"
-        className="h-16 sm:h-24"
-      />
-    </div>
-  );
-}
-
 function AboutPage() {
   return (
     <div>
       <section>
-        <div className={`${tw.wrap} pt-12`}>
+        <div
+          className={`${tw.wrap} grid items-stretch gap-8 pt-12 md:grid-cols-[minmax(0,40rem)_15rem]`}
+        >
           <Reveal>
-            <div className="min-w-0 max-w-[40rem]">
+            <div className="min-w-0">
               <p className={tw.eyebrow}>About</p>
               <h1 className={`${tw.pageTitle} mb-7`}>
                 Data platforms, warehouses, and the workflows on top.
@@ -162,12 +149,22 @@ function AboutPage() {
               </div>
             </div>
           </Reveal>
+          <AtelierMark
+            variant="collage"
+            palette="Clay"
+            seed={3}
+            className="block h-40 md:h-full md:min-h-64"
+          />
         </div>
       </section>
 
-      <AboutBand name="slide" />
-
-      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-8">
+      <section className="mx-auto grid max-w-[var(--rd-maxw)] items-stretch gap-6 px-[var(--rd-pad)] pt-12 md:grid-cols-[9.5rem_minmax(0,1fr)]">
+        <AtelierMark
+          variant="dots"
+          palette="Sage"
+          seed={11}
+          className="block h-24 md:h-full md:min-h-28"
+        />
         <Reveal>
           <div className="grid gap-8 sm:grid-cols-2">
             <article>
@@ -182,17 +179,25 @@ function AboutPage() {
         </Reveal>
       </section>
 
-      <AboutBand name="gauge" />
-
-      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-8">
+      <section className="mx-auto grid max-w-[var(--rd-maxw)] items-start gap-6 px-[var(--rd-pad)] pt-12 md:grid-cols-[minmax(0,1fr)_11rem]">
         <Reveal>
           <VibeCodingBento techStack={techStack} />
         </Reveal>
+        <AtelierMark
+          variant="astrolabe"
+          palette="Slate"
+          seed={19}
+          className="block h-28 md:h-44"
+        />
       </section>
 
-      <AboutBand name="circuit" />
-
-      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-8">
+      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12">
+        <AtelierMark
+          variant="grid"
+          palette="Clay"
+          seed={23}
+          className="mb-6 block h-20"
+        />
         <Reveal>
           <ExpertiseGrid
             expertise={expertise}
@@ -201,9 +206,13 @@ function AboutPage() {
         </Reveal>
       </section>
 
-      <AboutBand name="garden" />
-
-      <section className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-8">
+      <section className="mx-auto grid max-w-[var(--rd-maxw)] items-start gap-6 px-[var(--rd-pad)] pt-12 md:grid-cols-[7.5rem_minmax(0,1fr)]">
+        <AtelierMark
+          variant="dots"
+          palette="Slate"
+          seed={29}
+          className="block h-20 md:h-28"
+        />
         <Reveal>
           <ElsewhereCards elsewhere={elsewhere} />
         </Reveal>
