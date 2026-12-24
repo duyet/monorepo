@@ -79,7 +79,7 @@ export function PostHero({
 
   return (
     <header className="pt-12">
-      <h1 className="relative left-1/2 w-[min(52rem,calc(100vw-1rem))] -translate-x-1/2 text-center text-[clamp(2.35rem,6.2vw,3.5rem)] font-medium leading-[0.98] tracking-[-0.045em] text-balance text-[var(--rd-text)]">
+      <h1 className="relative left-1/2 w-[min(52rem,calc(100vw-1rem))] -translate-x-1/2 text-center text-[clamp(1.5rem,3.1vw,1.75rem)] font-medium leading-[0.98] tracking-[-0.045em] text-balance text-[var(--rd-text)]">
         {post.title}
       </h1>
 
