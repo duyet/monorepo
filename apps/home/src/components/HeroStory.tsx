@@ -20,7 +20,34 @@ export function HeroStory() {
       </p>
       <p className="m-0">
         On the side I try a lot of ideas. Some run well. Some die quickly. I
-        keep shipping anyway.
+        keep building anyway, and I still ship updates almost every day. My{" "}
+        <a
+          href="https://github.com/duyet"
+          className={tw.ulink}
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub
+        </a>{" "}
+        is mostly a 24/7 shipping status, so follow me on{" "}
+        <a
+          href="https://x.com/_duyet"
+          className={tw.ulink}
+          target="_blank"
+          rel="noreferrer"
+        >
+          X
+        </a>{" "}
+        and{" "}
+        <a
+          href="https://linkedin.com/in/duyet"
+          className={tw.ulink}
+          target="_blank"
+          rel="noreferrer"
+        >
+          LinkedIn
+        </a>
+        .
       </p>
     </div>
   );
