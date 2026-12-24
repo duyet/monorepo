@@ -1,11 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ArtLayer } from "../lib/code-mix";
 
-interface ArtModule {
+export interface ArtModule {
   draw: (
     canvas: HTMLCanvasElement,
     options: Record<string, unknown>
   ) => () => void;
+  create: (options: {
+    pattern: string;
+    variant?: string;
+    palette?: string;
+    seed?: number;
+    grain?: number;
+    w: number;
+    h: number;
+  }) => { frame: (ctx: CanvasRenderingContext2D, t?: number) => void };
 }
 
 let artModule: Promise<ArtModule> | null = null;
@@ -21,7 +30,7 @@ const ART_URL = "/art/art-patterns.js?v=5";
 export const GRAIN = 0.55;
 const UNDER_GRAIN = 0.15;
 
-function loadArt(): Promise<ArtModule> {
+export function loadArt(): Promise<ArtModule> {
   if (!artModule) {
     artModule = import(/* @vite-ignore */ ART_URL) as Promise<ArtModule>;
     artModule.catch(() => {

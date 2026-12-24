@@ -1,8 +1,7 @@
-import { WordArt } from "@duyet/components/art/ArtCanvas";
-import { tw } from "@duyet/components/editorial/tw";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useMemo, useState } from "react";
 import { CodeArt } from "../components/CodeArt";
+import { LetterTitle } from "../components/LetterTitle";
 import { Lightbox, type LightboxSubject } from "../components/Lightbox";
 import { PatternCard } from "../components/PatternCard";
 import anthropicData from "../data/anthropic.json";
@@ -11,7 +10,6 @@ import twinsData from "../data/twins.json";
 import {
   ANTHROPIC_FAMILIES,
   type ArtLayer,
-  type TwinRef,
   combine,
   combineAll,
   describePiece,
@@ -20,6 +18,7 @@ import {
   reproduce,
   reproduceLabel,
   stackLabel,
+  type TwinRef,
 } from "../lib/code-mix";
 import type { Pattern, PatternsFile } from "../lib/patterns";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../lib/site";
@@ -330,11 +329,11 @@ function Page() {
 
   return (
     <>
-      <header className="mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-[clamp(2.5rem,6vw,4.5rem)] pb-6">
-        <WordArt word="aesthetic" className="mb-5" />
-        <h1 className={tw.pageTitle}>Backgrounds & designs</h1>
-        <p className="mt-3 text-sm text-muted-foreground">
-          {patterns.length} collected, scored and credited.
+      <header className="mx-auto flex w-full max-w-[var(--rd-maxw)] flex-wrap items-baseline gap-x-4 gap-y-1 px-[var(--rd-pad)] pt-5 pb-2">
+        <LetterTitle />
+        <p className="text-sm text-muted-foreground">
+          Backgrounds & designs · {patterns.length} collected, scored and
+          credited.
         </p>
       </header>
 
