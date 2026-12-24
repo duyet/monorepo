@@ -82,3 +82,9 @@ export const OG_INDEX_CARD = `/${OG_CARD_DIR}/index.png`;
 export function ogAbsolute(path: string): string {
   return new URL(path, OG_ORIGIN).toString();
 }
+
+/** The title a post's card shows: its own, or the last part of its slug. */
+export function cardTitle(post: { slug: string; title?: string }): string {
+  const last = post.slug.split("/").filter(Boolean).pop() ?? post.slug;
+  return post.title?.trim() || last.replace(/-/g, " ");
+}

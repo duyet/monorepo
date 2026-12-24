@@ -10,7 +10,8 @@
  *   og/index.png                              the site-wide default card
  *
  * The card of a post without a thumbnail shows its plate instead, and
- * `generate-covers.ts` writes it.
+ * `generate-covers.ts` writes it. With `--only` or `--force` this script has it
+ * redraw the plates of the selected posts.
  *
  * Route `head()` functions point `og:image` at exactly these paths — the
  * mapping is shared via `lib/og.ts` so the two can never drift.
@@ -29,12 +30,18 @@
  *   tsx scripts/generate-og.ts --force          ignore the cache, re-render all
  */
 
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
-import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { LIGHT_THEME, type CardInput, renderOgCard } from "@duyet/config/og-card";
 import {
+  type CardInput,
+  LIGHT_THEME,
+  renderOgCard,
+} from "@duyet/config/og-card";
+import {
+  cardTitle,
   OG_INDEX_CARD,
   OG_SITE_NAME,
   ogCardPath,
@@ -78,13 +85,15 @@ function parseFlags(argv: string[]): Flags {
           ...(value ?? "")
             .split(",")
             .map((s) => s.trim())
-            .filter(Boolean),
+            .filter(Boolean)
         );
         break;
       case "limit": {
         const parsed = Number.parseInt(value ?? "", 10);
         if (Number.isNaN(parsed) || parsed < 0) {
-          throw new Error(`--limit expects a non-negative integer, got "${value}"`);
+          throw new Error(
+            `--limit expects a non-negative integer, got "${value}"`
+          );
         }
         flags.limit = parsed;
         break;
@@ -93,7 +102,9 @@ function parseFlags(argv: string[]): Flags {
         flags.force = true;
         break;
       default:
-        throw new Error(`Unknown flag: ${arg} (expected --only=, --limit=, --force)`);
+        throw new Error(
+          `Unknown flag: ${arg} (expected --only=, --limit=, --force)`
+        );
     }
   }
   return flags;
@@ -158,19 +169,15 @@ function formatDate(value: string | undefined): string | undefined {
 function formatMeta(post: RawPost): string | undefined {
   const date = formatDate(post.date);
   const read =
-    typeof post.readingTime === "number" ? `${post.readingTime} min read` : undefined;
+    typeof post.readingTime === "number"
+      ? `${post.readingTime} min read`
+      : undefined;
   return [date, read].filter(Boolean).join(" · ") || undefined;
 }
 
 /** `AI · AI Harness Engineering` — category first, then series when there is one. */
 function formatEyebrow(post: RawPost): string | undefined {
   return [post.category, post.series].filter(Boolean).join(" · ") || undefined;
-}
-
-/** Last slug segment, de-hyphenated — the fallback when a post has no title. */
-function titleFromSlug(slug: string): string {
-  const last = slug.split("/").filter(Boolean).pop() ?? slug;
-  return last.replace(/-/g, " ");
 }
 
 /**
@@ -194,7 +201,7 @@ function postCard(post: RawPost): Card {
     out: join(PUBLIC_DIR, ogCardPath(post.slug).replace(/^\/+/, "")),
     path: ogCardPath(post.slug),
     input: {
-      title: post.title?.trim() || titleFromSlug(post.slug),
+      title: cardTitle(post),
       eyebrow: formatEyebrow(post),
       description: stripMarkdown(post.excerpt || post.description || ""),
       meta: formatMeta(post),
@@ -209,7 +216,7 @@ function postCard(post: RawPost): Card {
 function readPosts(): RawPost[] {
   if (!existsSync(POSTS_DATA)) {
     throw new Error(
-      `Missing ${POSTS_DATA}. Run \`tsx scripts/generate-posts-data.ts\` first.`,
+      `Missing ${POSTS_DATA}. Run \`tsx scripts/generate-posts-data.ts\` first.`
     );
   }
   return JSON.parse(readFileSync(POSTS_DATA, "utf-8")) as RawPost[];
@@ -306,7 +313,11 @@ function cardHash(card: Card): string {
     .slice(0, 32);
 }
 
-async function render(card: Card, cache: Cache, force: boolean): Promise<Outcome> {
+async function render(
+  card: Card,
+  cache: Cache,
+  force: boolean
+): Promise<Outcome> {
   const hash = cardHash(card);
   const hit = cache[card.path];
   if (!force && hit?.hash === hash && existsSync(card.out)) {
@@ -320,7 +331,7 @@ async function render(card: Card, cache: Cache, force: boolean): Promise<Outcome
   const deadline = new Promise<never>((_, reject) => {
     timer = setTimeout(
       () => reject(new Error(`timed out after ${CARD_DEADLINE_MS}ms`)),
-      CARD_DEADLINE_MS,
+      CARD_DEADLINE_MS
     );
     timer.unref?.();
   });
@@ -349,7 +360,7 @@ type Settled<R> = { ok: true; value: R } | { ok: false; error: string };
 async function pool<T, R>(
   items: T[],
   size: number,
-  worker: (item: T) => Promise<R>,
+  worker: (item: T) => Promise<R>
 ): Promise<Array<Settled<R>>> {
   const results = new Array<Settled<R>>(items.length);
   let cursor = 0;
@@ -369,7 +380,7 @@ async function pool<T, R>(
           };
         }
       }
-    },
+    }
   );
 
   await Promise.all(runners);
@@ -394,12 +405,12 @@ function selectPosts(posts: RawPost[], flags: Flags): RawPost[] {
   if (flags.only.length === 0) return cap(posts);
 
   const postTokens = flags.only.filter(
-    (token) => token !== "index" && token !== "notes",
+    (token) => token !== "index" && token !== "notes"
   );
   if (postTokens.length === 0) return [];
 
   const selected = posts.filter((post) =>
-    postTokens.some((token) => matchesToken(post, token)),
+    postTokens.some((token) => matchesToken(post, token))
   );
   if (selected.length === 0) {
     throw new Error(`--only matched no posts: ${postTokens.join(", ")}`);
@@ -425,8 +436,22 @@ async function main(): Promise<void> {
   if (wantsNotes) {
     for (const note of notes) cards.push(noteCard(note));
   }
+  const plates: string[] = [];
   for (const post of selectPosts(posts, flags)) {
     if (post.thumbnail?.trim()) cards.push(postCard(post));
+    else plates.push(post.slug);
+  }
+  if (plates.length > 0 && (!unrestricted || flags.force)) {
+    // In a process of its own: its fonts are set for the whole process.
+    execFileSync(
+      process.execPath,
+      [
+        ...process.execArgv,
+        join(import.meta.dirname, "generate-covers.ts"),
+        ...plates,
+      ],
+      { stdio: "inherit" }
+    );
   }
 
   let cache: Cache = {};
@@ -438,17 +463,22 @@ async function main(): Promise<void> {
     }
   }
 
+  // `generate-covers.ts` writes over the card of a post without a thumbnail.
+  for (const post of posts) {
+    if (!post.thumbnail?.trim()) delete cache[ogCardPath(post.slug)];
+  }
+
   await mkdir(OG_DIR, { recursive: true });
 
   console.log(
     `Generating OG cards: ${cards.length} targets` +
       (flags.only.length > 0 ? ` (--only=${flags.only.join(",")})` : "") +
-      (flags.limit === null ? "" : ` (--limit=${flags.limit})`),
+      (flags.limit === null ? "" : ` (--limit=${flags.limit})`)
   );
 
   const started = Date.now();
   const results = await pool(cards, CONCURRENCY, (card) =>
-    render(card, cache, flags.force),
+    render(card, cache, flags.force)
   );
 
   // Persist hashes only for cards that actually landed on disk.
@@ -471,7 +501,11 @@ async function main(): Promise<void> {
       usedImage: result.value.usedImage,
     };
   }
-  await writeFile(CACHE_FILE, `${JSON.stringify(nextCache, null, 2)}\n`, "utf-8");
+  await writeFile(
+    CACHE_FILE,
+    `${JSON.stringify(nextCache, null, 2)}\n`,
+    "utf-8"
+  );
 
   // A full run is authoritative for the contents of public/og: drop cards for
   // posts/notes that no longer exist, or their stale PNGs ship to every
@@ -488,30 +522,38 @@ async function main(): Promise<void> {
       if (keep.has(full)) continue;
       await rm(full);
       for (const key of Object.keys(nextCache)) {
-        if (nextCache[key] && keep.has(join(PUBLIC_DIR, key.replace(/^\/+/, "")))) {
+        if (
+          nextCache[key] &&
+          keep.has(join(PUBLIC_DIR, key.replace(/^\/+/, "")))
+        ) {
           delete nextCache[key];
         }
       }
       pruned++;
     }
     if (pruned > 0) {
-      await writeFile(CACHE_FILE, `${JSON.stringify(nextCache, null, 2)}\n`, "utf-8");
+      await writeFile(
+        CACHE_FILE,
+        `${JSON.stringify(nextCache, null, 2)}\n`,
+        "utf-8"
+      );
     }
   }
 
   console.log(
     `  ✓ ${written} written, ${cached} cached, ${pruned} pruned ` +
-      `(${((Date.now() - started) / 1000).toFixed(1)}s)`,
+      `(${((Date.now() - started) / 1000).toFixed(1)}s)`
   );
   console.log(
-    `  ✓ ${dithered} dithered, ${written + cached - dithered} type-only fallback`,
+    `  ✓ ${dithered} dithered, ${written + cached - dithered} type-only fallback`
   );
 
   if (failures.length > 0) {
     // A warning, not an exit code: an unreachable image host degrades one card
     // to type-only, it does not break the build.
     console.warn(`  ! ${failures.length} card(s) failed:`);
-    for (const [path, error] of failures) console.warn(`      ${path}: ${error}`);
+    for (const [path, error] of failures)
+      console.warn(`      ${path}: ${error}`);
   }
 
   console.log("OG card generation complete.");

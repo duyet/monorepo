@@ -109,6 +109,7 @@ async function wordWidth(word: string): Promise<number> {
 /** The title in the largest size that fits, and no stray last word. */
 async function setTitle(title: string) {
   const words = title.split(/\s+/).filter(Boolean);
+  if (words.length === 0) return { size: 0, lines: [] };
   const each = await Promise.all(words.map(wordWidth));
   const wrap = (most: number) => {
     const lines: { text: string; width: number }[] = [];

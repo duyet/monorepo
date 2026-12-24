@@ -20,8 +20,9 @@ export function PostCover({
   loading?: "lazy" | "eager";
   className?: string;
 }) {
-  const { broken, image } = useBrokenImage();
   const thumbnail = post.thumbnail?.trim();
+  const src = thumbnail ? coverUrl(thumbnail, size) : plateUrl(post.slug, size);
+  const { broken, image } = useBrokenImage(src);
 
   if (broken) {
     return (
@@ -36,7 +37,7 @@ export function PostCover({
   return (
     <img
       {...image}
-      src={thumbnail ? coverUrl(thumbnail, size) : plateUrl(post.slug, size)}
+      src={src}
       alt=""
       loading={loading}
       className={cn("block bg-[var(--rd-surface)] object-cover", className)}

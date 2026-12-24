@@ -60,7 +60,7 @@ export function PostHero({
   lang?: ArticleLang;
   hasEnglish?: boolean;
 }) {
-  const { broken, image } = useBrokenImage();
+  const { broken, image } = useBrokenImage(post.thumbnail);
   const date = new Date(post.date).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",

@@ -4,6 +4,9 @@
  * into `public/covers/`. A copy newer than its original is kept. Posts without
  * a cover get a plate there, drawn by `@duyet/art`, and a share card with the
  * same plate in `public/og/`.
+ *
+ * Slugs as arguments redraw the plates and cards of those posts and nothing
+ * else. `generate-og.ts --only=<slug>` calls it that way.
  */
 
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
@@ -12,7 +15,7 @@ import { type PlatePost, platesFor } from "@duyet/art/posts";
 import { renderPlate, renderPlateCard } from "@duyet/art/render";
 import sharp from "sharp";
 import { COVER_SIZES, type CoverSize, coverUrl, plateUrl } from "../lib/covers";
-import { ogCardPath } from "../lib/og";
+import { cardTitle, ogCardPath } from "../lib/og";
 
 const PUBLIC_DIR = join(import.meta.dirname, "..", "public");
 /** What each plate on disk shows, so an unchanged one is not drawn again. */
@@ -26,11 +29,14 @@ const changedAt = async (file: string) =>
   (await stat(file).catch(() => null))?.mtimeMs ?? 0;
 
 type CoverPost = PlatePost & {
-  title: string;
+  title?: string;
   thumbnail?: string | null;
 };
 
-async function drawPlates(posts: CoverPost[]): Promise<number> {
+async function drawPlates(
+  posts: CoverPost[],
+  redraw: readonly string[]
+): Promise<number> {
   const cache: Record<string, string> = await readFile(PLATES_CACHE, "utf8")
     .then(JSON.parse)
     .catch(() => ({}));
@@ -49,20 +55,26 @@ async function drawPlates(posts: CoverPost[]): Promise<number> {
     cache[url] = key;
     written++;
   };
-  for (const { slug, title, thumbnail } of posts) {
+  for (const post of posts) {
+    const { slug, thumbnail } = post;
+    if (redraw.length > 0 && !redraw.includes(slug)) continue;
+    const card = ogCardPath(slug);
+    // `generate-og.ts` writes over the card of a post that has a thumbnail.
+    if (thumbnail?.trim() || redraw.length > 0) delete cache[card];
     const plate = plates.get(slug);
     if (!plate || thumbnail?.trim()) continue;
+    const title = cardTitle(post);
     for (const size of Object.keys(COVER_SIZES) as CoverSize[]) {
       const { width, height } = COVER_SIZES[size];
-      await write(plateUrl(slug, size), [plate], async () => {
+      const url = plateUrl(slug, size);
+      if (redraw.length > 0) delete cache[url];
+      await write(url, [plate], async () => {
         const scale = PLATE_SCALE[size];
         const image = await renderPlate(plate, width * scale, height * scale);
         return image.resize(width, height).webp({ quality: 80 }).toBuffer();
       });
     }
-    await write(ogCardPath(slug), [plate, title], () =>
-      renderPlateCard(title, plate)
-    );
+    await write(card, [plate, title], () => renderPlateCard(title, plate));
   }
   await writeFile(PLATES_CACHE, JSON.stringify(cache));
   return written;
@@ -72,6 +84,11 @@ async function main() {
   const posts: CoverPost[] = JSON.parse(
     await readFile(join(PUBLIC_DIR, "posts-data.json"), "utf8")
   );
+  const redraw = process.argv.slice(2);
+  if (redraw.length > 0) {
+    console.log(`[covers] redrew ${await drawPlates(posts, redraw)} plates`);
+    return;
+  }
   const thumbnails = new Set(posts.map((post) => post.thumbnail?.trim() ?? ""));
   let written = 0;
   for (const thumbnail of thumbnails) {
@@ -96,7 +113,7 @@ async function main() {
       written++;
     }
   }
-  const plates = await drawPlates(posts);
+  const plates = await drawPlates(posts, []);
   console.log(`[covers] wrote ${written} files and ${plates} plates`);
 }
 
