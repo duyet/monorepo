@@ -6,10 +6,20 @@ import { CodeArt } from "../components/CodeArt";
 import { Lightbox } from "../components/Lightbox";
 import { PatternCard } from "../components/PatternCard";
 import patternsData from "../data/patterns.json";
+import twinsData from "../data/twins.json";
 import type { Pattern, PatternsFile } from "../lib/patterns";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../lib/site";
 
 const data = patternsData as PatternsFile;
+const twins = twinsData as Record<
+  string,
+  {
+    pattern: string;
+    variant: string;
+    seed: number;
+    palette: Record<string, unknown>;
+  }
+>;
 
 const CODE_FAMILIES = [
   ["cells", "Cell"],
@@ -34,8 +44,15 @@ const CODE_ASPECTS = [
   "aspect-[5/6]",
 ];
 
-/** One code drawing every few images, so the grid stays mostly photographs. */
+/** One code drawing every few images, so the mixed view stays mostly photos. */
 const CODE_EVERY = 7;
+
+type Filter = "all" | "original" | "code";
+const FILTERS: { key: Filter; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "original", label: "Original" },
+  { key: "code", label: "Code" },
+];
 
 /** Deterministic PRNG: the same shuffle value lays out the same mix. */
 function mulberry32(seed: number) {
@@ -57,6 +74,7 @@ type Entry =
       label: string;
       seed: number;
       aspect: string;
+      palette?: Record<string, unknown>;
     };
 
 export const Route = createFileRoute("/")({
@@ -71,6 +89,7 @@ export const Route = createFileRoute("/")({
 
 function Page() {
   const patterns = data.patterns;
+  const [filter, setFilter] = useState<Filter>("all");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [shuffle, setShuffle] = useState(0);
   const [grain, setGrain] = useState(60);
@@ -100,22 +119,45 @@ function Page() {
   const entries = useMemo<Entry[]>(() => {
     const random = mulberry32(shuffle + 1);
     const mixed: Entry[] = [];
-    patterns.forEach((pattern, index) => {
-      mixed.push({ kind: "image", pattern, index });
-      if ((index + 1) % CODE_EVERY !== 0) return;
+    const addTwin = (pattern: Pattern, key: string) => {
+      const twin = twins[pattern.id];
+      if (twin) {
+        mixed.push({
+          kind: "code",
+          key,
+          pattern: twin.pattern,
+          label:
+            CODE_FAMILIES.find(([name]) => name === twin.pattern)?.[1] ??
+            twin.pattern,
+          seed: twin.seed,
+          aspect: CODE_ASPECTS[Math.floor(random() * CODE_ASPECTS.length)],
+          palette: twin.palette,
+        });
+        return;
+      }
       const [codePattern, label] =
         CODE_FAMILIES[Math.floor(random() * CODE_FAMILIES.length)];
       mixed.push({
         kind: "code",
-        key: `code-${index}`,
+        key,
         pattern: codePattern,
         label,
         seed: Math.floor(random() * 99999),
         aspect: CODE_ASPECTS[Math.floor(random() * CODE_ASPECTS.length)],
       });
+    };
+
+    patterns.forEach((pattern, index) => {
+      if (filter !== "code") {
+        mixed.push({ kind: "image", pattern, index });
+      }
+      if (filter === "original") return;
+      if (filter === "code" || (index + 1) % CODE_EVERY === 0) {
+        addTwin(pattern, `code-${index}`);
+      }
     });
     return mixed;
-  }, [patterns, shuffle]);
+  }, [patterns, filter, shuffle]);
 
   return (
     <>
@@ -135,6 +177,27 @@ function Page() {
         ) : (
           <>
             <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-2 bg-background px-2 py-1 text-xs text-muted-foreground">
+              <div
+                role="group"
+                aria-label="Source"
+                className="flex items-center gap-1"
+              >
+                {FILTERS.map((option) => (
+                  <button
+                    key={option.key}
+                    type="button"
+                    aria-pressed={filter === option.key}
+                    onClick={() => setFilter(option.key)}
+                    className={`rounded-md px-2.5 py-1 transition ${
+                      filter === option.key
+                        ? "bg-foreground text-background"
+                        : "hover:bg-muted hover:text-foreground"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
               <label className="flex items-center gap-2">
                 Grain
                 <input
@@ -155,6 +218,9 @@ function Page() {
               >
                 Shuffle code art
               </button>
+              <span className="ml-auto font-mono text-[10px] tabular-nums">
+                {entries.length}
+              </span>
             </div>
 
             <div className="columns-2 gap-1 sm:columns-3 md:columns-4 lg:columns-5 2xl:columns-6">
@@ -174,6 +240,7 @@ function Page() {
                     grain={deferredGrain / 100}
                     label={entry.label}
                     aspect={entry.aspect}
+                    palette={entry.palette}
                   />
                 )
               )}
