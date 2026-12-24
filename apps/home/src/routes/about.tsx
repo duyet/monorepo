@@ -167,11 +167,12 @@ function AboutPage() {
                       "chmonitor"
                     )}
                     image="/screenshots/ch-monitor-hero.webp"
-                    caption="ClickHouse monitoring, with an agent beside it."
+                    caption="ClickHouse monitoring, built for data engineering."
                   >
                     chmonitor.dev
                   </PreviewLink>
-                  . A small company I run maintains{" "}
+                  , built for data engineering. And a small company I run
+                  maintains{" "}
                   <PreviewLink
                     href={addUtmParams(
                       "https://anyrouter.dev",
