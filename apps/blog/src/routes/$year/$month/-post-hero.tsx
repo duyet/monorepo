@@ -79,12 +79,14 @@ export function PostHero({
 
   return (
     <header className="pt-12">
-      <h1 className="mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)] text-center text-[clamp(1.5rem,3.1vw,1.75rem)] font-medium leading-[1.2] tracking-[-0.025em] text-balance text-[var(--rd-text)]">
+      <h1 className="mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)] text-left text-[clamp(1.5rem,3.1vw,1.75rem)] font-medium leading-[1.2] tracking-[-0.025em] text-balance text-[var(--rd-text)] min-[45rem]:text-center">
         {post.title}
       </h1>
 
       <div className={`${tw.wrap} relative`}>
-        <p className={`${tw.heroMeta} mb-0 justify-center text-center`}>
+        <p
+          className={`${tw.heroMeta} mb-0 justify-start text-left min-[45rem]:justify-center min-[45rem]:text-center`}
+        >
           <span>
             {date} ·{" "}
             <Link
@@ -98,7 +100,7 @@ export function PostHero({
           </span>
         </p>
         {showLanguage && parts ? (
-          <div className="mt-1 flex justify-center sm:absolute sm:top-0 sm:right-0 sm:mt-0">
+          <div className="mt-1 flex justify-start min-[45rem]:absolute min-[45rem]:top-0 min-[45rem]:right-0 min-[45rem]:mt-0">
             <LanguageSwitch
               lang={lang}
               year={parts.year}

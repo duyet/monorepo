@@ -98,7 +98,8 @@ describe("PostHero", () => {
     );
     const title = container.querySelector("h1");
     expect(title?.textContent).toBe("I am building anyrouter.dev");
-    expect(title?.className).toContain("text-center");
+    expect(title?.className).toContain("text-left");
+    expect(title?.className).toContain("min-[45rem]:text-center");
     expect(title?.className).toContain("1.75rem");
     expect(title?.className).not.toContain("52rem");
     expect(queryByText(/updated/i)).toBeNull();
