@@ -1,0 +1,26 @@
+{
+  "name": "@duyet/art",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Plates drawn by code for blog posts, at build time",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./posts": "./node/posts.ts",
+    "./render": "./node/render.ts"
+  },
+  "scripts": {
+    "lint": "biome lint .",
+    "check-types": "tsrs --noEmit"
+  },
+  "dependencies": {
+    "sharp": "*"
+  },
+  "devDependencies": {
+    "@duyet/tsconfig": "*",
+    "typescript": "*"
+  }
+}

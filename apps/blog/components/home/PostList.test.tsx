@@ -48,10 +48,11 @@ describe("PostList rows", () => {
     expect(remote?.getAttribute("src")).toBe("https://i.imgur.com/a.png");
   });
 
-  test("draw art when the post has no cover", () => {
+  test("show the plate when the post has no cover", () => {
     const container = withCover();
-    expect(container.querySelector("img")).toBeNull();
-    expect(container.querySelector("canvas")).not.toBeNull();
+    expect(container.querySelector("img")?.getAttribute("src")).toMatch(
+      /^\/covers\/plates\/.+\.lead\.webp$/
+    );
   });
 
   test("draw art when the cover does not load", () => {

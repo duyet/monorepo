@@ -576,6 +576,9 @@ importers:
 
   apps/blog:
     dependencies:
+      '@duyet/art':
+        specifier: '*'
+        version: link:../../packages/art
       '@duyet/components':
         specifier: '*'
         version: link:../../packages/components
@@ -1468,6 +1471,19 @@ importers:
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+
+  packages/art:
+    dependencies:
+      sharp:
+        specifier: '*'
+        version: 0.35.6(@types/node@26.6.12)
+    devDependencies:
+      '@duyet/tsconfig':
+        specifier: '*'
+        version: link:../tsconfig
+      typescript:
+        specifier: '*'
+        version: 7.1.2
 
   packages/components:
     dependencies:

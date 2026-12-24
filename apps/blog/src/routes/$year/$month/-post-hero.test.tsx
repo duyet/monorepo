@@ -26,12 +26,16 @@ describe("PostHero", () => {
     expect(img?.className).toContain("w-full");
   });
 
-  it("draws a cover when the post has no thumbnail, or a dead one", () => {
+  it("shows a plate when the post has no thumbnail, and art for a dead one", () => {
     const none = render(
       <PostHero post={{ ...post, thumbnail: undefined }} />
     ).container;
-    expect(none.querySelector("canvas")).not.toBeNull();
+    expect(none.querySelector("img")?.getAttribute("src")).toMatch(
+      /^\/covers\/plates\/.+\.lead\.webp$/
+    );
     const dead = render(<PostHero post={post} />).container;
+    // The original fails first, then its small copy.
+    fireEvent.error(dead.querySelector("img") as HTMLImageElement);
     fireEvent.error(dead.querySelector("img") as HTMLImageElement);
     expect(dead.querySelector("img")).toBeNull();
     expect(dead.querySelector("canvas")).not.toBeNull();

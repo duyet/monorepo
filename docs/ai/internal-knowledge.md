@@ -110,6 +110,7 @@ When the user asks for Tailscale / tailnet / remote access to a local Vite app:
 
 ## Shared Packages
 
+- `packages/art`: plates, the build-time pictures of blog posts.
 - `packages/components`: shared React chrome (`site-header/`), shadcn `ui/` primitives, and official chat components (`chat/`).
 - `packages/libs`: shared utility functions.
 - `packages/interfaces`: shared TypeScript interfaces.
@@ -296,6 +297,7 @@ Since 2026-12 every public app shares one look, asked for by the owner: the calm
 - All art is drawn in the browser by `packages/components/art/engine.js`: four families (`cells`, `dial`, `grain`, `collage`), 35 variants, 18 palettes, any seed. `palette` also takes an object with the colors. The same spec always gives the same picture. There are no image files to generate.
 - `art/arts.ts` picks the pictures: `SITE_ARTS` (one per app, for the footer), `WORD_ARTS` (the word that opens a small app), `artAt(i)` for lists, `artFor(slug)` for a picture that stays with a post. `artFor` depends on the order of `COVERS`: adding a variant there changes every cover, and a test guards it.
 - Post covers: `apps/blog/components/home/PostCover.tsx` shows the post's `thumbnail`, or `artFor(slug)` when it is missing or does not load. Lists use small copies in `public/covers/` that `scripts/generate-covers.ts` writes at build time.
+- Blog posts without a `thumbnail` show a plate from `packages/art` (lists, post cover and share card), drawn at build time by `apps/blog/scripts/generate-covers.ts`. A `thumbnail` always wins. `artFor` is only the fallback for a picture that does not load. See `packages/art/README.md`.
 - Project thumbnails: `apps/home/src/data/project-art.ts` pairs a logo from `apps/home/public/logos` with art in the project's own colors. A new entry in `apps` needs one there too; a test checks it. Rows and the home panel show ready pictures from `public/art/`, so they need no script. After a change to the art, run `CHROME=<path> pnpm run art:stills` in `apps/home` and commit the output.
 - `art/ArtCanvas.tsx` has the components. `<ArtCanvas art look="picture|band|text" play="always|hover|never" zoom>`, `<WordArt word>`. They server-render an empty canvas on a flat color, then load `art/live.ts` (engine included) when the canvas comes near the viewport. `live.ts` draws one new picture per frame, stops off screen, draws one still for reduced motion, and rests longer after a slow frame.
 - `WordArt` keeps the word as real text under the canvas, so it works for search engines and without scripts. It needs Geist 800, which `brand/fonts.ts` loads.

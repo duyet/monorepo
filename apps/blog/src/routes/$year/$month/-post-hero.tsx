@@ -60,7 +60,7 @@ export function PostHero({
   lang?: ArticleLang;
   hasEnglish?: boolean;
 }) {
-  const { broken, image } = useBrokenImage();
+  const { broken, image } = useBrokenImage(post.thumbnail);
   const date = new Date(post.date).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
@@ -153,7 +153,7 @@ export function PostHero({
           />
         ) : (
           <PostCover
-            post={{ slug: post.slug }}
+            post={post}
             size="lead"
             className="mt-6 aspect-[5/2] w-full"
           />
