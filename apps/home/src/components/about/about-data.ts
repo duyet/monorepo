@@ -7,7 +7,7 @@ const focus =
   "Data platforms and data warehouses. Observability that shows whether they are healthy. AI agent workflows on top of that data. Small, sharp tools with clean interfaces.";
 
 const stack =
-  "Python, Rust, TypeScript · Spark, Airflow, ClickHouse, BigQuery, Kafka · Kubernetes, AWS, GCP, Cloudflare · LlamaIndex, AI SDK, LangGraph.";
+  "Python, Rust, TypeScript · Spark, Airflow, ClickHouse, BigQuery, Kafka · Kubernetes, AWS, GCP, Cloudflare · LlamaIndex, AI SDK, LangGraph. I used these. I don't write that code now.";
 
 const elsewhere = [
   {
