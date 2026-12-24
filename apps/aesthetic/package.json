@@ -13,6 +13,7 @@
     "lint": "biome lint .",
     "mcp": "tsx mcp/server.ts",
     "og:card": "tsx scripts/generate-og.ts",
+    "pull:anthropic": "node scripts/pull-anthropic.mjs",
     "pipeline": "tsx pipeline/run.ts",
     "pipeline:collect": "tsx pipeline/run.ts collect",
     "pipeline:rate": "tsx pipeline/run.ts rate",

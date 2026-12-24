@@ -32,3 +32,8 @@ links wait for review.
 
 Keep both routes prerendered and static. Images and data are baked at build
 time.
+
+`pnpm run pull:anthropic` reads https://www.anthropic.com/, quantizes each
+assets.claude.com image to five hex colors, and writes `src/data/anthropic.json`.
+Palettes only: images stay in a temp directory and are not committed or served.
+Re-run it when the public Anthropic page should refresh those code-art mixes.

@@ -17,44 +17,32 @@
     }
   },
   "tile-time-7-10-d3776f": {
-    "pattern": "growth",
-    "variant": "seedhead",
+    "pattern": "dial",
+    "variant": "compass",
     "seed": 45855,
     "palette": {
-      "paper": "#d3cabc",
+      "left": "#d3cabc",
+      "right": "#c6bbad",
       "ink": "#465e84",
-      "accent": "#b3b1ae",
-      "soft": "#c6bbad",
-      "sea": "#b3b1ae",
-      "flat": [
-        "#6b87af",
-        "#b3b1ae",
-        "#c6bbad",
-        "#d0c6b7"
-      ]
+      "face": "#d3cabc",
+      "accent": "#b3b1ae"
     }
   },
   "tile-time-10-10-a3949a": {
-    "pattern": "growth",
-    "variant": "herbarium",
+    "pattern": "dial",
+    "variant": "gauge",
     "seed": 1983,
     "palette": {
-      "paper": "#c7ad96",
+      "left": "#c7ad96",
+      "right": "#6f8ca8",
       "ink": "#604d32",
-      "accent": "#a8784d",
-      "soft": "#6f8ca8",
-      "sea": "#a8784d",
-      "flat": [
-        "#92714a",
-        "#a8784d",
-        "#6f8ca8",
-        "#b28f70"
-      ]
+      "face": "#c7ad96",
+      "accent": "#a8784d"
     }
   },
   "fujifilm-3-4-3f445e": {
-    "pattern": "curve",
-    "variant": "harmonograph",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 20846,
     "palette": {
       "paper": "#f0f0f3",
@@ -71,8 +59,8 @@
     }
   },
   "tile-time-3-10-aa7b58": {
-    "pattern": "curve",
-    "variant": "harmonograph",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 33254,
     "palette": {
       "paper": "#d1ba9f",
@@ -107,25 +95,26 @@
     }
   },
   "https-t-co-kkpwkgjouw-1-2-1bcd86": {
-    "pattern": "cells",
-    "variant": "fibre",
+    "pattern": "growth",
+    "variant": "coral",
     "seed": 57421,
     "palette": {
-      "tissue": [
-        "#1b263b",
-        "#1b263b",
+      "paper": "#bdb2a6",
+      "ink": "#1b263b",
+      "accent": "#2e3234",
+      "soft": "#2c3446",
+      "sea": "#2e3234",
+      "flat": [
         "#1e2941",
+        "#2e3234",
         "#2c3446",
-        "#bdb2a6"
-      ],
-      "wall": "#2c3446",
-      "stain": "#1b263b",
-      "spot": "#2e3234"
+        "#a99a8a"
+      ]
     }
   },
   "rezamilani-photo-5-1e6d55": {
-    "pattern": "growth",
-    "variant": "coral",
+    "pattern": "press",
+    "variant": "stipple",
     "seed": 77011,
     "palette": {
       "paper": "#cbdbe5",
@@ -160,8 +149,8 @@
     }
   },
   "tile-time-6-10-92d3ab": {
-    "pattern": "tiling",
-    "variant": "starwork",
+    "pattern": "atelier",
+    "variant": "dots",
     "seed": 10366,
     "palette": {
       "paper": "#bbbcbb",
@@ -178,8 +167,8 @@
     }
   },
   "rezamilani-photo-2-417084": {
-    "pattern": "tiling",
-    "variant": "truchet",
+    "pattern": "curve",
+    "variant": "guilloche",
     "seed": 13538,
     "palette": {
       "paper": "#b6d2ee",
@@ -196,8 +185,8 @@
     }
   },
   "unseenai-photo-2-1a1964": {
-    "pattern": "tiling",
-    "variant": "penrose",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 66694,
     "palette": {
       "paper": "#cfbfb5",
@@ -214,63 +203,64 @@
     }
   },
   "unseenai-photo-3-722fa3": {
-    "pattern": "tiling",
-    "variant": "penrose",
+    "pattern": "collage",
+    "variant": "garden",
     "seed": 98596,
     "palette": {
-      "paper": "#dba28a",
-      "ink": "#2a3119",
-      "accent": "#3a659d",
-      "soft": "#cd4d2e",
-      "sea": "#3a659d",
       "flat": [
         "#2c558f",
         "#3a659d",
         "#cd4d2e",
-        "#c8704c"
-      ]
+        "#c8704c",
+        "#2a3119"
+      ],
+      "dark": "#2a3119",
+      "graph": "#dba28a",
+      "stone": "#cd4d2e",
+      "shell": "#dba28a",
+      "ink": "#2a3119",
+      "accent": "#3a659d"
     }
   },
   "ornate-vintage-textile-pattern-07acd4": {
-    "pattern": "collage",
-    "variant": "weather",
+    "pattern": "tiling",
+    "variant": "penrose",
     "seed": 7136,
     "palette": {
+      "paper": "#b9b9bd",
+      "ink": "#731131",
+      "accent": "#734d3c",
+      "soft": "#725246",
+      "sea": "#734d3c",
       "flat": [
         "#722e39",
         "#734d3c",
         "#725246",
-        "#a8a8ad",
-        "#731131"
-      ],
-      "dark": "#731131",
-      "graph": "#b9b9bd",
-      "stone": "#725246",
-      "shell": "#b9b9bd",
-      "ink": "#731131",
-      "accent": "#734d3c"
+        "#a8a8ad"
+      ]
     }
   },
   "woven-damask-fabric-purple-pattern-8a9b59": {
-    "pattern": "cells",
-    "variant": "leaf",
+    "pattern": "growth",
+    "variant": "seedhead",
     "seed": 48421,
     "palette": {
-      "tissue": [
-        "#050402",
-        "#050402",
+      "paper": "#d6ccb5",
+      "ink": "#050402",
+      "accent": "#b8a892",
+      "soft": "#c5b597",
+      "sea": "#b8a892",
+      "flat": [
         "#ad9888",
+        "#b8a892",
         "#c5b597",
-        "#d6ccb5"
-      ],
-      "wall": "#c5b597",
-      "stain": "#050402",
-      "spot": "#b8a892"
+        "#d3c9b0"
+      ]
     }
   },
   "5-9-f958be": {
-    "pattern": "curve",
-    "variant": "harmonograph",
+    "pattern": "tiling",
+    "variant": "penrose",
     "seed": 67264,
     "palette": {
       "paper": "#d6cbce",
@@ -287,8 +277,8 @@
     }
   },
   "space-in-me-2-4-4279dc": {
-    "pattern": "tiling",
-    "variant": "starwork",
+    "pattern": "atelier",
+    "variant": "dots",
     "seed": 60574,
     "palette": {
       "paper": "#afaeb0",
@@ -305,8 +295,8 @@
     }
   },
   "space-in-me-4-4-bbc45a": {
-    "pattern": "tiling",
-    "variant": "starwork",
+    "pattern": "atelier",
+    "variant": "dots",
     "seed": 29870,
     "palette": {
       "paper": "#bfbbba",
@@ -323,20 +313,15 @@
     }
   },
   "useless-post-5-8-41721c": {
-    "pattern": "horizon",
-    "variant": "dune",
+    "pattern": "grain",
+    "variant": "strata",
     "seed": 30578,
     "palette": {
-      "paper": "#c8af94",
-      "ink": "#080b05",
-      "accent": "#5574b4",
-      "soft": "#8e6f4f",
-      "sea": "#5574b4",
-      "flat": [
+      "back": "#c8af94",
+      "colors": [
         "#6e6e78",
         "#5574b4",
-        "#8e6f4f",
-        "#b59470"
+        "#8e6f4f"
       ]
     }
   },
@@ -359,51 +344,62 @@
     }
   },
   "unseenai-photo-5-1539b6": {
-    "pattern": "grain",
-    "variant": "curtain",
+    "pattern": "vista",
+    "variant": "coast",
     "seed": 24949,
     "palette": {
-      "back": "#d5b78b",
-      "colors": [
+      "paper": "#d5b78b",
+      "ink": "#4e3426",
+      "accent": "#cb9658",
+      "soft": "#c99968",
+      "sea": "#cb9658",
+      "flat": [
         "#295ba4",
         "#cb9658",
-        "#c99968"
+        "#c99968",
+        "#cca772"
       ]
     }
   },
   "unseenai-photo-6-dc8c0d": {
-    "pattern": "grain",
-    "variant": "bloom",
+    "pattern": "horizon",
+    "variant": "float",
     "seed": 75500,
     "palette": {
-      "back": "#e0a373",
-      "colors": [
+      "paper": "#e0a373",
+      "ink": "#2e2c1b",
+      "accent": "#3b68b6",
+      "soft": "#396cc6",
+      "sea": "#3b68b6",
+      "flat": [
         "#b0522b",
         "#3b68b6",
-        "#396cc6"
+        "#396cc6",
+        "#d07229"
       ]
     }
   },
   "https-t-co-kkpwkgjouw-2-2-730d9d": {
-    "pattern": "cells",
-    "variant": "stem",
+    "pattern": "press",
+    "variant": "hatch",
     "seed": 44219,
     "palette": {
-      "tissue": [
-        "#211d1b",
-        "#211d1b",
+      "paper": "#afafb0",
+      "ink": "#211d1b",
+      "accent": "#504e35",
+      "soft": "#6f6e4e",
+      "sea": "#504e35",
+      "flat": [
         "#2e2d28",
+        "#504e35",
         "#6f6e4e",
-        "#afafb0"
-      ],
-      "wall": "#6f6e4e",
-      "stain": "#211d1b",
-      "spot": "#504e35"
+        "#8e8f90"
+      ]
     }
   },
   "tile-time-5-10-8a4d68": {
-    "pattern": "horizon",
-    "variant": "tide",
+    "pattern": "atelier",
+    "variant": "grid",
     "seed": 75703,
     "palette": {
       "paper": "#dab58c",
@@ -437,26 +433,25 @@
     }
   },
   "rezamilani-photo-8-c90a4b": {
-    "pattern": "press",
-    "variant": "hatch",
+    "pattern": "cells",
+    "variant": "leaf",
     "seed": 50217,
     "palette": {
-      "paper": "#d6ac80",
-      "ink": "#3c5a68",
-      "accent": "#ac6f38",
-      "soft": "#718995",
-      "sea": "#ac6f38",
-      "flat": [
+      "tissue": [
+        "#3c5a68",
+        "#476a7a",
         "#567685",
-        "#ac6f38",
         "#718995",
-        "#c88f54"
-      ]
+        "#d6ac80"
+      ],
+      "wall": "#718995",
+      "stain": "#3c5a68",
+      "spot": "#ac6f38"
     }
   },
   "rezamilani-photo-11-5da828": {
-    "pattern": "tiling",
-    "variant": "starwork",
+    "pattern": "curve",
+    "variant": "lissajous",
     "seed": 41890,
     "palette": {
       "paper": "#a0bfd0",
@@ -511,38 +506,38 @@
     }
   },
   "rezamilani-photo-2-002375": {
-    "pattern": "cells",
-    "variant": "fibre",
+    "pattern": "growth",
+    "variant": "ammonite",
     "seed": 48045,
     "palette": {
-      "tissue": [
-        "#226c95",
-        "#2f95cd",
+      "paper": "#b3d2e8",
+      "ink": "#226c95",
+      "accent": "#6cb0dc",
+      "soft": "#94c5e5",
+      "sea": "#6cb0dc",
+      "flat": [
         "#53a6d7",
+        "#6cb0dc",
         "#94c5e5",
-        "#b3d2e8"
-      ],
-      "wall": "#94c5e5",
-      "stain": "#226c95",
-      "spot": "#6cb0dc"
+        "#aecfe7"
+      ]
     }
   },
   "rezamilani-photo-5-b76458": {
-    "pattern": "press",
-    "variant": "hatch",
+    "pattern": "cells",
+    "variant": "leaf",
     "seed": 12649,
     "palette": {
-      "paper": "#f5f7f7",
-      "ink": "#586525",
-      "accent": "#8a9749",
-      "soft": "#aaaf54",
-      "sea": "#8a9749",
-      "flat": [
+      "tissue": [
+        "#586525",
+        "#768832",
         "#899736",
-        "#8a9749",
         "#aaaf54",
         "#f5f7f7"
-      ]
+      ],
+      "wall": "#aaaf54",
+      "stain": "#586525",
+      "spot": "#8a9749"
     }
   },
   "rezamilani-photo-6-699ff4": {
@@ -584,8 +579,8 @@
     }
   },
   "rezamilani-photo-12-02b2ca": {
-    "pattern": "press",
-    "variant": "stipple",
+    "pattern": "growth",
+    "variant": "ammonite",
     "seed": 4061,
     "palette": {
       "paper": "#9fc3e0",
@@ -602,98 +597,106 @@
     }
   },
   "rezamilani-photo-6-ee6531": {
-    "pattern": "cells",
-    "variant": "tissue",
+    "pattern": "growth",
+    "variant": "ammonite",
     "seed": 62741,
     "palette": {
-      "tissue": [
-        "#135c96",
-        "#1668aa",
-        "#546c2e",
-        "#677734",
-        "#adb482"
-      ],
-      "wall": "#677734",
-      "stain": "#135c96",
-      "spot": "#2b77b6"
-    }
-  },
-  "rezamilani-photo-10-5f3bf2": {
-    "pattern": "press",
-    "variant": "stipple",
-    "seed": 20071,
-    "palette": {
-      "paper": "#e1bd93",
-      "ink": "#556436",
-      "accent": "#ab9453",
-      "soft": "#d2ab78",
-      "sea": "#ab9453",
+      "paper": "#adb482",
+      "ink": "#135c96",
+      "accent": "#2b77b6",
+      "soft": "#677734",
+      "sea": "#2b77b6",
       "flat": [
-        "#908d4f",
-        "#ab9453",
-        "#d2ab78",
-        "#ddb484"
+        "#546c2e",
+        "#2b77b6",
+        "#677734",
+        "#8b944d"
       ]
     }
   },
+  "rezamilani-photo-10-5f3bf2": {
+    "pattern": "dial",
+    "variant": "tide",
+    "seed": 20071,
+    "palette": {
+      "left": "#e1bd93",
+      "right": "#d2ab78",
+      "ink": "#556436",
+      "face": "#e1bd93",
+      "accent": "#ab9453"
+    }
+  },
   "4-9-3aa934": {
-    "pattern": "cells",
-    "variant": "fibre",
+    "pattern": "growth",
+    "variant": "coral",
     "seed": 45893,
     "palette": {
-      "tissue": [
-        "#0d0d0b",
-        "#0d0d0b",
+      "paper": "#a9b2c5",
+      "ink": "#0d0d0b",
+      "accent": "#355091",
+      "soft": "#7688af",
+      "sea": "#355091",
+      "flat": [
         "#2a344a",
+        "#355091",
         "#7688af",
-        "#a9b2c5"
-      ],
-      "wall": "#7688af",
-      "stain": "#0d0d0b",
-      "spot": "#355091"
+        "#8a97b1"
+      ]
     }
   },
   "https-t-co-t8jgtdqatq-2-9-83c52d": {
-    "pattern": "tiling",
-    "variant": "starwork",
+    "pattern": "collage",
+    "variant": "garden",
     "seed": 33588,
     "palette": {
-      "paper": "#f8a4a3",
-      "ink": "#141314",
-      "accent": "#b90b09",
-      "soft": "#cd0a06",
-      "sea": "#b90b09",
       "flat": [
         "#2c2b2b",
         "#b90b09",
         "#cd0a06",
-        "#eb0806"
-      ]
+        "#eb0806",
+        "#141314"
+      ],
+      "dark": "#141314",
+      "graph": "#f8a4a3",
+      "stone": "#cd0a06",
+      "shell": "#f8a4a3",
+      "ink": "#141314",
+      "accent": "#b90b09"
     }
   },
   "useless-post-1-8-04c466": {
-    "pattern": "grain",
-    "variant": "curtain",
+    "pattern": "atelier",
+    "variant": "grid",
     "seed": 81623,
     "palette": {
-      "back": "#dbd0c5",
-      "colors": [
+      "paper": "#dbd0c5",
+      "ink": "#33588f",
+      "accent": "#ab8d74",
+      "soft": "#d5c6b9",
+      "sea": "#ab8d74",
+      "flat": [
         "#8f6f50",
         "#ab8d74",
-        "#d5c6b9"
+        "#d5c6b9",
+        "#dacec3"
       ]
     }
   },
   "useless-post-3-8-15aaba": {
-    "pattern": "grain",
-    "variant": "curtain",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 34007,
     "palette": {
-      "back": "#e1ac78",
-      "colors": [
+      "paper": "#e1ac78",
+      "ink": "#325881",
+      "accent": "#4c6b90",
+      "soft": "#d1722f",
+      "sea": "#4c6b90",
+      "flat": [
         "#3a6ba5",
         "#4c6b90",
-        "#d1722f"
+        "#d1722f",
+        "#d7914d"
       ]
     }
   },
@@ -716,64 +719,69 @@
     }
   },
   "tile-time-8-10-aefdea": {
-    "pattern": "grain",
-    "variant": "dunes",
+    "pattern": "atelier",
+    "variant": "collage",
     "seed": 82323,
     "palette": {
-      "back": "#c1b6a9",
-      "colors": [
+      "paper": "#c1b6a9",
+      "ink": "#685f53",
+      "accent": "#ad9272",
+      "soft": "#a69a8c",
+      "sea": "#ad9272",
+      "flat": [
         "#93918e",
         "#ad9272",
-        "#a69a8c"
+        "#a69a8c",
+        "#b1a494"
       ]
     }
   },
   "tile-time-9-10-c636e5": {
-    "pattern": "grain",
-    "variant": "curtain",
+    "pattern": "horizon",
+    "variant": "tide",
     "seed": 7316,
     "palette": {
-      "back": "#d8bc9c",
-      "colors": [
+      "paper": "#d8bc9c",
+      "ink": "#736048",
+      "accent": "#ca9a67",
+      "soft": "#d4a771",
+      "sea": "#ca9a67",
+      "flat": [
         "#c89455",
         "#ca9a67",
-        "#d4a771"
+        "#d4a771",
+        "#d2b18c"
       ]
     }
   },
   "unseenai-photo-3-97d3da": {
-    "pattern": "cells",
-    "variant": "culture",
+    "pattern": "press",
+    "variant": "dither",
     "seed": 18171,
     "palette": {
-      "tissue": [
-        "#181810",
-        "#181810",
+      "paper": "#97add1",
+      "ink": "#181810",
+      "accent": "#265ba7",
+      "soft": "#3465ae",
+      "sea": "#265ba7",
+      "flat": [
         "#2d2b18",
+        "#265ba7",
         "#3465ae",
-        "#97add1"
-      ],
-      "wall": "#3465ae",
-      "stain": "#181810",
-      "spot": "#265ba7"
+        "#4d72b0"
+      ]
     }
   },
   "unseenai-photo-4-b2fc33": {
-    "pattern": "press",
-    "variant": "dither",
+    "pattern": "dial",
+    "variant": "orrery",
     "seed": 22951,
     "palette": {
-      "paper": "#dac198",
+      "left": "#dac198",
+      "right": "#c65434",
       "ink": "#245199",
-      "accent": "#b84a32",
-      "soft": "#c65434",
-      "sea": "#b84a32",
-      "flat": [
-        "#3164b1",
-        "#b84a32",
-        "#c65434",
-        "#d5b98b"
-      ]
+      "face": "#dac198",
+      "accent": "#b84a32"
     }
   },
   "unseenai-photo-1-57058a": {
@@ -813,26 +821,28 @@
     }
   },
   "rezamilani-photo-4-b1eb28": {
-    "pattern": "tiling",
-    "variant": "truchet",
+    "pattern": "collage",
+    "variant": "weather",
     "seed": 47340,
     "palette": {
-      "paper": "#b5d3ee",
-      "ink": "#2d4b16",
-      "accent": "#718c31",
-      "soft": "#93a84d",
-      "sea": "#718c31",
       "flat": [
         "#51702c",
         "#718c31",
         "#93a84d",
-        "#b1d1ed"
-      ]
+        "#b1d1ed",
+        "#2e4d16"
+      ],
+      "dark": "#2d4b16",
+      "graph": "#b5d3ee",
+      "stone": "#93a84d",
+      "shell": "#b5d3ee",
+      "ink": "#2d4b16",
+      "accent": "#718c31"
     }
   },
   "unseenai-photo-1-841409": {
-    "pattern": "press",
-    "variant": "stipple",
+    "pattern": "growth",
+    "variant": "ammonite",
     "seed": 41869,
     "palette": {
       "paper": "#dac1b4",
@@ -849,44 +859,48 @@
     }
   },
   "vintage-wallpaper-8422a8": {
-    "pattern": "tiling",
-    "variant": "penrose",
+    "pattern": "collage",
+    "variant": "bench",
     "seed": 27292,
     "palette": {
-      "paper": "#e5ceb5",
-      "ink": "#735f3f",
-      "accent": "#d6bba5",
-      "soft": "#dcc4ab",
-      "sea": "#d6bba5",
       "flat": [
         "#d1b391",
         "#d6bba5",
         "#dcc4ab",
-        "#e4ccb2"
-      ]
+        "#e4ccb2",
+        "#d0ac72"
+      ],
+      "dark": "#735f3f",
+      "graph": "#e5ceb5",
+      "stone": "#dcc4ab",
+      "shell": "#e5ceb5",
+      "ink": "#735f3f",
+      "accent": "#d6bba5"
     }
   },
   "afternoon-dress-1d6f76": {
-    "pattern": "curve",
-    "variant": "harmonograph",
+    "pattern": "collage",
+    "variant": "bench",
     "seed": 54364,
     "palette": {
-      "paper": "#dad1c8",
-      "ink": "#6c5943",
-      "accent": "#b5a693",
-      "soft": "#d0c5b7",
-      "sea": "#b5a693",
       "flat": [
         "#aa9074",
         "#b5a693",
         "#d0c5b7",
-        "#d9d0c6"
-      ]
+        "#d9d0c6",
+        "#8a7156"
+      ],
+      "dark": "#6c5943",
+      "graph": "#dad1c8",
+      "stone": "#d0c5b7",
+      "shell": "#dad1c8",
+      "ink": "#6c5943",
+      "accent": "#b5a693"
     }
   },
   "final-2-5-9dbca4": {
-    "pattern": "tiling",
-    "variant": "penrose",
+    "pattern": "curve",
+    "variant": "harmonograph",
     "seed": 18874,
     "palette": {
       "paper": "#97afde",
@@ -903,25 +917,26 @@
     }
   },
   "final-4-5-5ff160": {
-    "pattern": "cells",
-    "variant": "tissue",
+    "pattern": "press",
+    "variant": "dither",
     "seed": 80987,
     "palette": {
-      "tissue": [
-        "#2c2f2c",
-        "#2c2f2c",
+      "paper": "#acb0be",
+      "ink": "#2c2f2c",
+      "accent": "#536998",
+      "soft": "#68779b",
+      "sea": "#536998",
+      "flat": [
         "#335692",
+        "#536998",
         "#68779b",
-        "#acb0be"
-      ],
-      "wall": "#68779b",
-      "stain": "#2c2f2c",
-      "spot": "#536998"
+        "#8b91a5"
+      ]
     }
   },
   "https-t-co-t8jgtdqatq-1-9-91ba54": {
-    "pattern": "tiling",
-    "variant": "penrose",
+    "pattern": "curve",
+    "variant": "harmonograph",
     "seed": 51890,
     "palette": {
       "paper": "#b1aead",
@@ -938,26 +953,28 @@
     }
   },
   "https-t-co-t8jgtdqatq-4-9-da2710": {
-    "pattern": "curve",
-    "variant": "epicycle",
+    "pattern": "collage",
+    "variant": "weather",
     "seed": 65228,
     "palette": {
-      "paper": "#eda7a5",
-      "ink": "#131015",
-      "accent": "#90120b",
-      "soft": "#ae160d",
-      "sea": "#90120b",
       "flat": [
         "#70100a",
         "#90120b",
         "#ae160d",
-        "#cd0f08"
-      ]
+        "#cd0f08",
+        "#131015"
+      ],
+      "dark": "#131015",
+      "graph": "#eda7a5",
+      "stone": "#ae160d",
+      "shell": "#eda7a5",
+      "ink": "#131015",
+      "accent": "#90120b"
     }
   },
   "useless-post-6-8-2dffd3": {
-    "pattern": "vista",
-    "variant": "hills",
+    "pattern": "horizon",
+    "variant": "dune",
     "seed": 74248,
     "palette": {
       "paper": "#afab9c",
@@ -974,8 +991,8 @@
     }
   },
   "tile-time-1-10-4cef36": {
-    "pattern": "horizon",
-    "variant": "moon",
+    "pattern": "vista",
+    "variant": "hills",
     "seed": 91657,
     "palette": {
       "paper": "#d2b690",
@@ -992,8 +1009,8 @@
     }
   },
   "rezamilani-photo-4-dc07d6": {
-    "pattern": "tiling",
-    "variant": "hyperbolic",
+    "pattern": "atelier",
+    "variant": "grid",
     "seed": 61182,
     "palette": {
       "paper": "#bcbebd",
@@ -1010,8 +1027,8 @@
     }
   },
   "somewhere-beyond-midjourney-v9-4-4-764f28": {
-    "pattern": "press",
-    "variant": "stipple",
+    "pattern": "growth",
+    "variant": "herbarium",
     "seed": 96997,
     "palette": {
       "paper": "#94b0c5",
@@ -1041,8 +1058,8 @@
     }
   },
   "unseenai-photo-5-f9b78b": {
-    "pattern": "vista",
-    "variant": "coast",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 83387,
     "palette": {
       "paper": "#dab78b",
@@ -1059,23 +1076,21 @@
     }
   },
   "silk-flower-patterns-with-midjourney-9-4-fa275e": {
-    "pattern": "collage",
-    "variant": "bench",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 20734,
     "palette": {
+      "paper": "#e0a277",
+      "ink": "#2b3331",
+      "accent": "#55674f",
+      "soft": "#6e6f4d",
+      "sea": "#55674f",
       "flat": [
         "#4a574b",
         "#55674f",
         "#6e6f4d",
-        "#cf712f",
-        "#2b3331"
-      ],
-      "dark": "#2b3331",
-      "graph": "#e0a277",
-      "stone": "#6e6f4d",
-      "shell": "#e0a277",
-      "ink": "#2b3331",
-      "accent": "#55674f"
+        "#cf712f"
+      ]
     }
   },
   "rezamilani-photo-11-646b7f": {
@@ -1097,68 +1112,68 @@
     }
   },
   "unseenai-photo-4-a0d1e4": {
-    "pattern": "cells",
-    "variant": "fibre",
+    "pattern": "growth",
+    "variant": "coral",
     "seed": 98277,
     "palette": {
-      "tissue": [
-        "#25527b",
-        "#285986",
+      "paper": "#d2bca0",
+      "ink": "#25527b",
+      "accent": "#4c7396",
+      "soft": "#4979a4",
+      "sea": "#4c7396",
+      "flat": [
         "#356794",
+        "#4c7396",
         "#4979a4",
-        "#d2bca0"
-      ],
-      "wall": "#4979a4",
-      "stain": "#25527b",
-      "spot": "#4c7396"
+        "#cab08f"
+      ]
     }
   },
   "unseenai-photo-5-7a1d05": {
-    "pattern": "grain",
-    "variant": "curtain",
+    "pattern": "vista",
+    "variant": "coast",
     "seed": 14653,
     "palette": {
-      "back": "#c1bbb6",
-      "colors": [
+      "paper": "#c1bbb6",
+      "ink": "#9b4030",
+      "accent": "#5281bc",
+      "soft": "#b48e4b",
+      "sea": "#5281bc",
+      "flat": [
         "#4f7bb9",
         "#5281bc",
-        "#b48e4b"
+        "#b48e4b",
+        "#b4ada7"
       ]
     }
   },
   "fragment-with-a-simulated-silk-textile-p-cfdf74": {
-    "pattern": "cells",
-    "variant": "culture",
+    "pattern": "dial",
+    "variant": "orrery",
     "seed": 29855,
     "palette": {
-      "tissue": [
-        "#6d332c",
-        "#6e342c",
-        "#764e33",
-        "#876e46",
-        "#f2f1f0"
-      ],
-      "wall": "#876e46",
-      "stain": "#6d332c",
-      "spot": "#856a3b"
+      "left": "#f2f1f0",
+      "right": "#876e46",
+      "ink": "#6d332c",
+      "face": "#f2f1f0",
+      "accent": "#856a3b"
     }
   },
   "vintage-pattern-aesthetic-midjourney-9-4-741ca1": {
-    "pattern": "press",
-    "variant": "dither",
+    "pattern": "cells",
+    "variant": "culture",
     "seed": 81225,
     "palette": {
-      "paper": "#f0a8a2",
-      "ink": "#64614d",
-      "accent": "#d18b74",
-      "soft": "#e88a76",
-      "sea": "#d18b74",
-      "flat": [
+      "tissue": [
+        "#64614d",
+        "#8f8b6e",
         "#b18c70",
-        "#d18b74",
         "#e88a76",
-        "#ec928a"
-      ]
+        "#f0a8a2"
+      ],
+      "wall": "#e88a76",
+      "stain": "#64614d",
+      "spot": "#d18b74"
     }
   },
   "https-t-co-26umiqtof8-6-7-82e854": {
@@ -1199,45 +1214,44 @@
     }
   },
   "final-3-5-dd78af": {
-    "pattern": "collage",
-    "variant": "garden",
+    "pattern": "tiling",
+    "variant": "hyperbolic",
     "seed": 66440,
     "palette": {
+      "paper": "#9aaccf",
+      "ink": "#272a35",
+      "accent": "#394569",
+      "soft": "#49536c",
+      "sea": "#394569",
       "flat": [
         "#2f3652",
         "#394569",
         "#49536c",
-        "#4868a8",
-        "#272a35"
-      ],
-      "dark": "#272a35",
-      "graph": "#9aaccf",
-      "stone": "#49536c",
-      "shell": "#9aaccf",
-      "ink": "#272a35",
-      "accent": "#394569"
+        "#4868a8"
+      ]
     }
   },
   "made-you-look-twice-4-4-c963ec": {
-    "pattern": "cells",
-    "variant": "stem",
+    "pattern": "growth",
+    "variant": "herbarium",
     "seed": 67221,
     "palette": {
-      "tissue": [
-        "#1a1a1b",
-        "#1a1a1b",
+      "paper": "#9eb0d9",
+      "ink": "#1a1a1b",
+      "accent": "#657cae",
+      "soft": "#6d84b8",
+      "sea": "#657cae",
+      "flat": [
         "#2a2a2c",
+        "#657cae",
         "#6d84b8",
-        "#9eb0d9"
-      ],
-      "wall": "#6d84b8",
-      "stain": "#1a1a1b",
-      "spot": "#657cae"
+        "#768fc9"
+      ]
     }
   },
   "space-in-me-1-4-29467d": {
-    "pattern": "tiling",
-    "variant": "penrose",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 34974,
     "palette": {
       "paper": "#b8bfd3",
@@ -1254,21 +1268,26 @@
     }
   },
   "useless-post-7-8-30cf8e": {
-    "pattern": "grain",
-    "variant": "bloom",
+    "pattern": "atelier",
+    "variant": "grid",
     "seed": 11535,
     "palette": {
-      "back": "#b9a993",
-      "colors": [
+      "paper": "#b9a993",
+      "ink": "#484c2c",
+      "accent": "#746b50",
+      "soft": "#6e6f6a",
+      "sea": "#746b50",
+      "flat": [
         "#1c5c9a",
         "#746b50",
-        "#6e6f6a"
+        "#6e6f6a",
+        "#8e7450"
       ]
     }
   },
   "useless-post-8-8-81ec7f": {
-    "pattern": "horizon",
-    "variant": "float",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 92563,
     "palette": {
       "paper": "#d8be9a",
@@ -1302,26 +1321,25 @@
     }
   },
   "rezamilani-photo-2-cd0408": {
-    "pattern": "growth",
-    "variant": "ammonite",
+    "pattern": "cells",
+    "variant": "fibre",
     "seed": 75969,
     "palette": {
-      "paper": "#a7bac2",
-      "ink": "#2f3316",
-      "accent": "#7394a5",
-      "soft": "#ae8e50",
-      "sea": "#7394a5",
-      "flat": [
+      "tissue": [
+        "#2f3316",
+        "#2f3316",
         "#544e26",
-        "#7394a5",
         "#ae8e50",
-        "#90a8b2"
-      ]
+        "#a7bac2"
+      ],
+      "wall": "#ae8e50",
+      "stain": "#2f3316",
+      "spot": "#7394a5"
     }
   },
   "rezamilani-photo-6-9c5f0c": {
-    "pattern": "curve",
-    "variant": "guilloche",
+    "pattern": "tiling",
+    "variant": "truchet",
     "seed": 99432,
     "palette": {
       "paper": "#daac7c",
@@ -1338,21 +1356,15 @@
     }
   },
   "somewhere-beyond-midjourney-v9-2-4-5b0950": {
-    "pattern": "press",
-    "variant": "stipple",
+    "pattern": "dial",
+    "variant": "tide",
     "seed": 53431,
     "palette": {
-      "paper": "#94aecc",
+      "left": "#94aecc",
+      "right": "#35649b",
       "ink": "#31322c",
-      "accent": "#2f5c8f",
-      "soft": "#35649b",
-      "sea": "#2f5c8f",
-      "flat": [
-        "#4d5131",
-        "#2f5c8f",
-        "#35649b",
-        "#3a6ba2"
-      ]
+      "face": "#94aecc",
+      "accent": "#2f5c8f"
     }
   },
   "unseenai-photo-6-f5d3da": {
@@ -1392,59 +1404,45 @@
     }
   },
   "aqua-indian-print-49b910": {
-    "pattern": "press",
-    "variant": "stipple",
+    "pattern": "dial",
+    "variant": "gauge",
     "seed": 19879,
     "palette": {
-      "paper": "#9eb3a1",
+      "left": "#9eb3a1",
+      "right": "#4e7370",
       "ink": "#132e53",
-      "accent": "#154c74",
-      "soft": "#4e7370",
-      "sea": "#154c74",
-      "flat": [
-        "#2d3232",
-        "#154c74",
-        "#4e7370",
-        "#6f8d73"
-      ]
+      "face": "#9eb3a1",
+      "accent": "#154c74"
     }
   },
   "vintage-pattern-aesthetic-midjourney-9-1-d94a18": {
-    "pattern": "collage",
-    "variant": "loom",
+    "pattern": "tiling",
+    "variant": "starwork",
     "seed": 56096,
     "palette": {
+      "paper": "#efaaa3",
+      "ink": "#475c28",
+      "accent": "#6f8852",
+      "soft": "#d2756d",
+      "sea": "#6f8852",
       "flat": [
         "#6d752e",
         "#6f8852",
         "#d2756d",
-        "#eb958c",
-        "#536b2f"
-      ],
-      "dark": "#475c28",
-      "graph": "#efaaa3",
-      "stone": "#d2756d",
-      "shell": "#efaaa3",
-      "ink": "#475c28",
-      "accent": "#6f8852"
+        "#eb958c"
+      ]
     }
   },
   "1-9-6490ad": {
-    "pattern": "growth",
-    "variant": "coral",
+    "pattern": "dial",
+    "variant": "astrolabe",
     "seed": 99319,
     "palette": {
-      "paper": "#adb0b0",
+      "left": "#adb0b0",
+      "right": "#4c6ea7",
       "ink": "#2a2d31",
-      "accent": "#496596",
-      "soft": "#4c6ea7",
-      "sea": "#496596",
-      "flat": [
-        "#3d5d93",
-        "#496596",
-        "#4c6ea7",
-        "#8d9191"
-      ]
+      "face": "#adb0b0",
+      "accent": "#496596"
     }
   },
   "7-9-1e4767": {
@@ -1466,8 +1464,8 @@
     }
   },
   "https-t-co-82wtxcetwj-3-6-abe9ae": {
-    "pattern": "curve",
-    "variant": "lissajous",
+    "pattern": "tiling",
+    "variant": "starwork",
     "seed": 42664,
     "palette": {
       "paper": "#bebabb",
@@ -1484,8 +1482,8 @@
     }
   },
   "https-t-co-82wtxcetwj-5-6-700fba": {
-    "pattern": "press",
-    "variant": "stipple",
+    "pattern": "growth",
+    "variant": "ammonite",
     "seed": 65445,
     "palette": {
       "paper": "#a2acbd",
@@ -1502,20 +1500,15 @@
     }
   },
   "https-t-co-t8jgtdqatq-3-9-97c957": {
-    "pattern": "horizon",
-    "variant": "moon",
+    "pattern": "grain",
+    "variant": "strata",
     "seed": 36070,
     "palette": {
-      "paper": "#e3aca9",
-      "ink": "#0f0a0a",
-      "accent": "#740e09",
-      "soft": "#8d0c07",
-      "sea": "#740e09",
-      "flat": [
+      "back": "#e3aca9",
+      "colors": [
         "#2c100e",
         "#740e09",
-        "#8d0c07",
-        "#af1207"
+        "#8d0c07"
       ]
     }
   },
@@ -1538,20 +1531,15 @@
     }
   },
   "https-t-co-t8jgtdqatq-6-9-0cfba8": {
-    "pattern": "cells",
-    "variant": "fibre",
+    "pattern": "dial",
+    "variant": "compass",
     "seed": 21575,
     "palette": {
-      "tissue": [
-        "#100b0e",
-        "#100b0e",
-        "#8e0302",
-        "#d42d14",
-        "#f69a8a"
-      ],
-      "wall": "#d42d14",
-      "stain": "#100b0e",
-      "spot": "#b30402"
+      "left": "#f69a8a",
+      "right": "#d42d14",
+      "ink": "#100b0e",
+      "face": "#f69a8a",
+      "accent": "#b30402"
     }
   },
   "tile-time-2-10-b53515": {
@@ -1573,8 +1561,8 @@
     }
   },
   "tile-time-4-10-6ec15f": {
-    "pattern": "horizon",
-    "variant": "dune",
+    "pattern": "atelier",
+    "variant": "dots",
     "seed": 81023,
     "palette": {
       "paper": "#babebc",
@@ -1591,26 +1579,28 @@
     }
   },
   "rezamilani-photo-17-5135c5": {
-    "pattern": "tiling",
-    "variant": "penrose",
+    "pattern": "collage",
+    "variant": "weather",
     "seed": 60028,
     "palette": {
-      "paper": "#bbbebb",
-      "ink": "#654a29",
-      "accent": "#4f758a",
-      "soft": "#6e8b98",
-      "sea": "#4f758a",
       "flat": [
         "#906639",
         "#4f758a",
         "#6e8b98",
-        "#aeb2ae"
-      ]
+        "#aeb2ae",
+        "#70522d"
+      ],
+      "dark": "#654a29",
+      "graph": "#bbbebb",
+      "stone": "#6e8b98",
+      "shell": "#bbbebb",
+      "ink": "#654a29",
+      "accent": "#4f758a"
     }
   },
   "silk-flower-patterns-with-midjourney-9-3-281f85": {
-    "pattern": "growth",
-    "variant": "herbarium",
+    "pattern": "press",
+    "variant": "stipple",
     "seed": 56435,
     "palette": {
       "paper": "#9dafab",
@@ -1627,26 +1617,21 @@
     }
   },
   "floral-kaleidoscope-with-midjourney-9-1--eb5c40": {
-    "pattern": "horizon",
-    "variant": "dune",
+    "pattern": "grain",
+    "variant": "strata",
     "seed": 86118,
     "palette": {
-      "paper": "#e3aa66",
-      "ink": "#435a5d",
-      "accent": "#d27526",
-      "soft": "#8d9371",
-      "sea": "#d27526",
-      "flat": [
+      "back": "#e3aa66",
+      "colors": [
         "#d26e1c",
         "#d27526",
-        "#8d9371",
-        "#d88a2e"
+        "#8d9371"
       ]
     }
   },
   "floral-kaleidoscope-with-midjourney-9-4--3af19c": {
-    "pattern": "growth",
-    "variant": "herbarium",
+    "pattern": "press",
+    "variant": "stipple",
     "seed": 14499,
     "palette": {
       "paper": "#afb19c",
@@ -1663,43 +1648,38 @@
     }
   },
   "rezamilani-photo-9-18d30f": {
-    "pattern": "cells",
-    "variant": "tissue",
+    "pattern": "press",
+    "variant": "stipple",
     "seed": 50459,
     "palette": {
-      "tissue": [
-        "#445d2d",
-        "#506e35",
-        "#517547",
-        "#90924e",
-        "#c1bb8a"
-      ],
-      "wall": "#90924e",
-      "stain": "#445d2d",
-      "spot": "#6b7634"
-    }
-  },
-  "vintage-textile-pattern-illustration-fa653f": {
-    "pattern": "growth",
-    "variant": "ammonite",
-    "seed": 32647,
-    "palette": {
-      "paper": "#f3e1cf",
-      "ink": "#4e4a29",
-      "accent": "#534f2c",
-      "soft": "#efdecb",
-      "sea": "#534f2c",
+      "paper": "#c1bb8a",
+      "ink": "#445d2d",
+      "accent": "#6b7634",
+      "soft": "#90924e",
+      "sea": "#6b7634",
       "flat": [
-        "#534f2c",
-        "#534f2c",
-        "#efdecb",
-        "#f3e1cf"
+        "#517547",
+        "#6b7634",
+        "#90924e",
+        "#b2ab6f"
       ]
     }
   },
+  "vintage-textile-pattern-illustration-fa653f": {
+    "pattern": "dial",
+    "variant": "astrolabe",
+    "seed": 32647,
+    "palette": {
+      "left": "#f3e1cf",
+      "right": "#efdecb",
+      "ink": "#4e4a29",
+      "face": "#f3e1cf",
+      "accent": "#534f2c"
+    }
+  },
   "elegant-vintage-textile-pattern-ee013b": {
-    "pattern": "curve",
-    "variant": "epicycle",
+    "pattern": "tiling",
+    "variant": "hyperbolic",
     "seed": 27288,
     "palette": {
       "paper": "#f3e6e5",
@@ -1716,20 +1696,15 @@
     }
   },
   "daisy-b6360e": {
-    "pattern": "vista",
-    "variant": "hills",
+    "pattern": "grain",
+    "variant": "strata",
     "seed": 43274,
     "palette": {
-      "paper": "#e7e2ca",
-      "ink": "#5d634f",
-      "accent": "#dddbc2",
-      "soft": "#e4ddc6",
-      "sea": "#dddbc2",
-      "flat": [
+      "back": "#e7e2ca",
+      "colors": [
         "#d2d1b3",
         "#dddbc2",
-        "#e4ddc6",
-        "#e7e2ca"
+        "#e4ddc6"
       ]
     }
   },
@@ -1752,8 +1727,8 @@
     }
   },
   "https-t-co-26umiqtof8-3-7-fa3c3c": {
-    "pattern": "curve",
-    "variant": "epicycle",
+    "pattern": "atelier",
+    "variant": "grid",
     "seed": 60798,
     "palette": {
       "paper": "#9bb1c2",
@@ -1770,8 +1745,8 @@
     }
   },
   "https-t-co-82wtxcetwj-1-6-a90696": {
-    "pattern": "curve",
-    "variant": "harmonograph",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 52110,
     "palette": {
       "paper": "#d0d1d7",
@@ -1788,39 +1763,33 @@
     }
   },
   "https-t-co-t8jgtdqatq-8-9-3dd743": {
-    "pattern": "horizon",
-    "variant": "float",
+    "pattern": "grain",
+    "variant": "curtain",
     "seed": 80358,
     "palette": {
-      "paper": "#eda5a0",
-      "ink": "#2e0e0c",
-      "accent": "#502d2a",
-      "soft": "#6e2b28",
-      "sea": "#502d2a",
-      "flat": [
+      "back": "#eda5a0",
+      "colors": [
         "#352e2b",
         "#502d2a",
-        "#6e2b28",
-        "#d1150a"
+        "#6e2b28"
       ]
     }
   },
   "fujifilm-1-4-45c7ab": {
-    "pattern": "press",
-    "variant": "dither",
+    "pattern": "cells",
+    "variant": "culture",
     "seed": 76585,
     "palette": {
-      "paper": "#a1b0b3",
-      "ink": "#030b0c",
-      "accent": "#2b4f54",
-      "soft": "#4f6e73",
-      "sea": "#2b4f54",
-      "flat": [
+      "tissue": [
+        "#030b0c",
+        "#030b0c",
         "#0c2d30",
-        "#2b4f54",
         "#4f6e73",
-        "#72898e"
-      ]
+        "#a1b0b3"
+      ],
+      "wall": "#4f6e73",
+      "stain": "#030b0c",
+      "spot": "#2b4f54"
     }
   },
   "fujifilm-4-4-e2c60a": {
@@ -1860,8 +1829,8 @@
     }
   },
   "rezamilani-photo-11-4d2251": {
-    "pattern": "curve",
-    "variant": "harmonograph",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 83158,
     "palette": {
       "paper": "#a1afb9",
@@ -1878,8 +1847,8 @@
     }
   },
   "rezamilani-photo-12-f19704": {
-    "pattern": "tiling",
-    "variant": "hyperbolic",
+    "pattern": "atelier",
+    "variant": "grid",
     "seed": 35318,
     "palette": {
       "paper": "#cfced8",
@@ -1896,51 +1865,52 @@
     }
   },
   "rezamilani-photo-13-76b7ce": {
-    "pattern": "curve",
-    "variant": "guilloche",
+    "pattern": "collage",
+    "variant": "garden",
     "seed": 51836,
     "palette": {
-      "paper": "#d0ced2",
-      "ink": "#4a5a2c",
-      "accent": "#b0b06b",
-      "soft": "#acafb8",
-      "sea": "#b0b06b",
       "flat": [
         "#8d9450",
         "#b0b06b",
         "#acafb8",
-        "#cecbd0"
-      ]
+        "#cecbd0",
+        "#566933"
+      ],
+      "dark": "#4a5a2c",
+      "graph": "#d0ced2",
+      "stone": "#acafb8",
+      "shell": "#d0ced2",
+      "ink": "#4a5a2c",
+      "accent": "#b0b06b"
     }
   },
   "textile-fragment-with-interlace-pattern-f919ae": {
-    "pattern": "press",
-    "variant": "stipple",
+    "pattern": "dial",
+    "variant": "gauge",
     "seed": 11583,
     "palette": {
-      "paper": "#cbcbcb",
+      "left": "#cbcbcb",
+      "right": "#654430",
       "ink": "#3c241e",
-      "accent": "#4c3027",
-      "soft": "#654430",
-      "sea": "#4c3027",
-      "flat": [
-        "#3d2622",
-        "#4c3027",
-        "#654430",
-        "#c7c7c7"
-      ]
+      "face": "#cbcbcb",
+      "accent": "#4c3027"
     }
   },
   "nouveau-1-3746bf": {
-    "pattern": "grain",
-    "variant": "dunes",
+    "pattern": "atelier",
+    "variant": "collage",
     "seed": 36471,
     "palette": {
-      "back": "#c6acaa",
-      "colors": [
+      "paper": "#c6acaa",
+      "ink": "#16516a",
+      "accent": "#927371",
+      "soft": "#308fb0",
+      "sea": "#927371",
+      "flat": [
         "#297390",
         "#927371",
-        "#308fb0"
+        "#308fb0",
+        "#b18e8c"
       ]
     }
   },
@@ -1979,23 +1949,21 @@
     }
   },
   "9-9-050891": {
-    "pattern": "collage",
-    "variant": "garden",
+    "pattern": "tiling",
+    "variant": "hyperbolic",
     "seed": 54456,
     "palette": {
+      "paper": "#aab3b8",
+      "ink": "#141915",
+      "accent": "#283333",
+      "soft": "#25374b",
+      "sea": "#283333",
       "flat": [
         "#1b2632",
         "#283333",
         "#25374b",
-        "#334754",
-        "#141915"
-      ],
-      "dark": "#141915",
-      "graph": "#aab3b8",
-      "stone": "#25374b",
-      "shell": "#aab3b8",
-      "ink": "#141915",
-      "accent": "#283333"
+        "#334754"
+      ]
     }
   },
   "https-t-co-82wtxcetwj-4-6-5880fa": {
@@ -2019,35 +1987,38 @@
     }
   },
   "https-t-co-t8jgtdqatq-7-9-bb4f4b": {
-    "pattern": "collage",
-    "variant": "weather",
+    "pattern": "curve",
+    "variant": "guilloche",
     "seed": 26154,
     "palette": {
+      "paper": "#eb9f97",
+      "ink": "#0d0506",
+      "accent": "#b10f09",
+      "soft": "#cf1309",
+      "sea": "#b10f09",
       "flat": [
         "#50150d",
         "#b10f09",
         "#cf1309",
-        "#d22a18",
-        "#0d0506"
-      ],
-      "dark": "#0d0506",
-      "graph": "#eb9f97",
-      "stone": "#cf1309",
-      "shell": "#eb9f97",
-      "ink": "#0d0506",
-      "accent": "#b10f09"
+        "#d22a18"
+      ]
     }
   },
   "https-t-co-t8jgtdqatq-9-9-6a4716": {
-    "pattern": "grain",
-    "variant": "eclipse",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 94411,
     "palette": {
-      "back": "#e79d85",
-      "colors": [
+      "paper": "#e79d85",
+      "ink": "#520506",
+      "accent": "#6b0806",
+      "soft": "#d03013",
+      "sea": "#6b0806",
+      "flat": [
         "#2d1310",
         "#6b0806",
-        "#d03013"
+        "#d03013",
+        "#d55127"
       ]
     }
   },
@@ -2072,23 +2043,21 @@
     }
   },
   "https-t-co-cgedai9ukx-3-4-c93895": {
-    "pattern": "collage",
-    "variant": "weather",
+    "pattern": "tiling",
+    "variant": "penrose",
     "seed": 60720,
     "palette": {
+      "paper": "#a3b1ca",
+      "ink": "#1e1d1a",
+      "accent": "#26344a",
+      "soft": "#294579",
+      "sea": "#26344a",
       "flat": [
         "#25292c",
         "#26344a",
         "#294579",
-        "#2a4b84",
-        "#1e1d1a"
-      ],
-      "dark": "#1e1d1a",
-      "graph": "#a3b1ca",
-      "stone": "#294579",
-      "shell": "#a3b1ca",
-      "ink": "#1e1d1a",
-      "accent": "#26344a"
+        "#2a4b84"
+      ]
     }
   },
   "ovolosin82152-photo-1-091117": {
@@ -2110,26 +2079,20 @@
     }
   },
   "rezamilani-photo-13-00ae9f": {
-    "pattern": "press",
-    "variant": "dither",
+    "pattern": "dial",
+    "variant": "orrery",
     "seed": 60527,
     "palette": {
-      "paper": "#98b4c4",
+      "left": "#98b4c4",
+      "right": "#5686a4",
       "ink": "#4f4a18",
-      "accent": "#467b9b",
-      "soft": "#5686a4",
-      "sea": "#467b9b",
-      "flat": [
-        "#397090",
-        "#467b9b",
-        "#5686a4",
-        "#6e95ac"
-      ]
+      "face": "#98b4c4",
+      "accent": "#467b9b"
     }
   },
   "rezamilani-photo-15-63a174": {
-    "pattern": "tiling",
-    "variant": "penrose",
+    "pattern": "curve",
+    "variant": "harmonograph",
     "seed": 47618,
     "palette": {
       "paper": "#98b5c1",
@@ -2146,26 +2109,28 @@
     }
   },
   "unseenai-photo-3-422348": {
-    "pattern": "curve",
-    "variant": "harmonograph",
+    "pattern": "collage",
+    "variant": "garden",
     "seed": 21804,
     "palette": {
-      "paper": "#d6ae78",
-      "ink": "#265b9f",
-      "accent": "#417cc8",
-      "soft": "#c88a3b",
-      "sea": "#417cc8",
       "flat": [
         "#3774c6",
         "#417cc8",
         "#c88a3b",
-        "#c9934b"
-      ]
+        "#c9934b",
+        "#2d6bbb"
+      ],
+      "dark": "#265b9f",
+      "graph": "#d6ae78",
+      "stone": "#c88a3b",
+      "shell": "#d6ae78",
+      "ink": "#265b9f",
+      "accent": "#417cc8"
     }
   },
   "floral-kaleidoscope-with-midjourney-9-3--a89695": {
-    "pattern": "vista",
-    "variant": "coast",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 50735,
     "palette": {
       "paper": "#c3ae98",
@@ -2182,8 +2147,8 @@
     }
   },
   "rezamilani-photo-9-2eebc7": {
-    "pattern": "press",
-    "variant": "hatch",
+    "pattern": "growth",
+    "variant": "herbarium",
     "seed": 13061,
     "palette": {
       "paper": "#b4d2f1",
@@ -2200,8 +2165,8 @@
     }
   },
   "rezamilani-photo-10-dc2b83": {
-    "pattern": "press",
-    "variant": "dither",
+    "pattern": "growth",
+    "variant": "herbarium",
     "seed": 30077,
     "palette": {
       "paper": "#d1ced0",
@@ -2218,25 +2183,20 @@
     }
   },
   "rezamilani-photo-3-5b8269": {
-    "pattern": "cells",
-    "variant": "leaf",
+    "pattern": "dial",
+    "variant": "compass",
     "seed": 52271,
     "palette": {
-      "tissue": [
-        "#324c27",
-        "#344f28",
-        "#526a2f",
-        "#b6c6d2",
-        "#d1d1d6"
-      ],
-      "wall": "#b6c6d2",
-      "stain": "#324c27",
-      "spot": "#8e9749"
+      "left": "#d1d1d6",
+      "right": "#b6c6d2",
+      "ink": "#324c27",
+      "face": "#d1d1d6",
+      "accent": "#8e9749"
     }
   },
   "tile-a53d5d": {
-    "pattern": "curve",
-    "variant": "lissajous",
+    "pattern": "tiling",
+    "variant": "starwork",
     "seed": 88312,
     "palette": {
       "paper": "#bfc0c2",
@@ -2271,46 +2231,43 @@
     }
   },
   "https-t-co-26umiqtof8-2-7-991faa": {
-    "pattern": "growth",
-    "variant": "herbarium",
+    "pattern": "cells",
+    "variant": "fibre",
     "seed": 75225,
     "palette": {
-      "paper": "#9dadbb",
-      "ink": "#122a35",
-      "accent": "#1e496f",
-      "soft": "#284f6f",
-      "sea": "#1e496f",
-      "flat": [
+      "tissue": [
+        "#122a35",
+        "#122a35",
         "#1b3646",
-        "#1e496f",
         "#284f6f",
-        "#516e86"
-      ]
+        "#9dadbb"
+      ],
+      "wall": "#284f6f",
+      "stain": "#122a35",
+      "spot": "#1e496f"
     }
   },
   "8-9-f81a71": {
-    "pattern": "collage",
-    "variant": "facade",
+    "pattern": "tiling",
+    "variant": "hyperbolic",
     "seed": 79328,
     "palette": {
+      "paper": "#a0acbc",
+      "ink": "#0a0d12",
+      "accent": "#243c65",
+      "soft": "#31496e",
+      "sea": "#243c65",
       "flat": [
         "#1a2e54",
         "#243c65",
         "#31496e",
-        "#556b87",
-        "#0a0d12"
-      ],
-      "dark": "#0a0d12",
-      "graph": "#a0acbc",
-      "stone": "#31496e",
-      "shell": "#a0acbc",
-      "ink": "#0a0d12",
-      "accent": "#243c65"
+        "#556b87"
+      ]
     }
   },
   "https-t-co-82wtxcetwj-2-6-fad487": {
-    "pattern": "curve",
-    "variant": "lissajous",
+    "pattern": "atelier",
+    "variant": "dots",
     "seed": 25526,
     "palette": {
       "paper": "#95b4ce",
@@ -2327,82 +2284,80 @@
     }
   },
   "https-t-co-cgedai9ukx-2-4-e73903": {
-    "pattern": "growth",
-    "variant": "ammonite",
+    "pattern": "cells",
+    "variant": "culture",
     "seed": 27985,
     "palette": {
-      "paper": "#d6c9d4",
-      "ink": "#1c1a18",
-      "accent": "#6e8fd7",
-      "soft": "#aeb4d2",
-      "sea": "#6e8fd7",
-      "flat": [
+      "tissue": [
+        "#1c1a18",
+        "#1c1a18",
         "#4a75d4",
-        "#6e8fd7",
         "#aeb4d2",
-        "#d3c6d1"
-      ]
+        "#d6c9d4"
+      ],
+      "wall": "#aeb4d2",
+      "stain": "#1c1a18",
+      "spot": "#6e8fd7"
     }
   },
   "rezamilani-photo-3-76ad89": {
-    "pattern": "curve",
-    "variant": "harmonograph",
+    "pattern": "collage",
+    "variant": "garden",
     "seed": 7540,
     "palette": {
-      "paper": "#9ab5be",
-      "ink": "#313214",
-      "accent": "#467b94",
-      "soft": "#56859a",
-      "sea": "#467b94",
       "flat": [
         "#3d7590",
         "#467b94",
         "#56859a",
-        "#7197a4"
-      ]
+        "#7197a4",
+        "#313214"
+      ],
+      "dark": "#313214",
+      "graph": "#9ab5be",
+      "stone": "#56859a",
+      "shell": "#9ab5be",
+      "ink": "#313214",
+      "accent": "#467b94"
     }
   },
   "rezamilani-photo-10-5df51c": {
-    "pattern": "growth",
-    "variant": "coral",
+    "pattern": "cells",
+    "variant": "tissue",
     "seed": 60649,
     "palette": {
-      "paper": "#9bb5bd",
-      "ink": "#684724",
-      "accent": "#5a8496",
-      "soft": "#668e9b",
-      "sea": "#5a8496",
-      "flat": [
+      "tissue": [
+        "#684724",
+        "#714e27",
         "#4d7a8e",
-        "#5a8496",
         "#668e9b",
-        "#7498a3"
-      ]
+        "#9bb5bd"
+      ],
+      "wall": "#668e9b",
+      "stain": "#684724",
+      "spot": "#5a8496"
     }
   },
   "rezamilani-photo-1-b20ec9": {
-    "pattern": "collage",
-    "variant": "loom",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 2870,
     "palette": {
+      "paper": "#9ccdec",
+      "ink": "#536823",
+      "accent": "#96a84b",
+      "soft": "#72b6e4",
+      "sea": "#96a84b",
       "flat": [
         "#53a7d9",
         "#96a84b",
         "#72b6e4",
-        "#90c7ea",
-        "#708d30"
-      ],
-      "dark": "#536823",
-      "graph": "#9ccdec",
-      "stone": "#72b6e4",
-      "shell": "#9ccdec",
-      "ink": "#536823",
-      "accent": "#96a84b"
+        "#90c7ea"
+      ]
     }
   },
   "vextral-vex-photo-4-51e0d5": {
-    "pattern": "curve",
-    "variant": "guilloche",
+    "pattern": "tiling",
+    "variant": "truchet",
     "seed": 19056,
     "palette": {
       "paper": "#f69b7a",
@@ -2419,8 +2374,8 @@
     }
   },
   "rezamilani-photo-1-98fc2d": {
-    "pattern": "press",
-    "variant": "hatch",
+    "pattern": "growth",
+    "variant": "ammonite",
     "seed": 17597,
     "palette": {
       "paper": "#e9e7e3",
@@ -2437,8 +2392,8 @@
     }
   },
   "rezamilani-photo-4-10eb11": {
-    "pattern": "curve",
-    "variant": "lissajous",
+    "pattern": "tiling",
+    "variant": "starwork",
     "seed": 89224,
     "palette": {
       "paper": "#9bceee",
@@ -2472,8 +2427,8 @@
     }
   },
   "3-9-41ec9a": {
-    "pattern": "curve",
-    "variant": "epicycle",
+    "pattern": "atelier",
+    "variant": "grid",
     "seed": 3782,
     "palette": {
       "paper": "#a9abae",
@@ -2508,46 +2463,38 @@
     }
   },
   "rezamilani-photo-12-e57e7b": {
-    "pattern": "collage",
-    "variant": "bench",
+    "pattern": "tiling",
+    "variant": "starwork",
     "seed": 79376,
     "palette": {
+      "paper": "#a7bbbe",
+      "ink": "#4c4b19",
+      "accent": "#4b7689",
+      "soft": "#6d8f99",
+      "sea": "#4b7689",
       "flat": [
         "#726727",
         "#4b7689",
         "#6d8f99",
-        "#91aaae",
-        "#504f1b"
-      ],
-      "dark": "#4c4b19",
-      "graph": "#a7bbbe",
-      "stone": "#6d8f99",
-      "shell": "#a7bbbe",
-      "ink": "#4c4b19",
-      "accent": "#4b7689"
-    }
-  },
-  "rezamilani-photo-16-e7a641": {
-    "pattern": "press",
-    "variant": "stipple",
-    "seed": 81327,
-    "palette": {
-      "paper": "#a9b9c1",
-      "ink": "#302e14",
-      "accent": "#5587a3",
-      "soft": "#6e97ab",
-      "sea": "#5587a3",
-      "flat": [
-        "#457b9b",
-        "#5587a3",
-        "#6e97ab",
-        "#92a7b0"
+        "#91aaae"
       ]
     }
   },
+  "rezamilani-photo-16-e7a641": {
+    "pattern": "dial",
+    "variant": "gauge",
+    "seed": 81327,
+    "palette": {
+      "left": "#a9b9c1",
+      "right": "#6e97ab",
+      "ink": "#302e14",
+      "face": "#a9b9c1",
+      "accent": "#5587a3"
+    }
+  },
   "floral-patterns-midjourney-9-3-4-3c098a": {
-    "pattern": "curve",
-    "variant": "epicycle",
+    "pattern": "atelier",
+    "variant": "grid",
     "seed": 75958,
     "palette": {
       "paper": "#f8b7b3",
@@ -2577,33 +2524,39 @@
     }
   },
   "pink-and-rose-43d2b9": {
-    "pattern": "grain",
-    "variant": "wave",
+    "pattern": "horizon",
+    "variant": "moon",
     "seed": 14284,
     "palette": {
-      "back": "#d2b88d",
-      "colors": [
+      "paper": "#d2b88d",
+      "ink": "#6e5b3c",
+      "accent": "#ac8b58",
+      "soft": "#b19667",
+      "sea": "#ac8b58",
+      "flat": [
         "#998358",
         "#ac8b58",
-        "#b19667"
+        "#b19667",
+        "#c8a874"
       ]
     }
   },
   "tile-panel-bb9a77": {
-    "pattern": "cells",
-    "variant": "leaf",
+    "pattern": "growth",
+    "variant": "herbarium",
     "seed": 15117,
     "palette": {
-      "tissue": [
-        "#465974",
-        "#546b8c",
+      "paper": "#d1d4d4",
+      "ink": "#465974",
+      "accent": "#8e8f91",
+      "soft": "#b1b2b0",
+      "sea": "#8e8f91",
+      "flat": [
         "#6b758f",
+        "#8e8f91",
         "#b1b2b0",
-        "#d1d4d4"
-      ],
-      "wall": "#b1b2b0",
-      "stain": "#465974",
-      "spot": "#8e8f91"
+        "#d0d3d3"
+      ]
     }
   },
   "jupiter-midjourney-9-2-4-c22466": {
@@ -2624,23 +2577,21 @@
     }
   },
   "jupiter-midjourney-9-4-4-0c7255": {
-    "pattern": "collage",
-    "variant": "garden",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 65966,
     "palette": {
+      "paper": "#a8adb7",
+      "ink": "#2f2b29",
+      "accent": "#2f4559",
+      "soft": "#344a66",
+      "sea": "#2f4559",
       "flat": [
         "#263c53",
         "#2f4559",
         "#344a66",
-        "#4e576b",
-        "#2f2b29"
-      ],
-      "dark": "#2f2b29",
-      "graph": "#a8adb7",
-      "stone": "#344a66",
-      "shell": "#a8adb7",
-      "ink": "#2f2b29",
-      "accent": "#2f4559"
+        "#4e576b"
+      ]
     }
   },
   "2-9-34ef3e": {
@@ -2715,26 +2666,25 @@
     }
   },
   "somewhere-midjourney-v9-6-6-476c16": {
-    "pattern": "press",
-    "variant": "hatch",
+    "pattern": "cells",
+    "variant": "culture",
     "seed": 82969,
     "palette": {
-      "paper": "#9eacc1",
-      "ink": "#531212",
-      "accent": "#901412",
-      "soft": "#324c72",
-      "sea": "#901412",
-      "flat": [
+      "tissue": [
+        "#531212",
+        "#531212",
         "#6f1312",
-        "#901412",
         "#324c72",
-        "#526b91"
-      ]
+        "#9eacc1"
+      ],
+      "wall": "#324c72",
+      "stain": "#531212",
+      "spot": "#901412"
     }
   },
   "silk-flower-patterns-with-midjourney-9-2-7cec31": {
-    "pattern": "tiling",
-    "variant": "hyperbolic",
+    "pattern": "atelier",
+    "variant": "grid",
     "seed": 45230,
     "palette": {
       "paper": "#a0b1a2",
@@ -2751,20 +2701,15 @@
     }
   },
   "floral-patterns-midjourney-9-2-4-026e08": {
-    "pattern": "vista",
-    "variant": "coast",
+    "pattern": "grain",
+    "variant": "curtain",
     "seed": 95566,
     "palette": {
-      "paper": "#e2a9a6",
-      "ink": "#35481a",
-      "accent": "#6f7128",
-      "soft": "#908b32",
-      "sea": "#6f7128",
-      "flat": [
+      "back": "#e2a9a6",
+      "colors": [
         "#4b561c",
         "#6f7128",
-        "#908b32",
-        "#da918d"
+        "#908b32"
       ]
     }
   },
@@ -2787,8 +2732,8 @@
     }
   },
   "water-pattern-textile-8e72cb": {
-    "pattern": "press",
-    "variant": "stipple",
+    "pattern": "growth",
+    "variant": "herbarium",
     "seed": 9173,
     "palette": {
       "paper": "#d0d4c7",
@@ -2805,57 +2750,56 @@
     }
   },
   "length-3a7c8b": {
-    "pattern": "grain",
-    "variant": "curtain",
+    "pattern": "horizon",
+    "variant": "tide",
     "seed": 5828,
     "palette": {
-      "back": "#bec2cf",
-      "colors": [
+      "paper": "#bec2cf",
+      "ink": "#6a5956",
+      "accent": "#9898aa",
+      "soft": "#adacb2",
+      "sea": "#9898aa",
+      "flat": [
         "#958d8f",
         "#9898aa",
-        "#adacb2"
+        "#adacb2",
+        "#b5b9c8"
       ]
     }
   },
   "jasmine-9d1bb1": {
-    "pattern": "horizon",
-    "variant": "tide",
+    "pattern": "grain",
+    "variant": "bloom",
     "seed": 73146,
     "palette": {
-      "paper": "#d8d8cc",
-      "ink": "#596257",
-      "accent": "#9aa595",
-      "soft": "#aaaf93",
-      "sea": "#9aa595",
-      "flat": [
+      "back": "#d8d8cc",
+      "colors": [
         "#8e9989",
         "#9aa595",
-        "#aaaf93",
-        "#d8d8cc"
+        "#aaaf93"
       ]
     }
   },
   "petticoat-f4a4da": {
-    "pattern": "press",
-    "variant": "stipple",
+    "pattern": "cells",
+    "variant": "leaf",
     "seed": 88417,
     "palette": {
-      "paper": "#d7d3cb",
-      "ink": "#5b595b",
-      "accent": "#b6b1a9",
-      "soft": "#cfc7b8",
-      "sea": "#b6b1a9",
-      "flat": [
+      "tissue": [
+        "#5b595b",
+        "#716f71",
         "#918e8f",
-        "#b6b1a9",
         "#cfc7b8",
-        "#d6d2ca"
-      ]
+        "#d7d3cb"
+      ],
+      "wall": "#cfc7b8",
+      "stain": "#5b595b",
+      "spot": "#b6b1a9"
     }
   },
   "vintage-pattern-aesthetic-midjourney-9-2-c822fe": {
-    "pattern": "vista",
-    "variant": "hills",
+    "pattern": "horizon",
+    "variant": "dune",
     "seed": 57944,
     "palette": {
       "paper": "#aaae86",
@@ -2872,26 +2816,28 @@
     }
   },
   "vintage-pattern-aesthetic-midjourney-9-3-0e904c": {
-    "pattern": "curve",
-    "variant": "lissajous",
+    "pattern": "collage",
+    "variant": "facade",
     "seed": 45204,
     "palette": {
-      "paper": "#dea09d",
-      "ink": "#465b42",
-      "accent": "#c65b57",
-      "soft": "#6c774e",
-      "sea": "#c65b57",
       "flat": [
         "#b45350",
         "#c65b57",
         "#6c774e",
-        "#cd706c"
-      ]
+        "#cd706c",
+        "#536c4e"
+      ],
+      "dark": "#465b42",
+      "graph": "#dea09d",
+      "stone": "#6c774e",
+      "shell": "#dea09d",
+      "ink": "#465b42",
+      "accent": "#c65b57"
     }
   },
   "https-t-co-26umiqtof8-1-7-826e72": {
-    "pattern": "growth",
-    "variant": "coral",
+    "pattern": "press",
+    "variant": "hatch",
     "seed": 75443,
     "palette": {
       "paper": "#9cb1c5",
@@ -2908,8 +2854,8 @@
     }
   },
   "useless-post-2-8-085844": {
-    "pattern": "tiling",
-    "variant": "penrose",
+    "pattern": "curve",
+    "variant": "harmonograph",
     "seed": 94298,
     "palette": {
       "paper": "#d3b9a2",
@@ -2926,26 +2872,25 @@
     }
   },
   "rezamilani-photo-18-e45996": {
-    "pattern": "press",
-    "variant": "hatch",
+    "pattern": "cells",
+    "variant": "stem",
     "seed": 94457,
     "palette": {
-      "paper": "#afad88",
-      "ink": "#303413",
-      "accent": "#4c4f1b",
-      "soft": "#275969",
-      "sea": "#4c4f1b",
-      "flat": [
+      "tissue": [
+        "#303413",
+        "#303413",
         "#174958",
-        "#4c4f1b",
         "#275969",
-        "#6f6c2a"
-      ]
+        "#afad88"
+      ],
+      "wall": "#275969",
+      "stain": "#303413",
+      "spot": "#4c4f1b"
     }
   },
   "rezamilani-photo-19-56d774": {
-    "pattern": "press",
-    "variant": "stipple",
+    "pattern": "growth",
+    "variant": "seedhead",
     "seed": 67893,
     "palette": {
       "paper": "#98b4c3",
@@ -2962,8 +2907,8 @@
     }
   },
   "floral-wallpaper-with-classical-elements-be6292": {
-    "pattern": "vista",
-    "variant": "coast",
+    "pattern": "horizon",
+    "variant": "float",
     "seed": 11340,
     "palette": {
       "paper": "#bcbdbb",
@@ -2980,38 +2925,33 @@
     }
   },
   "https-t-co-26umiqtof8-4-7-6e39ee": {
-    "pattern": "press",
-    "variant": "dither",
+    "pattern": "dial",
+    "variant": "compass",
     "seed": 98503,
     "palette": {
-      "paper": "#b6ab9d",
+      "left": "#b6ab9d",
+      "right": "#4c504b",
       "ink": "#333432",
-      "accent": "#4d4b36",
-      "soft": "#4c504b",
-      "sea": "#4d4b36",
-      "flat": [
-        "#343b48",
-        "#4d4b36",
-        "#4c504b",
-        "#6a5537"
-      ]
+      "face": "#b6ab9d",
+      "accent": "#4d4b36"
     }
   },
   "rezamilani-photo-14-d97a98": {
-    "pattern": "cells",
-    "variant": "stem",
+    "pattern": "press",
+    "variant": "stipple",
     "seed": 92235,
     "palette": {
-      "tissue": [
-        "#305366",
-        "#355c71",
+      "paper": "#a5b9c1",
+      "ink": "#305366",
+      "accent": "#44677b",
+      "soft": "#4d748a",
+      "sea": "#44677b",
+      "flat": [
         "#3c6278",
+        "#44677b",
         "#4d748a",
-        "#a5b9c1"
-      ],
-      "wall": "#4d748a",
-      "stain": "#305366",
-      "spot": "#44677b"
+        "#8ba5b0"
+      ]
     }
   },
   "somewhere-midjourney-v9-1-6-e20a80": {
@@ -3033,8 +2973,8 @@
     }
   },
   "unseenai-photo-1-6cef3d": {
-    "pattern": "vista",
-    "variant": "coast",
+    "pattern": "horizon",
+    "variant": "tide",
     "seed": 83240,
     "palette": {
       "paper": "#b1b09e",
@@ -3069,137 +3009,122 @@
     }
   },
   "unseenai-photo-3-bab0ca": {
-    "pattern": "collage",
-    "variant": "loom",
+    "pattern": "curve",
+    "variant": "guilloche",
     "seed": 59538,
     "palette": {
+      "paper": "#a1bcd1",
+      "ink": "#38658c",
+      "accent": "#6c99c3",
+      "soft": "#79a6c8",
+      "sea": "#6c99c3",
       "flat": [
         "#568ec2",
         "#6c99c3",
         "#79a6c8",
-        "#8aabc6",
-        "#4b87bc"
-      ],
-      "dark": "#38658c",
-      "graph": "#a1bcd1",
-      "stone": "#79a6c8",
-      "shell": "#a1bcd1",
-      "ink": "#38658c",
-      "accent": "#6c99c3"
+        "#8aabc6"
+      ]
     }
   },
   "rezamilani-photo-8-ee4810": {
-    "pattern": "growth",
-    "variant": "ammonite",
+    "pattern": "dial",
+    "variant": "orrery",
     "seed": 79375,
     "palette": {
-      "paper": "#d1d3dd",
+      "left": "#d1d3dd",
+      "right": "#a8b9d0",
       "ink": "#626438",
-      "accent": "#91adc8",
-      "soft": "#a8b9d0",
-      "sea": "#91adc8",
-      "flat": [
-        "#afaa6d",
-        "#91adc8",
-        "#a8b9d0",
-        "#d0d2dc"
-      ]
+      "face": "#d1d3dd",
+      "accent": "#91adc8"
     }
   },
   "jupiter-midjourney-9-3-4-62c69b": {
-    "pattern": "press",
-    "variant": "stipple",
+    "pattern": "cells",
+    "variant": "fibre",
     "seed": 24481,
     "palette": {
-      "paper": "#b8a9a8",
-      "ink": "#2e2c28",
-      "accent": "#324557",
-      "soft": "#4c4e52",
-      "sea": "#324557",
-      "flat": [
+      "tissue": [
+        "#2e2c28",
+        "#2e2c28",
         "#263b4d",
-        "#324557",
         "#4c4e52",
-        "#6f524f"
-      ]
+        "#b8a9a8"
+      ],
+      "wall": "#4c4e52",
+      "stain": "#2e2c28",
+      "spot": "#324557"
     }
   },
   "https-t-co-26umiqtof8-5-7-a5110d": {
-    "pattern": "press",
-    "variant": "dither",
+    "pattern": "cells",
+    "variant": "leaf",
     "seed": 16105,
     "palette": {
-      "paper": "#91b1c7",
-      "ink": "#1e423a",
-      "accent": "#346a73",
-      "soft": "#467b8e",
-      "sea": "#346a73",
-      "flat": [
+      "tissue": [
+        "#1e423a",
+        "#1e423a",
         "#254d4e",
-        "#346a73",
         "#467b8e",
-        "#5788a9"
-      ]
+        "#91b1c7"
+      ],
+      "wall": "#467b8e",
+      "stain": "#1e423a",
+      "spot": "#346a73"
     }
   },
   "made-you-look-twice-1-4-5783a9": {
-    "pattern": "curve",
-    "variant": "lissajous",
+    "pattern": "collage",
+    "variant": "loom",
     "seed": 34548,
     "palette": {
-      "paper": "#cbd2ee",
-      "ink": "#1f201d",
-      "accent": "#262728",
-      "soft": "#b5c9ed",
-      "sea": "#262728",
       "flat": [
         "#21211f",
         "#262728",
         "#b5c9ed",
-        "#c9d0ed"
-      ]
+        "#c9d0ed",
+        "#1f201d"
+      ],
+      "dark": "#1f201d",
+      "graph": "#cbd2ee",
+      "stone": "#b5c9ed",
+      "shell": "#cbd2ee",
+      "ink": "#1f201d",
+      "accent": "#262728"
     }
   },
   "rezamilani-photo-9-d3d918": {
-    "pattern": "collage",
-    "variant": "bench",
+    "pattern": "curve",
+    "variant": "harmonograph",
     "seed": 75714,
     "palette": {
+      "paper": "#9eb2b6",
+      "ink": "#152616",
+      "accent": "#4c5628",
+      "soft": "#6d7232",
+      "sea": "#4c5628",
       "flat": [
         "#27371b",
         "#4c5628",
         "#6d7232",
-        "#728e94",
-        "#152616"
-      ],
-      "dark": "#152616",
-      "graph": "#9eb2b6",
-      "stone": "#6d7232",
-      "shell": "#9eb2b6",
-      "ink": "#152616",
-      "accent": "#4c5628"
+        "#728e94"
+      ]
     }
   },
   "somewhere-beyond-midjourney-v9-3-4-00a7fb": {
-    "pattern": "cells",
-    "variant": "fibre",
+    "pattern": "dial",
+    "variant": "astrolabe",
     "seed": 19743,
     "palette": {
-      "tissue": [
-        "#2c3228",
-        "#2c3228",
-        "#2b455a",
-        "#315470",
-        "#99afc0"
-      ],
-      "wall": "#315470",
-      "stain": "#2c3228",
-      "spot": "#39472e"
+      "left": "#99afc0",
+      "right": "#315470",
+      "ink": "#2c3228",
+      "face": "#99afc0",
+      "accent": "#39472e"
     }
   },
   "silk-flower-patterns-with-midjourney-9-1-de149f": {
-    "pattern": "curve",
-    "variant": "epicycle",
+    "pattern": "atelier",
+    "variant": "grid",
     "seed": 71910,
     "palette": {
       "paper": "#d1c19c",
@@ -3252,8 +3177,8 @@
     }
   },
   "rezamilani-photo-14-ef6f0d": {
-    "pattern": "curve",
-    "variant": "guilloche",
+    "pattern": "atelier",
+    "variant": "collage",
     "seed": 20374,
     "palette": {
       "paper": "#cdcdd9",
@@ -3270,47 +3195,59 @@
     }
   },
   "vintage-wallpaper-f3c5aa": {
-    "pattern": "grain",
-    "variant": "eclipse",
+    "pattern": "horizon",
+    "variant": "float",
     "seed": 69712,
     "palette": {
-      "back": "#afb1aa",
-      "colors": [
+      "paper": "#afb1aa",
+      "ink": "#58584b",
+      "accent": "#7c8279",
+      "soft": "#878778",
+      "sea": "#7c8279",
+      "flat": [
         "#73776d",
         "#7c8279",
-        "#878778"
+        "#878778",
+        "#909289"
       ]
     }
   },
   "flowery-wallpaper-4c15f0": {
-    "pattern": "grain",
-    "variant": "dunes",
+    "pattern": "horizon",
+    "variant": "moon",
     "seed": 61688,
     "palette": {
-      "back": "#beb8ab",
-      "colors": [
+      "paper": "#beb8ab",
+      "ink": "#575f4f",
+      "accent": "#8a8b78",
+      "soft": "#969786",
+      "sea": "#8a8b78",
+      "flat": [
         "#7a8471",
         "#8a8b78",
-        "#969786"
+        "#969786",
+        "#aea797"
       ]
     }
   },
   "snuffbox-chinoiserie-motifs-1768-1769-lo-580766": {
-    "pattern": "tiling",
-    "variant": "penrose",
+    "pattern": "collage",
+    "variant": "facade",
     "seed": 60748,
     "palette": {
-      "paper": "#d0c0d0",
-      "ink": "#131217",
-      "accent": "#514c4f",
-      "soft": "#675950",
-      "sea": "#514c4f",
       "flat": [
         "#302d31",
         "#514c4f",
         "#675950",
-        "#cab8ca"
-      ]
+        "#cab8ca",
+        "#131217"
+      ],
+      "dark": "#131217",
+      "graph": "#d0c0d0",
+      "stone": "#675950",
+      "shell": "#d0c0d0",
+      "ink": "#131217",
+      "accent": "#514c4f"
     }
   },
   "ka-ba-tile-144e7f": {
@@ -3345,8 +3282,8 @@
     }
   },
   "1-4-7932d1": {
-    "pattern": "curve",
-    "variant": "harmonograph",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 49118,
     "palette": {
       "paper": "#c2af95",
@@ -3363,8 +3300,8 @@
     }
   },
   "the-unaccounted-for-midjourney-v9-5-9-67e350": {
-    "pattern": "tiling",
-    "variant": "starwork",
+    "pattern": "atelier",
+    "variant": "dots",
     "seed": 84070,
     "palette": {
       "paper": "#9eb1c8",
@@ -3399,8 +3336,8 @@
     }
   },
   "a-memory-2-4-12ae2c": {
-    "pattern": "growth",
-    "variant": "herbarium",
+    "pattern": "press",
+    "variant": "hatch",
     "seed": 28939,
     "palette": {
       "paper": "#a7b5af",
@@ -3430,57 +3367,50 @@
     }
   },
   "fruit-or-pomegranate-d29428": {
-    "pattern": "grain",
-    "variant": "bloom",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 6163,
     "palette": {
-      "back": "#a9b1be",
-      "colors": [
+      "paper": "#a9b1be",
+      "ink": "#575c5d",
+      "accent": "#7b848f",
+      "soft": "#848b95",
+      "sea": "#7b848f",
+      "flat": [
         "#767c87",
         "#7b848f",
-        "#848b95"
+        "#848b95",
+        "#8893a5"
       ]
     }
   },
   "3-4-e1c075": {
-    "pattern": "press",
-    "variant": "dither",
+    "pattern": "dial",
+    "variant": "compass",
     "seed": 45135,
     "palette": {
-      "paper": "#d5cfaf",
+      "left": "#d5cfaf",
+      "right": "#afab93",
       "ink": "#4c4f4c",
-      "accent": "#91938a",
-      "soft": "#afab93",
-      "sea": "#91938a",
-      "flat": [
-        "#707571",
-        "#91938a",
-        "#afab93",
-        "#d3ccab"
-      ]
+      "face": "#d5cfaf",
+      "accent": "#91938a"
     }
   },
   "somewhere-midjourney-v9-2-6-53a1c6": {
-    "pattern": "press",
-    "variant": "hatch",
+    "pattern": "dial",
+    "variant": "astrolabe",
     "seed": 55447,
     "palette": {
-      "paper": "#b7c9df",
+      "left": "#b7c9df",
+      "right": "#aabad2",
       "ink": "#0b100e",
-      "accent": "#90b4d2",
-      "soft": "#aabad2",
-      "sea": "#90b4d2",
-      "flat": [
-        "#73a5c8",
-        "#90b4d2",
-        "#aabad2",
-        "#b0c3dc"
-      ]
+      "face": "#b7c9df",
+      "accent": "#90b4d2"
     }
   },
   "survivor-who-controls-his-negative-thoug-61a477": {
-    "pattern": "growth",
-    "variant": "ammonite",
+    "pattern": "press",
+    "variant": "stipple",
     "seed": 33795,
     "palette": {
       "paper": "#f3998a",
@@ -3515,23 +3445,21 @@
     }
   },
   "ovolosin82152-photo-2-472f53": {
-    "pattern": "collage",
-    "variant": "loom",
+    "pattern": "tiling",
+    "variant": "penrose",
     "seed": 82560,
     "palette": {
+      "paper": "#b1aa9a",
+      "ink": "#110f10",
+      "accent": "#2c2518",
+      "soft": "#2c2e2c",
+      "sea": "#2c2518",
       "flat": [
         "#281c15",
         "#2c2518",
         "#2c2e2c",
-        "#786c4f",
-        "#110f10"
-      ],
-      "dark": "#110f10",
-      "graph": "#b1aa9a",
-      "stone": "#2c2e2c",
-      "shell": "#b1aa9a",
-      "ink": "#110f10",
-      "accent": "#2c2518"
+        "#786c4f"
+      ]
     }
   },
   "with-you-4-4-8bd55c": {
@@ -3553,43 +3481,37 @@
     }
   },
   "rezamilani-photo-5-9e5951": {
-    "pattern": "cells",
-    "variant": "culture",
+    "pattern": "dial",
+    "variant": "tide",
     "seed": 50903,
     "palette": {
-      "tissue": [
-        "#4d491b",
-        "#514d1c",
-        "#315968",
-        "#4b6c77",
-        "#a3afb1"
-      ],
-      "wall": "#4b6c77",
-      "stain": "#4d491b",
-      "spot": "#695b23"
+      "left": "#a3afb1",
+      "right": "#4b6c77",
+      "ink": "#4d491b",
+      "face": "#a3afb1",
+      "accent": "#695b23"
     }
   },
   "midjourney-v8-2-is-still-beautiful-2-7-ba49f6": {
-    "pattern": "growth",
-    "variant": "seedhead",
+    "pattern": "cells",
+    "variant": "stem",
     "seed": 73553,
     "palette": {
-      "paper": "#b7bab9",
-      "ink": "#181d17",
-      "accent": "#1d2624",
-      "soft": "#2a3019",
-      "sea": "#1d2624",
-      "flat": [
+      "tissue": [
+        "#181d17",
+        "#181d17",
         "#1b2218",
-        "#1d2624",
         "#2a3019",
-        "#29322f"
-      ]
+        "#b7bab9"
+      ],
+      "wall": "#2a3019",
+      "stain": "#181d17",
+      "spot": "#1d2624"
     }
   },
   "life-3-4-8b851f": {
-    "pattern": "growth",
-    "variant": "ammonite",
+    "pattern": "press",
+    "variant": "dither",
     "seed": 61883,
     "palette": {
       "paper": "#aeaaa8",
@@ -3606,63 +3528,57 @@
     }
   },
   "waves-midjourney-9-3-4-acb138": {
-    "pattern": "collage",
-    "variant": "bench",
+    "pattern": "curve",
+    "variant": "guilloche",
     "seed": 75170,
     "palette": {
+      "paper": "#d1bda3",
+      "ink": "#445972",
+      "accent": "#90958e",
+      "soft": "#b0a996",
+      "sea": "#90958e",
       "flat": [
         "#74878f",
         "#90958e",
         "#b0a996",
-        "#cab394",
-        "#516b89"
-      ],
-      "dark": "#445972",
-      "graph": "#d1bda3",
-      "stone": "#b0a996",
-      "shell": "#d1bda3",
-      "ink": "#445972",
-      "accent": "#90958e"
+        "#cab394"
+      ]
     }
   },
   "https-t-co-26umiqtof8-7-7-0979c7": {
-    "pattern": "collage",
-    "variant": "facade",
+    "pattern": "curve",
+    "variant": "harmonograph",
     "seed": 24962,
     "palette": {
+      "paper": "#a0b2c3",
+      "ink": "#031213",
+      "accent": "#0a2731",
+      "soft": "#1a456f",
+      "sea": "#0a2731",
       "flat": [
         "#031b24",
         "#0a2731",
         "#1a456f",
-        "#285077",
-        "#031213"
-      ],
-      "dark": "#031213",
-      "graph": "#a0b2c3",
-      "stone": "#1a456f",
-      "shell": "#a0b2c3",
-      "ink": "#031213",
-      "accent": "#0a2731"
+        "#285077"
+      ]
     }
   },
   "made-you-look-twice-3-4-15e4d4": {
-    "pattern": "collage",
-    "variant": "loom",
+    "pattern": "curve",
+    "variant": "guilloche",
     "seed": 43042,
     "palette": {
+      "paper": "#abb2c3",
+      "ink": "#1d1b1a",
+      "accent": "#29282a",
+      "soft": "#6b768d",
+      "sea": "#29282a",
       "flat": [
         "#201e1d",
         "#29282a",
         "#6b768d",
-        "#8e97ae",
-        "#1d1b1a"
-      ],
-      "dark": "#1d1b1a",
-      "graph": "#abb2c3",
-      "stone": "#6b768d",
-      "shell": "#abb2c3",
-      "ink": "#1d1b1a",
-      "accent": "#29282a"
+        "#8e97ae"
+      ]
     }
   },
   "https-t-co-cgedai9ukx-1-4-04c023": {
@@ -3684,91 +3600,85 @@
     }
   },
   "somewhere-midjourney-v9-3-6-b7c2fc": {
-    "pattern": "tiling",
-    "variant": "penrose",
+    "pattern": "collage",
+    "variant": "weather",
     "seed": 95260,
     "palette": {
-      "paper": "#8ebeda",
-      "ink": "#174f85",
-      "accent": "#518ab0",
-      "soft": "#6e96b0",
-      "sea": "#518ab0",
       "flat": [
         "#2b74af",
         "#518ab0",
         "#6e96b0",
-        "#70add0"
-      ]
+        "#70add0",
+        "#18538c"
+      ],
+      "dark": "#174f85",
+      "graph": "#8ebeda",
+      "stone": "#6e96b0",
+      "shell": "#8ebeda",
+      "ink": "#174f85",
+      "accent": "#518ab0"
     }
   },
   "life-4-4-446255": {
-    "pattern": "curve",
-    "variant": "harmonograph",
+    "pattern": "collage",
+    "variant": "garden",
     "seed": 25444,
     "palette": {
-      "paper": "#92afce",
-      "ink": "#18251d",
-      "accent": "#253128",
-      "soft": "#31669d",
-      "sea": "#253128",
       "flat": [
         "#1c2927",
         "#253128",
         "#31669d",
-        "#356aa3"
-      ]
+        "#356aa3",
+        "#18251d"
+      ],
+      "dark": "#18251d",
+      "graph": "#92afce",
+      "stone": "#31669d",
+      "shell": "#92afce",
+      "ink": "#18251d",
+      "accent": "#253128"
     }
   },
   "waves-midjourney-9-1-4-f15e73": {
-    "pattern": "growth",
-    "variant": "coral",
+    "pattern": "dial",
+    "variant": "orrery",
     "seed": 65527,
     "palette": {
-      "paper": "#abaeae",
+      "left": "#abaeae",
+      "right": "#334855",
       "ink": "#1c292c",
-      "accent": "#2a3b48",
-      "soft": "#334855",
-      "sea": "#2a3b48",
-      "flat": [
-        "#2a312e",
-        "#2a3b48",
-        "#334855",
-        "#4d5353"
-      ]
+      "face": "#abaeae",
+      "accent": "#2a3b48"
     }
   },
   "unseenai-photo-5-29907a": {
-    "pattern": "cells",
-    "variant": "fibre",
+    "pattern": "dial",
+    "variant": "compass",
     "seed": 56735,
     "palette": {
-      "tissue": [
-        "#15100f",
-        "#15100f",
-        "#34100e",
-        "#6e1611",
-        "#d7b0ad"
-      ],
-      "wall": "#6e1611",
-      "stain": "#15100f",
-      "spot": "#4f130f"
+      "left": "#d7b0ad",
+      "right": "#6e1611",
+      "ink": "#15100f",
+      "face": "#d7b0ad",
+      "accent": "#4f130f"
     }
   },
   "rezamilani-photo-8-56321f": {
-    "pattern": "cells",
-    "variant": "stem",
+    "pattern": "growth",
+    "variant": "ammonite",
     "seed": 46213,
     "palette": {
-      "tissue": [
-        "#5a5b5c",
-        "#727375",
+      "paper": "#e4dcd9",
+      "ink": "#5a5b5c",
+      "accent": "#b5adab",
+      "soft": "#d6d1ce",
+      "sea": "#b5adab",
+      "flat": [
         "#928e8c",
+        "#b5adab",
         "#d6d1ce",
         "#e4dcd9"
-      ],
-      "wall": "#d6d1ce",
-      "stain": "#5a5b5c",
-      "spot": "#b5adab"
+      ]
     }
   },
   "rank-badge-with-diaper-pattern-and-wave--0abb88": {
@@ -3828,38 +3738,41 @@
     }
   },
   "life-1-4-a3afac": {
-    "pattern": "curve",
-    "variant": "guilloche",
+    "pattern": "collage",
+    "variant": "garden",
     "seed": 34524,
     "palette": {
-      "paper": "#cecbcd",
-      "ink": "#101b12",
-      "accent": "#4f494b",
-      "soft": "#3b4894",
-      "sea": "#4f494b",
       "flat": [
         "#333532",
         "#4f494b",
         "#3b4894",
-        "#cac7c9"
-      ]
+        "#cac7c9",
+        "#101b12"
+      ],
+      "dark": "#101b12",
+      "graph": "#cecbcd",
+      "stone": "#3b4894",
+      "shell": "#cecbcd",
+      "ink": "#101b12",
+      "accent": "#4f494b"
     }
   },
   "2027-green-gradients-testing-water-drops-abbb78": {
-    "pattern": "cells",
-    "variant": "stem",
+    "pattern": "growth",
+    "variant": "ammonite",
     "seed": 39461,
     "palette": {
-      "tissue": [
-        "#1e3025",
-        "#1e3025",
+      "paper": "#b2d168",
+      "ink": "#1e3025",
+      "accent": "#70ac4d",
+      "soft": "#98c450",
+      "sea": "#70ac4d",
+      "flat": [
         "#254b35",
+        "#70ac4d",
         "#98c450",
-        "#b2d168"
-      ],
-      "wall": "#98c450",
-      "stain": "#1e3025",
-      "spot": "#70ac4d"
+        "#a8cb54"
+      ]
     }
   },
   "2027-green-gradients-testing-water-drops-683a1d": {
@@ -3881,45 +3794,44 @@
     }
   },
   "a-memory-1-4-66f154": {
-    "pattern": "collage",
-    "variant": "loom",
+    "pattern": "atelier",
+    "variant": "dots",
     "seed": 89510,
     "palette": {
+      "paper": "#d6bea0",
+      "ink": "#1d1d1f",
+      "accent": "#1e2121",
+      "soft": "#282926",
+      "sea": "#1e2121",
       "flat": [
         "#1d1e20",
         "#1e2121",
         "#282926",
-        "#d0b492",
-        "#1d1d1f"
-      ],
-      "dark": "#1d1d1f",
-      "graph": "#d6bea0",
-      "stone": "#282926",
-      "shell": "#d6bea0",
-      "ink": "#1d1d1f",
-      "accent": "#1e2121"
+        "#d0b492"
+      ]
     }
   },
   "a-memory-3-4-2a7e15": {
-    "pattern": "cells",
-    "variant": "stem",
+    "pattern": "press",
+    "variant": "stipple",
     "seed": 28731,
     "palette": {
-      "tissue": [
-        "#10120d",
-        "#10120d",
+      "paper": "#91b1c3",
+      "ink": "#10120d",
+      "accent": "#16425b",
+      "soft": "#194e6b",
+      "sea": "#16425b",
+      "flat": [
         "#14384f",
+        "#16425b",
         "#194e6b",
-        "#91b1c3"
-      ],
-      "wall": "#194e6b",
-      "stain": "#10120d",
-      "spot": "#16425b"
+        "#2d6a8d"
+      ]
     }
   },
   "waves-midjourney-9-4-4-3847c0": {
-    "pattern": "tiling",
-    "variant": "hyperbolic",
+    "pattern": "curve",
+    "variant": "epicycle",
     "seed": 36250,
     "palette": {
       "paper": "#a9abab",
@@ -3936,74 +3848,69 @@
     }
   },
   "floral-kaleidoscope-with-midjourney-9-2--a82aa4": {
-    "pattern": "grain",
-    "variant": "wave",
+    "pattern": "vista",
+    "variant": "hills",
     "seed": 7365,
     "palette": {
-      "back": "#9faead",
-      "colors": [
+      "paper": "#9faead",
+      "ink": "#192834",
+      "accent": "#2c4e54",
+      "soft": "#2f5a64",
+      "sea": "#2c4e54",
+      "flat": [
         "#183647",
         "#2c4e54",
-        "#2f5a64"
+        "#2f5a64",
+        "#506b69"
       ]
     }
   },
   "unseenai-photo-2-f79360": {
-    "pattern": "cells",
-    "variant": "leaf",
+    "pattern": "growth",
+    "variant": "seedhead",
     "seed": 61309,
     "palette": {
-      "tissue": [
-        "#3a1b19",
-        "#3a1b19",
+      "paper": "#dda4a1",
+      "ink": "#3a1b19",
+      "accent": "#6f231c",
+      "soft": "#8b261e",
+      "sea": "#6f231c",
+      "flat": [
         "#4b1d1a",
+        "#6f231c",
         "#8b261e",
-        "#dda4a1"
-      ],
-      "wall": "#8b261e",
-      "stain": "#3a1b19",
-      "spot": "#6f231c"
+        "#b02b22"
+      ]
     }
   },
   "folk-embroidery-from-kalotaszeg-2-fba615": {
-    "pattern": "horizon",
-    "variant": "moon",
+    "pattern": "grain",
+    "variant": "wave",
     "seed": 28138,
     "palette": {
-      "paper": "#f19b87",
-      "ink": "#af1d05",
-      "accent": "#b92409",
-      "soft": "#cb2b0b",
-      "sea": "#b92409",
-      "flat": [
+      "back": "#f19b87",
+      "colors": [
         "#af1d05",
         "#b92409",
-        "#cb2b0b",
-        "#e43b14"
+        "#cb2b0b"
       ]
     }
   },
   "https-t-co-m98g33gwkv-2-4-2e0941": {
-    "pattern": "press",
-    "variant": "hatch",
+    "pattern": "dial",
+    "variant": "sundial",
     "seed": 38239,
     "palette": {
-      "paper": "#ecb772",
+      "left": "#ecb772",
+      "right": "#c96f66",
       "ink": "#340c2b",
-      "accent": "#b44f68",
-      "soft": "#c96f66",
-      "sea": "#b44f68",
-      "flat": [
-        "#460a3a",
-        "#b44f68",
-        "#c96f66",
-        "#e9aa58"
-      ]
+      "face": "#ecb772",
+      "accent": "#b44f68"
     }
   },
   "https-t-co-m98g33gwkv-4-4-4bd314": {
-    "pattern": "tiling",
-    "variant": "hyperbolic",
+    "pattern": "atelier",
+    "variant": "grid",
     "seed": 50758,
     "palette": {
       "paper": "#77b9bd",
@@ -4020,8 +3927,8 @@
     }
   },
   "midjourney-v8-2-is-still-beautiful-7-7-d152b2": {
-    "pattern": "tiling",
-    "variant": "truchet",
+    "pattern": "atelier",
+    "variant": "collage",
     "seed": 68670,
     "palette": {
       "paper": "#bbb2b0",
@@ -4056,38 +3963,41 @@
     }
   },
   "i-am-lost-midjourney-9-3-4-c80255": {
-    "pattern": "tiling",
-    "variant": "truchet",
+    "pattern": "collage",
+    "variant": "garden",
     "seed": 47196,
     "palette": {
-      "paper": "#a2adb0",
-      "ink": "#1a181a",
-      "accent": "#374a51",
-      "soft": "#4b5650",
-      "sea": "#374a51",
       "flat": [
         "#2b2f30",
         "#374a51",
         "#4b5650",
-        "#51676b"
-      ]
+        "#51676b",
+        "#1a181a"
+      ],
+      "dark": "#1a181a",
+      "graph": "#a2adb0",
+      "stone": "#4b5650",
+      "shell": "#a2adb0",
+      "ink": "#1a181a",
+      "accent": "#374a51"
     }
   },
   "somewhere-midjourney-v9-5-6-ec3f83": {
-    "pattern": "cells",
-    "variant": "tissue",
+    "pattern": "press",
+    "variant": "hatch",
     "seed": 10643,
     "palette": {
-      "tissue": [
-        "#121613",
-        "#121613",
+      "paper": "#ceced4",
+      "ink": "#121613",
+      "accent": "#2d342b",
+      "soft": "#b5c8d8",
+      "sea": "#2d342b",
+      "flat": [
         "#2b2f19",
+        "#2d342b",
         "#b5c8d8",
-        "#ceced4"
-      ],
-      "wall": "#b5c8d8",
-      "stain": "#121613",
-      "spot": "#2d342b"
+        "#ccccd2"
+      ]
     }
   },
   "2027-green-gradients-testing-water-drops-cde94d": {
@@ -4109,8 +4019,8 @@
     }
   },
   "unseenai-photo-5-8e823f": {
-    "pattern": "growth",
-    "variant": "herbarium",
+    "pattern": "press",
+    "variant": "hatch",
     "seed": 65395,
     "palette": {
       "paper": "#9bb394",
@@ -4127,21 +4037,15 @@
     }
   },
   "vextral-vex-photo-1-16c8aa": {
-    "pattern": "growth",
-    "variant": "ammonite",
+    "pattern": "dial",
+    "variant": "tide",
     "seed": 94503,
     "palette": {
-      "paper": "#dbcaba",
+      "left": "#dbcaba",
+      "right": "#cebaa9",
       "ink": "#162e1d",
-      "accent": "#174b2f",
-      "soft": "#cebaa9",
-      "sea": "#174b2f",
-      "flat": [
-        "#143723",
-        "#174b2f",
-        "#cebaa9",
-        "#d9c6b5"
-      ]
+      "face": "#dbcaba",
+      "accent": "#174b2f"
     }
   },
   "tile-f00056": {
@@ -4162,35 +4066,38 @@
     }
   },
   "https-t-co-m98g33gwkv-1-4-23052a": {
-    "pattern": "collage",
-    "variant": "loom",
+    "pattern": "tiling",
+    "variant": "hyperbolic",
     "seed": 35616,
     "palette": {
+      "paper": "#7cc4ef",
+      "ink": "#a33348",
+      "accent": "#7b6ab9",
+      "soft": "#6b8fd2",
+      "sea": "#7b6ab9",
       "flat": [
         "#c55438",
         "#7b6ab9",
         "#6b8fd2",
-        "#5cb6eb",
-        "#b3384f"
-      ],
-      "dark": "#a33348",
-      "graph": "#7cc4ef",
-      "stone": "#6b8fd2",
-      "shell": "#7cc4ef",
-      "ink": "#a33348",
-      "accent": "#7b6ab9"
+        "#5cb6eb"
+      ]
     }
   },
   "the-unaccounted-for-midjourney-v9-8-9-f38085": {
-    "pattern": "grain",
-    "variant": "strata",
+    "pattern": "vista",
+    "variant": "hills",
     "seed": 99953,
     "palette": {
-      "back": "#b7b9c2",
-      "colors": [
+      "paper": "#b7b9c2",
+      "ink": "#1c1815",
+      "accent": "#2e2319",
+      "soft": "#292833",
+      "sea": "#2e2319",
+      "flat": [
         "#241d16",
         "#2e2319",
-        "#292833"
+        "#292833",
+        "#282f49"
       ]
     }
   },
@@ -4213,26 +4120,20 @@
     }
   },
   "2027-green-gradients-testing-water-drops-f41ea5": {
-    "pattern": "growth",
-    "variant": "ammonite",
+    "pattern": "dial",
+    "variant": "orrery",
     "seed": 54463,
     "palette": {
-      "paper": "#b2d3ee",
+      "left": "#b2d3ee",
+      "right": "#70af52",
       "ink": "#2d5b36",
-      "accent": "#4a904b",
-      "soft": "#70af52",
-      "sea": "#4a904b",
-      "flat": [
-        "#377543",
-        "#4a904b",
-        "#70af52",
-        "#aed1ed"
-      ]
+      "face": "#b2d3ee",
+      "accent": "#4a904b"
     }
   },
   "waves-midjourney-9-2-4-51c45a": {
-    "pattern": "curve",
-    "variant": "lissajous",
+    "pattern": "atelier",
+    "variant": "dots",
     "seed": 24054,
     "palette": {
       "paper": "#a7acac",
@@ -4249,82 +4150,80 @@
     }
   },
   "with-you-2-4-77707a": {
-    "pattern": "growth",
-    "variant": "seedhead",
+    "pattern": "cells",
+    "variant": "tissue",
     "seed": 19593,
     "palette": {
-      "paper": "#96acdd",
-      "ink": "#1a2f56",
-      "accent": "#38538d",
-      "soft": "#486ab6",
-      "sea": "#38538d",
-      "flat": [
+      "tissue": [
+        "#1a2f56",
+        "#1a2f56",
         "#304979",
-        "#38538d",
         "#486ab6",
-        "#4e72c6"
-      ]
+        "#96acdd"
+      ],
+      "wall": "#486ab6",
+      "stain": "#1a2f56",
+      "spot": "#38538d"
     }
   },
   "2-4-ae50cc": {
-    "pattern": "collage",
-    "variant": "facade",
+    "pattern": "curve",
+    "variant": "harmonograph",
     "seed": 38818,
     "palette": {
+      "paper": "#b0af9d",
+      "ink": "#494f49",
+      "accent": "#696a59",
+      "soft": "#6e7366",
+      "sea": "#696a59",
       "flat": [
         "#5c6359",
         "#696a59",
         "#6e7366",
-        "#8b8970",
-        "#505750"
-      ],
-      "dark": "#494f49",
-      "graph": "#b0af9d",
-      "stone": "#6e7366",
-      "shell": "#b0af9d",
-      "ink": "#494f49",
-      "accent": "#696a59"
-    }
-  },
-  "2027-green-gradients-testing-water-drops-1d9fc3": {
-    "pattern": "growth",
-    "variant": "coral",
-    "seed": 2265,
-    "palette": {
-      "paper": "#d3e492",
-      "ink": "#546b2f",
-      "accent": "#b2cf68",
-      "soft": "#b1d1eb",
-      "sea": "#b2cf68",
-      "flat": [
-        "#a7c75b",
-        "#b2cf68",
-        "#b1d1eb",
-        "#d3e492"
+        "#8b8970"
       ]
     }
   },
+  "2027-green-gradients-testing-water-drops-1d9fc3": {
+    "pattern": "cells",
+    "variant": "tissue",
+    "seed": 2265,
+    "palette": {
+      "tissue": [
+        "#546b2f",
+        "#92b951",
+        "#a7c75b",
+        "#b1d1eb",
+        "#d3e492"
+      ],
+      "wall": "#b1d1eb",
+      "stain": "#546b2f",
+      "spot": "#b2cf68"
+    }
+  },
   "unseenai-photo-1-69442d": {
-    "pattern": "curve",
-    "variant": "guilloche",
+    "pattern": "collage",
+    "variant": "bench",
     "seed": 44996,
     "palette": {
-      "paper": "#bdbdbd",
-      "ink": "#1a1b1b",
-      "accent": "#211d18",
-      "soft": "#1d212a",
-      "sea": "#211d18",
       "flat": [
         "#191c23",
         "#211d18",
         "#1d212a",
-        "#29282a"
-      ]
+        "#29282a",
+        "#1a1b1b"
+      ],
+      "dark": "#1a1b1b",
+      "graph": "#bdbdbd",
+      "stone": "#1d212a",
+      "shell": "#bdbdbd",
+      "ink": "#1a1b1b",
+      "accent": "#211d18"
     }
   },
   "unseenai-photo-6-9300aa": {
-    "pattern": "tiling",
-    "variant": "hyperbolic",
+    "pattern": "curve",
+    "variant": "epicycle",
     "seed": 77810,
     "palette": {
       "paper": "#a1b3d4",
@@ -4377,46 +4276,39 @@
     }
   },
   "unseenai-photo-1-ad3cd8": {
-    "pattern": "collage",
-    "variant": "garden",
+    "pattern": "tiling",
+    "variant": "hyperbolic",
     "seed": 1008,
     "palette": {
+      "paper": "#e3d9c8",
+      "ink": "#141719",
+      "accent": "#2d2d29",
+      "soft": "#524f48",
+      "sea": "#2d2d29",
       "flat": [
         "#141719",
         "#2d2d29",
         "#524f48",
-        "#e3d9c8",
-        "#141719"
-      ],
-      "dark": "#141719",
-      "graph": "#e3d9c8",
-      "stone": "#524f48",
-      "shell": "#e3d9c8",
-      "ink": "#141719",
-      "accent": "#2d2d29"
+        "#e3d9c8"
+      ]
     }
   },
   "the-unaccounted-for-midjourney-v9-4-9-c89ba2": {
-    "pattern": "vista",
-    "variant": "hills",
+    "pattern": "grain",
+    "variant": "strata",
     "seed": 79954,
     "palette": {
-      "paper": "#adaaa8",
-      "ink": "#14151a",
-      "accent": "#2b2929",
-      "soft": "#524e4b",
-      "sea": "#2b2929",
-      "flat": [
+      "back": "#adaaa8",
+      "colors": [
         "#1c1c21",
         "#2b2929",
-        "#524e4b",
-        "#736f6b"
+        "#524e4b"
       ]
     }
   },
   "midjourney-v8-2-is-still-beautiful-1-7-9c8765": {
-    "pattern": "curve",
-    "variant": "harmonograph",
+    "pattern": "tiling",
+    "variant": "penrose",
     "seed": 84048,
     "palette": {
       "paper": "#d4d0d2",
@@ -4451,45 +4343,38 @@
     }
   },
   "midjourney-v8-2-is-still-beautiful-5-7-827499": {
-    "pattern": "cells",
-    "variant": "stem",
+    "pattern": "dial",
+    "variant": "sundial",
     "seed": 42063,
     "palette": {
-      "tissue": [
-        "#121817",
-        "#121817",
-        "#171d23",
-        "#2a2e32",
-        "#b3b6ba"
-      ],
-      "wall": "#2a2e32",
-      "stain": "#121817",
-      "spot": "#1c242b"
+      "left": "#b3b6ba",
+      "right": "#2a2e32",
+      "ink": "#121817",
+      "face": "#b3b6ba",
+      "accent": "#1c242b"
     }
   },
   "2027-green-gradients-testing-water-drops-31f6fc": {
-    "pattern": "collage",
-    "variant": "loom",
+    "pattern": "atelier",
+    "variant": "grid",
     "seed": 79310,
     "palette": {
+      "paper": "#c9e291",
+      "ink": "#45702e",
+      "accent": "#aad354",
+      "soft": "#b5d96b",
+      "sea": "#aad354",
       "flat": [
         "#91c751",
         "#aad354",
         "#b5d96b",
-        "#c9e290",
-        "#71b64b"
-      ],
-      "dark": "#45702e",
-      "graph": "#c9e291",
-      "stone": "#b5d96b",
-      "shell": "#c9e291",
-      "ink": "#45702e",
-      "accent": "#aad354"
+        "#c9e290"
+      ]
     }
   },
   "survivor-who-controls-his-negative-thoug-bf3fb8": {
-    "pattern": "tiling",
-    "variant": "penrose",
+    "pattern": "curve",
+    "variant": "harmonograph",
     "seed": 22890,
     "palette": {
       "paper": "#a5b6a6",
@@ -4544,25 +4429,26 @@
     }
   },
   "2027-green-gradients-testing-water-drops-da7ff0": {
-    "pattern": "cells",
-    "variant": "leaf",
+    "pattern": "growth",
+    "variant": "herbarium",
     "seed": 11397,
     "palette": {
-      "tissue": [
-        "#273726",
-        "#273726",
+      "paper": "#a6c271",
+      "ink": "#273726",
+      "accent": "#477239",
+      "soft": "#6a9946",
+      "sea": "#477239",
+      "flat": [
         "#304c2f",
+        "#477239",
         "#6a9946",
-        "#a6c271"
-      ],
-      "wall": "#6a9946",
-      "stain": "#273726",
-      "spot": "#477239"
+        "#8eb14a"
+      ]
     }
   },
   "a-memory-4-4-b26da0": {
-    "pattern": "curve",
-    "variant": "harmonograph",
+    "pattern": "tiling",
+    "variant": "penrose",
     "seed": 99800,
     "palette": {
       "paper": "#f8f6f2",
@@ -4596,8 +4482,8 @@
     }
   },
   "life-2-4-7ca537": {
-    "pattern": "tiling",
-    "variant": "hyperbolic",
+    "pattern": "atelier",
+    "variant": "grid",
     "seed": 23390,
     "palette": {
       "paper": "#abadc0",
@@ -4614,8 +4500,8 @@
     }
   },
   "survivor-who-controls-his-negative-thoug-a7f8fd": {
-    "pattern": "press",
-    "variant": "stipple",
+    "pattern": "growth",
+    "variant": "ammonite",
     "seed": 36749,
     "palette": {
       "paper": "#a4b1bc",
@@ -4632,21 +4518,15 @@
     }
   },
   "unseenai-photo-4-5027c4": {
-    "pattern": "press",
-    "variant": "stipple",
+    "pattern": "dial",
+    "variant": "tide",
     "seed": 62423,
     "palette": {
-      "paper": "#99b3dc",
+      "left": "#99b3dc",
+      "right": "#2b2a2c",
       "ink": "#181615",
-      "accent": "#221d1a",
-      "soft": "#2b2a2c",
-      "sea": "#221d1a",
-      "flat": [
-        "#1b1d24",
-        "#221d1a",
-        "#2b2a2c",
-        "#7396cf"
-      ]
+      "face": "#99b3dc",
+      "accent": "#221d1a"
     }
   },
   "survivor-who-controls-his-negative-thoug-1a6d3a": {
@@ -4667,46 +4547,38 @@
     }
   },
   "paisley-fabric-7d071f": {
-    "pattern": "collage",
-    "variant": "loom",
+    "pattern": "tiling",
+    "variant": "penrose",
     "seed": 84776,
     "palette": {
+      "paper": "#ababa7",
+      "ink": "#10100f",
+      "accent": "#50504c",
+      "soft": "#64645d",
+      "sea": "#50504c",
       "flat": [
         "#2f2e2d",
         "#50504c",
         "#64645d",
-        "#71716a",
-        "#10100f"
-      ],
-      "dark": "#10100f",
-      "graph": "#ababa7",
-      "stone": "#64645d",
-      "shell": "#ababa7",
-      "ink": "#10100f",
-      "accent": "#50504c"
-    }
-  },
-  "i-am-lost-midjourney-9-4-4-b00d0c": {
-    "pattern": "growth",
-    "variant": "seedhead",
-    "seed": 92527,
-    "palette": {
-      "paper": "#acafae",
-      "ink": "#181614",
-      "accent": "#304750",
-      "soft": "#2b5369",
-      "sea": "#304750",
-      "flat": [
-        "#2c3330",
-        "#304750",
-        "#2b5369",
-        "#4b514f"
+        "#71716a"
       ]
     }
   },
+  "i-am-lost-midjourney-9-4-4-b00d0c": {
+    "pattern": "dial",
+    "variant": "gauge",
+    "seed": 92527,
+    "palette": {
+      "left": "#acafae",
+      "right": "#2b5369",
+      "ink": "#181614",
+      "face": "#acafae",
+      "accent": "#304750"
+    }
+  },
   "unseenai-photo-3-fbd5ce": {
-    "pattern": "tiling",
-    "variant": "penrose",
+    "pattern": "atelier",
+    "variant": "astrolabe",
     "seed": 56150,
     "palette": {
       "paper": "#d6d6da",
@@ -4723,76 +4595,80 @@
     }
   },
   "unseenai-photo-4-9cac4c": {
-    "pattern": "cells",
-    "variant": "culture",
+    "pattern": "press",
+    "variant": "hatch",
     "seed": 92067,
     "palette": {
-      "tissue": [
+      "paper": "#b0bad0",
+      "ink": "#101c3c",
+      "accent": "#111e44",
+      "soft": "#12234f",
+      "sea": "#111e44",
+      "flat": [
         "#101c3c",
-        "#101c3c",
-        "#101c3c",
+        "#111e44",
         "#12234f",
-        "#b0bad0"
-      ],
-      "wall": "#12234f",
-      "stain": "#101c3c",
-      "spot": "#111e44"
+        "#123071"
+      ]
     }
   },
   "unseenai-photo-4-ad16b3": {
-    "pattern": "cells",
-    "variant": "tissue",
+    "pattern": "press",
+    "variant": "dither",
     "seed": 39243,
     "palette": {
-      "tissue": [
-        "#1a1717",
-        "#1a1717",
+      "paper": "#c1bebb",
+      "ink": "#1a1717",
+      "accent": "#231c15",
+      "soft": "#1c2332",
+      "sea": "#231c15",
+      "flat": [
         "#181b25",
+        "#231c15",
         "#1c2332",
-        "#c1bebb"
-      ],
-      "wall": "#1c2332",
-      "stain": "#1a1717",
-      "spot": "#231c15"
+        "#2d2419"
+      ]
     }
   },
   "i-am-lost-midjourney-9-1-4-75cf49": {
-    "pattern": "cells",
-    "variant": "culture",
+    "pattern": "press",
+    "variant": "hatch",
     "seed": 46267,
     "palette": {
-      "tissue": [
-        "#1d1c18",
-        "#1d1c18",
+      "paper": "#b0babd",
+      "ink": "#1d1c18",
+      "accent": "#1b2f35",
+      "soft": "#29302d",
+      "sea": "#1b2f35",
+      "flat": [
         "#26241d",
+        "#1b2f35",
         "#29302d",
-        "#b0babd"
-      ],
-      "wall": "#29302d",
-      "stain": "#1d1c18",
-      "spot": "#1b2f35"
+        "#1b3843"
+      ]
     }
   },
   "the-unaccounted-for-midjourney-v9-3-9-67c081": {
-    "pattern": "cells",
-    "variant": "tissue",
+    "pattern": "growth",
+    "variant": "seedhead",
     "seed": 75725,
     "palette": {
-      "tissue": [
-        "#181519",
-        "#181519",
+      "paper": "#bdc3cc",
+      "ink": "#181519",
+      "accent": "#231e21",
+      "soft": "#2a2424",
+      "sea": "#231e21",
+      "flat": [
         "#221d1e",
+        "#231e21",
         "#2a2424",
-        "#bdc3cc"
-      ],
-      "wall": "#2a2424",
-      "stain": "#181519",
-      "spot": "#231e21"
+        "#b4bbc5"
+      ]
     }
   },
   "the-unaccounted-for-midjourney-v9-1-9-c938e0": {
-    "pattern": "tiling",
-    "variant": "starwork",
+    "pattern": "atelier",
+    "variant": "dots",
     "seed": 4430,
     "palette": {
       "paper": "#bcbcbc",
@@ -4809,26 +4685,21 @@
     }
   },
   "the-unaccounted-for-midjourney-v9-2-9-d150eb": {
-    "pattern": "horizon",
-    "variant": "float",
+    "pattern": "grain",
+    "variant": "curtain",
     "seed": 75234,
     "palette": {
-      "paper": "#bbbbb9",
-      "ink": "#131215",
-      "accent": "#1c2416",
-      "soft": "#28271a",
-      "sea": "#1c2416",
-      "flat": [
+      "back": "#bbbbb9",
+      "colors": [
         "#221c18",
         "#1c2416",
-        "#28271a",
-        "#2d2c26"
+        "#28271a"
       ]
     }
   },
   "the-unaccounted-for-midjourney-v9-9-9-8bee54": {
-    "pattern": "horizon",
-    "variant": "tide",
+    "pattern": "vista",
+    "variant": "coast",
     "seed": 37485,
     "palette": {
       "paper": "#bbbbb9",
@@ -4845,37 +4716,27 @@
     }
   },
   "midjourney-v8-2-is-still-beautiful-6-7-93993c": {
-    "pattern": "cells",
-    "variant": "tissue",
+    "pattern": "dial",
+    "variant": "gauge",
     "seed": 83687,
     "palette": {
-      "tissue": [
-        "#151b14",
-        "#151b14",
-        "#151b14",
-        "#1b262a",
-        "#b9bbba"
-      ],
-      "wall": "#1b262a",
-      "stain": "#151b14",
-      "spot": "#1b211c"
+      "left": "#b9bbba",
+      "right": "#1b262a",
+      "ink": "#151b14",
+      "face": "#b9bbba",
+      "accent": "#1b211c"
     }
   },
   "survivor-who-controls-his-negative-thoug-b1a433": {
-    "pattern": "cells",
-    "variant": "tissue",
+    "pattern": "dial",
+    "variant": "sundial",
     "seed": 1487,
     "palette": {
-      "tissue": [
-        "#121314",
-        "#121314",
-        "#121314",
-        "#121314",
-        "#c3c2bd"
-      ],
-      "wall": "#121314",
-      "stain": "#121314",
-      "spot": "#121314"
+      "left": "#c3c2bd",
+      "right": "#121314",
+      "ink": "#121314",
+      "face": "#c3c2bd",
+      "accent": "#121314"
     }
   },
   "unseenai-photo-2-310ddb": {
@@ -4892,8 +4753,8 @@
     }
   },
   "with-you-3-4-b40cdd": {
-    "pattern": "tiling",
-    "variant": "starwork",
+    "pattern": "curve",
+    "variant": "lissajous",
     "seed": 21522,
     "palette": {
       "paper": "#a7aebc",

@@ -1,21 +1,35 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import twinsData from "../data/twins.json";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  type ArtLayer,
+  type TwinRef,
+  hash,
+  layersForRoll,
+  stackLabel,
+} from "../lib/code-mix";
 import { formatDimensions, type Pattern } from "../lib/patterns";
-import { CodeCanvas } from "./CodeArt";
+import { CodeStack } from "./CodeArt";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
 const LIKE_KEY = "aesthetic:likes";
 
-type Twin = {
-  pattern: string;
-  variant: string;
-  seed: number;
-  palette: Record<string, unknown>;
-};
-
-const twins = twinsData as Record<string, Twin>;
+export interface LightboxSubject {
+  id: string;
+  likeId: string;
+  title: string;
+  colors: string[];
+  twin: TwinRef | null;
+  pattern: Pattern | null;
+  /** Code cards open on their own layers. Photos leave this empty (roll 0 reproduces). */
+  pinnedLayers?: readonly ArtLayer[];
+  pinnedAnimate?: boolean;
+  startInCode: boolean;
+  sourceUrl: string;
+  sourceName: string;
+  creator?: string;
+  license?: string;
+}
 
 function readLikes(): string[] {
   try {
@@ -174,16 +188,19 @@ function DownloadControl({ pattern }: { pattern: Pattern }) {
 }
 
 export function Lightbox({
-  pattern,
+  subject,
   index,
   total,
+  showNav,
   onClose,
   onPrev,
   onNext,
 }: {
-  pattern: Pattern | null;
+  subject: LightboxSubject | null;
   index: number;
   total: number;
+  /** Prev/next stay on the photo strip. Code-only opens leave this false. */
+  showNav: boolean;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
@@ -194,11 +211,33 @@ export function Lightbox({
   const [failedId, setFailedId] = useState<string | null>(null);
   const [loadedIds, setLoadedIds] = useState<Set<string>>(() => new Set());
   const [view, setView] = useState<"photo" | "code">("photo");
-  const patternId = pattern?.id;
+  const [roll, setRoll] = useState(0);
+  const subjectId = subject?.id ?? null;
+  const codeFirst = subject?.startInCode ?? false;
+  // Reset during render so a new item does not paint the previous roll.
+  const [seen, setSeen] = useState({ id: subjectId, codeFirst });
+  if (subjectId !== seen.id || codeFirst !== seen.codeFirst) {
+    setSeen({ id: subjectId, codeFirst });
+    setRoll(0);
+    setView(codeFirst ? "code" : "photo");
+  }
 
-  useEffect(() => {
-    setView("photo");
-  }, [patternId]);
+  const art = useMemo(() => {
+    if (!subject) return null;
+    // Roll 0 on a code card is the drawing that was opened. Photos reproduce.
+    if (roll === 0 && subject.pinnedLayers && subject.pinnedLayers.length > 0) {
+      return {
+        layers: subject.pinnedLayers,
+        animate: subject.pinnedAnimate !== false,
+      };
+    }
+    return layersForRoll(
+      subject.colors,
+      subject.twin,
+      roll,
+      hash(subject.likeId)
+    );
+  }, [subject, roll]);
 
   const handleKey = useCallback(
     (event: KeyboardEvent) => {
@@ -206,13 +245,10 @@ export function Lightbox({
         event.preventDefault();
         onClose();
       }
-      if (event.key === "ArrowLeft") {
+      if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && showNav) {
         event.preventDefault();
-        onPrev();
-      }
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        onNext();
+        if (event.key === "ArrowLeft") onPrev();
+        else onNext();
       }
       if (event.key === "Tab") {
         const panel = panelRef.current;
@@ -235,10 +271,10 @@ export function Lightbox({
         }
       }
     },
-    [onClose, onPrev, onNext]
+    [onClose, onPrev, onNext, showNav]
   );
 
-  const isOpen = pattern !== null;
+  const isOpen = subject !== null;
 
   // Focus, scroll lock and focus restore belong to open/close only. Keeping
   // them out of the key-handler effect stops re-renders from stealing focus.
@@ -261,10 +297,11 @@ export function Lightbox({
     return () => window.removeEventListener("keydown", handleKey);
   }, [isOpen, handleKey]);
 
-  if (!pattern) return null;
+  if (!subject) return null;
 
-  const fullLoaded = loadedIds.has(pattern.id);
-  const twin = twins[pattern.id];
+  const pattern = subject.pattern;
+  const showPhoto = view === "photo" && pattern !== null;
+  const fullLoaded = pattern ? loadedIds.has(pattern.id) : false;
 
   return (
     <div
@@ -280,7 +317,9 @@ export function Lightbox({
         onClick={(event) => event.stopPropagation()}
       >
         <p aria-live="polite" className="sr-only">
-          {`${index + 1} of ${total}: ${pattern.title}`}
+          {pattern && showNav
+            ? `${index + 1} of ${total}: ${subject.title}`
+            : subject.title}
         </p>
 
         <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden md:p-3">
@@ -295,7 +334,7 @@ export function Lightbox({
             <span className="hidden md:inline">✕</span>
           </button>
 
-          {total > 1 && (
+          {showNav && total > 1 && (
             <>
               <button
                 type="button"
@@ -316,18 +355,15 @@ export function Lightbox({
             </>
           )}
 
-          {view === "code" && twin ? (
+          {!showPhoto && art ? (
             <div className="absolute inset-0">
-              <CodeCanvas
-                pattern={twin.pattern}
-                variant={twin.variant}
-                palette={twin.palette}
-                seed={twin.seed}
-                grain={0.55}
-                className="block h-full w-full"
+              <CodeStack
+                key={`${subject.id}-${roll}`}
+                layers={art.layers}
+                animate={art.animate}
               />
             </div>
-          ) : (
+          ) : pattern ? (
             <>
               {/* The thumb is already in cache from the grid, so it paints at
                   once and fixes the box; the full image fades in over it. */}
@@ -370,32 +406,56 @@ export function Lightbox({
                 </a>
               )}
             </>
-          )}
+          ) : null}
         </div>
 
         <div className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 text-white md:px-5">
           <div className="flex items-center gap-3">
             <h2
               id="lightbox-title"
-              className="min-w-0 font-medium flex-1 truncate text-lg leading-tight sm:text-xl"
+              className="min-w-0 flex-1 truncate font-medium text-lg leading-tight sm:text-xl"
             >
-              {pattern.title}
+              {subject.title}
             </h2>
-            <span className="flex shrink-0 items-baseline gap-1">
-              <span className="font-mono text-xl tabular-nums">
-                {pattern.rating.score}
+            {pattern && (
+              <span className="flex shrink-0 items-baseline gap-1">
+                <span className="font-mono text-xl tabular-nums">
+                  {pattern.rating.score}
+                </span>
+                <span className="text-[10px] text-white/50">/ 100</span>
               </span>
-              <span className="text-[10px] text-white/50">/ 100</span>
-            </span>
+            )}
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
             <p className="min-w-0 basis-full truncate text-[11px] text-white/50 md:basis-auto md:flex-1">
-              {index + 1}/{total} · {formatDimensions(pattern)} ·{" "}
-              {pattern.source.name}
-              {pattern.source.creator ? ` · ${pattern.source.creator}` : ""}
-              {pattern.source.license ? ` · ${pattern.source.license}` : ""}
+              {pattern && showNav
+                ? `${index + 1}/${total} · ${formatDimensions(pattern)} · `
+                : null}
+              {subject.sourceName}
+              {subject.creator ? ` · ${subject.creator}` : ""}
+              {subject.license ? ` · ${subject.license}` : ""}
             </p>
-            {twin && (
+            {!showPhoto && art && (
+              <p className="basis-full text-[10px] leading-snug text-white/45">
+                {stackLabel(art.layers)}
+              </p>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                // The first press on a photo shows its reproduction (roll 0).
+                // Later presses reroll only this item.
+                if (view !== "code") {
+                  setView("code");
+                  return;
+                }
+                setRoll((value) => value + 1);
+              }}
+              className="rounded-full px-3 py-2 text-xs text-white/70 transition hover:bg-white/10 hover:text-white"
+            >
+              Shuffle code art
+            </button>
+            {pattern && (
               <button
                 type="button"
                 onClick={() =>
@@ -407,16 +467,16 @@ export function Lightbox({
                 {view === "code" ? "Photo" : "Code"}
               </button>
             )}
-            <LikeButton id={pattern.id} />
+            <LikeButton id={subject.likeId} />
             <a
-              href={pattern.source.url}
+              href={subject.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full px-3 py-2 text-xs text-white/70 transition hover:bg-white/10 hover:text-white"
             >
               Original ↗
             </a>
-            <DownloadControl pattern={pattern} />
+            {pattern && <DownloadControl key={pattern.id} pattern={pattern} />}
           </div>
         </div>
       </div>

@@ -1,13 +1,11 @@
 /**
  * Picks a code twin for every collected image: a pattern family that suits
- * its character, drawn in a palette built from the image's own colors (with
- * contrast enforced). Writes src/data/twins.json, which the lightbox reads to
- * show both versions.
+ * its character, drawn in a palette built from the image's own colors.
  *
  *   pnpm run build:twins
  *
- * Re-run after the pipeline adds images. The printed mean distance is the
- * review signal: lower means the code render sits closer to the photo.
+ * The twins map (id -> drawing spec) is what the lightbox reproduces.
+ * Random combinations of every family are built in the browser (src/lib/code-mix.ts).
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { PATTERNS } from "../public/art/art-patterns.js";
@@ -18,8 +16,17 @@ const read = (path) =>
 const patterns = read("../src/data/patterns.json").patterns;
 
 /** Photos get landscape-ish fields; graphic images get pattern families. */
-const PHOTO = ["horizon", "vista", "grain"];
-const GRAPHIC = ["tiling", "cells", "curve", "press", "collage", "growth"];
+const PHOTO = ["horizon", "vista", "grain", "atelier"];
+const GRAPHIC = [
+  "tiling",
+  "cells",
+  "curve",
+  "press",
+  "collage",
+  "growth",
+  "atelier",
+  "dial",
+];
 
 const hex = (value) => [1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16));
 const toHex = (rgb) =>
@@ -41,10 +48,7 @@ const dist = (a, b) => {
   return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]);
 };
 
-/**
- * The five image colors, sorted dark to light, then placed in the fields each
- * family expects. Paper and ink are pushed apart so every drawing stays legible.
- */
+/** Five colors sorted dark to light, placed in the fields each family expects. */
 function paletteFor(family, colors) {
   const sorted = [...colors].sort((a, b) => lum(a) - lum(b));
   while (sorted.length < 5) sorted.unshift(sorted[0]);
@@ -75,7 +79,6 @@ function paletteFor(family, colors) {
   }
 }
 
-/** Every hex color in a palette, however it is nested. */
 function paletteColors(palette) {
   const out = [];
   const walk = (value) => {
@@ -95,6 +98,10 @@ function hash(value) {
   return h >>> 0;
 }
 
+function spec(family, variant, seed, palette) {
+  return { pattern: family, variant, seed, palette };
+}
+
 const twins = {};
 const families = {};
 let total = 0;
@@ -107,7 +114,8 @@ for (const pattern of patterns) {
   const variants = Object.keys(entry.variants);
   const variant = variants[(h >>> 8) % variants.length];
   const palette = paletteFor(family, pattern.palette);
-  twins[pattern.id] = { pattern: family, variant, seed: h % 100000, palette };
+  const twin = spec(family, variant, h % 100000, palette);
+  twins[pattern.id] = twin;
 
   // Review: how far the drawn colors sit from the image's own palette.
   const drawn = paletteColors(palette);
@@ -135,6 +143,6 @@ console.log(
 );
 console.log(`mean palette distance ${(total / patterns.length).toFixed(1)}`);
 console.log("worst matches:");
-for (const [d, id, family, variant] of rows.slice(0, 8)) {
+for (const [d, id, family, variant] of rows.slice(0, 6)) {
   console.log(`  ${d.toFixed(1)}  ${id}  -> ${family}/${variant}`);
 }

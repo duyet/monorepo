@@ -1,12 +1,25 @@
 import { WordArt } from "@duyet/components/art/ArtCanvas";
 import { tw } from "@duyet/components/editorial/tw";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useCallback, useDeferredValue, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { CodeArt } from "../components/CodeArt";
-import { Lightbox } from "../components/Lightbox";
+import { Lightbox, type LightboxSubject } from "../components/Lightbox";
 import { PatternCard } from "../components/PatternCard";
+import anthropicData from "../data/anthropic.json";
 import patternsData from "../data/patterns.json";
 import twinsData from "../data/twins.json";
+import {
+  ANTHROPIC_FAMILIES,
+  type ArtLayer,
+  type TwinRef,
+  combine,
+  combineAll,
+  hash,
+  mixCount,
+  reproduce,
+  reproduceLabel,
+  stackLabel,
+} from "../lib/code-mix";
 import type { Pattern, PatternsFile } from "../lib/patterns";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../lib/site";
 
@@ -21,20 +34,14 @@ const twins = twinsData as Record<
   }
 >;
 
-const CODE_FAMILIES = [
-  ["cells", "Cell"],
-  ["dial", "Dial"],
-  ["grain", "Grain"],
-  ["collage", "Collage"],
-  ["curve", "Curve"],
-  ["growth", "Growth"],
-  ["field", "Field"],
-  ["tiling", "Tiling"],
-  ["chaos", "Chaos"],
-  ["press", "Press"],
-  ["vista", "Vista"],
-  ["horizon", "Horizon"],
-] as const;
+interface AnthropicItem {
+  id: string;
+  sourceUrl: string;
+  palette: string[];
+}
+
+const anthropic = (anthropicData as { items: AnthropicItem[] }).items;
+const ANTHROPIC_HOME = "https://www.anthropic.com/";
 
 const CODE_ASPECTS = [
   "aspect-[4/5]",
@@ -45,7 +52,8 @@ const CODE_ASPECTS = [
 ];
 
 /** One code drawing every few images, so the mixed view stays mostly photos. */
-const CODE_EVERY = 7;
+const CODE_EVERY = 4;
+const ANTHROPIC_EVERY = 12;
 
 type Filter = "all" | "original" | "code";
 const FILTERS: { key: Filter; label: string }[] = [
@@ -54,28 +62,187 @@ const FILTERS: { key: Filter; label: string }[] = [
   { key: "code", label: "Code" },
 ];
 
-/** Deterministic PRNG: the same shuffle value lays out the same mix. */
-function mulberry32(seed: number) {
-  return () => {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+interface CodeEntry {
+  kind: "code";
+  key: string;
+  id: string;
+  title: string;
+  label: string;
+  seed: number;
+  aspect: string;
+  layers: ArtLayer[];
+  animate: boolean;
+  colors: string[];
+  twin: TwinRef | null;
+  pattern?: Pattern;
+  sourceUrl: string;
+  sourceName: string;
+  captionHref?: string;
+}
+
+type Entry = { kind: "image"; pattern: Pattern; index: number } | CodeEntry;
+
+type OpenState =
+  | { kind: "photo"; index: number }
+  | { kind: "code"; entry: CodeEntry };
+
+function twinOf(id: string): TwinRef | null {
+  const twin = twins[id];
+  if (!twin) return null;
+  return { pattern: twin.pattern, variant: twin.variant, seed: twin.seed };
+}
+
+function aspectFor(id: string, salt: number): string {
+  return CODE_ASPECTS[(hash(`${id}:${salt}`) >>> 0) % CODE_ASPECTS.length] ?? CODE_ASPECTS[0];
+}
+
+function cardSeed(id: string): number {
+  return hash(id) % 100000;
+}
+
+function mixEntry(pattern: Pattern): CodeEntry {
+  const seed = hash(pattern.id);
+  const twin = twinOf(pattern.id);
+  const layers = combine(pattern.palette, seed, mixCount(seed));
+  return {
+    kind: "code",
+    key: `mix-${pattern.id}`,
+    id: pattern.id,
+    title: pattern.title,
+    label: stackLabel(layers),
+    seed: cardSeed(pattern.id),
+    aspect: aspectFor(pattern.id, 2),
+    layers,
+    animate: true,
+    colors: pattern.palette,
+    twin,
+    pattern,
+    sourceUrl: pattern.source.url,
+    sourceName: pattern.source.name,
   };
 }
 
-type Entry =
-  | { kind: "image"; pattern: Pattern; index: number }
-  | {
-      kind: "code";
-      key: string;
-      pattern: string;
-      label: string;
-      seed: number;
-      aspect: string;
-      palette?: Record<string, unknown>;
-    };
+function reproduceEntry(pattern: Pattern): CodeEntry {
+  const twin = twinOf(pattern.id);
+  const layers = reproduce(pattern.palette, twin);
+  return {
+    kind: "code",
+    key: `repro-${pattern.id}`,
+    id: pattern.id,
+    title: pattern.title,
+    label: reproduceLabel(layers),
+    seed: twin?.seed ?? cardSeed(pattern.id),
+    aspect: aspectFor(pattern.id, 1),
+    layers,
+    animate: true,
+    colors: pattern.palette,
+    twin,
+    pattern,
+    sourceUrl: pattern.source.url,
+    sourceName: pattern.source.name,
+  };
+}
+
+function allEntry(pattern: Pattern): CodeEntry {
+  const twin = twinOf(pattern.id);
+  const layers = combineAll(pattern.palette, hash(pattern.id));
+  return {
+    kind: "code",
+    key: `all-${pattern.id}`,
+    id: pattern.id,
+    title: pattern.title,
+    label: "All",
+    seed: cardSeed(pattern.id),
+    aspect: aspectFor(pattern.id, 3),
+    layers,
+    animate: false,
+    colors: pattern.palette,
+    twin,
+    pattern,
+    sourceUrl: pattern.source.url,
+    sourceName: pattern.source.name,
+  };
+}
+
+function anthropicEntry(item: AnthropicItem, key: string): CodeEntry {
+  const seed = hash(item.id);
+  const layers = combine(item.palette, seed, mixCount(seed), ANTHROPIC_FAMILIES);
+  return {
+    kind: "code",
+    key,
+    id: item.id,
+    title: "Anthropic",
+    label: "Anthropic",
+    seed: cardSeed(item.id),
+    aspect: aspectFor(item.id, 0),
+    layers,
+    animate: true,
+    colors: item.palette,
+    twin: null,
+    sourceUrl: ANTHROPIC_HOME,
+    sourceName: "Anthropic",
+    captionHref: ANTHROPIC_HOME,
+  };
+}
+
+function buildEntries(filter: Filter, patterns: Pattern[]): Entry[] {
+  const mixed: Entry[] = [];
+  if (filter === "code") {
+    for (const item of anthropic) {
+      mixed.push(anthropicEntry(item, `anthropic-${item.id}`));
+    }
+  }
+  patterns.forEach((pattern, index) => {
+    if (filter !== "code") mixed.push({ kind: "image", pattern, index });
+    if (filter === "original") return;
+    if (filter === "all") {
+      if (anthropic.length > 0 && (index + 1) % ANTHROPIC_EVERY === 0) {
+        const item = anthropic[Math.floor(index / ANTHROPIC_EVERY) % anthropic.length];
+        if (item) mixed.push(anthropicEntry(item, `anthropic-${item.id}-${index}`));
+      }
+      if ((index + 1) % CODE_EVERY === 0) mixed.push(mixEntry(pattern));
+      return;
+    }
+    mixed.push(reproduceEntry(pattern));
+    mixed.push(mixEntry(pattern));
+    if ((index + 1) % 6 === 0) mixed.push(allEntry(pattern));
+  });
+  return mixed;
+}
+
+function subjectFromPhoto(pattern: Pattern): LightboxSubject {
+  return {
+    id: `photo:${pattern.id}`,
+    likeId: pattern.id,
+    title: pattern.title,
+    colors: pattern.palette,
+    twin: twinOf(pattern.id),
+    pattern,
+    startInCode: false,
+    sourceUrl: pattern.source.url,
+    sourceName: pattern.source.name,
+    creator: pattern.source.creator,
+    license: pattern.source.license,
+  };
+}
+
+function subjectFromCode(entry: CodeEntry): LightboxSubject {
+  return {
+    id: `code:${entry.key}`,
+    likeId: entry.pattern?.id ?? entry.id,
+    title: entry.title,
+    colors: entry.colors,
+    twin: entry.twin,
+    pattern: entry.pattern ?? null,
+    pinnedLayers: entry.layers,
+    pinnedAnimate: entry.animate,
+    startInCode: true,
+    sourceUrl: entry.sourceUrl,
+    sourceName: entry.sourceName,
+    creator: entry.pattern?.source.creator,
+    license: entry.pattern?.source.license,
+  };
+}
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -90,74 +257,45 @@ export const Route = createFileRoute("/")({
 function Page() {
   const patterns = data.patterns;
   const [filter, setFilter] = useState<Filter>("all");
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const [shuffle, setShuffle] = useState(0);
-  const [grain, setGrain] = useState(60);
-  // Rebuilding every canvas on each slider tick would stutter; defer it.
-  const deferredGrain = useDeferredValue(grain);
+  const [open, setOpen] = useState<OpenState | null>(null);
 
-  const open = useCallback(
+  const openPhoto = useCallback(
     (pattern: Pattern) => {
-      const index = patterns.findIndex((p) => p.id === pattern.id);
-      if (index >= 0) setOpenIndex(index);
+      const index = patterns.findIndex((item) => item.id === pattern.id);
+      if (index >= 0) setOpen({ kind: "photo", index });
     },
     [patterns]
   );
   const step = useCallback(
     (delta: number) => {
-      setOpenIndex((current) => {
-        if (current === null || patterns.length === 0) return current;
-        return (current + delta + patterns.length) % patterns.length;
+      setOpen((current) => {
+        if (current?.kind !== "photo" || patterns.length === 0) {
+          return current;
+        }
+        const index =
+          (current.index + delta + patterns.length) % patterns.length;
+        return { kind: "photo", index };
       });
     },
     [patterns.length]
   );
-  const close = useCallback(() => setOpenIndex(null), []);
+  const close = useCallback(() => setOpen(null), []);
   const prev = useCallback(() => step(-1), [step]);
   const next = useCallback(() => step(1), [step]);
 
-  const entries = useMemo<Entry[]>(() => {
-    const random = mulberry32(shuffle + 1);
-    const mixed: Entry[] = [];
-    const addTwin = (pattern: Pattern, key: string) => {
-      const twin = twins[pattern.id];
-      if (twin) {
-        mixed.push({
-          kind: "code",
-          key,
-          pattern: twin.pattern,
-          label:
-            CODE_FAMILIES.find(([name]) => name === twin.pattern)?.[1] ??
-            twin.pattern,
-          seed: twin.seed,
-          aspect: CODE_ASPECTS[Math.floor(random() * CODE_ASPECTS.length)],
-          palette: twin.palette,
-        });
-        return;
-      }
-      const [codePattern, label] =
-        CODE_FAMILIES[Math.floor(random() * CODE_FAMILIES.length)];
-      mixed.push({
-        kind: "code",
-        key,
-        pattern: codePattern,
-        label,
-        seed: Math.floor(random() * 99999),
-        aspect: CODE_ASPECTS[Math.floor(random() * CODE_ASPECTS.length)],
-      });
-    };
+  const entries = useMemo(
+    () => buildEntries(filter, patterns),
+    [patterns, filter]
+  );
 
-    patterns.forEach((pattern, index) => {
-      if (filter !== "code") {
-        mixed.push({ kind: "image", pattern, index });
-      }
-      if (filter === "original") return;
-      if (filter === "code" || (index + 1) % CODE_EVERY === 0) {
-        addTwin(pattern, `code-${index}`);
-      }
-    });
-    return mixed;
-  }, [patterns, filter, shuffle]);
+  const subject = useMemo(() => {
+    if (!open) return null;
+    if (open.kind === "code") return subjectFromCode(open.entry);
+    const pattern = patterns[open.index];
+    return pattern ? subjectFromPhoto(pattern) : null;
+  }, [open, patterns]);
+
+  const photoIndex = open?.kind === "photo" ? open.index : 0;
 
   return (
     <>
@@ -198,26 +336,6 @@ function Page() {
                   </button>
                 ))}
               </div>
-              <label className="flex items-center gap-2">
-                Grain
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={5}
-                  value={grain}
-                  onChange={(event) => setGrain(Number(event.target.value))}
-                  className="w-28 accent-[var(--accent)]"
-                />
-                <span className="w-7 tabular-nums">{grain}%</span>
-              </label>
-              <button
-                type="button"
-                onClick={() => setShuffle((value) => value + 1)}
-                className="rounded-md px-2 py-1 transition hover:bg-muted hover:text-foreground"
-              >
-                Shuffle code art
-              </button>
               <span className="ml-auto font-mono text-[10px] tabular-nums">
                 {entries.length}
               </span>
@@ -229,18 +347,19 @@ function Page() {
                   <PatternCard
                     key={entry.pattern.id}
                     pattern={entry.pattern}
-                    onOpen={open}
+                    onOpen={openPhoto}
                     priority={entry.index < 6}
                   />
                 ) : (
                   <CodeArt
                     key={entry.key}
-                    pattern={entry.pattern}
+                    layers={entry.layers}
                     seed={entry.seed}
-                    grain={deferredGrain / 100}
                     label={entry.label}
                     aspect={entry.aspect}
-                    palette={entry.palette}
+                    animate={entry.animate}
+                    captionHref={entry.captionHref}
+                    onOpen={() => setOpen({ kind: "code", entry })}
                   />
                 )
               )}
@@ -259,9 +378,10 @@ function Page() {
       </footer>
 
       <Lightbox
-        pattern={openIndex === null ? null : (patterns[openIndex] ?? null)}
-        index={openIndex ?? 0}
+        subject={subject}
+        index={photoIndex}
         total={patterns.length}
+        showNav={open?.kind === "photo"}
         onClose={close}
         onPrev={prev}
         onNext={next}

@@ -1067,6 +1067,92 @@ function horizonTide(env) {
   };
 }
 
+/* ---------- atelier ---------- */
+/* Anthropic site visual language: warm paper, clay, muted blue, collaged
+   paper tiles, engraved dials, printed dots and a ruled grid. */
+function atelierCollage(env) {
+  const { w, h, pal, r, n, U } = stage(env), cols = 2 + floor(r() * 2), rows = 2 + floor(r() * 2), tiles = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++)
+    tiles.push({ x: i / cols, y: j / rows, w: 1 / cols, h: 1 / rows, kind: floor(r() * 5), col: floor(r() * pal.flat.length), phase: r() * TAU });
+  const dust = film(env, vignette(0.35), 0.9);
+  return (ctx, t) => {
+    ctx.fillStyle = pal.paper; ctx.fillRect(0, 0, w, h);
+    for (const tile of tiles) {
+      const x = tile.x * w, y = tile.y * h, tw = tile.w * w, th = tile.h * h, col = pal.flat[tile.col];
+      ctx.save(); ctx.beginPath(); ctx.rect(x, y, tw, th); ctx.clip();
+      ctx.fillStyle = col; ctx.fillRect(x, y, tw, th);
+      if (tile.kind === 0) {
+        ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.2 * U;
+        for (let k = -6; k < 12; k++) { ctx.beginPath(); ctx.moveTo(x + tw * (k / 6), y); ctx.lineTo(x + tw * (k / 6 + 0.7), y + th); ctx.stroke(); }
+      } else if (tile.kind === 1) {
+        ctx.fillStyle = alpha(pal.paper, 0.6);
+        for (let y2 = y + 6 * U; y2 < y + th; y2 += 10 * U) for (let x2 = x + 6 * U; x2 < x + tw; x2 += 10 * U) {
+          ctx.beginPath(); ctx.arc(x2, y2, (1.2 + 0.6 * n(x2 * 0.01, y2 * 0.01, t * 0.05)) * U, 0, TAU); ctx.fill();
+        }
+      } else if (tile.kind === 2) {
+        ctx.strokeStyle = alpha(pal.ink, 0.7); ctx.lineWidth = 1.1 * U;
+        for (let k = 0; k < 7; k++) { const rad = min(tw, th) * (0.12 + k * 0.075); ctx.beginPath(); ctx.arc(x + tw / 2, y + th / 2, rad, tile.phase + t * 0.04, tile.phase + t * 0.04 + PI * 1.3); ctx.stroke(); }
+      } else if (tile.kind === 3) {
+        ctx.strokeStyle = alpha(pal.paper, 0.7); ctx.lineWidth = U;
+        for (let k = 0; k < 9; k++) { ctx.beginPath(); ctx.moveTo(x + tw * (k / 9), y); ctx.lineTo(x + tw * (k / 9), y + th); ctx.stroke(); }
+      } else {
+        ctx.fillStyle = alpha(pal.accent, 0.5); ctx.beginPath(); ctx.arc(x + tw / 2, y + th / 2, min(tw, th) * 0.36, 0, TAU); ctx.fill();
+      }
+      ctx.restore(); ctx.strokeStyle = alpha(pal.ink, 0.35); ctx.lineWidth = U; ctx.strokeRect(x, y, tw, th);
+    }
+    dust(ctx);
+  };
+}
+function atelierAstrolabe(env) {
+  const { w, h, pal, r, U } = stage(env), cx = w / 2, cy = h / 2, R = min(w, h) * 0.38, rings = 6 + floor(r() * 4), spin = r() * TAU, dust = film(env, vignette(0.4), 0.85);
+  return (ctx, t) => {
+    ctx.fillStyle = pal.paper; ctx.fillRect(0, 0, w, h);
+    ctx.save(); ctx.translate(cx, cy); ctx.strokeStyle = pal.ink;
+    for (let k = 0; k < rings; k++) {
+      const rad = R * (0.2 + (0.8 * k) / (rings - 1));
+      ctx.lineWidth = (k % 3 === 0 ? 1.5 : 0.6) * U; ctx.beginPath(); ctx.arc(0, 0, rad, 0, TAU); ctx.stroke();
+      const count = 12 + k * 6;
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * TAU + spin + t * (k % 2 ? 0.02 : -0.015), inner = rad - (i % 5 === 0 ? 9 : 4) * U;
+        ctx.lineWidth = (i % 5 === 0 ? 1.1 : 0.5) * U; ctx.beginPath(); ctx.moveTo(cos(a) * inner, sin(a) * inner); ctx.lineTo(cos(a) * rad, sin(a) * rad); ctx.stroke();
+      }
+    }
+    ctx.rotate(spin + t * 0.03); ctx.lineWidth = 1.2 * U;
+    for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(cos(a) * R * 0.92, sin(a) * R * 0.92); ctx.stroke(); }
+    ctx.fillStyle = pal.accent; ctx.beginPath(); ctx.arc(0, 0, 5 * U, 0, TAU); ctx.fill(); ctx.restore(); dust(ctx);
+  };
+}
+function atelierDots(env) {
+  const { w, h, pal, r, n, U } = stage(env), step = max(6, 9 * U), ox = w * (0.2 + r() * 0.6), oy = h * (0.2 + r() * 0.6), rad = min(w, h) * (0.28 + r() * 0.15), dust = film(env, vignette(0.3), 0.9);
+  return (ctx, t) => {
+    ctx.fillStyle = pal.paper; ctx.fillRect(0, 0, w, h);
+    for (let y = step / 2; y < h; y += step) for (let x = step / 2; x < w; x += step) {
+      const d = hypot(x - ox, y - oy) / rad + n(x * 0.01, y * 0.01, t * 0.03) * 0.25;
+      if (d > 1) continue;
+      ctx.fillStyle = d < 0.35 ? pal.accent : d < 0.7 ? pal.ink : pal.flat[2];
+      ctx.beginPath(); ctx.arc(x, y, step * (0.18 + 0.22 * (1 - d)), 0, TAU); ctx.fill();
+    }
+    dust(ctx);
+  };
+}
+function atelierGrid(env) {
+  const { w, h, pal, r, U } = stage(env), cols = 6 + floor(r() * 4), rows = 6 + floor(r() * 4), cw = w / cols, ch = h / rows, ink = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) ink.push(r() < 0.12 ? floor(r() * pal.flat.length) : -1);
+  const dust = film(env, vignette(0.25), 0.85);
+  return (ctx, t) => {
+    ctx.fillStyle = pal.paper; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = alpha(pal.ink, 0.35); ctx.lineWidth = 0.5 * U;
+    for (let i = 1; i < cols; i++) { ctx.beginPath(); ctx.moveTo(i * cw, 0); ctx.lineTo(i * cw, h); ctx.stroke(); }
+    for (let j = 1; j < rows; j++) { ctx.beginPath(); ctx.moveTo(0, j * ch); ctx.lineTo(w, j * ch); ctx.stroke(); }
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const k = ink[j * cols + i]; if (k < 0) continue;
+      ctx.fillStyle = k === 0 ? pal.accent : pal.flat[k % pal.flat.length];
+      ctx.beginPath(); ctx.arc((i + 0.5) * cw, (j + 0.5) * ch, min(cw, ch) * (0.32 + 0.08 * sin(t * 0.5 + i + j)), 0, TAU); ctx.fill();
+    }
+    dust(ctx);
+  };
+}
+
 /* colours for all of the maths families */
 const TONES = {
   Straw: { paper: "#f3ead0", ink: "#1a1814", accent: "#c4522b", flat: ["#ecc95f", "#e5d6ae", "#8ba6c0", "#d9793f"] },
@@ -1171,6 +1257,14 @@ export const PATTERNS = {
     Amber: { paper: "#f2e4cf", ink: "#2a1c12", accent: "#e8b98a", soft: "#c96a3f", flat: ["#c96a3f", "#e8c9a0"] },
     Tide: { paper: "#dde6ea", ink: "#10202b", accent: "#e8f0f2", soft: "#4a7f9a", flat: ["#d9581f", "#3f6f8f"] },
     Rust: { paper: "#ead9c4", ink: "#2a160c", accent: "#e8b07a", soft: "#a8552a", flat: ["#a8552a", "#d98a4a"] } } },
+  atelier: { name: "Atelier", still: 6, variants: {
+    collage: { name: "Collage", make: atelierCollage, note: "Paper tiles with engraved lines, dots and arcs." },
+    astrolabe: { name: "Astrolabe", make: atelierAstrolabe, note: "An engraved circle of fine ticks and turning rules." },
+    dots: { name: "Dots", make: atelierDots, note: "A printed field of clay and ink dots." },
+    grid: { name: "Grid", make: atelierGrid, note: "A ruled sheet with a few colored marks." } }, palettes: {
+    Clay: { paper: "#f1ece1", ink: "#241c16", accent: "#c96442", soft: "#dfc3a5", flat: ["#c96442", "#8aa8c4", "#d9c46a", "#e6d9c3", "#3f6b52"] },
+    Sage: { paper: "#eceee3", ink: "#1d261f", accent: "#d97757", soft: "#c2d0b8", flat: ["#7c9c78", "#c2d0b8", "#d97757", "#e8d8b0", "#3f5c4e"] },
+    Slate: { paper: "#e8e7e2", ink: "#1d2229", accent: "#d97757", soft: "#a9bfd3", flat: ["#6e8fb2", "#a9bfd3", "#d97757", "#d6d3c8", "#4a5b6e"] } } },
 }
 
 /* ====================  RUNNING IT  ==================== */
