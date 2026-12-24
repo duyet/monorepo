@@ -184,11 +184,7 @@ function AboutPage() {
                   >
                     anyrouter.dev
                   </PreviewLink>
-                  , an LLM gateway with real revenue. Agents run it and keep
-                  developing it, with very little of my time.
-                </p>
-                <p className="m-0">
-                  I also built{" "}
+                  , an LLM gateway with real revenue,{" "}
                   <PreviewLink
                     href={addUtmParams(
                       "https://aidr.today",
@@ -196,11 +192,48 @@ function AboutPage() {
                       "aidr"
                     )}
                     picture={<ProductPreview name="AI;DR" />}
-                    caption="The day's AI stories, and an iOS app."
+                    caption="The day's AI stories."
                   >
                     AI;DR
+                  </PreviewLink>{" "}
+                  (with an{" "}
+                  <PreviewLink
+                    href={addUtmParams(
+                      "https://aidr.today/ios",
+                      "about_page",
+                      "aidr_ios"
+                    )}
+                    picture={<ProductPreview name="AI;DR" />}
+                    caption="AI;DR on iPhone."
+                  >
+                    iOS app
                   </PreviewLink>
-                  , including an iOS app.
+                  ),{" "}
+                  <PreviewLink
+                    href={addUtmParams(
+                      "https://templatebot.lol",
+                      "about_page",
+                      "templatebot"
+                    )}
+                    picture={<ProductPreview name="Templatebot" />}
+                    caption="A marketplace for bot templates."
+                  >
+                    Templatebot
+                  </PreviewLink>
+                  , and{" "}
+                  <PreviewLink
+                    href={addUtmParams(
+                      "https://oma.duyet.net",
+                      "about_page",
+                      "oma"
+                    )}
+                    picture={<ProductPreview name="OMA" />}
+                    caption="A self-hosted control plane for managed agents."
+                  >
+                    OMA
+                  </PreviewLink>{" "}
+                  for self-hosted managed agents. Agents run them and keep
+                  developing them, with very little of my time.
                 </p>
                 <p className="m-0">
                   The rest is small, sharp tools with clean interfaces. They
