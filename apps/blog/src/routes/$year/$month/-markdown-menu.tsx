@@ -1,6 +1,6 @@
 import { cn } from "@duyet/libs/utils";
 import { Check, ChevronUp, Copy, FileText } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 interface MarkdownMenuProps {
   markdownUrl: string;
@@ -31,9 +31,27 @@ export function MarkdownMenu({
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+    const host = menuRef.current;
+    const panel = panelRef.current;
+    if (!host || !panel) return;
+    const place = () => {
+      const edge = host.getBoundingClientRect();
+      const width = panel.getBoundingClientRect().width;
+      const overflowsRight = edge.left + width > window.innerWidth - 16;
+      panel.style.left = overflowsRight ? "auto" : "0px";
+      panel.style.right = overflowsRight ? "0px" : "auto";
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [isOpen]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -116,8 +134,9 @@ export function MarkdownMenu({
 
       {isOpen && (
         <div
+          ref={panelRef}
           className={cn(
-            "absolute right-0 w-72 z-[9999]",
+            "absolute left-0 z-[9999] w-[min(18rem,calc(100vw-2.5rem))]",
             "rounded-md border border-border",
             "bg-background",
             "overflow-hidden",

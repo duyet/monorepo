@@ -3,8 +3,8 @@
 import { cn } from "@duyet/libs/utils";
 import { ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { APPS, CATEGORY_ORDER } from "./apps";
 import { AppGlyph } from "./AppGlyph";
+import { APPS, CATEGORY_ORDER } from "./apps";
 import { DuyetMark } from "./DuyetMark";
 import type { AppKey } from "./types";
 
@@ -22,9 +22,12 @@ export function AppSwitcher({ currentApp = "home" }: { currentApp?: AppKey }) {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") setOpen(false);
     }
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     document.addEventListener("pointerdown", onDocPointerDown);
     document.addEventListener("keydown", onKey);
     return () => {
+      document.body.style.overflow = previous;
       document.removeEventListener("pointerdown", onDocPointerDown);
       document.removeEventListener("keydown", onKey);
     };
@@ -57,14 +60,14 @@ export function AppSwitcher({ currentApp = "home" }: { currentApp?: AppKey }) {
       {open && (
         <div
           role="menu"
-          className="absolute top-full left-0 z-50 mt-1 max-h-[min(80vh,44rem)] w-[min(calc(100vw-2.5rem),26rem)] overflow-y-auto bg-[var(--rd-surface)] p-4 shadow-xl"
+          className="fixed inset-x-0 bottom-0 top-[var(--rd-nav-h)] z-[1000] overflow-y-auto bg-[var(--rd-bg)] px-6 py-8"
         >
           {CATEGORY_ORDER.map((category) => (
             <div key={category} className="mb-4 last:mb-0">
-              <p className="m-0 mb-1 text-[0.8125rem] font-medium text-[var(--rd-text-2)]">
+              <p className="m-0 mb-2 text-[0.8125rem] font-medium text-[var(--rd-text-2)]">
                 {category}
               </p>
-              <div className="grid grid-cols-2 gap-x-5">
+              <div className="grid grid-cols-2 gap-x-6">
                 {APPS.filter((a) => a.category === category).map((app) => (
                   <a
                     key={app.key}
@@ -73,11 +76,11 @@ export function AppSwitcher({ currentApp = "home" }: { currentApp?: AppKey }) {
                     title={app.blurb}
                     aria-current={app.key === currentApp ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className="group/app flex h-8 items-center gap-2 text-[0.875rem] text-[var(--rd-text)] no-underline hover:text-[var(--rd-text)] aria-[current=page]:text-[var(--rd-text)] max-md:h-11"
+                    className="group/app flex h-14 items-center gap-3 text-[1.0625rem] text-[var(--rd-text)] no-underline hover:text-[var(--rd-text)] aria-[current=page]:text-[var(--rd-text)]"
                   >
                     <AppGlyph
                       appKey={app.key}
-                      className="h-4 w-4 shrink-0 text-[var(--rd-text-2)] group-hover/app:text-[var(--rd-text)]"
+                      className="h-8 w-8 shrink-0 text-[var(--rd-text)]"
                     />
                     <span className="truncate">{app.name}</span>
                   </a>

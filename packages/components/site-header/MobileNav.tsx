@@ -1,6 +1,5 @@
 "use client";
 
-import { cn } from "@duyet/libs/utils";
 import { ChevronDown, Menu } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../ui/button";
@@ -11,8 +10,10 @@ import {
   isNavActive,
 } from "./apps";
 import { isLocalNavActive } from "./LocalNav";
-import { twHeader } from "./tw";
 import type { AppKey, LocalNavItem } from "./types";
+
+const row =
+  "flex h-12 w-full items-center justify-between text-[1.0625rem] text-[var(--rd-text)] no-underline";
 
 export function MobileNav({
   currentApp,
@@ -42,8 +43,13 @@ export function MobileNav({
         setOpenDropdown(null);
       }
     };
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     document.addEventListener("pointerdown", onPointerDown);
-    return () => document.removeEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [open]);
 
   return (
@@ -60,13 +66,16 @@ export function MobileNav({
       </Button>
 
       {open && (
-        <nav className={cn(twHeader.menu, "right-0 w-52")} aria-label="Menu">
+        <nav
+          className="fixed inset-x-0 bottom-0 top-[var(--rd-nav-h)] z-[1000] overflow-y-auto bg-[var(--rd-bg)] px-6 py-4"
+          aria-label="Menu"
+        >
           {localNav?.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className={cn(twHeader.menuLink, "h-11")}
+              className={row}
               aria-current={
                 isLocalNavActive(item.href, activeHref ?? pathname ?? undefined)
                   ? "page"
@@ -99,13 +108,13 @@ export function MobileNav({
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenDropdown(isOpen ? null : item.label)}
-                    className={cn(twHeader.menuLink, "h-11")}
+                    className={row}
                     data-active={active ? "true" : undefined}
                   >
                     {item.label}
                     <ChevronDown
                       aria-hidden
-                      className={cn("h-3.5 w-3.5", isOpen && "rotate-180")}
+                      className={`h-4 w-4${isOpen ? " rotate-180" : ""}`}
                     />
                   </button>
                   {isOpen
@@ -114,7 +123,7 @@ export function MobileNav({
                           key={child.href}
                           href={child.href}
                           onClick={() => setOpen(false)}
-                          className={cn(twHeader.menuLink, "h-11 pl-7")}
+                          className={`${row} pl-4`}
                           aria-current={
                             isNavActive(child.match, currentApp, pathname)
                               ? "page"
@@ -134,7 +143,7 @@ export function MobileNav({
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className={cn(twHeader.menuLink, "h-11")}
+                className={row}
                 aria-current={active ? "page" : undefined}
                 {...(item.external
                   ? { target: "_blank", rel: "noopener noreferrer" }

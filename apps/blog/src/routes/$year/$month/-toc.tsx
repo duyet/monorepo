@@ -87,8 +87,7 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
 
       const sidebarWidth = 220;
       const sidebarMargin = 24;
-      const limit =
-        window.innerWidth - sidebarWidth - sidebarMargin - TOC_GAP;
+      const limit = window.innerWidth - sidebarWidth - sidebarMargin - TOC_GAP;
 
       setIsOverlapping(
         window.innerWidth < 1280 ||
@@ -185,7 +184,7 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
         <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
           {/* Floating TOC Card Overlay */}
           {isOverlayOpen && (
-            <div className="mb-2 w-72 max-h-[70vh] overflow-y-auto bg-[var(--rd-surface)] p-4 animate-in fade-in slide-in-from-bottom-5 duration-200">
+            <div className="mb-2 max-h-[70vh] w-[min(18rem,calc(100vw-3rem))] overflow-y-auto bg-[var(--rd-bg)] p-4 text-[var(--rd-text)] shadow-xl">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2 text-[13px] text-[var(--rd-text-3)]">
                   <List className="h-3.5 w-3.5" />
