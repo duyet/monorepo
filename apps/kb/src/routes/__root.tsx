@@ -144,7 +144,7 @@ function RootComponent() {
               activeHref={pathname}
             />
             <Outlet />
-            {pathname !== "/" && <SiteFooter art="weather" />}
+            {pathname !== "/" && <SiteFooter art="library" />}
           </div>
         </ThemeProvider>
         <Analytics />

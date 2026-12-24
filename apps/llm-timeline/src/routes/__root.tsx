@@ -109,7 +109,7 @@ function RootComponent() {
                 <Outlet />
               </div>
             </main>
-            <SiteFooter art="loom" />
+            <SiteFooter art="library" />
           </div>
         </ThemeProvider>
         <Analytics />

@@ -84,7 +84,7 @@ function RootComponent() {
               <Outlet />
             </main>
             <ExploreApps currentApp="homelab" />
-            <SiteFooter art="loom" />
+            <SiteFooter art="circuit" />
           </div>
         </ThemeProvider>
         <Scripts />

@@ -193,6 +193,251 @@ export function stackLabel(layers: readonly { family: Family }[]): string {
   return layers.map((layer) => FAMILY_LABEL[layer.family]).join(" + ");
 }
 
+/** What one drawing is. The tag is the short name; `about` is the thing itself. */
+const VARIANT_ABOUT: Record<string, { tag: string; about: string }> = {
+  "cells/tissue": {
+    tag: "tissue",
+    about: "drifting cells under a ragged stain",
+  },
+  "cells/leaf": {
+    tag: "leaf",
+    about: "leaf-skin cells with pores that open and close",
+  },
+  "cells/stem": {
+    tag: "stem",
+    about: "a cut stem, a ring of cells for each year",
+  },
+  "cells/fibre": { tag: "fibre", about: "long banded fibres bending together" },
+  "cells/culture": {
+    tag: "culture",
+    about: "loose cells in a dish, some of them dividing",
+  },
+  "dial/compass": { tag: "compass", about: "an engraved compass" },
+  "dial/astrolabe": {
+    tag: "astrolabe",
+    about: "an astrolabe set for one latitude",
+  },
+  "dial/gauge": { tag: "gauge", about: "a gauge whose needle wanders" },
+  "dial/orrery": {
+    tag: "orrery",
+    about: "planets turning at their own speeds",
+  },
+  "dial/sundial": {
+    tag: "sundial",
+    about: "a sundial and the shadow crossing it",
+  },
+  "dial/tide": { tag: "tide", about: "a month of tides ringed by the moon" },
+  "grain/wave": { tag: "wave", about: "one slow fold of colour" },
+  "grain/eclipse": {
+    tag: "eclipse",
+    about: "a dark disc with light around its rim",
+  },
+  "grain/dunes": { tag: "dunes", about: "ridges lit along each crest" },
+  "grain/curtain": {
+    tag: "curtain",
+    about: "upright folds that open and close",
+  },
+  "grain/strata": {
+    tag: "strata",
+    about: "uneven layers, each fading on its own",
+  },
+  "grain/bloom": {
+    tag: "bloom",
+    about: "soft pools of light drifting past each other",
+  },
+  "collage/bench": { tag: "bench", about: "a lab bench of graphs and ripples" },
+  "collage/loom": { tag: "loom", about: "cloth, threads, and punched cards" },
+  "collage/weather": {
+    tag: "weather",
+    about: "pressure, rain, cloud, and wind",
+  },
+  "collage/garden": {
+    tag: "garden",
+    about: "fronds, seeds, and ploughed rows",
+  },
+  "collage/facade": {
+    tag: "facade",
+    about: "arches, stairs, brick, and windows",
+  },
+  "curve/guilloche": {
+    tag: "rosette",
+    about: "banknote rosettes turning against each other",
+  },
+  "curve/harmonograph": {
+    tag: "pendulum",
+    about: "the line a pen leaves on two pendulums",
+  },
+  "curve/lissajous": { tag: "figure", about: "a table of Lissajous figures" },
+  "curve/epicycle": {
+    tag: "epicycle",
+    about: "wheels on wheels drawing one closed line",
+  },
+  "growth/seedhead": {
+    tag: "seed",
+    about: "a seed head, each floret a turn past the last",
+  },
+  "growth/coral": {
+    tag: "coral",
+    about: "a coral maze grown from two chemicals",
+  },
+  "growth/herbarium": {
+    tag: "plant",
+    about: "plants grown from short rewriting rules",
+  },
+  "growth/ammonite": {
+    tag: "shell",
+    about: "a shell on a spiral that never stops",
+  },
+  "field/chladni": { tag: "plate", about: "sand gathering on a ringing plate" },
+  "field/ripples": {
+    tag: "ripple",
+    about: "rings of water that add and cancel",
+  },
+  "field/magnet": { tag: "magnet", about: "filings turning toward the poles" },
+  "field/wind": {
+    tag: "wind",
+    about: "paths that never cross, with gusts along them",
+  },
+  "tiling/truchet": {
+    tag: "ribbon",
+    about: "one tile turned at random, the ribbons always joining",
+  },
+  "tiling/penrose": {
+    tag: "penrose",
+    about: "two shapes that cover the plane and never repeat",
+  },
+  "tiling/starwork": {
+    tag: "star",
+    about: "woven stars whose points open and close",
+  },
+  "tiling/hyperbolic": {
+    tag: "hyperbolic",
+    about: "equal tiles in a curved space",
+  },
+  "chaos/lorenz": { tag: "lorenz", about: "a weather path that never repeats" },
+  "chaos/silk": {
+    tag: "silk",
+    about: "one point hopping, counted like light on film",
+  },
+  "chaos/cascade": {
+    tag: "cascade",
+    about: "one answer splitting into two, four, then chaos",
+  },
+  "press/dither": { tag: "dither", about: "a soft form printed as dots" },
+  "press/hatch": {
+    tag: "hatch",
+    about: "engraved lines swelling over a drawn form",
+  },
+  "press/stipple": {
+    tag: "stipple",
+    about: "ink dots gathered where the form turns dark",
+  },
+  "vista/hills": {
+    tag: "hills",
+    about: "layered hills, a big sky, and one small figure",
+  },
+  "vista/coast": { tag: "coast", about: "sea, a far mountain, and a meadow" },
+  "horizon/moon": {
+    tag: "moon",
+    about: "a split horizon under a thin crescent",
+  },
+  "horizon/float": { tag: "float", about: "a plane hovering over a hazy sea" },
+  "horizon/dune": {
+    tag: "dune",
+    about: "wind-written ground with a figure at the edge",
+  },
+  "horizon/tide": { tag: "tide", about: "a flat sky over rippled water" },
+  "atelier/collage": {
+    tag: "paper",
+    about: "paper tiles with engraved lines, dots, and arcs",
+  },
+  "atelier/astrolabe": {
+    tag: "engraving",
+    about: "an engraved circle of fine ticks",
+  },
+  "atelier/dots": {
+    tag: "dots",
+    about: "a printed field of clay and ink dots",
+  },
+  "atelier/grid": {
+    tag: "grid",
+    about: "a ruled sheet with a few colored marks",
+  },
+};
+
+const FAMILY_ABOUT: Record<Family, { tag: string; about: string }> = {
+  cells: { tag: "cell", about: "cells packed like a living tissue" },
+  dial: { tag: "instrument", about: "an engraved instrument" },
+  grain: { tag: "field", about: "a slow field of colour" },
+  collage: { tag: "collage", about: "cut paper laid in columns" },
+  curve: { tag: "line", about: "one continuous mathematical line" },
+  growth: { tag: "growth", about: "a form that grows by a rule" },
+  field: { tag: "wave", about: "a field of waves that add and cancel" },
+  tiling: { tag: "tile", about: "tiles that cover the plane" },
+  chaos: { tag: "chaos", about: "a path that never repeats" },
+  press: { tag: "print", about: "a form printed in ink" },
+  vista: { tag: "landscape", about: "a wide landscape with one small figure" },
+  horizon: { tag: "horizon", about: "a flat horizon under a large sky" },
+  atelier: {
+    tag: "atelier",
+    about: "a sheet from a print studio, paper and a few marks",
+  },
+};
+
+export interface PieceMeaning {
+  tags: string[];
+  /** One sentence. A stack says both things are happening in the same picture. */
+  about: string;
+}
+
+function clause(layer: { family: Family; variant: string }): {
+  tag: string;
+  about: string;
+} {
+  return (
+    VARIANT_ABOUT[`${layer.family}/${layer.variant}`] ??
+    FAMILY_ABOUT[layer.family]
+  );
+}
+
+function capital(value: string): string {
+  return value.length === 0
+    ? value
+    : value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+/** Tags and a sentence for one drawing or for several drawn at the same time. */
+export function describePiece(
+  layers: readonly { family: Family; variant: string }[]
+): PieceMeaning {
+  const parts = layers.map(clause);
+  const tags: string[] = [];
+  for (const part of parts) {
+    if (!tags.includes(part.tag)) tags.push(part.tag);
+  }
+  if (parts.length === 0) return { tags: [], about: "" };
+  if (parts.length > 3) {
+    const head = tags.slice(0, 4);
+    const rest = tags.length > head.length ? ", and the rest" : "";
+    return {
+      tags: head,
+      about: `All of these at once: ${head.join(", ")}${rest}.`,
+    };
+  }
+  if (parts.length === 1) {
+    return { tags, about: `${capital(parts[0]?.about ?? "")}.` };
+  }
+  const last = parts[parts.length - 1]?.about ?? "";
+  const earlier = parts
+    .slice(0, -1)
+    .map((part) => part.about)
+    .join(", ");
+  return {
+    tags: tags.slice(0, 4),
+    about: `${capital(earlier)}, and at the same time ${last}.`,
+  };
+}
+
 export function reproduceLabel(layers: readonly { family: Family }[]): string {
   const top = layers[layers.length - 1] ?? layers[0];
   const name = top ? FAMILY_LABEL[top.family] : "Code";

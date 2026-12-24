@@ -1,5 +1,5 @@
 import { ArtCanvas } from "@duyet/components/art/ArtCanvas";
-import { artAt } from "@duyet/components/art/arts";
+import { artForTopic } from "@duyet/components/art/arts";
 import { BlockText } from "@duyet/components/editorial/Block";
 import { PageHero } from "@duyet/components/editorial/PageHero";
 import type { Series } from "@duyet/interfaces";
@@ -99,7 +99,11 @@ function SeriesPage(): ReactElement {
               className="editorial-enter group relative grid bg-[var(--rd-surface)] sm:grid-cols-[200px_minmax(0,1fr)]"
               style={style}
             >
-              <ArtCanvas art={artAt(i)} play="hover" className="h-32" />
+              <ArtCanvas
+                art={artForTopic(series.name)}
+                play="hover"
+                className="h-32"
+              />
               <div className={`min-w-0 self-center ${tw.cardPad}`}>
                 <BlockText
                   as="h2"

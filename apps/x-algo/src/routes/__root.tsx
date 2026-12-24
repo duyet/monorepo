@@ -101,7 +101,7 @@ function RootComponent() {
                 <Outlet />
               </div>
             </main>
-            <SiteFooter art="weather" />
+            <SiteFooter art="slide" />
           </div>
         </ThemeProvider>
         <Analytics />

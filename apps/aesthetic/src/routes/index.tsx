@@ -14,6 +14,7 @@ import {
   type TwinRef,
   combine,
   combineAll,
+  describePiece,
   hash,
   mixCount,
   reproduce,
@@ -53,7 +54,9 @@ const CODE_ASPECTS = [
 
 /** One code drawing every few images, so the mixed view stays mostly photos. */
 const CODE_EVERY = 4;
-const ANTHROPIC_EVERY = 12;
+const ANTHROPIC_EVERY = 6;
+/** Distinct Anthropic mixes per pulled palette. */
+const ANTHROPIC_TAKES = 3;
 
 type Filter = "all" | "original" | "code";
 const FILTERS: { key: Filter; label: string }[] = [
@@ -78,6 +81,8 @@ interface CodeEntry {
   sourceUrl: string;
   sourceName: string;
   captionHref?: string;
+  tags: string[];
+  about: string;
 }
 
 type Entry = { kind: "image"; pattern: Pattern; index: number } | CodeEntry;
@@ -93,18 +98,28 @@ function twinOf(id: string): TwinRef | null {
 }
 
 function aspectFor(id: string, salt: number): string {
-  return CODE_ASPECTS[(hash(`${id}:${salt}`) >>> 0) % CODE_ASPECTS.length] ?? CODE_ASPECTS[0];
+  return (
+    CODE_ASPECTS[(hash(`${id}:${salt}`) >>> 0) % CODE_ASPECTS.length] ??
+    CODE_ASPECTS[0]
+  );
 }
 
 function cardSeed(id: string): number {
   return hash(id) % 100000;
 }
 
+function withMeaning<T extends { layers: ArtLayer[] }>(
+  entry: T
+): T & { tags: string[]; about: string } {
+  const meaning = describePiece(entry.layers);
+  return { ...entry, tags: meaning.tags, about: meaning.about };
+}
+
 function mixEntry(pattern: Pattern): CodeEntry {
   const seed = hash(pattern.id);
   const twin = twinOf(pattern.id);
   const layers = combine(pattern.palette, seed, mixCount(seed));
-  return {
+  return withMeaning({
     kind: "code",
     key: `mix-${pattern.id}`,
     id: pattern.id,
@@ -119,13 +134,13 @@ function mixEntry(pattern: Pattern): CodeEntry {
     pattern,
     sourceUrl: pattern.source.url,
     sourceName: pattern.source.name,
-  };
+  });
 }
 
 function reproduceEntry(pattern: Pattern): CodeEntry {
   const twin = twinOf(pattern.id);
   const layers = reproduce(pattern.palette, twin);
-  return {
+  return withMeaning({
     kind: "code",
     key: `repro-${pattern.id}`,
     id: pattern.id,
@@ -140,13 +155,13 @@ function reproduceEntry(pattern: Pattern): CodeEntry {
     pattern,
     sourceUrl: pattern.source.url,
     sourceName: pattern.source.name,
-  };
+  });
 }
 
 function allEntry(pattern: Pattern): CodeEntry {
   const twin = twinOf(pattern.id);
   const layers = combineAll(pattern.palette, hash(pattern.id));
-  return {
+  return withMeaning({
     kind: "code",
     key: `all-${pattern.id}`,
     id: pattern.id,
@@ -161,20 +176,26 @@ function allEntry(pattern: Pattern): CodeEntry {
     pattern,
     sourceUrl: pattern.source.url,
     sourceName: pattern.source.name,
-  };
+  });
 }
 
-function anthropicEntry(item: AnthropicItem, key: string): CodeEntry {
-  const seed = hash(item.id);
-  const layers = combine(item.palette, seed, mixCount(seed), ANTHROPIC_FAMILIES);
+function anthropicEntry(item: AnthropicItem, key: string, salt = 0): CodeEntry {
+  const seed = (hash(item.id) + salt * 997) >>> 0;
+  const layers = combine(
+    item.palette,
+    seed,
+    mixCount(seed),
+    ANTHROPIC_FAMILIES
+  );
+  const meaning = describePiece(layers);
   return {
     kind: "code",
     key,
     id: item.id,
     title: "Anthropic",
-    label: "Anthropic",
-    seed: cardSeed(item.id),
-    aspect: aspectFor(item.id, 0),
+    label: salt === 0 ? "Anthropic" : `Anthropic · ${meaning.tags[0] ?? "mix"}`,
+    seed: seed % 100000,
+    aspect: aspectFor(item.id, salt),
     layers,
     animate: true,
     colors: item.palette,
@@ -182,6 +203,8 @@ function anthropicEntry(item: AnthropicItem, key: string): CodeEntry {
     sourceUrl: ANTHROPIC_HOME,
     sourceName: "Anthropic",
     captionHref: ANTHROPIC_HOME,
+    tags: meaning.tags,
+    about: meaning.about,
   };
 }
 
@@ -189,7 +212,9 @@ function buildEntries(filter: Filter, patterns: Pattern[]): Entry[] {
   const mixed: Entry[] = [];
   if (filter === "code") {
     for (const item of anthropic) {
-      mixed.push(anthropicEntry(item, `anthropic-${item.id}`));
+      for (let salt = 0; salt < ANTHROPIC_TAKES; salt++) {
+        mixed.push(anthropicEntry(item, `anthropic-${item.id}-${salt}`, salt));
+      }
     }
   }
   patterns.forEach((pattern, index) => {
@@ -197,8 +222,14 @@ function buildEntries(filter: Filter, patterns: Pattern[]): Entry[] {
     if (filter === "original") return;
     if (filter === "all") {
       if (anthropic.length > 0 && (index + 1) % ANTHROPIC_EVERY === 0) {
-        const item = anthropic[Math.floor(index / ANTHROPIC_EVERY) % anthropic.length];
-        if (item) mixed.push(anthropicEntry(item, `anthropic-${item.id}-${index}`));
+        const item =
+          anthropic[Math.floor(index / ANTHROPIC_EVERY) % anthropic.length];
+        const salt = index % ANTHROPIC_TAKES;
+        if (item) {
+          mixed.push(
+            anthropicEntry(item, `anthropic-${item.id}-${index}`, salt)
+          );
+        }
       }
       if ((index + 1) % CODE_EVERY === 0) mixed.push(mixEntry(pattern));
       return;
@@ -359,6 +390,8 @@ function Page() {
                     aspect={entry.aspect}
                     animate={entry.animate}
                     captionHref={entry.captionHref}
+                    tags={entry.tags}
+                    about={entry.about}
                     onOpen={() => setOpen({ kind: "code", entry })}
                   />
                 )

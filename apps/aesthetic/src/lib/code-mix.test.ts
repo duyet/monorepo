@@ -7,6 +7,7 @@ import {
   STRUCTURAL_FAMILIES,
   combine,
   combineAll,
+  describePiece,
   hash,
   layersForRoll,
   mixCount,
@@ -31,6 +32,32 @@ function paperInkGap(palette: Record<string, unknown>): number {
   const ink = (palette.ink ?? palette.stain ?? palette.dark) as string;
   return luminance(paper) - luminance(ink);
 }
+
+describe("describePiece", () => {
+  it("names one drawing and a stack as the same picture", () => {
+    const one = describePiece([{ family: "curve", variant: "guilloche" }]);
+    expect(one.tags).toEqual(["rosette"]);
+    expect(one.about).toBe("Banknote rosettes turning against each other.");
+
+    const both = describePiece([
+      { family: "curve", variant: "guilloche" },
+      { family: "grain", variant: "dunes" },
+    ]);
+    expect(both.tags).toEqual(["rosette", "dunes"]);
+    expect(both.about).toContain("and at the same time");
+    expect(both.about).toContain("ridges lit along each crest");
+    expect(both.about.endsWith(".")).toBe(true);
+
+    const all = describePiece(
+      COMBINE_FAMILIES.map((family) => ({
+        family,
+        variant: FAMILIES[family][0],
+      }))
+    );
+    expect(all.about.startsWith("All of these at once:")).toBe(true);
+    expect(all.tags.length).toBeLessThanOrEqual(4);
+  });
+});
 
 describe("mulberry32 and hash", () => {
   it("repeats the same sequence for the same seed", () => {

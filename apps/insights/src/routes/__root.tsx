@@ -84,7 +84,7 @@ function RootComponent() {
             </main>
 
             <ExploreApps currentApp="insights" />
-            <SiteFooter art="loom" owner="Duyet Le" />
+            <SiteFooter art="gauge" owner="Duyet Le" />
           </div>
 
           <Analytics />

@@ -171,7 +171,7 @@ function ChatScreen() {
         </div>
       </main>
 
-      <SiteFooter art="weather" />
+      <SiteFooter art="library" />
     </div>
   );
 }

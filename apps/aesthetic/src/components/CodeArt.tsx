@@ -153,6 +153,8 @@ export function CodeArt({
   animate = true,
   onOpen,
   captionHref,
+  tags,
+  about,
 }: {
   pattern?: string;
   variant?: string;
@@ -168,6 +170,10 @@ export function CodeArt({
   onOpen?: () => void;
   /** Caption link, used for Anthropic (the site, not the source image). */
   captionHref?: string;
+  /** Short names for what the drawing is. */
+  tags?: readonly string[];
+  /** One sentence. A stack says both things happen in the same picture. */
+  about?: string;
 }) {
   const [failed, setFailed] = useState(false);
   const fail = useCallback(() => setFailed(true), []);
@@ -214,22 +220,41 @@ export function CodeArt({
       ) : (
         frame
       )}
-      <figcaption className="mt-1 flex items-baseline justify-between gap-2 px-0.5 text-[11px]">
-        {captionHref ? (
-          <a
-            href={captionHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline-offset-2 hover:underline"
-          >
-            {label}
-          </a>
-        ) : (
-          <span>{label}</span>
-        )}
-        <span className="font-mono text-[10px] text-muted-foreground">
-          seed {seed}
+      <figcaption className="mt-1 px-0.5 text-[11px]">
+        <span className="flex items-baseline justify-between gap-2">
+          {captionHref ? (
+            <a
+              href={captionHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-2 hover:underline"
+            >
+              {label}
+            </a>
+          ) : (
+            <span>{label}</span>
+          )}
+          <span className="font-mono text-[10px] text-muted-foreground">
+            seed {seed}
+          </span>
         </span>
+        {tags && tags.length > 0 ? (
+          <span className="mt-1 flex flex-wrap gap-1">
+            {tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground"
+              >
+                {tag}
+              </span>
+            ))}
+          </span>
+        ) : null}
+        {about ? (
+          <p className="mt-1 line-clamp-3 text-[11px] leading-snug text-muted-foreground">
+            {about}
+          </p>
+        ) : null}
       </figcaption>
     </figure>
   );

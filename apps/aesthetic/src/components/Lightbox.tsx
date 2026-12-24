@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   type ArtLayer,
   type TwinRef,
+  describePiece,
   hash,
   layersForRoll,
   stackLabel,
@@ -245,7 +246,10 @@ export function Lightbox({
         event.preventDefault();
         onClose();
       }
-      if ((event.key === "ArrowLeft" || event.key === "ArrowRight") && showNav) {
+      if (
+        (event.key === "ArrowLeft" || event.key === "ArrowRight") &&
+        showNav
+      ) {
         event.preventDefault();
         if (event.key === "ArrowLeft") onPrev();
         else onNext();
@@ -436,9 +440,24 @@ export function Lightbox({
               {subject.license ? ` · ${subject.license}` : ""}
             </p>
             {!showPhoto && art && (
-              <p className="basis-full text-[10px] leading-snug text-white/45">
-                {stackLabel(art.layers)}
-              </p>
+              <span className="basis-full">
+                <p className="text-[10px] leading-snug text-white/45">
+                  {stackLabel(art.layers)}
+                </p>
+                <p className="mt-1 text-[11px] leading-snug text-white/75">
+                  {describePiece(art.layers).about}
+                </p>
+                <span className="mt-1 flex flex-wrap gap-1">
+                  {describePiece(art.layers).tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] text-white/70"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </span>
+              </span>
             )}
             <button
               type="button"

@@ -1,7 +1,14 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ArtCanvas, TextArt } from "../art/ArtCanvas";
-import { type ArtSpec, artAt, artFor, baseOf, SITE_ARTS } from "../art/arts";
+import {
+  type ArtSpec,
+  artAt,
+  artFor,
+  artForTopic,
+  baseOf,
+  SITE_ARTS,
+} from "../art/arts";
 import { PATTERNS } from "../art/engine";
 import { GLYPH_NAMES, Glyph } from "../art/Glyph";
 import { block, toneAt } from "../editorial/Block";
@@ -46,6 +53,23 @@ describe("art choices", () => {
       palette: "Iodine",
       seed: 4171,
     });
+  });
+
+  it("picks a picture that matches the subject", () => {
+    expect(artForTopic("Machine Learning")).toMatchObject({
+      pattern: "cells",
+      variant: "neuron",
+    });
+    expect(artForTopic("Javascript")).toMatchObject({
+      pattern: "collage",
+      variant: "circuit",
+    });
+    expect(artForTopic("Data Engineering")).toMatchObject({
+      variant: "sliderule",
+    });
+    expect(artForTopic("AI")).toMatchObject({ variant: "culture" });
+    expect(artForTopic("something-else")).toEqual(artFor("something-else"));
+    expect(known(artForTopic("Rust"))).toBe(true);
   });
 
   it("keeps the picture of a post wherever it is shown", () => {

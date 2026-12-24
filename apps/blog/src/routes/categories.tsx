@@ -1,5 +1,5 @@
 import { ArtCanvas } from "@duyet/components/art/ArtCanvas";
-import { artAt } from "@duyet/components/art/arts";
+import { artForTopic } from "@duyet/components/art/arts";
 import { Blocks, BlockText, block } from "@duyet/components/editorial/Block";
 import { PageHero } from "@duyet/components/editorial/PageHero";
 import type { CategoryCount } from "@duyet/interfaces";
@@ -47,8 +47,14 @@ function Categories() {
               to="/category/$category/"
               params={{ category: getSlug(name) }}
             >
-              <ArtCanvas art={artAt(i)} play="hover" className="h-32" />
-              <span className={`flex items-baseline justify-between gap-4 ${tw.cardPad}`}>
+              <ArtCanvas
+                art={artForTopic(name)}
+                play="hover"
+                className="h-32"
+              />
+              <span
+                className={`flex items-baseline justify-between gap-4 ${tw.cardPad}`}
+              >
                 <BlockText size={i < 3 ? "lg" : "md"} title={name} />
                 <span className="font-mono text-[0.8125rem] text-[var(--rd-text-3)]">
                   {count}

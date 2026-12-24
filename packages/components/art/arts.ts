@@ -92,6 +92,27 @@ export const SITE_ARTS = {
     seed: 4,
     title: "Diatoms",
   },
+  gauge: {
+    pattern: "dial",
+    variant: "gauge",
+    palette: "Slate",
+    seed: 5,
+    title: "Gauge",
+  },
+  slide: {
+    pattern: "dial",
+    variant: "sliderule",
+    palette: "Straw",
+    seed: 6,
+    title: "Slide rule",
+  },
+  circuit: {
+    pattern: "collage",
+    variant: "circuit",
+    palette: "Graphite",
+    seed: 8,
+    title: "Circuit",
+  },
 } as const satisfies Record<string, SiteArt>;
 
 export type ArtName = keyof typeof SITE_ARTS;
@@ -101,13 +122,18 @@ export const DARK_ART: ArtName = "night";
 
 /** Art of the big words that open the small apps. */
 export const WORD_ARTS = {
-  homelab: { pattern: "grain", variant: "dunes", palette: "Ember", seed: 7 },
-  insights: { pattern: "grain", variant: "curtain", palette: "Tide", seed: 7 },
-  timeline: { pattern: "grain", variant: "curtain", palette: "Dusk", seed: 7 },
+  homelab: {
+    pattern: "collage",
+    variant: "circuit",
+    palette: "Graphite",
+    seed: 7,
+  },
+  insights: { pattern: "dial", variant: "gauge", palette: "Slate", seed: 7 },
+  timeline: { pattern: "grain", variant: "strata", palette: "Dusk", seed: 7 },
   "x algo": {
-    pattern: "cells",
-    variant: "culture",
-    palette: "Madder",
+    pattern: "dial",
+    variant: "sliderule",
+    palette: "Straw",
     seed: 4,
   },
   "ai %": { pattern: "grain", variant: "strata", palette: "Lagoon", seed: 7 },
@@ -207,6 +233,116 @@ const COVERS: readonly {
     palettes: ["Quarry", "Harbour", "Orchard", "Graphite"],
   },
 ];
+
+/**
+ * A picture whose subject matches the words. Longer phrases win, so
+ * "machine learning" is not treated as the shorter "ai". Unknown text falls
+ * back to `artFor`, which stays put for a given name.
+ */
+const TOPICS: readonly {
+  words: readonly string[];
+  pattern: ArtFamily;
+  variant: string;
+  palette: string;
+}[] = [
+  {
+    words: ["machine learning", "neural"],
+    pattern: "cells",
+    variant: "neuron",
+    palette: "Ink",
+  },
+  {
+    words: ["data engineering", "database", "clickhouse"],
+    pattern: "dial",
+    variant: "sliderule",
+    palette: "Slate",
+  },
+  {
+    words: ["javascript", "typescript", "react", "css", "web"],
+    pattern: "collage",
+    variant: "circuit",
+    palette: "Graphite",
+  },
+  {
+    words: ["rust", "linux", "infrastructure", "docker", "homelab"],
+    pattern: "collage",
+    variant: "circuit",
+    palette: "Harbour",
+  },
+  {
+    words: ["git", "library", "research", "paper", "policy"],
+    pattern: "collage",
+    variant: "library",
+    palette: "Graphite",
+  },
+  {
+    words: ["news", "story", "writing"],
+    pattern: "collage",
+    variant: "library",
+    palette: "Quarry",
+  },
+  {
+    words: ["photo", "image", "camera"],
+    pattern: "grain",
+    variant: "bloom",
+    palette: "Lagoon",
+  },
+  {
+    words: ["security", "crypto"],
+    pattern: "dial",
+    variant: "compass",
+    palette: "Night",
+  },
+  {
+    words: ["algorithm", "algo", "math"],
+    pattern: "dial",
+    variant: "astrolabe",
+    palette: "Straw",
+  },
+  {
+    words: ["timeline", "history"],
+    pattern: "grain",
+    variant: "strata",
+    palette: "Dusk",
+  },
+  {
+    words: ["ai", "llm"],
+    pattern: "cells",
+    variant: "culture",
+    palette: "Madder",
+  },
+  {
+    words: ["data"],
+    pattern: "grain",
+    variant: "strata",
+    palette: "Coal",
+  },
+  {
+    words: ["productivity", "project"],
+    pattern: "collage",
+    variant: "garden",
+    palette: "Orchard",
+  },
+];
+
+function mentions(text: string, word: string): boolean {
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:[^a-z0-9]|$)`, "i").test(text);
+}
+
+/** Art chosen because the label means that thing, not because of list position. */
+export function artForTopic(label: string): ArtSpec {
+  const topic = TOPICS.find((item) =>
+    item.words.some((word) => mentions(label, word))
+  );
+  if (!topic) return artFor(label);
+  return {
+    pattern: topic.pattern,
+    variant: topic.variant,
+    palette: topic.palette,
+    seed: hashOf(label) % 100_000,
+  };
+}
 
 /** Art by name: a post or project keeps its picture wherever it is shown. */
 export function artFor(key: string): ArtSpec {
