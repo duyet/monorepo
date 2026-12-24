@@ -13,7 +13,7 @@ Một bài viết khá hay ở vietnamworks.
 
 Đã bao giờ bạn có câu hỏi: "Mọi người sẽ nói gì về bạn khi họ nhận xét bạn?" Hãy nghĩ xem mọi người sẽ đánh giá và nói gì về bạn. Những gì hầu hết đồng nghiệp đánh giá về bạn phản ánh thương hiệu cá nhân của bạn nơi công sở.
 
-Bạn luôn thể hiện thái độ nghiêm túc cho công việc? Đi làm đúng giờ? Hoàn thành công việc đúng thời hạn, kết quả tốt, vẻ ngoài chuyên nghiệp? Ngoài những yếu tố này, thái độ, vẻ ngoài và kỹ năng giao tiếp của bạn cũng là những yếu tố quan trọng để mọi người đánh giá bạn
+Bạn luôn thể hiện thái độ nghiêm túc cho công việc? Đi làm đúng giờ? Hoàn thành công việc đúng thời hạn, kết quả tốt, vẻ ngoài chuyên nghiệp? Ngoài những yếu tố này, thái độ, vẻ ngoài và kỹ năng giao tiếp của bạn cũng là những yếu tố quan trọng để mọi người đánh giá bạn.
 
 Sau đây là những cách giúp bạn xây dựng một hình ảnh chuyên nghiệp cho bản thân:
 
@@ -23,7 +23,7 @@ Hãy cố gắng có một đời sống riêng tư ngoài công việc, như m�
 
 ## "Chọn người để chơi"
 
-Hãy suy nghĩ kỹ và chọn người để kết bạn nơi công sở, cố gắng gắng kết với những người có thể giúp ích cho công việc của bạn, dành thời gian để tham gia các hoạt động tại công ty hoặc tham gia những buổi party của đồng nghiệp. Điều này sẽ giúp bạn có một vòng kết nối các mối quan hệ tốt hơn cho công việc của bạn.
+Hãy suy nghĩ kỹ và chọn người để kết bạn nơi công sở, cố gắng kết với những người có thể giúp ích cho công việc của bạn, dành thời gian để tham gia các hoạt động tại công ty hoặc tham gia những buổi party của đồng nghiệp. Điều này sẽ giúp bạn có một vòng kết nối các mối quan hệ tốt hơn cho công việc của bạn.
 
 ## Luôn nói chuyện tích cực và trả lời xây dựng
 
@@ -43,7 +43,7 @@ Thay vì luôn phàn nàn và chỉ ra những điều không hay của công vi
 
 ## Hứa ít đi và thể hiện nhiều hơn
 
-Đừng luôn luôn đồng ý một cách thụ động với mọi deadlines mà mọi người đặt ra cho bạn, cũng đừng cố gắng chứng tỏ bản thân bằng cách hoàn thành công việc của bạn với một deadlines "không tưởng". Thay vì hứa những việc bạn không chắc chắn, hãy giải thích và nêu rõ cho người khác thấy những nỗ lực của bạn để hoàn thành công việc trước thời hạn. Hãy đưa ra những lời hứa hợp lý cho cả bản thân bạn và công việc chung. Đừng ép mình phải tốn thời gian để giải quyết vấn đề tại công sở khi trời đã tối muộn.
+Đừng luôn luôn đồng ý một cách thụ động với mọi deadline mà mọi người đặt ra cho bạn, cũng đừng cố gắng chứng tỏ bản thân bằng cách hoàn thành công việc của bạn với một deadline "không tưởng". Thay vì hứa những việc bạn không chắc chắn, hãy giải thích và nêu rõ cho người khác thấy những nỗ lực của bạn để hoàn thành công việc trước thời hạn. Hãy đưa ra những lời hứa hợp lý cho cả bản thân bạn và công việc chung. Đừng ép mình phải tốn thời gian để giải quyết vấn đề tại công sở khi trời đã tối muộn.
 
 ## Sẵn sàng PR cho bản thân
 

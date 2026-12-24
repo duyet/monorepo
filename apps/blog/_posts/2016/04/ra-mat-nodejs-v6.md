@@ -16,7 +16,7 @@ Hôm nay 26/04, Node.js vừa ra mắt [phiên bản v6.0.0](https://nodejs.org/
 
 [![](https://3.bp.blogspot.com/-_fNbLVO5xXM/VyDN2wT51fI/AAAAAAAAT7o/XeHb_vlbC4AM85F9_UpRHBJhOhT0a2wNwCK4B/s640/Node-dot-js-796x398.jpg)](https://blog.duyet.net/2016/04/ra-mat-nodejs-v6.html)
 
-Nodejs v6.0.0 sử dụng V8 JavaScript engine, giúp hỗ trợ hơn 93% các [chức năng mới trong ES6](https://blog.duyet.net/2016/04/es6.html). Hiệu tại Nodejs v6 được công bố là "Current Release", tức là bạn đã có thể nâng cấp lên Nodejs ngay thời điểm này.
+Nodejs v6.0.0 sử dụng V8 JavaScript engine, giúp hỗ trợ hơn 93% các [chức năng mới trong ES6](https://blog.duyet.net/2016/04/es6.html). Hiện tại Nodejs v6 được công bố là "Current Release", tức là bạn đã có thể nâng cấp lên Nodejs ngay thời điểm này.
 
 > New "Current" version line focuses on performance improvements, increased reliability and better security for its 3.5 million users - https://nodejs.org/en/blog/announcements/v6-release/
 
@@ -62,7 +62,7 @@ sudo n latest # Install or activate the latest node release
 
 ## Tham khảo
 
-Tháng 10 năm nay Nodejs v6 mới chính thức chuyển sang phiên bản TLS.
+Tháng 10 năm nay Nodejs v6 mới chính thức chuyển sang phiên bản LTS.
 
 - [https://blog.risingstack.com/whats-new-in-node-v6/](https://blog.risingstack.com/whats-new-in-node-v6/)
 - [https://nodejs.org/en/blog/release/v6.0.0/](https://nodejs.org/en/blog/release/v6.0.0/)

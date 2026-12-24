@@ -22,10 +22,10 @@ Deep Learning được xây dựng trên cơ sở 1 mạng lưới các Neural n
 
 Theo hình trên, các giá trị nhận được ở Layer 1, lần lượt thông qua các lớp đến lớp cuối cùng. Layer 1 gọi là Input Layer, Layer 4 là Output layer, các layer ở giữa còn lại gọi là Hidden Layer.
 
-Theo mô hình này, các lớp cao hơn sẽ "hiểu" được các giá trị đưa vừa ở lớp sau nó.
+Theo mô hình này, các lớp cao hơn sẽ "hiểu" được các giá trị đưa vào ở lớp sau nó.
 Ví dụ, mình muốn sử dụng Deep Learning để xử lý ảnh. Layer 1 có input là các pixel của ảnh. Layer đầu tiên này được dùng để huấn luyện (training) để nhận diện các hình dáng (shapes) cơ bản của vật thể. Các layers cao hơn sử dụng các shapes của ảnh này, để "hiểu" là các shapes này dùng để biểu diễn vật gì.
 
-Nếu ta sử dụng vài nghìn tấm ảnh các khuôn mặt, và nói với Neural networks rằng "Nè, cái mặt tao đó". Thì đây là bạn đang dạy (trainning) cho Neural networks đây là khuôn mặt của 1 ai đó. Sau quá trình dạy dỗ này, Deep Learning có thể nhận dạng ra khuôn mặt của bạn trong hầu hết bất cứ tấm ảnh nào.
+Nếu ta sử dụng vài nghìn tấm ảnh các khuôn mặt, và nói với Neural networks rằng "Nè, cái mặt tao đó". Thì đây là bạn đang dạy (training) cho Neural networks đây là khuôn mặt của 1 ai đó. Sau quá trình dạy dỗ này, Deep Learning có thể nhận dạng ra khuôn mặt của bạn trong hầu hết bất cứ tấm ảnh nào.
 
 ![](https://3.bp.blogspot.com/-s09yeLJlwco/VvanP5YXsHI/AAAAAAAASYI/l4obeqtpYE47osQAX3RzKsETB_ZJaxedQ/s320/face_2259240b.jpg)
 

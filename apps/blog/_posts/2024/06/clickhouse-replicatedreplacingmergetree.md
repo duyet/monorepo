@@ -71,7 +71,7 @@ clickhouse-keeper-1
 clickhouse-keeper-2
 ```
 
-Let create the ClickHouse cluster with 1 shard and 2 replicas and persistent storage as the manifest below:
+Let's create the ClickHouse cluster with 1 shard and 2 replicas and persistent storage as the manifest below:
 
 ```yaml
 # File: clickhouse-cluster.yaml
@@ -144,7 +144,7 @@ $ kubectl port-forward svc/clickhouse-cluster 8123 -n clickhouse
 
 # Create Replicated table
 
-Create new table using `ReplicatedReplacingMergeTree` engine with using specified macros, the syntax is:
+Create a new table using the `ReplicatedReplacingMergeTree` engine with the specified macros. The syntax is:
 
 ```sql
 CREATE TABLE default.events ON CLUSTER '{cluster}'
@@ -160,16 +160,16 @@ PARTITION BY toYYYYMM(event_date)
 ORDER BY (user_id, event_type, event_time)
 ```
 
-Operator provides set of ClickHouse [macros](https://clickhouse.com/docs/en/operations/server-configuration-parameters/settings#macros), which are
+The operator provides a set of ClickHouse [macros](https://clickhouse.com/docs/en/operations/server-configuration-parameters/settings#macros), which are
 
 1. `{installation}` -- ClickHouse Installation name
 2. `{cluster}` -- primary cluster name
 3. `{replica}` -- replica name in the cluster, maps to pod service name
 4. `{shard}` -- shard id
 
-`{database}` and `{table}` is built in macro by ClickHouse.
+`{database}` and `{table}` are built-in macros by ClickHouse.
 
-`/clickhouse/tables/{shard}/{database}/{table}` is a [Zookeeper path](https://zookeeper.apache.org/doc/r3.1.2/zookeeperProgrammers.html). ClickHouse use this to keep track DDL change and data sync between replicas.
+`/clickhouse/tables/{shard}/{database}/{table}` is a [Zookeeper path](https://zookeeper.apache.org/doc/r3.1.2/zookeeperProgrammers.html). ClickHouse uses this to keep track of DDL changes and data sync between replicas.
 
 `/clickhouse/tables` is a common prefix and ClickHouse recommend using exactly this one.
 
@@ -231,9 +231,9 @@ ORDER BY count_all DESC
 └───────────┴────────────┴──────────┴───────────┴─────────────────┘
 ```
 
-`count_all` contains number of jobs in the queue need to be done, and `count_executing` is the current number of jobs are running.
+`count_all` is the number of jobs in the queue that need to be done, and `count_executing` is the number of jobs that are running.
 
-Total of count_executing will not large than the [`background_fetches_pool_size`](https://clickhouse.com/docs/en/operations/server-configuration-parameters/settings#background_fetches_pool_size) setting.
+The total of count_executing will not be larger than the [`background_fetches_pool_size`](https://clickhouse.com/docs/en/operations/server-configuration-parameters/settings#background_fetches_pool_size) setting.
 
 ```sql
 SELECT *
@@ -250,7 +250,7 @@ WHERE metric LIKE '%Fetch%'
 
 ## The `system.replicated_fetches` also contains the detail of fetching tasks
 
-Number of jobs are running:
+Number of jobs that are running:
 
 ```sql
 SELECT COUNT()
@@ -289,7 +289,7 @@ thread_id:                   670
 
 ## clickhouse-monitoring
 
-All these query above can be easily managed via [clickhouse-monitoring](http://github.com/duyet/clickhouse-monitoring) UI tool. Checking [previous post](https://blog.duyet.net/2024/03/clickhouse-monitoring.html#4-clickhouse-monitoring-ui-dashboard) for installation and usage.
+All these queries above can be easily managed via [clickhouse-monitoring](http://github.com/duyet/clickhouse-monitoring) UI tool. Checking [previous post](https://blog.duyet.net/2024/03/clickhouse-monitoring.html#4-clickhouse-monitoring-ui-dashboard) for installation and usage.
 
 # Converting from MergeTree to ReplicatedMergeTree
 
@@ -389,7 +389,7 @@ The `MergeTree` setting [`replicated_max_parallel_fetches_for_host`](https://cli
 </yandex>
 ```
 
-The [`replicated_fetches_http_connection_timeout`](https://clickhouse.com/docs/en/operations/settings/merge-tree-settings#replicated_fetches_http_connection_timeout) and [`replicated_fetches_http_receive_timeout`](https://clickhouse.com/docs/en/operations/settings/merge-tree-settings#replicated_fetches_http_receive_timeout) sometimes helps if you see a lot of timeout errors in the ClickHouse logs, but wouldn't it be better to reduce the pool size instead.
+The [`replicated_fetches_http_connection_timeout`](https://clickhouse.com/docs/en/operations/settings/merge-tree-settings#replicated_fetches_http_connection_timeout) and [`replicated_fetches_http_receive_timeout`](https://clickhouse.com/docs/en/operations/settings/merge-tree-settings#replicated_fetches_http_receive_timeout) sometimes help if you see a lot of timeout errors in the ClickHouse logs, but wouldn't it be better to reduce the pool size instead?
 
 ```xml
 </yandex>

@@ -14,7 +14,7 @@ thumbnail: /media/2023/05/spark-github-actions/1.png
 description: 'This post provides a quick and easy guide on how to run Apache Spark in GitHub Actions for testing purposes'
 ---
 
-This is how to quick and easy guide on how to run Apache Spark in GitHub Actions for testing purposes.
+This is a quick and easy guide on how to run Apache Spark in GitHub Actions for testing purposes.
 
 Imagine that I start with an example PySpark `app.py` script that reads data from a JSON file and performs some basic queries.
 
@@ -41,14 +41,14 @@ if __name__ == "__main__":
     spark.sql("SELECT cn, MAX(temp) AS max_temp FROM df GROUP BY cn ORDER BY 2 DESC").show()
 ```
 
-In local, we can submit it via
+Locally, we can submit it via
 
 ```bash
 spark-submit app.py <input>
 ```
 
 To run this PySpark script in GitHub Actions,
-I've create a workflow file named [`spark-submit.yaml`]
+I've created a workflow file named [`spark-submit.yaml`]
 in the `.github/workflows/` directory. The [`spark-submit.yaml`] file defines the steps that
 GitHub Actions should take to run the PySpark script using the `spark-submit` command.
 

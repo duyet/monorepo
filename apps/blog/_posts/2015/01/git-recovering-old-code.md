@@ -6,14 +6,14 @@ category: Git
 tags:
   - Tutorial
   - Git
-thumbnail: https://raw.githubusercontent.com/git/git-scm.com/main/public/images/logos/downloads/Git-Logo-2Color.png
+thumbnail: https://git-scm.com/images/logos/downloads/Git-Logo-2Color.png
 slug: /2015/01/git-recovering-old-code
 description: Git là một công cụ mạnh mẽ để quản lý dự án, được sử dụng phổ biến hiện nay. Dưới đây là một số trường hợp mà bạn có thể cần phục hồi mã nguồn do lỗi, hoặc các tình huống khác mà bạn thường gặp
 ---
 
 Git là một công cụ mạnh mẽ để quản lý dự án, hiện đang được sử dụng rộng rãi. Đôi khi, bạn có thể cần khôi phục mã nguồn sau khi thực hiện sai lầm, code không chính xác, hoặc gặp phải nhiều tình huống khác. Dưới đây là một số trường hợp cụ thể mà bạn có thể gặp phải và cách xử lý:
 
-![Git Logo](https://raw.githubusercontent.com/git/git-scm.com/main/public/images/logos/downloads/Git-Logo-2Color.png)
+![Git Logo](https://git-scm.com/images/logos/downloads/Git-Logo-2Color.png)
 
 ## 1. Khi chỉnh sửa mã nguồn nhưng chưa thêm vào stage
 

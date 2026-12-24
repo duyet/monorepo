@@ -79,7 +79,7 @@ export type ArticleHeadInput = {
 
 export type ArticleHead = {
   meta: Array<Record<string, unknown>>;
-  links: Array<{ rel: string; href: string; type?: string }>;
+  links: Array<{ rel: string; href: string; type?: string; hreflang?: string }>;
   scripts: Array<Record<string, unknown>>;
 };
 

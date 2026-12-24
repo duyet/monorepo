@@ -90,7 +90,7 @@ In the shell, you can also pipe the data from stdin directly to `./duckdb`
 cat data/csv/issue2471.csv | duckdb -c "select * from read_csv_auto('/dev/stdin')"
 ```
 
-Reference to [CSV Loading](https://duckdb.org/docs/archive/0.8.1/data/csv/overview) document to see more explain and example.
+See the [CSV Loading](https://duckdb.org/docs/archive/0.8.1/data/csv/overview) document for more explanation and examples.
 
 **Writing CSV Files**
 
@@ -116,7 +116,7 @@ CREATE TABLE example AS SELECT * FROM 'example.parquet';
 SELECT * FROM 'test/*.parquet';
 ```
 
-The same as CSV, we can also write to Parquet file using `COPY`
+Same as with CSV, we can also write to a Parquet file using `COPY`
 
 # 4. Partitioned Writes
 
@@ -235,11 +235,11 @@ DuckDB has been compiled to WebAssembly, so it can run inside any browser on any
 
 ![](/media/2023/09/duckdb/duckdb-serverless.png)
 
-[This cool project](https://github.com/BauplanLabs/quack-reduce/) helping you running DuckDB serverless over a data lake on S3 using AWS Lambda. Seeing the [blog post](https://towardsdatascience.com/a-serverless-query-engine-from-spare-parts-bd6320f10353) for more detail.
+[This cool project](https://github.com/BauplanLabs/quack-reduce/) helps you run DuckDB serverless over a data lake on S3 using AWS Lambda. See the [blog post](https://towardsdatascience.com/a-serverless-query-engine-from-spare-parts-bd6320f10353) for more detail.
 
 # 9. DuckDB with dbt
 
-[dbt](http://getdbt.com/) is the best way to manage a collection of data transformations written in SQL or Python for analytics and data science. Yes we can use it together via this adapter [dbt-duckdb](https://github.com/jwills/dbt-duckdb). Seeing [the document](https://docs.getdbt.com/docs/core/connect-data-platform/duckdb-setup) for more detail.
+[dbt](http://getdbt.com/) is the best way to manage a collection of data transformations written in SQL or Python for analytics and data science. Yes, we can use it together via this adapter [dbt-duckdb](https://github.com/jwills/dbt-duckdb). See [the document](https://docs.getdbt.com/docs/core/connect-data-platform/duckdb-setup) for more detail.
 
 ![](/media/2023/09/duckdb/duckdb-dbt.png)
 
@@ -288,17 +288,17 @@ For additional tutorials, please refer to [this](https://docs.astronomer.io/lear
 
 ![Modern Data Stack in a Box](/media/2023/09/duckdb/duckdb-box.png)
 
-If is a data engineer, you should check out [this post](https://duckdb.org/2022/10/12/modern-data-stack-in-a-box.html).
+If you are a data engineer, you should check out [this post](https://duckdb.org/2022/10/12/modern-data-stack-in-a-box.html).
 
 > There is a large volume of literature ([1](https://www.startdataengineering.com/post/scale-data-pipelines/), [2](https://www.databricks.com/session_na21/scaling-your-data-pipelines-with-apache-spark-on-kubernetes), [3](https://towardsdatascience.com/scaling-data-products-delivery-using-domain-oriented-data-pipelines-869ca9461892)) about scaling data pipelines. “Use Kafka! Build a lake house! Don’t build a lake house, use Snowflake! Don’t use Snowflake, use XYZ!” However, with advances in hardware and the rapid maturation of data software, there is a simpler approach. This article will light up the path to highly performant single node analytics with an MDS-in-a-box open source stack: Meltano, DuckDB, dbt, & Apache Superset on Windows using Windows Subsystem for Linux (WSL). There are many options within the MDS, so if you are using another stack to build an MDS-in-a-box, please share it with the community on the DuckDB [Twitter](https://twitter.com/duckdb?s=20&t=yBKUNLGHVZGEj1jL-P_PsQ), [GitHub](https://github.com/duckdb/duckdb/discussions), or [Discord](https://discord.com/invite/tcvwpjfnZx), or the [dbt slack](https://www.getdbt.com/community/join-the-community/)! Or just stop by for a friendly debate about our choice of tools!
 
 ## 12. DuckDB instead of Spark
 
-Spark is a powerful tool for big data processing, but it can be too much for medium-sized datasets, resulting in significant overhead. If you're working with smaller datasets ranging from tenths to hundredths of gigabytes, you can use dbt and Duckdb as an alternative processing engine. This option may be suitable for your needs if your transformations are relatively straightforward, such as renaming columns or cleansing input data.
+Spark is a powerful tool for big data processing, but it can be too much for medium-sized datasets, resulting in significant overhead. If you're working with smaller datasets ranging from tens to hundreds of gigabytes, you can use dbt and Duckdb as an alternative processing engine. This option may be suitable for your needs if your transformations are relatively straightforward, such as renaming columns or cleansing input data.
 
 When it comes to performing data transformations on medium-sized datasets, using DBT with Duckdb can be more cost-effective than using Spark. Moreover, DuckDB may even be faster for such datasets.
 
-Many of you might soon think about [use dbt and Duckdb instead of Spark in data pipelines like this guy](https://medium.com/datamindedbe/use-dbt-and-duckdb-instead-of-spark-in-data-pipelines-9063a31ea2b5).
+Many of you might soon want to [use dbt and Duckdb instead of Spark in data pipelines like this guy](https://medium.com/datamindedbe/use-dbt-and-duckdb-instead-of-spark-in-data-pipelines-9063a31ea2b5).
 
 ![DuckDB instead of Spark](/media/2023/09/duckdb/duckdb-spark.png)
 

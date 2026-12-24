@@ -25,7 +25,7 @@ Types/objects:
 mode(x)  # type of an object (storage mode)
 str(x)          # display the structure of an object
 ls()  # list the objects in the current workspace
-rm(x)  # delete the object from curren workspace
+rm(x)  # delete the object from current workspace
 ```
 
 File management:

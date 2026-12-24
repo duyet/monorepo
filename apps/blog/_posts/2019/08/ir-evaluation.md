@@ -49,9 +49,9 @@ Sự đánh giá một hệ thống tìm kiếm thông tin IR gặp khó khăn, 
 
 # 2. Human Labeled Corpora
 
-**Human Labeled Corpora** (bộ từ điển từ chuyên gia), hay còn có nhiều tên gọi khác như Gold Standard, Ground truth, Benchmark. Một bộ Human Labeled Corpora bao gồm"
+**Human Labeled Corpora** (bộ từ điển từ chuyên gia), hay còn có nhiều tên gọi khác như Gold Standard, Ground truth, Benchmark. Một bộ Human Labeled Corpora bao gồm:
 
-1. Một tập copus chứa các tài liệu (docs)
+1. Một tập corpus chứa các tài liệu (docs)
 2. Một tập các câu truy vấn (queries) $\{ q_1, q_2, ..., q_n \}$
 3. Với mỗi câu query, ta có tập các docs được đánh dấu là phù hợp với query đó, được gán nhãn bằng tay bởi chuyên gia.
 
@@ -74,7 +74,7 @@ $$
 - **Recall**: độ phủ
 
 $$
-{\displaystyle {\text{precision}}={\frac {\{{\text{Tổng số kết quả trả về đúng}}\}}{|\{{\text{Tổng số kết quả đúng}}\}|}}}
+{\displaystyle {\text{recall}}={\frac {\{{\text{Tổng số kết quả trả về đúng}}\}}{|\{{\text{Tổng số kết quả đúng}}\}|}}}
 $$
 
 ![Trade off](/media/2019/ir-evaluation/precision-recall.png)
@@ -91,14 +91,14 @@ Một hệ thống tốt sẽ có sự đánh đổi giữa Precision và Recall
 ![Trade off](/media/2019/ir-evaluation/trade-off.png)
 
 - Bạn có thể tăng recall bằng cách tăng số docs trả về.
-- Recall là một hàm không tăng
+- Recall là một hàm không giảm
 - Một hệ thống tìm kiếm trả về toàn bộ docs đạt 100% recall
 
 ## b. AUC
 
 Để đánh giá hệ thống tốt khi đánh đổi giữa Precision và Recall, ta dùng một chỉ số là **AUC (Area under Curve)**: diện tích dưới đường vẽ của Recall-Precision.
 
-Các vẽ đường precision-recall curve:
+Cách vẽ đường precision-recall curve:
 
 - Cho một query, chọn ra top **n** kết quả đúng -> với mỗi **n** ta có một cặp recall/precision
 - Thay đổi **n** ta có một dãy **n** cặp điểm như thế.
@@ -124,7 +124,7 @@ Tính precision tại vị trí thứ **R-th** mà câu query trả về **R** c
 
 ## d. F-Measure
 
-F-Measure ($F_1$ Score) là độ đo bao gồm vừa Precison và Recall, công thức truyền thống F-Measure là [harmonic mean](https://en.wikipedia.org/wiki/Harmonic_mean#Harmonic_mean_of_two_numbers) của precision và recall.
+F-Measure ($F_1$ Score) là độ đo bao gồm vừa Precision và Recall, công thức truyền thống F-Measure là [harmonic mean](https://en.wikipedia.org/wiki/Harmonic_mean#Harmonic_mean_of_two_numbers) của precision và recall.
 
 $$
 {\displaystyle F_{1}=\left({\frac {2}{\mathrm {recall} ^{-1}+\mathrm {precision} ^{-1}}}\right)=2\cdot {\frac {\mathrm {precision} \cdot \mathrm {recall} }{\mathrm {precision} +\mathrm {recall} }}}.

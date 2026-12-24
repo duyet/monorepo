@@ -19,7 +19,7 @@ Theo Tổ chức phần mềm tự do, giấy phép MIT nên được gọi chí
 
 ## 2. Nội dung chính
 
-MIT là một giấy phép dạng "permissive", nghĩa là nó cho phép tái sự dụng các phần mềm độc quyền nhưng với điều kiện giấy phép MIT đã được phân phối kèm phần mềm đó. Giấy phép MIT cũng tương thích GPL, nghĩa là GPL cho phép tổng hợp và tái phân phối các phần mềm sử dụng giấy phép MIT.
+MIT là một giấy phép dạng "permissive", nghĩa là nó cho phép tái sử dụng các phần mềm độc quyền nhưng với điều kiện giấy phép MIT đã được phân phối kèm phần mềm đó. Giấy phép MIT cũng tương thích GPL, nghĩa là GPL cho phép tổng hợp và tái phân phối các phần mềm sử dụng giấy phép MIT.
 
 - Các quyền lợi của người sử dụng giấy phép vẫn tương tự như ở giấy phép GNU. Tuy nhiên MIT loại bỏ thuộc tính virus khỏi giấy phép, tức không bắt buộc các chương trình sử dụng tài nguyên có dùng giấy phép MIT cũng phải sử dụng giấy phép MIT.
 - Giấy phép MIT không bắt buộc phải công khai mã nguồn.

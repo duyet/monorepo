@@ -33,7 +33,7 @@ Các commands có thể được trigger bởi kết quả của một event nà
 Ví dụ, khi user nhấn 1 nút, hoặc khi nhận được 1 data event nào đó.
 Ngoài ra thì các commands này có thể khôi phục (undo).
 Ví dụ như ta store các chuỗi thực thi (executed) của các commands,
-khi hệ thống gặp vấn đề ta có thể phục hồi lại bằng cách chạy lại từng commands một.
+khi hệ thống gặp vấn đề ta có thể phục hồi lại bằng cách chạy lại từng command một.
 
 # Ví dụ
 
@@ -41,13 +41,13 @@ Ta define hai database operations `create table` và `add field`.
 Mỗi operation là một command. Các command này có thể undo được, ví dụ `drop table`, `drop field`.
 
 Khi user invoke database migration, mỗi command được thực thi theo thứ tự,
-khi user muốn rollback, tất cả command được undo theo thứ tự ngược lại.
+khi user muốn rollback, tất cả các command được undo theo thứ tự ngược lại.
 
 # Cách 1: sử dụng trait objects
 
 Chúng ta định nghĩa một common trait cho command
 với hai operation là `exec` và `rollback`.
-Các struct command phải được implement trait này.
+Các struct command phải implement trait này.
 
 ```rust
 pub trait Migration {
@@ -170,7 +170,7 @@ fn main() {
 # Cách 3: sử dụng `Fn` trait objects
 
 Thay vì định nghĩa một command trait theo cách 1,
-ta có thể lưu tất cả command được implement `trait Fn` trong một vector.
+ta có thể lưu tất cả command implement `trait Fn` trong một vector.
 
 ```rust
 type Migration<'a> = Box<dyn Fn() -> &'a str>;

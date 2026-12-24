@@ -52,7 +52,7 @@ Chances are, by now you’ve used git log. It supports a number of command line 
 - `--graph` – Show dependency tree for all commits
 - `--reverse` – Show commits in reverse order (Oldest commit first)
 - `--after` – Show all commits that happened after certain date
-- `--before` – Show all commits that happened before certain data
+- `--before` – Show all commits that happened before certain date
 
 For example, I once had a manager who required weekly reports submitted each Friday. So every Friday I would just run: `git log --author="Alex Kras" --after="1 week ago" --oneline`, edit it a little and send it in to the manager for review.
 Git has a lot more command line parameters that are handy. Just run `man git log` and see what it can do for you.
@@ -81,7 +81,7 @@ An alternative is provided by `git log` with a `-L` flag. This flag allows you t
 **Sample:**`git log --no-merges master..`
 If you ever worked on a long-lived branches, with multiple people working on it, chances are you’ve experienced numerous merges of the parent branch(i.e. master) into your feature branch. This makes it hard to see the changes that took place on the master branch vs. the changes that have been committed on the feature branch and which have yet to be merged.
 `git log --no-merges master..` will solve the issue. Note the `--no-merges` flag indicate to only show changes that have not been merged yet to ANY branch, and the **master..** option, indicates to only show changes that have not been merged to master branch. (You must include the **..** after master).
-You can also do `git show --no-merges master..` or `git log -p --no-merges master..` (output is identical) to see actual file changes that are have yet to be merged.
+You can also do `git show --no-merges master..` or `git log -p --no-merges master..` (output is identical) to see actual file changes that have yet to be merged.
 
 ## 5. Extract a file from another branch
 
@@ -90,7 +90,7 @@ Sometimes it is nice to take a pick at an entire file on a different branch, wit
 You can do so via `git show some-branch-name:some-file-name.js`, which would show the file in your terminal.
 You can also redirect the output to a temporary file, so you can perhaps open it up in a side by side view in your editor of choice.
 `git show some-branch-name:some-file-name.js > deleteme.js`
-Note: If all you want to see is a diff between two files, you can simple run:
+Note: If all you want to see is a diff between two files, you can simply run:
 `git diff some-branch some-filename.js`
 
 ## 6. Some notes on rebasing
@@ -123,7 +123,7 @@ This will force git to first pull the changes, and then re-apply(rebase) your un
 
 **Sample:**`git merge --no-ff`
 I like to create a new branch for every new bug or feature. Among other benefits, it helps me to get a great clarity on how a series of commits may relate to a particular task. If you ever merged a pull request on github or a similar tool, you will in fact be able to nicely see the merged branch history in `git log --oneline --graph` view.
-If you ever try to merge a local branch, into another local branch, you may notice git has flatten out the branch, making it show up as a straight line in git history.
+If you ever try to merge a local branch, into another local branch, you may notice git has flattened out the branch, making it show up as a straight line in git history.
 If you want to force git to keep branches history, similarly to what you would see during a pull request, you can add a `--no-ff` flag, resulting in a nice commit history tree.
 `git merge --no-ff some-branch-name`
 [![git-merge-no-ff](http://www.alexkras.com/wp-content/uploads/git-merge-no-ff.png)](http://www.alexkras.com/wp-content/uploads/git-merge-no-ff.png)
@@ -132,7 +132,7 @@ If you want to force git to keep branches history, similarly to what you would s
 
 **Sample**`git commit --amend`
 This one is pretty straightforward.
-Let say you made a commit and then realized you made a typo. You could make a new commit with a "descriptive" message **typo**. But there is a better way.
+Let's say you made a commit and then realized you made a typo. You could make a new commit with a "descriptive" message **typo**. But there is a better way.
 **If you haven’t pushed to the remote branch yet**, you can simply do the following:
 
 1. Fix your typo
@@ -166,7 +166,7 @@ There are 3 types of reset available in git. A reset allows you to return to a p
 3. `git reset --soft {some-commit-hash}` – Return to a particular point in history. **All changes made after this commit are moved to "staged for commit" stage**. Meaning you only need to run `git commit` to add them back in.
 
 This may appear as useless information at first, but it is actually very handy when you are trying to move through different version of the file.
-Common use cases that I find myself using the reset are bellow:
+Common use cases that I find myself using the reset are below:
 
 1. I want to forget all the changes I’ve made, clean start – `git reset --hard HEAD` (Most common)
 2. I want to edit, re-stage and re-commit files in some different order – `git reset {some-start-point-hash}`
@@ -181,7 +181,7 @@ As mentioned before you can also check out a different version of a file from an
 `git checkout some-branch-name file-name.js` and  
 `git checkout {some-commit-hash} file-name.js`
 You’ll notice that the checked out files will be in a "staged for commit" stage. To move them back to "un-staged for commit" stage, you would have to do a `git reset HEAD file-name.js`. You can run `git checkout file-name.js` again, to return the file to it’s original state.
-Note, that running `git reset --hard HEAD file-name.js` does not work. In general, moving through various stages in git is a bit confusing and the pattern is not always clear, which I hoped is to remedied a bit with this section.
+Note, that running `git reset --hard HEAD file-name.js` does not work. In general, moving through various stages in git is a bit confusing and the pattern is not always clear, which I hoped is remedied a bit with this section.
 
 ## 10. Revert a commit, softly
 
@@ -216,7 +216,7 @@ Turns out, git is smart enough to know the difference. You can invoke a lot of t
 
 **Sample**`git add -p`
 Somebody at git must really like the `-p` flag, because it always comes with some handy functionality.
-In case of `git add`, it allows you to interactive select exactly what you want to be committed. That way you can logically organize your commits in an easy to read manner.
+In case of `git add`, it allows you to interactively select exactly what you want to be committed. That way you can logically organize your commits in an easy to read manner.
 [![git-add-p](http://www.alexkras.com/wp-content/uploads/git-add-p.png)](http://www.alexkras.com/wp-content/uploads/git-add-p.png)
 
 ## 14. Discover and zap those old branches
@@ -235,9 +235,9 @@ Unfortunately, there is no easy way (that I know of) to only show merged branche
 
 **Sample**`git stash --keep-index` or `git stash -p`
 If you don’t yet know what `git stash` does, it simply puts all your unsaved changes on a "git stack" of sorts. Then at a later time you can do `git stash pop` and your changes will be re-applied. You can also do `git stash list` to see all your stashed changes. Take a look at `man git stash` for more options.
-One limitation of regular `git stash` is that it will stash all of the files at once. And sometimes it is handy to only stash some of the file, and keep the rest in your working tree.
+One limitation of regular `git stash` is that it will stash all of the files at once. And sometimes it is handy to only stash some of the files, and keep the rest in your working tree.
 Remember the magic `-p`command? Well it’s really handy with `git stash` as well. As you may have probably guessed by now, it will ask you to see which chunks of changes you want to be stashed.
-Make sure to hit `?` while you at it to see all available options.
+Make sure to hit `?` while you're at it to see all available options.
 [![git-stash-p](http://www.alexkras.com/wp-content/uploads/git-stash-p.png)](http://www.alexkras.com/wp-content/uploads/git-stash-p.png)
 Another handy trick, for stashing only some of the files, is to:
 
@@ -259,14 +259,14 @@ For example:
 
 ## 17. Git Auto-completion
 
-Git packages for some operating systems (i.e. Ubuntu) come with git auto completion enabled by default. If your operating system did not come with one(Mac doesn't), you can easily enable it by following these guidelines:
+Git packages for some operating systems (i.e. Ubuntu) come with git auto completion enabled by default. If your operating system did not come with one (Mac doesn't), you can easily enable it by following these guidelines:
 [https://git-scm.com/book/en/v1/Git-Basics-Tips-and-Tricks#Auto-Completion](https://git-scm.com/book/en/v1/Git-Basics-Tips-and-Tricks#Auto-Completion)
 
 ## 18. Create aliases for your most frequently used commands
 
 **TLDR; Use git or bash aliases for most commonly used long git commands**
 Best way to use Git is via command line, and the best way to learn the command line is by doing everything the hard way first (typing everything out).
-After a while, however, it might be a good idea to track down your most used commands, and create an easier aliases for them.
+After a while, however, it might be a good idea to track down your most used commands, and create easier aliases for them.
 Git comes with built in aliases, for example you can run the following command once:
 `git config --global alias.l "log --oneline --graph"`
 Which would create a new git alias named `l`, that would allow you to run:  
@@ -284,13 +284,13 @@ Imagine yourself coming back to work after a week long vacation. You pull the la
 You check the last commit that you’ve made before you left, and the feature appear to work there. However, there has been over a hundred of other commits made after you left for your trip, and you have no idea which of those commits broke your feature.
 [![pulling-out-hair](http://www.alexkras.com/wp-content/uploads/pulling-out-hair.jpg)](http://www.alexkras.com/wp-content/uploads/pulling-out-hair.jpg)
 At this point you would probably try to find the bug that broke your feature and use `git blame` on the breaking change to find the person to go yell at.
-**If the bug is hard to find**, however, you could try to navigate your way through the commit history, in attempt to pin point where the things went bad.
+**If the bug is hard to find**, however, you could try to navigate your way through the commit history, in an attempt to pinpoint where the things went bad.
 The second approach is exactly where `git bisect` is so handy. It will allow you to find the breaking change in the fastest time possible.
 
 ### So what does `git bisect` do?
 
-After you specify any known bad commit and any known good commit, `git bisect` will split the in-between commits in half, and checkout a new (nameless) branch in the middle commit to let you check if your future is broken at that point in time.
-Let say the middle commit still works. You would then let git know that via `git bisect good` command. Then you only have half of the commits left to test.
+After you specify any known bad commit and any known good commit, `git bisect` will split the in-between commits in half, and checkout a new (nameless) branch in the middle commit to let you check if your feature is broken at that point in time.
+Let's say the middle commit still works. You would then let git know that via `git bisect good` command. Then you only have half of the commits left to test.
 Git would then split the remaining commits in half and into a new branch(again), letting you to test the feature again.
 `git bisect` will continue to narrow down your commits in a similar manner, until the first bad commit is found.
 Since you divide the number of commits by half on every iteration, you are able to find your bad commits in log(n) time (which is simply a ["big O"](https://en.wikipedia.org/wiki/Big_O_notation) speak for very fast).

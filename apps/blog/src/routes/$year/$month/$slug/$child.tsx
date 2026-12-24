@@ -1,161 +1,19 @@
-import type { Post, Series } from "@duyet/interfaces";
-import { extractHeadings } from "@duyet/libs/extractHeadings";
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { ReadingProgress } from "@/components/post/ReadingProgress";
-import { buildArticleHead } from "@/lib/head";
-import { ogAbsolute, ogCardPath } from "@/lib/og";
-import type { ChildNavItem } from "@/lib/posts";
 import {
-  fetchAllPosts,
-  getChildren,
-  getPostBySlug,
-  getRelatedPosts,
-  getSeries,
-  toChildNavItem,
-} from "@/lib/posts";
-import { resolveArticleHtml } from "@/lib/resolve-article-html";
-
-import { ChildBreadcrumb } from "../-breadcrumb";
-import Content from "../-content";
-import { PostFooter } from "../-post-footer";
-import { PostHero } from "../-post-hero";
-import { TableOfContents } from "../-toc";
-import type { LoadedPost } from "../-types";
+  childArticleHead,
+  loadChildArticle,
+  type ChildArticleData,
+} from "@/lib/load-article";
+import { ChildArticleView } from "../-article";
 
 export const Route = createFileRoute("/$year/$month/$slug/$child")({
-  head: ({ params, loaderData }) => {
-    const { year, month, slug, child: rawChild } = params;
-    const child = rawChild.replace(/\.(md|html)$/, "");
-    const post = (loaderData as { post?: Post } | undefined)?.post;
-    const title = post?.title || child.replace(/-/g, " ");
-    const canonical = `https://blog.duyet.net/${year}/${month}/${slug}/${child}`;
-    // Child posts are chapters of a parent overview, so their card is keyed on
-    // the full path (`2026-01-coding-agent-opencode.png`) to stay collision-free.
-    const ogImage = ogAbsolute(
-      ogCardPath(`/${year}/${month}/${slug}/${child}`)
-    );
-    return buildArticleHead({
-      title,
-      description: post?.excerpt ?? "",
-      url: canonical,
-      image: ogImage,
-      markdownHref: `${canonical}.${post?.isMDX ? "mdx" : "md"}`,
-      datePublished: post?.date,
-    });
-  },
-  loader: async ({ params }) => {
-    const { year, month, slug: rawSlug, child: rawChild } = params;
-    const slug = rawSlug.replace(/\.(md|html)$/, "");
-    const child = rawChild.replace(/\.(md|html)$/, "");
-    const slugPath = `${year}/${month}/${slug}/${child}`;
-
-    let postWithContent;
-    try {
-      postWithContent = await getPostBySlug(slugPath);
-    } catch {
-      throw notFound();
-    }
-
-    if (!postWithContent.parent) {
-      throw notFound();
-    }
-
-    const markdownContent = postWithContent.content || "";
-    const headings = await extractHeadings(markdownContent);
-
-    const repoUrl =
-      import.meta.env.VITE_GITHUB_REPO_URL ||
-      "https://github.com/duyet/monorepo";
-    const sourceExt = postWithContent.isMDX ? "mdx" : "md";
-    const file = `${year}/${month}/${slug}/${child}.${sourceExt}`;
-    const edit_url = `${repoUrl}/edit/main/apps/blog/_posts/${file}`;
-
-    const { htmlContent, mdxSource } =
-      await resolveArticleHtml(postWithContent);
-
-    const related = await getRelatedPosts(postWithContent, 3);
-
-    let parentTitle = "Overview";
-    let series: Series | null = null;
-    try {
-      const posts = await fetchAllPosts();
-      const parent = posts.find((p) => p.slug === postWithContent.parent);
-      if (parent?.title) parentTitle = parent.title;
-      if (parent?.series) {
-        series = await getSeries({ name: parent.series as string });
-      }
-    } catch {
-      // keep fallback
-    }
-
-    const siblings = postWithContent.parent
-      ? await getChildren(postWithContent.parent)
-      : [];
-
-    const post: LoadedPost = {
-      ...postWithContent,
-      content: htmlContent,
-      mdxSource,
-      headings,
-      markdown_content: markdownContent,
-      edit_url,
-    };
-
-    return {
-      post,
-      parentTitle,
-      siblings: siblings.map(toChildNavItem),
-      series,
-      related,
-    };
-  },
+  head: ({ params, loaderData }) => childArticleHead(params, loaderData, "vi"),
+  loader: ({ params }) => loadChildArticle(params, "vi"),
   component: ChildPostPage,
 });
 
 function ChildPostPage() {
-  const data = Route.useLoaderData() as
-    | {
-        post: LoadedPost;
-        parentTitle: string;
-        siblings: ChildNavItem[];
-        series: Series | null;
-        related: Post[];
-      }
-    | undefined;
-  if (!data?.post) {
-    throw notFound();
-  }
-  const { post, parentTitle, siblings, series, related } = data;
-
-  return (
-    <div className="post-reader overflow-x-hidden pb-0">
-      <ReadingProgress />
-
-      {/* Breadcrumb + sibling dropdown */}
-      <ChildBreadcrumb
-        parentTitle={parentTitle}
-        parentSlug={post.parent ?? ""}
-        currentTitle={post.title}
-        siblings={siblings}
-      />
-
-      {/* Hero */}
-      <PostHero post={post} />
-
-      {/* Body + floating TOC */}
-      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-6">
-        <div className="post-body min-w-0">
-          <Content post={post} />
-        </div>
-      </div>
-
-      {/* Floating TOC — right side of viewport, outside content flow */}
-      {post.headings && post.headings.length > 0 && (
-        <TableOfContents headings={post.headings} />
-      )}
-
-      {/* Series tree + related */}
-      <PostFooter post={post} series={series} related={related} />
-    </div>
-  );
+  const data = Route.useLoaderData() as ChildArticleData | undefined;
+  if (!data?.post) throw notFound();
+  return <ChildArticleView data={data} />;
 }

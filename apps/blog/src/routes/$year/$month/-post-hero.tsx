@@ -5,7 +5,9 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { PostCover } from "@/components/home/PostCover";
 import { useBrokenImage } from "@/lib/hooks/use-broken-image";
+import { type ArticleLang, splitPostSlug } from "@/lib/translation";
 import { tw } from "@/lib/tw";
+import { LanguageSwitch } from "./-language-switch";
 import { MarkdownMenuWrapper } from "./-markdown-menu-wrapper";
 import type { LoadedPost } from "./-types";
 
@@ -49,7 +51,15 @@ function HackerNewsLink({ href }: { href: string }) {
   );
 }
 
-export function PostHero({ post }: { post: LoadedPost }) {
+export function PostHero({
+  post,
+  lang = "vi",
+  hasEnglish = false,
+}: {
+  post: LoadedPost;
+  lang?: ArticleLang;
+  hasEnglish?: boolean;
+}) {
   const { broken, image } = useBrokenImage();
   const date = new Date(post.date).toLocaleDateString("en-US", {
     year: "numeric",
@@ -59,30 +69,49 @@ export function PostHero({ post }: { post: LoadedPost }) {
   const readingTime = post.readingTime
     ? formatReadingTime(post.readingTime)
     : null;
+  const parts = splitPostSlug(post.slug);
+  const showLanguage = hasEnglish && parts !== null;
+  const markdownPath = post.slug.replace(/\.html$/, "");
+  const markdownUrl =
+    lang === "en"
+      ? `/en${markdownPath.startsWith("/") ? markdownPath : `/${markdownPath}`}.md`
+      : `${markdownPath.startsWith("/") ? markdownPath : `/${markdownPath}`}.md`;
 
   return (
-    <header className={`${tw.wrap} pt-12`}>
-      <h1 className={tw.pageTitle}>{post.title}</h1>
+    <header className="pt-12">
+      <h1 className="relative left-1/2 w-[min(52rem,calc(100vw-1rem))] -translate-x-1/2 text-center text-[clamp(2.35rem,6.2vw,3.5rem)] font-medium leading-[0.98] tracking-[-0.045em] text-balance text-[var(--rd-text)]">
+        {post.title}
+      </h1>
 
-      <p className={`${tw.time} mt-2 mb-0`}>
-        {date} ·{" "}
-        <Link
-          to="/category/$category/"
-          params={{ category: getSlug(post.category) }}
-          className="text-inherit no-underline hover:text-[var(--rd-text)]"
-        >
-          {post.category}
-        </Link>
-        {readingTime ? ` · ${readingTime}` : null}
-        {post.changelog && post.changelog.length > 0
-          ? ` · updated ${post.changelog[0].date}`
-          : null}
-      </p>
+      <div className={`${tw.wrap} ${tw.heroMeta} mb-0`}>
+        <span>
+          {date} ·{" "}
+          <Link
+            to="/category/$category/"
+            params={{ category: getSlug(post.category) }}
+            className="text-inherit no-underline hover:text-[var(--rd-text)]"
+          >
+            {post.category}
+          </Link>
+          {readingTime ? ` · ${readingTime}` : null}
+        </span>
+        {showLanguage ? (
+          <LanguageSwitch
+            lang={lang}
+            year={parts.year}
+            month={parts.month}
+            slug={parts.slug}
+            child={parts.child}
+          />
+        ) : null}
+      </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <div
+        className={`${tw.wrap} mt-3 flex flex-wrap items-center gap-x-4 gap-y-2`}
+      >
         {post.markdown_content && (
           <MarkdownMenuWrapper
-            markdownUrl={`${post.slug.replace(/\.html$/, "")}.md`}
+            markdownUrl={markdownUrl}
             markdownContent={post.markdown_content}
             dropUp={false}
           />
@@ -101,33 +130,35 @@ export function PostHero({ post }: { post: LoadedPost }) {
         )}
       </div>
 
-      {post.video ? (
-        <video
-          src={post.video}
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster={post.thumbnail}
-          className={heroMediaClass}
-        />
-      ) : post.thumbnail && !broken ? (
-        <img
-          {...image}
-          src={post.thumbnail}
-          alt={post.title}
-          width={1024}
-          height={576}
-          loading="eager"
-          className={heroMediaClass}
-        />
-      ) : (
-        <PostCover
-          post={{ slug: post.slug }}
-          size="lead"
-          className="mt-6 aspect-[5/2] w-full"
-        />
-      )}
+      <div className={tw.wrap}>
+        {post.video ? (
+          <video
+            src={post.video}
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster={post.thumbnail}
+            className={heroMediaClass}
+          />
+        ) : post.thumbnail && !broken ? (
+          <img
+            {...image}
+            src={post.thumbnail}
+            alt={post.title}
+            width={1024}
+            height={576}
+            loading="eager"
+            className={heroMediaClass}
+          />
+        ) : (
+          <PostCover
+            post={{ slug: post.slug }}
+            size="lead"
+            className="mt-6 aspect-[5/2] w-full"
+          />
+        )}
+      </div>
     </header>
   );
 }

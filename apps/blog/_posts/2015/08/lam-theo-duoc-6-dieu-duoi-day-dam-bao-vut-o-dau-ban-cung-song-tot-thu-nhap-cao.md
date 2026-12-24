@@ -10,7 +10,7 @@ description: Bài viết của Tony buổi sáng về 6 nguyên tắc sống - c
 archived_note: Bài viết gốc từ năm 2015. Một số hình ảnh từ Blogspot có thể không còn khả dụng.
 ---
 
-Đây là viết của Tony buổi sáng, không liên quan gì đến các bài viết kỹ thuật trên blog này cả. Nhưng bài viết này mỗi lần đọc lại luôn mang cho mình thêm phần động lực. Post lại ở đây để tự nhắc nhở bản thân luôn phấn đấu, cũng như để mọi người cùng đọc đươc.
+Đây là bài viết của Tony buổi sáng, không liên quan gì đến các bài viết kỹ thuật trên blog này cả. Nhưng bài viết này mỗi lần đọc lại luôn mang cho mình thêm phần động lực. Post lại ở đây để tự nhắc nhở bản thân luôn phấn đấu, cũng như để mọi người cùng đọc được.
 
 > **Ghi chú (2025)**: Bài viết này được viết vào năm 2015. Một số con số tiền tệ (như "1 triệu") và giá cả cần được điều chỉnh theo lạm phát hiện tại. Một số hình ảnh từ Blogspot có thể không còn khả dụng, nhưng các nguyên tắc cốt lõi về mindset, kỷ luật, học tập liên tục và tiết kiệm vẫn mang giá trị vượt thời gian.
 
@@ -44,7 +44,7 @@ Hãy chọn những người hiểu biết, giàu có hơn mình, đang làm cô
 
 **[Ghi chú 2025: Mức chi này từ năm 2015, tương đương 200,000-300,000 VND hiện tại. Nguyên tắc là luôn đầu tư vào học tập, có thể qua sách vật lý, khóa học online, hay các tài nguyên khác]**
 
-Người vĩ đại trên khắp thế giới, ngoài tủ rượu ra, trong nhà họ còn có tủ sách. Hãy đọc sách dạy làm người, làm giàu, sách kinh tế, sách văn chương, sách nấu ăn hoặc bất cứ sách gì ưa thích. Kiến thức rộng sẽ giúp mình làm ăn rộng. Khi đi làm, việc nói giỏi, cái gì cũng biết khiến công việc trôi chảy hơn. Tháng này bạn chưa bỏ ra 200 ngàn mua sách thì coi như thua. Đọc xong sách, kể lại nội dung cho bạn bè. Đừng giấu. Nếu có khóa học nào đó, nên đăng ký, hoặc dồn lại vài tháng làm 1 khóa, nhớ học với người thành đạt thật sự, tức người có điều hành công ty lớn, bậc trí nhân ... chứ không phải nhóm mua môi múa mép.
+Người vĩ đại trên khắp thế giới, ngoài tủ rượu ra, trong nhà họ còn có tủ sách. Hãy đọc sách dạy làm người, làm giàu, sách kinh tế, sách văn chương, sách nấu ăn hoặc bất cứ sách gì ưa thích. Kiến thức rộng sẽ giúp mình làm ăn rộng. Khi đi làm, việc nói giỏi, cái gì cũng biết khiến công việc trôi chảy hơn. Tháng này bạn chưa bỏ ra 200 ngàn mua sách thì coi như thua. Đọc xong sách, kể lại nội dung cho bạn bè. Đừng giấu. Nếu có khóa học nào đó, nên đăng ký, hoặc dồn lại vài tháng làm 1 khóa, nhớ học với người thành đạt thật sự, tức người có điều hành công ty lớn, bậc trí nhân ... chứ không phải nhóm múa môi múa mép.
 
 ![Học](https://4.bp.blogspot.com/-wVdnppbAFcM/VcdEsFBedII/AAAAAAAACuI/rmRwSJ1XeN0/s1600/150524-b-lam-tho-dc-5-dieu-duoi-day-4.jpg)
 
@@ -62,7 +62,7 @@ Trong tay nên có 1 cái smartphone loại bình dân để tra tìm bản đ�
 
 ## 6. Để dành: tháng TỐI THIỂU để dành 1 triệu. Cứ gửi ở ngân hàng, nhiều hơn có thể mua 5 phân hoặc 1 chỉ vàng, đó là vốn khởi nghiệp về sau
 
-**[Ghi chú 2025: 1 triệu VND vào 2015 tương đương khoảng 50 USD. Hiệu điều chỉnh theo mức sống hiện tại - nguyên tắc là tiết kiệm 10-15% thu nhập hàng tháng]**
+**[Ghi chú 2025: 1 triệu VND vào 2015 tương đương khoảng 50 USD. Hãy điều chỉnh theo mức sống hiện tại - nguyên tắc là tiết kiệm 10-15% thu nhập hàng tháng]**
 
 Năm tới, nếu thu nhập vẫn 6 triệu, tự tát vô mặt. Muốn tăng lương, hãy cống hiến. Đừng sợ người khác không thấy nỗ lực của mình. Đừng "khôn" kiểu "tôi có được gì không, làm nhiều cho lắm thì lương cũng vậy". Tư duy này khiến mình nghèo miết. Hãy cố gắng làm thêm giờ. Bạn phải làm thêm việc ở cơ quan, đến sớm hơn, về trễ hơn. Trong lúc làm việc, tập trung cao độ, nhận nhiều việc của công ty giao, tự mở thêm các mối quan hệ trong công việc, tay kẹp ĐT, tay đánh máy, vừa đi vừa chạy ... làm ầm ầm, ầm ầm vô.
 

@@ -17,7 +17,7 @@ Hey, I just found this tool, so incredibly clever that
 it uses Github Actions for uptime monitor and status page.
 
 Firstly, look at my Uptime Repo (https://github.com/duyet/uptime) and
-the Status Page (https://duyet.github.io/uptime) hosted by Github Page.
+the Status Page (https://duyet.github.io/uptime) hosted by Github Pages.
 
 ![Uptime](/media/2021/09/uptime-1.png)
 
@@ -29,14 +29,14 @@ So cool, huh?
 
 Upptime doesn't require a server, it's all powered by GitHub:
 
-1. GitHub Actions is used as an uptime monitor: users can schedule workflows to automatically run every 5-minutes (shortest interval) visits your websites and makes sure that they're up.
+1. GitHub Actions is used as an uptime monitor: users can schedule workflows to automatically run every 5 minutes (the shortest interval), visit your websites, and make sure that they're up.
 2. GitHub Issues are used for incident reports: when a specified endpoint goes down, Upptime automatically opens a new issue in your GitHub repository.
-3. GitHub Pages are used for the status website: a beautiful, staticly-generated status website.
+3. GitHub Pages are used for the status website: a beautiful, statically generated status website.
 
 # Getting started
 
 Just follow the detailed tutorials here (https://upptime.js.org/docs/get-started),
-create your repository from the template with a few configuration.
+create your repository from the template with a few configurations.
 
 Upptime uses thousands of build minutes every month (approximately 3,000 minutes in the default setting).
 If you use a public repository, GitHub offers unlimited free build minutes,

@@ -89,7 +89,7 @@ How adding and committing moves files between the different git trees:
 | ------------------------------------- | ---------------------------------------------------------------------------------- |
 | `git commit -m "message"`             | Commit the local changes that were staged                                          |
 | `git commit -am "message"`            | Stage files (modified and deleted, not new) and commit                             |
-| `git stash`                           | Take the uncommitted work (modified tracked files and staged changes) and saves it |
+| `git stash`                           | Take the uncommitted work (modified tracked files and staged changes) and save it |
 | `git stash list`                      | Show list of stashes                                                               |
 | `git stash apply`                     | Reapply the latest stashed contents                                                |
 | `git stash apply (stash_id)`          | Reapply a specific stash (stash id = `stash@{2}`)                                  |

@@ -30,7 +30,7 @@ Một hệ thống tìm kiếm thông tin (Information Retrieval - IR) là một
 
 Khi nói đến IR là nói đến cách tổ chức trình bày, lưu trữ và tìm kiếm. Tùy kiểu dữ liệu khác nhau mà có các cách thức khác nhau. Một số ví dụ dễ thấy của IR như các cỗ máy tìm kiếm (Search Engine).
 
-Trong các bài biết về IR mình chủ yếu sẽ nói về cách tổ chức và kỹ thuật xếp hạng tài liệu khi ta tra cứu bằng các truy vấn. Một trong những kỹ thuật phổ biến trong Information Retrieval đó là **Vector Space Model** (dịch ra là mô hình không gian vector).
+Trong các bài viết về IR mình chủ yếu sẽ nói về cách tổ chức và kỹ thuật xếp hạng tài liệu khi ta tra cứu bằng các truy vấn. Một trong những kỹ thuật phổ biến trong Information Retrieval đó là **Vector Space Model** (dịch ra là mô hình không gian vector).
 
 Kiến trúc của một hệ thống IR
 
@@ -52,9 +52,9 @@ Ta có một số ký hiệu sau:
 
 ## 1. Ý tưởng của Vector Space Model
 
-Với mỗi truy vấn, hệ thống tìm kiếm sẽ sử dụng một độ đo $Rel(q, d)$ để tính độ tương đồng giữa truy vấn (query) đó với các tài liệu (docs), từ đó xếp dạng được kết quả trả về.
+Với mỗi truy vấn, hệ thống tìm kiếm sẽ sử dụng một độ đo $Rel(q, d)$ để tính độ tương đồng giữa truy vấn (query) đó với các tài liệu (docs), từ đó xếp hạng được kết quả trả về.
 
-Ý tưởng của Vector Space Model là **biểu diễn văn bản và các câu truy vấn dưới dạng Vector**, $Rep(d)$ của docs và $Rep(q)$ của query sẽ cho kết quả là các vector. Sau đó **tính độ tương đồng của query** với từng documents theo công thức $Sim(Rep(q), Rep(d))$ để tìm ra docs vào phù hợp nhất với query.
+Ý tưởng của Vector Space Model là **biểu diễn văn bản và các câu truy vấn dưới dạng Vector**, $Rep(d)$ của docs và $Rep(q)$ của query sẽ cho kết quả là các vector. Sau đó **tính độ tương đồng của query** với từng documents theo công thức $Sim(Rep(q), Rep(d))$ để tìm ra docs nào phù hợp nhất với query.
 
 1. Biến đổi các queries và docs thành dạng vector như sau:
 
@@ -81,7 +81,7 @@ Với mỗi truy vấn, hệ thống tìm kiếm sẽ sử dụng một độ đ
 - Các query và documents được biểu diễn cùng một định dạng với nhau (cùng kích thước, cách biểu diễn trọng số).
 - $Relevance(d, q) \Leftrightarrow similarity(d, q)$
 
-- $similarity(d, q)$ có thể được tính bằng bất cứ độ đo trên vector nào (e.g. [Euclidean](https://en.wikipedia.org/wiki/Euclidean_vector#Dot_product), [Consine Similarity](https://en.wikipedia.org/wiki/Cosine_similarity), ... )
+- $similarity(d, q)$ có thể được tính bằng bất cứ độ đo trên vector nào (e.g. [Euclidean](https://en.wikipedia.org/wiki/Euclidean_vector#Dot_product), [Cosine Similarity](https://en.wikipedia.org/wiki/Cosine_similarity), ... )
 
 $$
 R(q) = \{ d \in C\ |\ rel(d, q) > \theta,\ rel(d, q) = \Delta( Rep(q), Rep(d) ) \}
@@ -92,7 +92,7 @@ $$
 Các vấn đề cần đặt ra là:
 
 1. Làm thế nào để biểu diễn $q$ và $d$, công thức tính $Rep(d)$, $Rep(q)$.
-2. Làm thể nào để định nghĩa công thức tính độ tương đồng $\Delta( Rep(q), Rep(d) )$
+2. Làm thế nào để định nghĩa công thức tính độ tương đồng $\Delta( Rep(q), Rep(d) )$
 
 ## 2. Concept vectors
 
@@ -112,7 +112,7 @@ Có nhiều kỹ thuật tính trọng số: TF, IDF, TF-IDF, ...
 
 ### a. TF: Term frequency
 
-Từ nào xuất hiện nhiều trong câu thì quan trọng, công thức này sẽ đếm tuần suất xuất hiện các từ trong câu.
+Từ nào xuất hiện nhiều trong câu thì quan trọng, công thức này sẽ đếm tần suất xuất hiện các từ trong câu.
 
 $$
 tf(t, d) = f(t, d) \sim \text{tần số xuất hiện của t trong d}
@@ -126,7 +126,7 @@ $$
 
 ### b. IDF: Inverse document frequency
 
-Từ nào xuất hiện nhiều trong mọi câu thì không mang nhiều ý nghĩa (ví dụ như _a, the, are, thì, là, ..._). Vì vậy trọng số IDF là nghịch đảo của tuần suất xuất hiện của các từ trong các documents.
+Từ nào xuất hiện nhiều trong mọi câu thì không mang nhiều ý nghĩa (ví dụ như _a, the, are, thì, là, ..._). Vì vậy trọng số IDF là nghịch đảo của tần suất xuất hiện của các từ trong các documents.
 
 $$
 \mathrm{idf}(t, D) =  \log \frac{N}{1 + |\{d \in D: t \in d\}|}
@@ -134,12 +134,12 @@ $$
 
 Với:
 
-- $N$: số cài liệu trong tập corpus $N = {|D|}$
-- $|\{d \in D: t \in d\}|$: số docs mà từ $t$ xuất hiện. Cộng 1 cho mẫu số để tránh trường hợp chia cho 0 nếu từ đó không xuất hiện trong copus $1 + |\{d \in D: t \in d\}|$.
+- $N$: số tài liệu trong tập corpus $N = {|D|}$
+- $|\{d \in D: t \in d\}|$: số docs mà từ $t$ xuất hiện. Cộng 1 cho mẫu số để tránh trường hợp chia cho 0 nếu từ đó không xuất hiện trong corpus $1 + |\{d \in D: t \in d\}|$.
 
 ### c. TF-IDF: Term frequency - Inverse document frequency
 
-Phép nhân giữa TD và IDF cho phép ta kết hợp cả 2 độ đo trên, từ vừa xuất hiện nhiều lần trong câu, vừa không phải là từ phổ biến xuất hiện trong mọi câu.
+Phép nhân giữa TF và IDF cho phép ta kết hợp cả 2 độ đo trên, từ vừa xuất hiện nhiều lần trong câu, vừa không phải là từ phổ biến xuất hiện trong mọi câu.
 
 $$
 \mathrm {tfidf} (t,d,D)=\mathrm {tf} (t,d)\cdot \mathrm {idf} (t,D)
@@ -163,7 +163,7 @@ $$
 
 Nhược điểm:
 
-- Docs dài hơn sẽ bị giảm hạn do chứa nhiều từ khác gây nhiễu, khiến khoảng cách xa hơn.
+- Docs dài hơn sẽ bị giảm hạng do chứa nhiều từ khác gây nhiễu, khiến khoảng cách xa hơn.
 
 ### b. Manhattan
 

@@ -49,7 +49,7 @@ Dữ liệu cũng thu thập các bài ở dạng bài viết ảnh (chỉ thu t
 
 [![](https://4.bp.blogspot.com/-zSNeWirvBSs/V3R9p6KHnYI/AAAAAAAAYoM/DOj9UDADcJETucj2VxdunOFPQjOzkMU5wCLcB/s1600/data_sample_2.png)](https://4.bp.blogspot.com/-zSNeWirvBSs/V3R9p6KHnYI/AAAAAAAAYoM/DOj9UDADcJETucj2VxdunOFPQjOzkMU5wCLcB/s1600/data_sample_2.png)
 
-Các dữ liệu này khá nhiễu, khó rút trích đặc trưng, cần phải trải qua trá trình tiền xử lý để xử lý các bài viết này.
+Các dữ liệu này khá nhiễu, khó rút trích đặc trưng, cần phải trải qua quá trình tiền xử lý để xử lý các bài viết này.
 
 ## 3. Phương pháp thực hiện
 
@@ -65,7 +65,7 @@ Ta thống nhất sẽ chỉ chia các bài viết thành các chủ đề chín
 - Sử dụng thuật toán K-means: K-means sẽ phân cụm dữ liệu bài viết vào số cụm k xác định, số cụm có thể ước lượng từ các phân tích tên chủ đề ở trên. Công ty A thu thập dữ liệu từ các trang báo thuộc chủ đề xã hội và đời sống, tổng hợp lại ta sẽ có các chủ đề: Thời sự, Thế giới, Kinh doanh, Giải trí, Thể thao, Pháp luật, Giáo dục, Sức khỏe, Gia đình, Du lịch, Khoa học, Số hóa, Xe, Cộng đồng và mục khác. Số cụm ước lượng sẽ từ 13 ~ 15 cụm. Nếu các bài viết ở mục "Khác" chênh lệch lớn thì tiến hành điều chỉnh tham số k cho phù hợp.
 - Sử dụng kỹ thuật phân lớp văn bản: kỹ thuật này có thể tốn thời gian nhưng hiệu quả và giải quyết được cả vấn đề gom nhóm và đặt tên chủ đề. Tiến hành thu thập rút trích lại một số bài viết từ tất cả các chủ đề trên báo điện tử, dữ liệu này thu thập sẽ bao gồm bài viết và nhãn (chủ đề) của bài viết đó. Sử dụng các phương pháp/công cụ thống kê hoặc máy học (Machine Learning) để tiến hành tạo ra mô hình, sử dụng mô hình để phân lớp cho 28.000 văn bản của công ty A.
 
-Đặt tên chủ đề: Với phương pháp 1 và 2, việc làm sau khi phân cụm được các bài viết là tìm cách đặt trên cho các chủ đề này. Từ mỗi nhóm bài viết, ta có thể tiến hành rút trích từ khóa đặc trưng sử dụng mô hình túi từ, tính tần số, chọn ra các từ khóa đặc trưng. Từ các từ khóa đặc trưng này có ta thể suy luận ra được chủ đề, bằng phương pháp thủ công hoặc tự động. Để có các kết quả chính xác thì trong tập bài viết các từ stopwords, các ký hiệu đặc biệt, ... phải được lọc bỏ.
+Đặt tên chủ đề: Với phương pháp 1 và 2, việc làm sau khi phân cụm được các bài viết là tìm cách đặt tên cho các chủ đề này. Từ mỗi nhóm bài viết, ta có thể tiến hành rút trích từ khóa đặc trưng sử dụng mô hình túi từ, tính tần số, chọn ra các từ khóa đặc trưng. Từ các từ khóa đặc trưng này có ta thể suy luận ra được chủ đề, bằng phương pháp thủ công hoặc tự động. Để có các kết quả chính xác thì trong tập bài viết các từ stopwords, các ký hiệu đặc biệt, ... phải được lọc bỏ.
 
 [![](https://3.bp.blogspot.com/-bJ5jBLzPvQ8/V3SLnWQkOjI/AAAAAAAAYow/_zYLSmcQyaEB7VL5JLLykLDQSrZWqThagCLcB/s1600/chu-de-tui-tu.png)](https://3.bp.blogspot.com/-bJ5jBLzPvQ8/V3SLnWQkOjI/AAAAAAAAYow/_zYLSmcQyaEB7VL5JLLykLDQSrZWqThagCLcB/s1600/chu-de-tui-tu.png)
 
@@ -96,10 +96,10 @@ Kết quả của bước này là vector phân bố xác suất của tập t�
 
 - Bước 4: Phân lớp văn bản
   Tiến hành phân lớp sử dụng phương pháp học máy SVM.
-  Tập văn bản đầu vào sau khi trải qua các bước xử lý sẽ được đại diện bằng tập các vector Chúng sẽ là đầu vào của giải thuật SVM truyền thống. SVM là thuật toán phân lớp nhị phân, do đó ta phải tổ chức sử dụng các kết hợp các mô hình One-vs-All hoặc All-vs-All Classiﬁcation
-  Sau quá trình phân lớp sẽ cho ta kết quả gãn nhãn chủ đề cho từng văn bản dựa trên văn bản đã thu thập được.
+  Tập văn bản đầu vào sau khi trải qua các bước xử lý sẽ được đại diện bằng tập các vector. Chúng sẽ là đầu vào của giải thuật SVM truyền thống. SVM là thuật toán phân lớp nhị phân, do đó ta phải tổ chức sử dụng các kết hợp các mô hình One-vs-All hoặc All-vs-All Classiﬁcation
+  Sau quá trình phân lớp sẽ cho ta kết quả gán nhãn chủ đề cho từng văn bản dựa trên văn bản đã thu thập được.
 
-Có thể tổng quá quá trình thực hiện như sau
+Có thể tổng quát quá trình thực hiện như sau
 
 [![](https://3.bp.blogspot.com/-ImcDoVM3LpY/V3S4fB9HuII/AAAAAAAAYpc/2MRkvcDnlFQOvflExJczB9uWRIjVFa58ACLcB/s1600/progress.png)](https://3.bp.blogspot.com/-ImcDoVM3LpY/V3S4fB9HuII/AAAAAAAAYpc/2MRkvcDnlFQOvflExJczB9uWRIjVFa58ACLcB/s1600/progress.png)
 

@@ -20,11 +20,11 @@ _Ownership_ là một trong những tính năng đặc trưng của Rust, đây 
 Ownership là một concept mới. Tất cả programs đều cần phải quản lý
 memory mà nó sử dụng trong lúc thực thi. Một vài ngôn ngữ sử dụng
 garbage collection để tìm và giải phóng bộ nhớ lúc runtime, một số
-ngôn ngữ khác thì lập trình viên phải tự chi định (allocate) và giải
+ngôn ngữ khác thì lập trình viên phải tự chỉ định (allocate) và giải
 phóng (free) bộ nhớ. Rust đi theo một hướng khác, memory được quản lý
 bởi một ownership system gồm tập rules được compiler sử dụng để kiểm
 tra (check) lúc compile. Bằng cách này thì Rust ép chúng ta viết code theo một
-cách an toàn memory-safe, Rust sẽ bắt lỗi ở lúc complie.
+cách an toàn memory-safe, Rust sẽ bắt lỗi ở lúc compile.
 Càng hiểu được concept của ownership, thì dần
 dần chúng ta có thể viết được code an toàn và hiệu quả hơn.
 
@@ -90,9 +90,9 @@ Lỗi nói rằng `Vec<i32>` không implement
 [Copy trait](https://doc.rust-lang.org/std/marker/trait.Copy.html),
 vì thế data sẽ được di chuyển (move) hoặc mượn (borrow) vào function
 `hold_my_vec()`. Do đó dòng 7 không thể thực hiện được do `x` được
-được move vào trong function kia.
+move vào trong function kia.
 
-Mặc dùng không thể implement `Copy` trait, `Vec` vẫn có
+Mặc dù không thể implement `Copy` trait, `Vec` vẫn có
 [Clone trait](https://doc.rust-lang.org/core/clone/trait.Clone.html).
 Chỉ để cho code chạy được thì đây là một cách nhanh để compiler ngưng báo lỗi.
 Lưu ý thì việc clone thường sẽ tốn khá nhiều chi phí, nhất là đối với những object lớn.
@@ -127,7 +127,7 @@ fn main() {
 ```
 
 Với cách này thì chúng ta sẽ để function mượn trong khi
-vẫn có thể tiếp tục sử sử dụng trong chương trình.
+vẫn có thể tiếp tục sử dụng trong chương trình.
 
 Bạn có thể đọc thêm về [Ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html),
 [References and Borrowing](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html#references-and-borrowing) và

@@ -1,5 +1,5 @@
 ---
-title: 'Javascript - Thư viện Vizualization '
+title: 'Javascript - Thư viện Visualization '
 date: '2016-01-03'
 author: Duyet
 tags:
@@ -9,10 +9,10 @@ modified_time: '2016-01-11T02:05:58.920+07:00'
 thumbnail: https://2.bp.blogspot.com/-XxKj_UJfFVE/VokhkxfngXI/AAAAAAAANp0/2b5K02Ylz28/s1600/preview%2B%25281%2529.png
 slug: /2016/01/javascript-thu-vien-vizualization
 category: Javascript
-description: Các thư viện Vizualization trên Js
+description: Các thư viện Visualization trên Js
 ---
 
-Các thư viện Vizualization trên Js
+Các thư viện Visualization trên Js
 
 [![](https://2.bp.blogspot.com/-XxKj_UJfFVE/VokhkxfngXI/AAAAAAAANp0/2b5K02Ylz28/s1600/preview%2B%25281%2529.png)](https://blog.duyet.net/2016/01/javascript-thu-vien-vizualization.html#.Voki5d197Qo)
 

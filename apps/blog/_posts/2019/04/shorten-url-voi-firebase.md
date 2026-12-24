@@ -9,10 +9,10 @@ tags:
 thumbnail: https://1.bp.blogspot.com/-mOYlbR85Tpw/XMciLyM34pI/AAAAAAAA_bE/aJtpyjh8Us0E5pbp8y6Djz4XA_qHmGFIACLcBGAs/s1600/Screen%2BShot%2B2019-04-29%2Bat%2B11.11.23%2BPM.png
 
 slug: /2019/04/shorten-url-voi-firebase
-description: goo.gl đã shutdown, và được thay thế bằng Dynamic Link của Firebase. Mình đã sử dụng API của Dynamic Link và Firebase viết ứng dụng Shorten URL mới siêu đơn giản như dưới đây. Bài viết này mình xin hướng dẫn một chút và chia sẽ mã nguồn, cũng như cách deploy siêu đơn giản của Google Firebase.
+description: goo.gl đã shutdown, và được thay thế bằng Dynamic Link của Firebase. Mình đã sử dụng API của Dynamic Link và Firebase viết ứng dụng Shorten URL mới siêu đơn giản như dưới đây. Bài viết này mình xin hướng dẫn một chút và chia sẻ mã nguồn, cũng như cách deploy siêu đơn giản của Google Firebase.
 ---
 
-[goo.gl đã shutdown](https://www.searchenginejournal.com/goo-gl/246569/), và được thay thế bằng [Dynamic Link](https://firebase.google.com/docs/dynamic-links) của Firebase. Mình đã sử dụng API của Dynamic Link và Firebase viết [ứng dụng Shorten URL](https://s.duyet.net/) mới siêu đơn giản như dưới đây. Bài viết này mình xin hướng dẫn một chút và chia sẽ mã nguồn, cũng như cách deploy siêu đơn giản của Google Firebase.
+[goo.gl đã shutdown](https://www.searchenginejournal.com/goo-gl/246569/), và được thay thế bằng [Dynamic Link](https://firebase.google.com/docs/dynamic-links) của Firebase. Mình đã sử dụng API của Dynamic Link và Firebase viết [ứng dụng Shorten URL](https://s.duyet.net/) mới siêu đơn giản như dưới đây. Bài viết này mình xin hướng dẫn một chút và chia sẻ mã nguồn, cũng như cách deploy siêu đơn giản của Google Firebase.
 
 **Demo: [https://s.duyet.net](https://s.duyet.net/)**
 

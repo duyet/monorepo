@@ -14,7 +14,7 @@ description: Doc2vec, ngoài từ (word), ta còn có thể biểu diễn các c
 
 Sự thành công của **Word2vec** đã được chứng minh trong rất nhiều công trình NLP.
 
-Nhắc lại về Word2vec, nó sử dụng 1 tập copus, qua một mạng Neural biểu diễn các word thành các vector, các vector giữ lại được tính chất ngữ nghĩa. Tức các từ mang ý nghĩa similar với nhau thì gần nhau trong không gian vector. Trong NLP, đây một trong những phương thức của word embedding. Word2vec hiện nay được sử dụng hết sức rộng rãi.
+Nhắc lại về Word2vec, nó sử dụng 1 tập corpus, qua một mạng Neural biểu diễn các word thành các vector, các vector giữ lại được tính chất ngữ nghĩa. Tức các từ mang ý nghĩa similar với nhau thì gần nhau trong không gian vector. Trong NLP, đây là một trong những phương thức của word embedding. Word2vec hiện nay được sử dụng hết sức rộng rãi.
 
 **Doc2vec**, ngoài từ (word), ta còn có thể biểu diễn các câu (sentences) thậm chí 1 đoạn văn bản (document). Khi đó, bạn có thể dễ dàng vector hóa cả một đoạn văn bản thành một vector có số chiều cố định và nhỏ, từ đó có thể chạy bất cứ thuật toán classification cơ bản nào trên các vector đó.
 
@@ -398,7 +398,7 @@ SVM cho kết quả tương tự, vẫn khá tốt **~ 86%**
 Trong bài này mình đã:
 
 - Giới thiệu basic idea của Doc2vec.
-- Các sử dụng Gensim để vector hóa một văn bản và sử dụng Logistic Regression cũng như SVM để phân lớp, đạt độ chính xác cao.
+- Cách sử dụng Gensim để vector hóa một văn bản và sử dụng Logistic Regression cũng như SVM để phân lớp, đạt độ chính xác cao.
 
 Tham khảo:
 

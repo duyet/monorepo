@@ -38,15 +38,15 @@ changelog:
     note: "Claude Code setup, plugins, Plan Mode, CLAUDE.md, GitHub Actions, provider wrappers (z_claude, ar_claude, etc)."
 ---
 
-My last post was more than 14 months ago. Right around the time when the LLM hype exploded, AI workflows, AI agents, ... I stayed silent for a while busy watching everyone blowing mind about how LLMs could solve LeetCode problems to 80% hard problem, or how RAG could change how traditional chatbots work. People with ML backgrounds didn't quite accept that AI building is now just OpenAI API integration - something any developer can do. The beauty of data science used to lie in playing with data, feature engineering, model tuning, etc. 
+My last post was more than 14 months ago. Right around the time when the LLM hype exploded, AI workflows, AI agents, ... I stayed silent for a while, busy watching everyone get their minds blown about how LLMs could solve LeetCode problems, up to 80% of hard problems, or how RAG could change how traditional chatbots work. People with ML backgrounds didn't quite accept that AI building is now just OpenAI API integration - something any developer can do. The beauty of data science used to lie in playing with data, feature engineering, model tuning, etc. 
 
 But then so many new AI applications became useful. New techniques, new "tasks" emerged around it. Prompt engineering, token optimization, creating MCPs for existing apps, tool calling, etc. The models just got so much better - we gave them tools to push their capacity beyond pure reasoning. 
 People used to complain about LLMs hallucinating on outdated data.
 Now LLMs without web search or reasoning or MCPs are just ... weird.
-Grok is about can giving you real-time answers with up to information what just happened,
-Claude will try to run Python code to give you a complex math solution as possible.
+Grok can give you real-time answers with up-to-date information on what just happened,
+Claude will try to run Python code to give you as complex a math solution as possible.
 
-You and I can't ignore that anymore. I started building from small stuff, creating UDF calling OpenAI to process a pandas dataset, building an MCP on top of ClickHouse, started using AI agents and building things more seriously. There are thousands of models out there now, from large to small, closed to open weight. The coding agents now really good I could say. I built LLM workflows, played with [MCP](https://modelcontextprotocol.io/), deployed vector database, RAG, etc.
+You and I can't ignore that anymore. I started building from small stuff, creating UDF calling OpenAI to process a pandas dataset, building an MCP on top of ClickHouse, started using AI agents and building things more seriously. There are thousands of models out there now, from large to small, closed to open weight. The coding agents are really good now, I could say. I built LLM workflows, played with [MCP](https://modelcontextprotocol.io/), deployed vector database, RAG, etc.
 
 Coding agents control the terminal. I'm not writing code or even reading it - I'm watching them work instead. I test their results, tell them what I expect tests to look like to keep them focused, and build skills to teach them specific tasks. This is the new normal, I guess.
 

@@ -8,10 +8,10 @@ modified_time: '2016-05-07T22:26:22.707+07:00'
 thumbnail: https://3.bp.blogspot.com/-TKCXYQEvxtA/Vy4HF6FLaJI/AAAAAAAAUsA/rjtdzqvzOCAfKVGQOpQdxxPhFJ_is5PGQCK4B/s1600/PhDKnowledge.001.jpg
 slug: /2016/05/tien-si-la-gi
 category: News
-description: Tiến sĩ là gì? Người có kiến thức như thế nào thì đặt tới trình độ Tiến sĩ (Ph.D)?
+description: Tiến sĩ là gì? Người có kiến thức như thế nào thì đạt tới trình độ Tiến sĩ (Ph.D)?
 ---
 
-Tiến sĩ là gì? Người có kiến thức như thế nào thì đặt tới trình độ Tiến sĩ (Ph.D)?
+Tiến sĩ là gì? Người có kiến thức như thế nào thì đạt tới trình độ Tiến sĩ (Ph.D)?
 
 Để diễn tả ngắn gọn bằng lời có lẽ không phải là điều dễ dàng. Đây là bài viết khá hay tôi tìm thấy trên Blog của [Matt Might](http://matt.might.net/articles/phd-school-in-pictures/), giải thích 1 cách khác về học vị Tiến Sĩ bằng hình ảnh.
 Hãy tưởng tượng hình tròn sau chứa tất cả toàn bộ tri thức nhân loại:

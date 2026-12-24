@@ -12,7 +12,7 @@ category: Javascript
 description: Cách đây vài hôm Angular 2 chính thức ra mắt, phiên bản Beta
 ---
 
-Cách đây vài hôm Angular 2 chính thức ra mắt, phiên bản Beta. Theo như t[henextweb](http://thenextweb.com/dd/2015/12/16/angular-2-hits-beta-and-its-a-big-deal-for-the-future-of-the-web/), angular 2 hứa hẹn sẽ là tương lai mới của công nghệ Web hiện đại hiện nay.
+Cách đây vài hôm Angular 2 chính thức ra mắt, phiên bản Beta. Theo như [thenextweb](http://thenextweb.com/dd/2015/12/16/angular-2-hits-beta-and-its-a-big-deal-for-the-future-of-the-web/), angular 2 hứa hẹn sẽ là tương lai mới của công nghệ Web hiện đại hiện nay.
 
 ![](https://1.bp.blogspot.com/-ns1tQ1-Aw4E/VnZPOxT1x7I/AAAAAAAAMGI/0am16xApXRU/s1600/angularjs_logo.svg_-650x401.png)
 Angular 2 có nhiều điểm mới, nhìn sơ bộ có thể thấy angular có thiết kế mới, sử dụng ES6, hiệu suất và tốc độ được nâng cao
@@ -23,12 +23,12 @@ Angular 2 có nhiều điểm mới, nhìn sơ bộ có thể thấy angular có
 
 ### AtScript
 
-AtScript là cú pháp mở rộng của ES6, ngôn ngữ này được dùng để phát triển Angular 2.0. Tuy nhiên bạn vẫn có thể sử dụng Javacript/ES5 thuần để code ứng dụng Angular 2.
+AtScript là cú pháp mở rộng của ES6, ngôn ngữ này được dùng để phát triển Angular 2.0. Tuy nhiên bạn vẫn có thể sử dụng Javascript/ES5 thuần để code ứng dụng Angular 2.
 
 ### Templating và Data Binding
 
-- Dynamic Loading: chức này hiện là điểm thiếu xót trong Angular 1.0, chức năng cho phép lập trình viên thêm directives hoặc controller một cách tự động.
-- Templating: Template sẽ đươc biên dịch bất đồng bộ, giúp tăng tốc độ của ứng dụng.
+- Dynamic Loading: chức năng này hiện là điểm thiếu xót trong Angular 1.0, chức năng cho phép lập trình viên thêm directives hoặc controller một cách tự động.
+- Templating: Template sẽ được biên dịch bất đồng bộ, giúp tăng tốc độ của ứng dụng.
 - Directives: Angular 2.0 cung cấp 3 loại directives:
 
 - Component Directives: tái sử dụng code (template, css, js,..) dưới dạng components.
@@ -39,7 +39,7 @@ AtScript là cú pháp mở rộng của ES6, ngôn ngữ này được dùng đ
 
 Router trong angular ban đầu được thiết kế để định nghĩa cho 1 số dạng route trong ứng dụng, nhưng nếu ứng dụng một khi lớn, việc định nghĩa từng route sẽ vô cùng khó khăn. Angular đã thiết kế lại route giúp sử dụng một cách đơn giản hơn.
 
-- Simple JSON-based Route Config (Cấu hình bằng cú phá
+- Simple JSON-based Route Config (Cấu hình bằng cú pháp)
 - Optional Convention over Configuration
 - Static, Parameterized and Splat Route Patterns
 - URL Resolver

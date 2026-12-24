@@ -15,7 +15,7 @@ x: https://x.com/_duyet/status/2070880670852005898
 description: "The second ultrawork run: I asked Claude Code to migrate chmonitor.dev from Next.js to TanStack Start and went to sleep. It planned the work, spawned parallel agents, and kept going for days."
 ---
 
-The second `ultrawork` run, right after the [overnight refactor](/2026/06/coding-agent-2026). I am trying to see how possible to make it fully autonomous — without checking a single line of code. The task: migrate chmonitor.dev from Next.js to TanStack Start.
+The second `ultrawork` run, right after the [overnight refactor](/2026/06/coding-agent-2026). I am trying to see how possible it is to make it fully autonomous — without checking a single line of code. The task: migrate chmonitor.dev from Next.js to TanStack Start.
 
 ```
 Plan to migrate to TanStack: research to see is it good or bad?
@@ -105,4 +105,4 @@ Opus did 90.7% of the work (~$661) — the migration was reasoning-heavy. Cache 
 ### My take
 
 - Using github issues or a TODO.md file is good for keeping track and working across coding agents with different models.
-- You might not need dynamic workflows - they burns a lot of tokens. Keeping it simple and consistent with a smaller number of sub-agents is the best approach. Slower, but the same quality.
+- You might not need dynamic workflows - they burn a lot of tokens. Keeping it simple and consistent with a smaller number of sub-agents is the best approach. Slower, but the same quality.

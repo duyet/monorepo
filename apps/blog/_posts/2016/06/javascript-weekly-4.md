@@ -27,7 +27,7 @@ Lodash là một trong những package được sử dụng rất phổ biến, 
 ## [Building React Applications with Idiomatic Redux](http://saveto.co/Hm3a2V)
 
 EGGHEAD
-Chuỗi 27 video hướng dẫn xây dựng ứng dụng React với Idiomatic Redux. Video được hướng dẫn bơi chính người phát minh ra Redux, Dan Abramov
+Chuỗi 27 video hướng dẫn xây dựng ứng dụng React với Idiomatic Redux. Video được hướng dẫn bởi chính người phát minh ra Redux, Dan Abramov
 
 ## [nbind: A Way to Combine C++ and JavaScript](http://saveto.co/lS87z1)
 

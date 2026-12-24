@@ -8,10 +8,10 @@ tags:
   - Github
 modified_time: '2016-03-01T12:14:59.064+07:00'
 slug: /2015/02/github-la-gi
-description: Github, còn được gọi là social network dành cho developer đi vào hoạt động tháng 2 năm 2008, là một dịch vụ sử dụng hệ thống quản lý phân tán giúp người dùng lưu trữ source code cho các dự án. Git là một mô hình quản lý source phân tán, nó có mọi tính năng của một source control như SVN và hơn thế nữa.
+description: Github, còn được gọi là social network dành cho developer, đi vào hoạt động tháng 2 năm 2008, là một dịch vụ sử dụng hệ thống quản lý phân tán giúp người dùng lưu trữ source code cho các dự án. Git là một mô hình quản lý source phân tán, nó có mọi tính năng của một source control như SVN và hơn thế nữa.
 ---
 
-Github, còn được gọi là social network dành cho developer đi vào hoạt động tháng 2 năm 2008, là một dịch vụ sử dụng hệ thống quản lý phân tán giúp người dùng lưu trữ source code cho các dự án. Git là một mô hình quản lý source phân tán, nó có mọi tính năng của một source control như SVN và hơn thế nữa.
+Github, còn được gọi là social network dành cho developer, đi vào hoạt động tháng 2 năm 2008, là một dịch vụ sử dụng hệ thống quản lý phân tán giúp người dùng lưu trữ source code cho các dự án. Git là một mô hình quản lý source phân tán, nó có mọi tính năng của một source control như SVN và hơn thế nữa.
 GitHub cung cấp dịch vụ thương mại và cả tài khoản miễn phí cho các dự án nguồn mở. GitHub đã trở thành và vẫn là server Git lưu trữ source code phổ biến nhất trên thế giới cho đến nay. Các nền tảng Git alternative khác như GitLab, Gitea, và Gitpod cũng có sẵn, nhưng GitHub vẫn là lựa chọn hàng đầu của cộng đồng.
 
 GitHub hiện có hàng triệu developers và hàng chục triệu repositories, trở thành nền tảng lưu trữ mã nguồn lớn nhất thế giới. Hầu hết các dự án open source lớn và hàng triệu công ty (từ startups đến những tập đoàn lớn như Microsoft, Google, Amazon) đều sử dụng GitHub, cho thấy tính phổ biến của GitHub trong cộng đồng lập trình toàn cầu.
@@ -29,7 +29,7 @@ Mở rộng: từ repository của github ta có thể theo phương thức củ
 Với 2 command thường dùng là git add và git commit
 
 - `git add`: add file đã thay đổi vào stage
-- `git commit` commit các file đã add vào stage lên repository ở local Ngoài ra bạn xem một số command khác
+- `git commit`: commit các file đã add vào stage lên repository ở local. Ngoài ra bạn xem một số command khác
 
 ## Làm việc với repository ở server github
 
@@ -44,5 +44,5 @@ Sau khi đã quậy tè le ở local, cuối cùng khi có một bản ổn đ�
 Ngoài những tính năng tuyệt vời của hệ thống quản lý source phân tán GIT nói chung, Github còn hỗ trợ người dùng những tính năng quan trọng thông qua API sau:
 
 - API to Update The Repository via HTTP: GitHub hỗ trợ người dùng có thể edit file source code từ web browser thông qua HTTP - POST
-- API to Access Compare Views: Tính năng này hỗ trợ người dùng review và so sánh code của dự án thông qua việc xem các commit, comments, các dòng khác nhau giữa 2 version của file code ... Tính năng này cũng thông qua HTTP - POST, người dùng có thể thực hiên trên web browser.
+- API to Access Compare Views: Tính năng này hỗ trợ người dùng review và so sánh code của dự án thông qua việc xem các commit, comments, các dòng khác nhau giữa 2 version của file code ... Tính năng này cũng thông qua HTTP - POST, người dùng có thể thực hiện trên web browser.
 - API to Manage Service Hooks: GitHub hỗ trợ tính năng mở rộng post-receive hooks. Tính năng này cho phép người dùng đăng ký 1 URL của mình (như là một web hook) cho các respository. Bất cứ khi nào có người push source code của họ lên repository, GitHub sẽ thông báo cho bạn biết bằng cách POST thông tin (dạng JSON) về lần push đó đến URL mà bạn đã đăng ký trước đó. Còn rất nhiều API hữu ích khác, các bạn có thể xem tất cả tại [GitHub API Documentation](https://docs.github.com/en/rest)

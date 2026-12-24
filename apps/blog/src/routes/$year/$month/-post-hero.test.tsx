@@ -76,4 +76,39 @@ describe("PostHero", () => {
     expect(queryByText("Comment on HN ↗")).toBeNull();
     expect(queryByText("Comment on X ↗")).toBeNull();
   });
+
+  it("centers a title wider than the column and leaves updates to the changelog", () => {
+    const { container, queryByText } = render(
+      <PostHero
+        post={{
+          ...post,
+          title: "I am building anyrouter.dev",
+          changelog: [
+            {
+              date: "2026-09",
+              note: "duyetbot is now an instance of Grok Bot",
+            },
+          ],
+        }}
+      />
+    );
+    const title = container.querySelector("h1");
+    expect(title?.textContent).toBe("I am building anyrouter.dev");
+    expect(title?.className).toContain("text-center");
+    expect(title?.className).toContain("52rem");
+    expect(queryByText(/updated/i)).toBeNull();
+  });
+
+  it("hides the language switch until an English version exists", () => {
+    const hidden = render(<PostHero post={post} />);
+    expect(hidden.queryByText("English")).toBeNull();
+
+    const shown = render(<PostHero post={post} hasEnglish />);
+    expect(shown.getByText("Tiếng Việt").getAttribute("aria-current")).toBe(
+      "true"
+    );
+    expect(shown.getByText("English").getAttribute("href")).toBe(
+      "/en/2026/08/hero-test/"
+    );
+  });
 });

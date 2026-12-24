@@ -9,18 +9,18 @@ modified_time: '2018-09-01T22:32:19.992+07:00'
 thumbnail: https://2.bp.blogspot.com/-8mDGZPymnKU/WBSIXCWaybI/AAAAAAAAfaM/pIubRdw6SrkJLB4Sm8oLQJ1D7quLU8rxwCEw/s1600/Screenshot%2Bfrom%2B2016-10-29%2B18-28-55.png
 slug: /2016/10/devstack-maruno-magnum
 category: News
-description: DevStack là giúp triển khai mô hình Openstack cho Developers, có thể chạy trên Single-Machine
+description: DevStack giúp triển khai mô hình Openstack cho Developers, có thể chạy trên Single-Machine
 ---
 
-DevStack là giúp triển khai mô hình Openstack cho Developers, có thể chạy trên Single-Machine.  
+DevStack giúp triển khai mô hình Openstack cho Developers, có thể chạy trên Single-Machine.  
 Trong bài này sẽ hướng dẫn cách cài đặt DevStack, với các module mở rộng như **Magnum \[1\]** (triển khai Containers trên Openstack), **Murano** \[2\] (Application catalogs), ...
 
 [![](https://2.bp.blogspot.com/-8mDGZPymnKU/WBSIXCWaybI/AAAAAAAAfaM/pIubRdw6SrkJLB4Sm8oLQJ1D7quLU8rxwCEw/s1600/Screenshot%2Bfrom%2B2016-10-29%2B18-28-55.png)](https://blog.duyet.net/2016/10/devstack-maruno-magnum.html)
 
 ## Môi trường 
 
-DevStack yêu cầu chạy trên HDH **Linux**. Các hệ điều hành Linux mà bạn có thể sử dụng như: **Ubuntu 14.04/16.04, Fedora 23/24, CentOS/RHEL 7, cũng như Debian và OpenSUSE.**  
-Trong bài này tất cả ví dụ được sử dụng trên **CentOS 7**, các hệ điều hành khác tương tự
+DevStack yêu cầu chạy trên HĐH **Linux**. Các hệ điều hành Linux mà bạn có thể sử dụng như: **Ubuntu 14.04/16.04, Fedora 23/24, CentOS/RHEL 7, cũng như Debian và OpenSUSE.**  
+Trong bài này tất cả ví dụ được sử dụng trên **CentOS 7**, các hệ điều hành khác tương tự.
 
 Cài đặt git
 
@@ -167,7 +167,7 @@ sudo pip install -U os-testr
 sudo pip install osc-lib
 ```
 
-**ImportError: No module from neutron_lib.db import model.base**
+**ImportError: No module named neutron_lib**
 
 ```bash
 sudo pip install neutron-lib

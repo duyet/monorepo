@@ -12,17 +12,17 @@ thumbnail: https://1.bp.blogspot.com/-1a6QwQg9VgM/YStWOIv7gZI/AAAAAAACNVE/My9HF_
 slug: /2021/08/good-reasons-to-use-clickhouse
 description: >
   More than 200+ companies are using ClickHouse today. 
-  With many features support, it's equally powerful for both Analytics and Big Data service backend.
+  With support for many features, it's equally powerful for both Analytics and Big Data service backend.
 ---
 
 More than 200+ companies are using ClickHouse today.
-With many features support, it's equally powerful for both Analytics and Big Data service backend.
+With support for many features, it's equally powerful for both Analytics and Big Data service backend.
 
 ![](/media/2021/08/clickhouse-good-reasons-to-use-0.gif)
 
 # What is ClickHouse?
 
-According the website, ClickHouse is an open-source column-oriented DBMS for online analytical processing.
+According to the website, ClickHouse is an open-source column-oriented DBMS for online analytical processing.
 ClickHouse was developed by Yandex for their Yandex.Metrica web analytics service.
 
 For short, ClickHouse DBMS is:
@@ -39,8 +39,8 @@ For short, ClickHouse DBMS is:
 
 ClickHouse is a column-store database, optimized for fast queries. It's fast because:
 
-- Using column-oriented storage: avoid reading unnecessary columns (reduced disk IO, compression for each column, etc). Most of the queries for analytics only use some of columns for the queries.
-- Spares indexes: keeps data structures in memory, not only used columns but only necessary row ranges of those columns
+- Using column-oriented storage: avoid reading unnecessary columns (reduced disk IO, compression for each column, etc). Most of the queries for analytics only use some of the columns for the queries.
+- Sparse indexes: keeps data structures in memory, not only used columns but only necessary row ranges of those columns
 - Data compression. Storing different values of the same column together often leads to better compression ratios ([specialized codecs](https://clickhouse.tech/docs/en/sql-reference/statements/create/table/#create-query-specialized-codecs)).
 - Algorithmic optimizations: MergeTree, locality of data on disk, etc.
 - Low-level optimizations: What really makes ClickHouse stand out is attention to low-level details. e.g. vectorized query execution
@@ -62,12 +62,12 @@ Performance comparison of analytical DBMS:
 
 ![](/media/2021/08/clickhouse-good-reasons-to-use-1.png)
 
-Thanks to vectorized execution and parallel processing, it's also used for all CPU cores in a single machine.
-Able to scales horizontally and linearly scaling as well.
+Thanks to vectorized execution and parallel processing, it also uses all CPU cores in a single machine.
+Able to scale horizontally and linearly as well.
 
 ## 2. Integration
 
-Connect to any other JDBC database and uses their tables as ClickHouse table.
+Connect to any other JDBC database and use their tables as ClickHouse table.
 
 ```sql
 SELECT *
@@ -116,7 +116,7 @@ ALTER TABLE logs DROP PARTITION 202101;
 
 ### 4. TTL
 
-This is my favorite feature of ClickHouse. You can use TTL to automatically delete rows based on a conditions.
+This is my favorite feature of ClickHouse. You can use TTL to automatically delete rows based on a condition.
 
 ```sql
 CREATE TABLE logs (
@@ -144,7 +144,7 @@ Type of TTL rule may follow each TTL expression. It affects an action which is t
 - `DELETE` - delete expired rows (default action);
 - `RECOMPRESS` codec_name - recompress data part with the codec_name;
 - `TO DISK 'aaa'` - move part to the disk aaa;
-- `TO VOLUME 'bbb'` - move part to the disk bbb;
+- `TO VOLUME 'bbb'` - move part to the volume bbb;
 - `GROUP BY` - aggregate expired rows.
 
 Some cases that you can do with TTL:
@@ -154,13 +154,13 @@ Some cases that you can do with TTL:
 - Using better compression and move old data to HDD disk after 6 months.
 - etc
 
-### 4. Materialized Views
+### 5. Materialized Views
 
-[Materialized Views](https://clickhouse.com/docs/en/sql-reference/statements/create/view/#materialized) can automatically aggregates data on inserts.
+[Materialized Views](https://clickhouse.com/docs/en/sql-reference/statements/create/view/#materialized) can automatically aggregate data on inserts.
 A materialized view is implemented as follows: when inserting data to the table specified in `SELECT`,
 part of the inserted data is converted by this `SELECT` query, and the result is inserted in the view.
 
-### 5. REST Capabilities
+### 6. REST Capabilities
 
 The HTTP interface on the port 8123 by default lets you use ClickHouse on any platform from any programming language.
 
@@ -181,7 +181,7 @@ Refer to the [HTTP Interface document](https://clickhouse.com/docs/en/interfaces
 The HTTP interface is more limited than the native interface, but it has better compatibility.
 You can quickly build an UI dashboard for data visualization or expose an API for other teams.
 
-### 6. Better SQL
+### 7. Better SQL
 
 - `FORMAT` Clauses: ClickHouse can accept and return data in various formats.
 

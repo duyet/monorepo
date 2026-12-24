@@ -22,7 +22,7 @@ Javascript #2 tuần này có gì mới.
 ## [Six nifty ES6 tricks](http://saveto.co/LdRQ7M)
 
 DR. AXEL RAUSCHMAYER
-Đây là bài viết của Dr. Axel, về các thủ thuật hay trong ES6, như hoán đổi biến, sử dụng desctructuring, ...
+Đây là bài viết của Dr. Axel, về các thủ thuật hay trong ES6, như hoán đổi biến, sử dụng destructuring, ...
 
 Xem thêm: [ES6 - swap (hoán đổi) nhanh 2 biến số](https://blog.duyet.net/2016/05/es6-swap-via-destructuring.html#.V0k6NXV97CB) / [ES6 - ép sử dụng tham số trong function](https://blog.duyet.net/2016/05/es6-ep-su-dung-tham-so-trong-function.html#.V0k6KHV97CA)
 
@@ -37,7 +37,7 @@ React là công nghệ đang rất hot hiện nay. Bằng cách học thông qua
 ## [Understanding ASTs by Building Your Own Babel Plugin](http://saveto.co/Lirltu)
 
 DAN PRINCE
-Babel là plugin phổ biến hiện nay, chuyển đổi mã ES6, ES7 sang các phiên bản Javascript thấp hơn. Qua bài viết bạn sẽ biết thế nào là AST, các ES6 hoạt động như thế nào.
+Babel là plugin phổ biến hiện nay, chuyển đổi mã ES6, ES7 sang các phiên bản Javascript thấp hơn. Qua bài viết bạn sẽ biết thế nào là AST, cách ES6 hoạt động như thế nào.
 
 ![](https://2.bp.blogspot.com/-eDvomub8slU/V0k-ZleMYBI/AAAAAAAAWJk/SPtRxM2eGHEJdys-WUErpNOMdJVhkkSjgCK4B/s320/babel-logo.png)
 

@@ -50,7 +50,7 @@ lựa chọn dependencies kỹ càng và càng nhỏ càng tốt.
 
 # Nhược điểm
 
-- Có dễ dẫn đến “dependency hell”, một project depends vào cùng 1 crate nhưng version khác nhau cùng một lúc. Và các versions này xung đột nhau.
+- Có thể dẫn đến “dependency hell”, một project depends vào cùng 1 crate nhưng version khác nhau cùng một lúc. Và các versions này xung đột nhau.
 - Hai crate quá nhỏ có thể kém hiệu quả hơn một crate lớn, bởi vì compiler mặc định không thực hiện link-time optimization (LTO).
 
 # Một số small crates điển hình

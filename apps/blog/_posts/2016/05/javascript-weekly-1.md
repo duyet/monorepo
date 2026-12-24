@@ -1,5 +1,5 @@
 ---
-title: ' JavaScript Weekly #1'
+title: 'JavaScript Weekly #1'
 date: '2016-05-20'
 author: Duyet
 tags:
@@ -25,7 +25,7 @@ Bài viết hay và cực kì chi tiết, cách để xây dựng React Componen
 ## [nlp_compromise: Natural Language Processing in JS](http://saveto.co/h9GY1U)
 
 NLP COMPROMISE
-NPL Compromise có nhiều chức năng thú vị về khả năng xử lý ngôn ngữ tự nhiên (Tiếng Anh), như khả năng tách từ thành cây ngữ nghĩa, từ loại, thay thế các thành phần trong câu, chuyển đổi các thì của 1 câu, chuyển từ chữ sang số, v.v.
+NLP Compromise có nhiều chức năng thú vị về khả năng xử lý ngôn ngữ tự nhiên (Tiếng Anh), như khả năng tách từ thành cây ngữ nghĩa, từ loại, thay thế các thành phần trong câu, chuyển đổi các thì của 1 câu, chuyển từ chữ sang số, v.v.
 
 ## [Node.js Releases: How Do They Work? (video)](http://saveto.co/C2fYSG)
 
@@ -35,7 +35,7 @@ Stable, major, minor, LTS - what does it all mean?
 ## [Horizon 1.0: A Realtime, Open-Source JavaScript Backend](http://saveto.co/SmaLPp)
 
 HORIZON
-Xây dựng bởi RethinkDB team, Horizon cho phép xây dựng ứng dụng Nodejs tương thích với RethingDB, cung cấp nhiều công dụ phát triển và deploying nhanh ứng dụng Javascript.
+Xây dựng bởi RethinkDB team, Horizon cho phép xây dựng ứng dụng Nodejs tương thích với RethinkDB, cung cấp nhiều công cụ phát triển và deploying nhanh ứng dụng Javascript.
 "The realtime JavaScript backend. Build powerful web and mobile apps that scale."
 
 ## [Lebab - Convert ES5 Code sang ES6 readable](http://saveto.co/1GqxVZ)
@@ -46,7 +46,7 @@ Khác với Babel, Lebab là thư viện giúp convert ngược từ Javascript 
 ## [Build a Chrome Extension with Angular 2 & TypeScript](http://saveto.co/971wz1)
 
 MICHAELA LEHR
-Từ học cách xây dựng Extension quản lý bookmark cho Google Chrome, sử dụng Angular 2 và TypeScript.
+Tự học cách xây dựng Extension quản lý bookmark cho Google Chrome, sử dụng Angular 2 và TypeScript.
 
 ## [JavaPoly.js: Java(script) in the Browser](http://saveto.co/7H1i3g)
 

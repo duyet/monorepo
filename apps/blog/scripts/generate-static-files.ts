@@ -9,7 +9,7 @@
  * These replace the Next.js route.ts API handlers.
  */
 
-import { mkdirSync, readFileSync, readdirSync, writeFileSync, copyFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync, copyFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { Post } from "@duyet/interfaces";
 import { getAllCategories, getAllPosts } from "@duyet/libs/getPost";
@@ -366,6 +366,22 @@ const sitemapPosts = (getAllPosts(["slug", "date"], 100000) as Post[]).map(
 );
 const categories = Object.keys(getAllCategories());
 
+const enIndexPath = join(PUBLIC_DIR, "posts-en.json");
+const enSlugs = existsSync(enIndexPath)
+  ? (JSON.parse(readFileSync(enIndexPath, "utf-8")) as string[])
+  : [];
+const postBySlug = new Map(sitemapPosts.map((post) => [post.slug, post]));
+const englishSitemap = enSlugs
+  .map((slug) => {
+    const post = postBySlug.get(slug);
+    const lastmod = post ? isoDate(post.date) : today();
+    return `  <url>
+    <loc>${SITE_URL}/en${slug}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </url>`;
+  })
+  .join("\n");
+
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapPosts
@@ -376,6 +392,7 @@ ${sitemapPosts
   </url>`
   )
   .join("\n")}
+${englishSitemap}
 ${categories
   .map(
     (category) => `  <url>

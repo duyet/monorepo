@@ -61,8 +61,8 @@ khác nhau vào các kiểu dữ liệu (types) và tạo nên các mối quan h
 
 Trait thường đóng 2 vai trò:
 
-1. Giống như là interfaces trong Java hay C# (fun fact: lần đầu tiên nó được gọi là `interface`). Ta có thể kế thừa (inheritance) interface, nhưng không kế thừa được implementation của interface*.* Cái này giúp Rust có thể hỗ trợ [OOP](https://stevedonovan.github.io/rust-gentle-intro/object-orientation.html). Nhưng có một chút khác biệt, nó không hẳn là interface.
-2. Vai trò này phổ biến hơn, trait đóng vai trò là generic constraints. Dễ hiểu hơn, ví dụ, bạn định nghĩa một function, tham số là một _kiểu dữ liệu bất kỳ_ nào đó, không quan tâm, miễn sau kiểu dữ liệu đó phải có phương thức `method_this()`, `method_that()` nào đó cho tui. _Kiểu dữ liệu nào đó_ gọi là _genetic type_. Function có chứa tham số generic type đó được gọi là _generic function_. Và việc ràng buộc phải có `method_this()`, `method_that()` , ... gọi là _generic constraints_. Mình sẽ giải thích rõ cùng với các ví dụ sau dưới đây.
+1. Giống như là interfaces trong Java hay C# (fun fact: lần đầu tiên nó được gọi là `interface`). Ta có thể kế thừa (inheritance) interface, nhưng không kế thừa được implementation của interface. Cái này giúp Rust có thể hỗ trợ [OOP](https://stevedonovan.github.io/rust-gentle-intro/object-orientation.html). Nhưng có một chút khác biệt, nó không hẳn là interface.
+2. Vai trò này phổ biến hơn, trait đóng vai trò là generic constraints. Dễ hiểu hơn, ví dụ, bạn định nghĩa một function, tham số là một _kiểu dữ liệu bất kỳ_ nào đó, không quan tâm, miễn sau kiểu dữ liệu đó phải có phương thức `method_this()`, `method_that()` nào đó cho tui. _Kiểu dữ liệu nào đó_ gọi là _generic type_. Function có chứa tham số generic type đó được gọi là _generic function_. Và việc ràng buộc phải có `method_this()`, `method_that()` , ... gọi là _generic constraints_. Mình sẽ giải thích rõ cùng với các ví dụ sau dưới đây.
 
 Để gắn một trait vào một type, bạn cần implement nó.
 Bởi vì `Debug` hay `Copy` quá phổ biến, nên Rust có attribute để tự động implement:
@@ -106,20 +106,20 @@ fn main() {
 Note: Mình sẽ gọi **Define Trait** là việc định nghĩa,
 khai báo một trait mới trong Rust (`trait Add`).
 **Implement Trait** là việc khai báo nội dung của function được
-liệu kê trong Trait cho một kiểu dữ liệu cụ thể nào đó (`impl Add for MyStruct`).
+liệt kê trong Trait cho một kiểu dữ liệu cụ thể nào đó (`impl Add for MyStruct`).
 
 # Định nghĩa một Trait
 
 Nhắc lại là Trait định nghĩa các hành vi (behavior).
-Các types khác nhau có thể chia sẻ cùng cá hành vi.
+Các types khác nhau có thể chia sẻ cùng các hành vi.
 Định nghĩa một trait giúp **nhóm** các hành vi để làm một việc gì đó.
 
-Theo ví dụ của Rust Book, ví dụ ta các struct chứa nhiều loại text:
+Theo ví dụ của Rust Book, ví dụ ta có các struct chứa nhiều loại text:
 
 - `NewsArticle` struct chứa news story, và
 - `Tweet` struct có thể chứa tối đa 280 characters cùng với metadata.
 
-Bây giờ chúng ta cần viết 1 crate name có tên là `aggregator`
+Bây giờ chúng ta cần viết 1 crate có tên là `aggregator`
 có thể hiển thị summaries của data có thể store trên `NewsArticle`
 hoặc `Tweet` instance. Chúng ta cần định nghĩa method `summarize`
 trên mỗi instance. Để định nghĩa một trait, ta dùng `trait` theo sau
@@ -225,7 +225,7 @@ Rust Playground: [https://play.rust-lang.org/?version=stable&mode=debug&edition=
 Bạn sẽ không thể implement external traits trên external types.
 Ví dụ ta không thể implement `Display` cho `Vec<T>` bởi vì
 `Display` và `Vec<T>` được định nghĩa trong standard library,
-trong trong crate hiện tại. Rule này giúp tránh chống chéo và chắc chắn
+trong crate hiện tại. Rule này giúp tránh chống chéo và chắc chắn
 rằng không ai có thể break code của người khác và ngược lại.
 
 # Default Implementations
@@ -276,7 +276,7 @@ fn main() {
 Ở đây, thay vì cần biết `data` là type nào (`NewsArticle` hay `Tweet`?),
 ta chỉ cần cho Rust compiler biết là `notify` sẽ chấp nhận mọi
 **type có implement** `trait Summary`, mà trait Summary có behavior `.summarize()`,
-do đó ta có thể sử dụng method `.summary()` bên trong function.
+do đó ta có thể sử dụng method `.summarize()` bên trong function.
 
 # Trait Bound
 
@@ -319,7 +319,7 @@ pub fn notify<T: Summary + Display>(item: &T) {}
 
 # `where` Clauses
 
-Đôi khi bạn sẽ có nhiều genenic type, mỗi generic type lại có nhiều trait bound,
+Đôi khi bạn sẽ có nhiều generic type, mỗi generic type lại có nhiều trait bound,
 khiến code khó đọc. Rust có một cú pháp `where` cho phép định nghĩa trait bound
 phía sau function signature. Ví dụ:
 
@@ -394,7 +394,7 @@ impl<T: Display + PartialOrd> Pair<T> {
 }
 ```
 
-`impl<T> Pair<T>` implement function `new` trả về kiểu dữ liệu `Pair<T>` với `T` là generic (bất kỳ kiểu dữ liệu nào.
+`impl<T> Pair<T>` implement function `new` trả về kiểu dữ liệu `Pair<T>` với `T` là generic (bất kỳ kiểu dữ liệu nào).
 
 `impl<T: Display + PartialOrd> Pair<T>` implement function `cmp_display`
 cho mọi generic `T` với `T` đã được implement `Display + PartialOrd`
@@ -411,7 +411,7 @@ Hơi xoắn não nhưng hãy xem ví dụ dưới đây.
 
 Ví dụ: `ToString` trait trong
 [Rust standard library](https://doc.rust-lang.org/src/alloc/string.rs.html#2390),
-nó được implement cho mọi kiểu dữ liệu nào có được implement `Display` trait.
+nó được implement cho mọi kiểu dữ liệu đã implement `Display` trait.
 
 ```rust
 impl<T: Display> ToString for T {
@@ -419,10 +419,10 @@ impl<T: Display> ToString for T {
 }
 ```
 
-Có nghĩa là, với mọi type có `impl Display`, ta có hiển nhiên thể sử dụng được các thuộc tính của `trait ToString`.
+Có nghĩa là, với mọi type có `impl Display`, ta hiển nhiên có thể sử dụng được các thuộc tính của `trait ToString`.
 
 ```rust
-let s = 3.to_string(); // do 3 thoaỏa manãn Display
+let s = 3.to_string(); // do 3 thỏa mãn Display
 ```
 
 Do `3` thỏa mãn điều kiện là đã được `impl Display for i32`.
@@ -434,7 +434,7 @@ Do `3` thỏa mãn điều kiện là đã được `impl Display for i32`.
 pub trait B: A {}
 ```
 
-Cái này không hẳn gọi là _Trait Inheritance_, cái này đúng hơn gọi là "cái nào implement cái `B` thì cũng nên implement cái `A`". `A` và `B` vẫn là 2 trait độc lập nên vẫn phải implemenet cả 2.
+Cái này không hẳn gọi là _Trait Inheritance_, cái này đúng hơn gọi là "cái nào implement cái `B` thì cũng nên implement cái `A`". `A` và `B` vẫn là 2 trait độc lập nên vẫn phải implement cả 2.
 
 ```rust
 impl B for Z {}

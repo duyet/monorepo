@@ -9,12 +9,12 @@ tags:
   - Kubernetes
 thumbnail: https://1.bp.blogspot.com/-aBPAW0o9sqY/X5Ps-9d_hLI/AAAAAAABp1A/ZCTOfwThNEUykd4biRSDnZj0D7menY9kACLcBGAsYHQ/s0/spark-on-k8s.jpg
 slug: /2020/10/why-spark-on-kubernetes
-description: Spark đã quá nổi tiếng trong thế giới Data Engineering và Bigdata. Kubernetes cũng ngày càng phổ biến tương tự, là một hệ thống quản lý deployment và scaling application. Bài viết này bàn đến một số lợi ích khi triển khai ứng dụng Apache Spark trên hệ thống Kubernetes.
+description: Spark đã quá nổi tiếng trong thế giới Data Engineering và Big Data. Kubernetes cũng ngày càng phổ biến tương tự, là một hệ thống quản lý deployment và scaling application. Bài viết này bàn đến một số lợi ích khi triển khai ứng dụng Apache Spark trên hệ thống Kubernetes.
 ---
 
 Apache Spark đã quá nổi tiếng trong thế giới Data Engineering và Big Data. Kubernetes cũng ngày càng phổ biến tương tự, là một hệ thống quản lý deployment và scaling application. Bài viết này đề cập đến một số lợi ích khi [triển khai Apache Spark trên hệ thống Kubernetes](https://blog.duyet.net/2020/05/spark-on-k8s.html).
 
-Có một số lý do bạn bạn nên triển khai Apache Spark trên Kubernetes.
+Có một số lý do bạn nên triển khai Apache Spark trên Kubernetes.
 
 - [Native option](#native-option)
 - [Tận dụng sức mạnh của công nghệ Container](#tận-dụng-sức-mạnh-của-công-nghệ-container)
@@ -43,7 +43,7 @@ Chạy Spark trên Kubernetes dưới dạng các pod container, ta tận dụng
 
 ## Monitoring và Logging
 
-Tận dụng monitoring và logging của Kubernetes: Kubernetes rất mạnh trong việc monitoring các pod, service, node. Bạn có thể dễ dàng xuất log hoặc metrics ra một hệ thống khác như Graylog, [Elasticsearch](https://kubernetes.io/docs/tasks/debug-application-cluster/logging-elasticsearch-kibana/), [Stackdriver](https://kubernetes.io/docs/tasks/debug-application-cluster/logging-stackdriver/), [Prometheus](https://prometheus.io/), Statd ... bằng cách cài thêm 1 pod logging agent hoặc thêm 1 sidecar container để export.
+Tận dụng monitoring và logging của Kubernetes: Kubernetes rất mạnh trong việc monitoring các pod, service, node. Bạn có thể dễ dàng xuất log hoặc metrics ra một hệ thống khác như Graylog, [Elasticsearch](https://kubernetes.io/docs/tasks/debug-application-cluster/logging-elasticsearch-kibana/), [Stackdriver](https://kubernetes.io/docs/tasks/debug-application-cluster/logging-stackdriver/), [Prometheus](https://prometheus.io/), StatsD ... bằng cách cài thêm 1 pod logging agent hoặc thêm 1 sidecar container để export.
 
 ![Monitoring và Logging](/media/2020/why-spark-k8s/logging-with-streaming-sidecar.png)
 

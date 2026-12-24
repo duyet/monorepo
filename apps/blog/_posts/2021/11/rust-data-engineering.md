@@ -18,11 +18,11 @@ linkedInCommentUrl: https://www.linkedin.com/posts/duyet_rust-v%C3%A0-data-engin
 description: Tại sao Rust là lựa chọn cho Data Engineering? Khám phá 7 lý do chính từ performance, memory safety, đến WebAssembly và hệ sinh thái data tools như Apache Arrow, DataFusion, và Polars. Bài viết chi tiết về ưu nhược điểm, learning curve, và tương lai của Rust trong lĩnh vực Data Engineering và Big Data processing.
 ---
 
-Rust mà một trong những ngôn ngữ có tốc độ phát triển nhanh nhất,
+Rust là một trong những ngôn ngữ có tốc độ phát triển nhanh nhất,
 được xếp hạng vào một trong những ngôn ngữ được yêu thích nhất trong
 nhiều năm theo [StackOverflow Survey](https://insights.stackoverflow.com/survey/2021#most-loved-dreaded-and-wanted-language-love-dread).
 
-![For the sixth-year, Rust is the most loved language, while Python is the most wanted language for its fifth-year.](https://1.bp.blogspot.com/-vMsrOjluhsk/YaEajTOjloI/AAAAAAACXhA/jPU7jYzICwgqE9pju-oDp0uFQLIzOsnqwCLcBGAsYHQ/s0/stackoverflow-surveys.png)
+![For the sixth year, Rust is the most loved language, while Python is the most wanted language for its fifth year.](https://1.bp.blogspot.com/-vMsrOjluhsk/YaEajTOjloI/AAAAAAACXhA/jPU7jYzICwgqE9pju-oDp0uFQLIzOsnqwCLcBGAsYHQ/s0/stackoverflow-surveys.png)
 
 Là một Data Engineer (DE) thì mình sử dụng Python (và Typescript) như ngôn ngữ chính mỗi ngày như mọi DE khác.
 Tuy nhiên mình luôn muốn tìm hiểu một ngôn ngữ khác, bởi
@@ -47,7 +47,7 @@ Và cuối cùng mình dự định sẽ bắt đầu với Rust, bởi vì
 
 ## 1. End to end
 
-Rust có thể làm việc với OS System, Networking và Embedding. Được tạo bởi Mozilla, Rust hiện đang được dùng ở  **[Facebook](https://engineering.fb.com/2021/04/29/developer-tools/rust/)**, **[Apple](https://twitter.com/oskargroth/status/1301502690409709568)**, **[Amazon](https://aws.amazon.com/blogs/opensource/why-aws-loves-rust-and-how-wed-like-to-help/)**, **[Microsoft](https://twitter.com/ryan_levick/status/1171830191804551168)**, và **[Google](https://security.googleblog.com/2021/04/rust-in-android-platform.html)** cho các dự án systems infrastructure, encryption và virtualization. Một số dự án nổi bật như: **[Firecracker](https://github.com/firecracker-microvm/firecracker)** (AWS), **[Bottlerocket](https://github.com/bottlerocket-os/bottlerocket)** (AWS), **[Quiche](https://github.com/cloudflare/quiche)** (Cloudflare) và **[Neqo](https://github.com/mozilla/neqo)** (Mozilla).
+Rust có thể làm việc với OS System, Networking và Embedded. Được tạo bởi Mozilla, Rust hiện đang được dùng ở  **[Facebook](https://engineering.fb.com/2021/04/29/developer-tools/rust/)**, **[Apple](https://twitter.com/oskargroth/status/1301502690409709568)**, **[Amazon](https://aws.amazon.com/blogs/opensource/why-aws-loves-rust-and-how-wed-like-to-help/)**, **[Microsoft](https://twitter.com/ryan_levick/status/1171830191804551168)**, và **[Google](https://security.googleblog.com/2021/04/rust-in-android-platform.html)** cho các dự án systems infrastructure, encryption và virtualization. Một số dự án nổi bật như: **[Firecracker](https://github.com/firecracker-microvm/firecracker)** (AWS), **[Bottlerocket](https://github.com/bottlerocket-os/bottlerocket)** (AWS), **[Quiche](https://github.com/cloudflare/quiche)** (Cloudflare) và **[Neqo](https://github.com/mozilla/neqo)** (Mozilla).
 
 Rust for the Web: **[WebAssembly](https://webassembly.org/docs/use-cases/)** *(WASM)*: mình còn làm việc với TypeScript và React để xây dựng các Web Tool, WASM là một xu hướng hiện nay, nhiều NPM package đang dần được viết bằng Rust và có thể chạy được trên frontend. Rust cũng đang dần thay thế nhiều thành phần trong hệ sinh thái của Javascript như minification (Terser), transpilation (Babel), formatting (Prettier), bundling (webpack), linting (ESLint). - **[SWC](http://swc.rs/)** viết bằng Rust, nó là một compilation, minification và bundling cho Typescript. SWC được dùng ở nhiều tools như Next.js, Parcel, và Deno. - **[Deno](https://deno.land/)** là một JavaScript và TypeScript runtime viết bằng Rust bởi chính tác giả của Node.js
 
@@ -61,7 +61,7 @@ Một ví dụ có thể dễ thấy là thuật toán sắp xếp trên Python 
 
 ## 3. Memory safe
 
-Viết code trên Rust an toàn, hầu hết các lỗi đều được complier phát hiện và giải thích rõ ràng.
+Viết code trên Rust an toàn, hầu hết các lỗi đều được compiler phát hiện và giải thích rõ ràng.
 Bạn sẽ phải làm quen với các khái niệm như [Borrowing](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html),
 [Ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html),
 và [Lifetime](https://doc.rust-lang.org/book/ch10-00-generics.html) để hiểu Rust hơn.
@@ -104,9 +104,9 @@ assert_eq!(pretty_results.trim().lines().collect::<Vec<_>>(), expected);
 ## 5. Language Tooling
 
 Mình đã phải lòng Cargo - một công cụ chính thức của Rust.
-Cargo thực sự rất mạnh, giúp bạn dễ dàng quản lý các dependency, tác project thành từng crate nhỏ hơn
+Cargo thực sự rất mạnh, giúp bạn dễ dàng quản lý các dependency, tách project thành từng crate nhỏ hơn
 (mà không cần quá quan tâm đến cái sự nhức đầu `PYTHONPATH` trong Python nữa).
-Nhiều công cụ như`cargo fmt` (giúp code của mọi người đều chuẩn như nhau), `cargo clippy` (giúp mọi người hiểu bạn đang viết cái gì), ...
+Nhiều công cụ như `cargo fmt` (giúp code của mọi người đều chuẩn như nhau), `cargo clippy` (giúp mọi người hiểu bạn đang viết cái gì), ...
 giúp xây dựng các tiêu chuẩn cộng đồng dễ dàng hơn bao giờ hết.
 
 ![Cargo Clippy](/media/2021/11/duyet-clippy.png)
@@ -130,7 +130,7 @@ Nhiều gã khổng lồ công nghệ đã và đang sử dụng và đóng góp
 
 Google fund nhiều project như module [mod_tls](https://www.zdnet.com/article/a-rust-based-tls-library-outperformed-openssl-in-almost-every-category/) cho Apache HTTP, [Fuchsia](https://fuchsia.dev/fuchsia-src/development/languages/rust) hay là [Rust in the Android platform](https://security.googleblog.com/2021/04/rust-in-android-platform.html), [Google backs effort to bring Rust to the Linux kernel](https://www.zdnet.com/article/google-backs-effort-to-bring-rust-to-the-linux-kernel/).
 
-AWS cũng đã khẳng định [Why AWS loves Rust, and how we’d like to help](https://aws.amazon.com/blogs/opensource/why-aws-loves-rust-and-how-wed-like-to-help/). [Firecracker](https://github.com/firecracker-microvm/firecracker) (backend của AWS Lamda) hay các đóng góp cho [tokio](https://github.com/tokio-rs/tokio) là một trong những đóng góp hay cho thấy sự thành công của Rust. AWS chiêu mộ những contributor của Rust và Tokio, thành lập cả [AWS Rust team](https://aws.amazon.com/blogs/opensource/innovating-with-rust/) làm việc 100% trên các project Open Source này.
+AWS cũng đã khẳng định [Why AWS loves Rust, and how we’d like to help](https://aws.amazon.com/blogs/opensource/why-aws-loves-rust-and-how-wed-like-to-help/). [Firecracker](https://github.com/firecracker-microvm/firecracker) (backend của AWS Lambda) hay các đóng góp cho [tokio](https://github.com/tokio-rs/tokio) là một trong những đóng góp hay cho thấy sự thành công của Rust. AWS chiêu mộ những contributor của Rust và Tokio, thành lập cả [AWS Rust team](https://aws.amazon.com/blogs/opensource/innovating-with-rust/) làm việc 100% trên các project Open Source này.
 
 Việc sử dụng Rust ngày càng tăng và
 [Microsoft joins Rust Foundation](https://cloudblogs.microsoft.com/opensource/2021/02/08/microsoft-joins-rust-foundation/)
@@ -145,7 +145,7 @@ Mặc dù có ít thư viện, Rust vẫn có nhiều crate và tool để giả
 - `serde`: là một crate giúp serialization và de-serialization Rust structures
 - `rayon`: program parallel computations, perform sequential calculations, provide a data-race free solution.
 - `tokio` là một event-driven, non-blocking I/O platform để viết các ứng dụng network asynchronous trên Rust. Tham khảo: [https://tokio.rs](https://tokio.rs/)
-- `diese`: safe, extensible ORM and Query Builder. Tham khảo: [https://diesel.rs](https://diesel.rs/)
+- `diesel`: safe, extensible ORM and Query Builder. Tham khảo: [https://diesel.rs](https://diesel.rs/)
 - `regex`: Tham khảo https://lib.rs/crates/regex
 - `DataFusion` extensible query execution framework, sử dụng [Apache Arrow](https://arrow.apache.org/) như là một in-memory format. DataFusion hỗ trợ cả SQL và DataFrame API để build logical query plans cũng như là query optimizer, parallel execution dựa trên partitioned data sources (CSV and Parquet). Tham khảo: [https://github.com/apache/arrow-datafusion](https://github.com/apache/arrow-datafusion), [arrow-rs](https://github.com/apache/arrow-rs)
 - `Ballista` theo mình tìm hiểu sơ là một Distributed Scheduler cho Apache Arrow và DataFusion. Chạy được trên Docker và Kubernetes như một Ballista cluster.

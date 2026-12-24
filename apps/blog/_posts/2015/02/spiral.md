@@ -24,7 +24,7 @@ Trong mô hình xoắn ốc, quy trình phát triển phần mềm được bi�
 
 ## Mô hình xoắn ốc cải tiến
 
-Mô hình xoắn ốc là cải tiến của mô hình tuần tự và mẫu thử, them vào phân tích rủi ro. Là quá trình lặp hướng mở rộng, hoàn thiện dần.
+Mô hình xoắn ốc là cải tiến của mô hình tuần tự và mẫu thử, thêm vào phân tích rủi ro. Là quá trình lặp hướng mở rộng, hoàn thiện dần.
 
 - Lập kế hoạch: xác lập vấn đề, tài nguyên, thời hạn
 - Phân tích rủi ro: xem xét mạo hiểm, tìm giải pháp
@@ -43,16 +43,16 @@ Mô hình xoắn ốc là cải tiến của mô hình tuần tự và mẫu th�
 - Cho phép thay đổi tuỳ theo yêu cầu cho mỗi vòng xoắn ốc
 - Nó được xem như là một mô hình tổng hợp của các mô hình khác. Không chỉ áp dụng cho phần mềm mà còn phải cho cả phần cứng
 - Một rủi ro nào đó không được giải quyết thì chấm dứt dự án
-- Các vòng tròn được lặp để đáp ưng được những thay đổi của người dùng
+- Các vòng tròn được lặp để đáp ứng được những thay đổi của người dùng
 - Kiểm soát rủi ro ở từng giai đoạn phát triển.
-- Đánh giá tri phí chính xác hơn các phương pháp khác
+- Đánh giá chi phí chính xác hơn các phương pháp khác
 
 ## Nhược điểm:
 
 - Phức tạp và không thích hợp với các dự án nhỏ và ít rủi ro.
 - Cần có kỹ năng tốt về phân tích rủi ro.
 - Yêu cầu thay đổi thường xuyên dẫn đến lặp vô hạn
-- Chưa được dùng rộng dãi như mô hình thác nước hay là mẫu.
+- Chưa được dùng rộng rãi như mô hình thác nước hay là mẫu.
 - Đòi hỏi năng lực quản lý
 
 ## Kết

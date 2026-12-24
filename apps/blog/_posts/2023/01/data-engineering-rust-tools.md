@@ -17,7 +17,7 @@ description: This blog post will provide an overview of the data engineering too
 
 Python is a popular language for data engineers, but it is not the most robust or secure. Data engineering is an essential part of modern software development, and Rust is an increasingly popular programming language for this task. Rust is an efficient language, providing fast computation and low-latency responses with a high level of safety and security. Additionally, it offers a unique set of features and capabilities that make it an ideal [choice for data engineering](https://blog.duyet.net/2021/11/rust-data-engineering.html) ?!.
 
-Rust also now offers more and more of libraries and frameworks for data engineering. These libraries provide a variety of features and tools, such as data analysis, data visualization, and machine learning, which can make data engineering easier and more efficient.
+Rust also now offers more and more libraries and frameworks for data engineering. These libraries provide a variety of features and tools, such as data analysis, data visualization, and machine learning, which can make data engineering easier and more efficient.
 
 This blog post will provide an overview of the data engineering tools available in Rust, their advantages and benefits, as well as a discussion on why Rust is a great choice for data engineering.
 
@@ -123,7 +123,7 @@ A high-performance observability data pipeline for pulling system data (logs, me
 
 [Vector](https://github.com/vectordotdev/vector) is an end-to-end observability data pipeline that puts you in control. It offers high-performance collection, transformation, and routing of your logs, metrics, and traces to any vendor you choose. Vector helps reduce costs, enrich data, and ensure data security. It is up to 10 times faster than other solutions and is open source.
 
-Vector can be deployed as many topologies to collect and forward data: Distributed, Centralized or Stream based.
+Vector can be deployed in many topologies to collect and forward data: Distributed, Centralized or Stream based.
 
 ![Vector](/media/2023/01/data-engineering-rust-tools/vector-2.png)
 
@@ -200,7 +200,7 @@ Here is the architecture of [Databend](https://github.com/datafuselabs/databend)
 
 [SurrealDB](https://github.com/surrealdb/surrealdb) is a cloud native database for web, mobile, serverless, Jamstack, backend, and traditional apps. It simplifies your database & API stack, removing server-side components and allowing you to build secure, performant apps faster & cheaper. Features include SQL querying, GraphQL, ACID transactions, WebSocket connections, structured/unstructured data, graph querying, full-text indexing, geospatial querying & row-by-row permissions access. Can run as single server or distributed mode.
 
-![Databend](/media/2023/01/data-engineering-rust-tools/surrealdb.png)
+![SurrealDB](/media/2023/01/data-engineering-rust-tools/surrealdb.png)
 
 View the [features](https://surrealdb.com/features), the latest [releases](https://surrealdb.com/releases), the product [roadmap](https://surrealdb.com/roadmap), and [documentation](https://surrealdb.com/docs).
 

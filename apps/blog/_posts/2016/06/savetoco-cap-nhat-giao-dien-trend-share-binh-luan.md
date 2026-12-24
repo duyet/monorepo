@@ -15,7 +15,7 @@ description: saveto.co vừa cập nhật hệ thống, nâng cấp một ít gi
 
 [![](https://3.bp.blogspot.com/-m5O1aeEL_Uc/V3VJ-QDKyFI/AAAAAAAAYps/m4jpG6hycrUqacjFRntOCKsbiJK_AcZDQCLcB/s1600/saveto-update-1.png)](https://blog.duyet.net/2016/06/savetoco-cap-nhat-giao-dien-trend-share-binh-luan.html)
 
-Ngoài ra, saveto còn giới thiệu mục trend mới, có phép thống kê theo tag. Truy cập tại đây: [https://saveto.co/trend](https://saveto.co/trend)
+Ngoài ra, saveto còn giới thiệu mục trend mới, cho phép thống kê theo tag. Truy cập tại đây: [https://saveto.co/trend](https://saveto.co/trend)
 
 [![](https://1.bp.blogspot.com/-PsdhBqdVnZg/V3VKUU6i1BI/AAAAAAAAYp0/kimb3g78WUsLkNjM0eGkM3sT2ra2yZ4XQCLcB/s1600/saveto-update-2.png)](https://1.bp.blogspot.com/-PsdhBqdVnZg/V3VKUU6i1BI/AAAAAAAAYp0/kimb3g78WUsLkNjM0eGkM3sT2ra2yZ4XQCLcB/s1600/saveto-update-2.png)
 

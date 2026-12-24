@@ -69,7 +69,7 @@ Mình cũng hay dùng nhất nữa là chương trình nano để sửa nhanh c�
 
 ## In file
 
-Để in một file, dùng lệnh `lpr <tên_file>`. Chú ý là bạn phải có một số daemon hoạt động để quản lý máy in. Thông thường đây là các cup (chủ yếu là UNIX Printing System) có thể sử dụng cho tất cả các phân phối chính.
+Để in một file, dùng lệnh `lpr <tên_file>`. Chú ý là bạn phải có một số daemon hoạt động để quản lý máy in. Thông thường đây là CUPS (Common UNIX Printing System) có thể sử dụng cho tất cả các phân phối chính.
 
 Để loại bỏ file khỏi hàng đợi ở máy in (bạn có thể lên danh sách hàng đợi bằng lệnh lpq), sử dụng câu lệnh `lprm <tên_file>`.
 
@@ -100,7 +100,7 @@ Tức là lệnh `man mkdir` in ra cái gì, thì tail bắt lấy rồi in ra c
 
 ## Hiển thị tiến trình trong hệ thống Linux
 
-Một trong những công việc cần thiết khi quản trị hệ thống Linux đó là kiểm soát các tiến trình hiện đang chạy. Khi đã biết được những tiến trình nào đang chạy bạn có thể tắt những tiến trình gây giảm tốc độ của hệ thống. Ngoài ra, thông tin về những tiến trình hệ thống cho chúng ta biết nên tắt nhưng tiến trình làm cho hệ thống vận hành không ổn định. Do đó việc biết được những tiến trình nào đang chạy trên hệ thống rất quan trọng. Linux hỗ trợ nhiều phương pháp kiểm tra tiến trình, một trong số đó là sử dụng lệnh ps. Khi sử dụng lệnh này mọi thông tin về những tiến trình đang chạy sẽ được hiển thị. Bạn chỉ cần nhập cú pháp lệnh sau vào cửa sổ terminal:
+Một trong những công việc cần thiết khi quản trị hệ thống Linux đó là kiểm soát các tiến trình hiện đang chạy. Khi đã biết được những tiến trình nào đang chạy bạn có thể tắt những tiến trình gây giảm tốc độ của hệ thống. Ngoài ra, thông tin về những tiến trình hệ thống cho chúng ta biết nên tắt những tiến trình làm cho hệ thống vận hành không ổn định. Do đó việc biết được những tiến trình nào đang chạy trên hệ thống rất quan trọng. Linux hỗ trợ nhiều phương pháp kiểm tra tiến trình, một trong số đó là sử dụng lệnh ps. Khi sử dụng lệnh này mọi thông tin về những tiến trình đang chạy sẽ được hiển thị. Bạn chỉ cần nhập cú pháp lệnh sau vào cửa sổ terminal:
 
 ```bash
 $ ps aux | less
@@ -116,7 +116,7 @@ Hoặc bạn có thể sử dụng lệnh top để xem những tiến trình đ
 
 ## Theo dõi Average CPU Load và Disk Activity
 
-Nếu là một quản trị viên hệ thống Linux, bạn cần phải biết phương pháp duy trì một sự cân bằng hợp lý trong quá trình tải đầu vào và đầu ra giữa các ổ đĩa vật lý. Bạn có thể thay đổi cấu hình hệ thống để thực hiện tác vụ này. Tuy nhiên có một phương pháp đơn giản hơn rất nhiều đó là sử dụng lệnh isostat để quản lý hệ thống thiết bị tải đầu vào và đầu ra trong Linux bằng cách theo dõi thời gian hoạt động và tốc độ truyền trung bình của những thiết bị này. Lệnh này sẽ thông báo thông tin của CPU (Central Processing Unit), thông tin đầu vào và đầu ra cho những thiết bị, phân vùng và hệ thống file mạng (NFS).
+Nếu là một quản trị viên hệ thống Linux, bạn cần phải biết phương pháp duy trì một sự cân bằng hợp lý trong quá trình tải đầu vào và đầu ra giữa các ổ đĩa vật lý. Bạn có thể thay đổi cấu hình hệ thống để thực hiện tác vụ này. Tuy nhiên có một phương pháp đơn giản hơn rất nhiều đó là sử dụng lệnh iostat để quản lý hệ thống thiết bị tải đầu vào và đầu ra trong Linux bằng cách theo dõi thời gian hoạt động và tốc độ truyền trung bình của những thiết bị này. Lệnh này sẽ thông báo thông tin của CPU (Central Processing Unit), thông tin đầu vào và đầu ra cho những thiết bị, phân vùng và hệ thống file mạng (NFS).
 
 Để lấy thông tin thư mục NFS bạn hãy sử dụng lệnh sau:
 
@@ -130,7 +130,7 @@ Kiểm tra Memory Map của các tiến trình trong Linux
 $ free
 ```
 
-Sau khi chạy lệnh này bạn sẽ thấy tổng dung lượng đã chiếm dụng và chưa chiếm dụng của bộ nhớ vật lý và tổng dung lượng bộ nhớ trong hệ thống. Ngoài ra nó còn hiển thị thông tin bộ nhớ đệm mà các nhân sử dụng.
+Sau khi chạy lệnh này bạn sẽ thấy tổng dung lượng đã chiếm dụng và chưa chiếm dụng của bộ nhớ vật lý và tổng dung lượng bộ nhớ trong hệ thống. Ngoài ra nó còn hiển thị thông tin bộ nhớ đệm mà kernel sử dụng.
 
 ## Kiểm soát hành vi hệ thống, phần cứng và thông tin hệ thống trong Linux
 
@@ -166,17 +166,17 @@ Khi đó thông tin về đĩa cứng của hệ thống sẽ được hiển th
 
 - Ngừng một dịch vụ hay ứng dụng, dùng lệnh `kill <PID>`.
 
-- `top`: hoạt động khá giống như Task Manager trong Windows. Nó đưa ra thông tin về tất cả tài nguyên hệ thống, các tiến trình đang chạy, tốc độ load trung bình… Lệnh top -d <delay> thiết lập khoảng thời gian làm tươi lại hệ thống. Bạn có thể đặt bất kỳ giá trị nào, từ .1 (tức 10 mili giây) tới 100 (tức 100 giây) hoặc thậm chí lớn hơn.
+- `top`: hoạt động khá giống như Task Manager trong Windows. Nó đưa ra thông tin về tất cả tài nguyên hệ thống, các tiến trình đang chạy, tốc độ load trung bình… Lệnh top -d <delay> thiết lập khoảng thời gian làm tươi lại hệ thống. Bạn có thể đặt bất kỳ giá trị nào, từ .1 (tức 100 mili giây) tới 100 (tức 100 giây) hoặc thậm chí lớn hơn.
 
-- `uptime`: thể hiện thời gian của hệ thống và tốc độ load trung bình trong khoảng thời gian đó, trước đây là 5 phút và 15 phút.
+- `uptime`: thể hiện thời gian của hệ thống và tốc độ load trung bình trong 1, 5 và 15 phút gần đây.
 
 - `free`: hiển thị thông tin trên bộ nhớ hệ thống.
 
-- `ifconfig <tên interface>`: để xem thông tin chi tiết về các giao diện mạng; thông thường giao diện mạng ethernet có tên là eth(). **Lưu ý**: `ifconfig` đã lỗi thời, hãy dùng `ip` command thay thế (ví dụ: `ip addr show`).
+- `ifconfig <tên interface>`: để xem thông tin chi tiết về các giao diện mạng; thông thường giao diện mạng ethernet có tên là eth0. **Lưu ý**: `ifconfig` đã lỗi thời, hãy dùng `ip` command thay thế (ví dụ: `ip addr show`).
 
 - `passwd`: cho phép bạn thay đổi mật khẩu (passwd người_dùng_sở_hữu_mật_khẩu hoặc tên người dùng khác nếu bạn đăng nhập hệ thống với vai trò root).
 
-- `useradd`: cho phép bạn thêm người dùng mới (xem thê man useradd).
+- `useradd`: cho phép bạn thêm người dùng mới (xem thêm man useradd).
 
 - `rlogin`: dùng để điều khiển hoặc thao tác lệnh trên một máy khác. **Lưu ý**: `rlogin` đã bị ngừng sử dụng và không an toàn, hãy dùng `ssh` thay thế.
 

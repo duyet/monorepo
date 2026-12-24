@@ -13,7 +13,7 @@ category: Machine Learning
 description: Cài đặt Tensorflow
 ---
 
-[Tensorflow](http://tensorflow.org/) - thư viện nguồn mở Machine Learning, xử theo mô hình data flow, có nhiều bài giới thiệu về Tensorflow rồi. Ban đầu được thiết kế để nghiên cứu tại phòng lab Google Brain cho các dự án Machine Learning.
+[Tensorflow](http://tensorflow.org/) - thư viện nguồn mở Machine Learning, xử lý theo mô hình data flow, có nhiều bài giới thiệu về Tensorflow rồi. Ban đầu được thiết kế để nghiên cứu tại phòng lab Google Brain cho các dự án Machine Learning.
 
 > **Lưu ý:** Bài viết từ năm 2016 về TensorFlow 0.6.0. Phiên bản hiện tại là TensorFlow 2.x với cách cài đặt và API hoàn toàn khác. Vui lòng tham khảo [tài liệu chính thức](https://www.tensorflow.org/install) cho hướng dẫn cài đặt mới nhất.
 
@@ -23,7 +23,7 @@ Tensorflow được viết bằng C++ và Python. Có nhiều cách để cài �
 
 ## Yêu cầu hệ thống
 
-- Tensorflow hỗ trợ Python 2.7 và Python 3.3+, do tôi dùng Ubuntu lên Python được cài đặt sẵn.
+- Tensorflow hỗ trợ Python 2.7 và Python 3.3+, do tôi dùng Ubuntu nên Python được cài đặt sẵn.
 - Bản Tensorflow GPU cần cài đặt Cuda Toolkit 7.0 và cuDNN v2. Xem hướng dẫn cài [tại đây](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/g3doc/get_started/os_setup.md#optional-install-cuda-gpus-on-linux).
 
 ## Cài thông qua pip

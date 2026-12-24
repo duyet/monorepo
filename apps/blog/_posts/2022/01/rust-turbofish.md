@@ -116,7 +116,7 @@ Hơi bựa nhưng nó vẫn thỏa quy tắc của turbofish. Một ví dụ kh�
 std::collections::HashSet::<u8>::with_capacity(10)
 ```
 
-Ta đang tạo một `Hashset` với 10 phần tử, bởi vì `Hashset` struct có định nghĩa như sau
+Ta đang tạo một `HashSet` với 10 phần tử, bởi vì `HashSet` struct có định nghĩa như sau
 
 ```rust
 pub struct HashSet<T, S = RandomState> { /* fields omitted */ }

@@ -9,17 +9,17 @@ tags:
 slug: /2021/09/podman
 thumbnail: https://podman.io/images/podman.svg
 description: >
-  I'm looking for some of alternatives for Docker. Currently, there are a 
-  few of container technologies which are Docker’s most direct competitors, 
+  I'm looking for some alternatives for Docker. Currently, there are a 
+  few container technologies which are Docker’s most direct competitors, 
   such as rkt, Podman, containerd, ...
 ---
 
 I'm looking for some alternatives for Docker. Currently, there are a
-few of container technologies which are Docker's most direct competitors,
+few container technologies which are Docker's most direct competitors,
 such as rkt, Podman, containerd, ...
 
-I found that Podman just [release the v3.3.0](https://twitter.com/Podman_io/status/1432800271873323010)
-that supporting for non-Linux machines, checkpoint/restore, and more.
+I found that Podman just [released the v3.3.0](https://twitter.com/Podman_io/status/1432800271873323010)
+with support for non-Linux machines, checkpoint/restore, and more.
 It's performing much the same role as the Docker engine.
 The Podman CLI is the same as Docker CLI. You can simply alias the Docker CLI, `alias docker=podman`.
 
@@ -39,7 +39,7 @@ This is just a note if you want to try it on your Mac.
 brew install podman
 ```
 
-2. Initial the Machine for Podman to run from:
+2. Initialize the Machine for Podman to run from:
 
 ```bash
 podman machine init
@@ -51,14 +51,14 @@ podman machine init
 podman machine start
 ```
 
-4. (Optional) Make the alias as I mention before
+4. (Optional) Make the alias as I mentioned before
 
 ```bash
 alias docker=podman
 ```
 
-5. Some configuration to make it work as the same with Docker engine. Although Docker and Podman CLI commands are similar,
-   but there are a few issues behind the scenes might hit.
+5. Some configuration to make it work the same as the Docker engine. Although Docker and Podman CLI commands are similar,
+   there are a few issues behind the scenes that might hit.
 
 ```bash
 podman machine ssh
@@ -96,8 +96,8 @@ and it is a powerful container image for running OCI containers.
 And I believe it has not worked perfectly out of the box, Podman still has a few bugs compared with Docker,
 but why don't you give it a try to experiment on it.
 
-Anw, you might can try Podman quickly by go to [this url](https://www.katacoda.com/courses/containers-without-docker/running-containers-with-podman)
-by Katacode, which offers an interactive environment directly in your browser.
+Anw, you can try Podman quickly by going to [this url](https://www.katacoda.com/courses/containers-without-docker/running-containers-with-podman)
+by Katacoda, which offers an interactive environment directly in your browser.
 
 # References
 

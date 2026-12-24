@@ -15,7 +15,7 @@ description: Trong bài này, mình sẽ hướng dẫn sử dụng OpenCV để
 
 Trong bài này, mình sẽ hướng dẫn sử dụng OpenCV để nhận diện xe hơi trong ảnh (video frame) với [đặc trưng haar](https://en.wikipedia.org/wiki/Haar-like_features), sử dụng file mô hình đã được trained.
 
-Bài viết chỉ giúp hình dung code trên Opencv chứ không đi sâu vào thuật toán. Trong bài này mình sẽ hướng dẫn cách build/install opencv trên Ubuntu, một chương trình đơn giản detect 1 vùng ảnh, phân loại đó có phải xe hơi hay không và vẽ 1 hình chữ nhật đánh dấu.
+Bài viết chỉ giúp hình dung code trên OpenCV chứ không đi sâu vào thuật toán. Trong bài này mình sẽ hướng dẫn cách build/install opencv trên Ubuntu, một chương trình đơn giản detect 1 vùng ảnh, phân loại đó có phải xe hơi hay không và vẽ 1 hình chữ nhật đánh dấu.
 
 ## Cài đặt OpenCV trên Ubuntu
 

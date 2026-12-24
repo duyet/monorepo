@@ -26,6 +26,6 @@ Cuối cùng mục tiêu trong năm tiếp theo là hoàn thành mục tiêu nă
 - Tự tin hơn. Rất rất nhiều lần mình bỏ qua các cơ hội do chưa tự tin vào năng lực bản thân.
 - Học nhiều hơn, biết nhiều hơn, chuyên sâu hơn.
 - Tiền bạc và các mối quan hệ vẫn sẽ là kim chỉ nam.
-- Chắc chắn phải học lại tiếng Anh và có một cái bằng lọng lưng
+- Chắc chắn phải học lại tiếng Anh và có một cái bằng lận lưng
 
 Chúc mọi người năm mới nhiều niềm vui, Try hard and Happy new year!!

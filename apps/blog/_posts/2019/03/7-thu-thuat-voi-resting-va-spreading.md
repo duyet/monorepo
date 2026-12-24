@@ -28,7 +28,7 @@ userWithPass //=> { id: 100, name: 'Howard Moon', password: 'Password!' }
 
 # 2. Merge Objects
 
-Merge 2 objects vào 1 objects
+Merge 2 objects vào 1 object
 
 ```js
 const part1 = { id: 100, name: 'Howard Moon' }
@@ -59,7 +59,7 @@ const user = {
   password: 'Password!',
 }
 
-noPassword(user) //=> { id: 100, name: 'Howard moon' }
+noPassword(user) //=> { id: 100, name: 'Howard Moon' }
 ```
 
 # 4. Loại bỏ thuộc tính linh động (Dynamically Exclude Properties)
@@ -89,7 +89,7 @@ removeId(user1) //=> { name: 'Howard Moon', password: 'Password!' }
 
 # 5. Sắp xếp loại thứ tự các thuộc tính (Organize Properties)
 
-Đưa id lên vị trí đầu tiền
+Đưa id lên vị trí đầu tiên
 
 ```js
 const user3 = {
@@ -148,7 +148,7 @@ const user = {
   name: 'Bob Fossil',
 }
 
-renamed(user) //=> { id: 5000, name: 'Bob Fossil' }
+renamed(user) //=> { id: 500, name: 'Bob Fossil' }
 ```
 
 # Tham khảo

@@ -121,7 +121,7 @@ From experience, we have learned to note and infer several things from graphs li
 - Something during this flat-lined period is causing executors to die and be replaced.
 
 Putting all of this information together, we conclude that the issue here was one of a "hot potato" task inducing [garbage collection stalls](http://en.wikipedia.org/wiki/Garbage_collection_%28computer_science%29#Disadvantages) (and subsequent deaths) in executors that attempted to perform it.
-This is a common occurrence when [key skew](http://www.cs.cmu.edu/%7Ekair/papers/bala.pdf) causes one or a few tasks in a distributed program to be too large (relative to the amount of memory that has been allocated to the the executors attempting to process them). The study of skew in MapReduce systems dates back to the [earliest days of MapReduce at Google](http://static.googleusercontent.com/media/research.google.com/en/us/pubs/archive/32721.pdf), and it is one of the most common causes of mysterious Spark-job-degradation-or-death that we observe today.
+This is a common occurrence when [key skew](http://www.cs.cmu.edu/%7Ekair/papers/bala.pdf) causes one or a few tasks in a distributed program to be too large (relative to the amount of memory that has been allocated to the executors attempting to process them). The study of skew in MapReduce systems dates back to the [earliest days of MapReduce at Google](http://static.googleusercontent.com/media/research.google.com/en/us/pubs/archive/32721.pdf), and it is one of the most common causes of mysterious Spark-job-degradation-or-death that we observe today.
 
 ## grafana-spark-dashboards {#grafana-spark-dashboards}
 
@@ -142,6 +142,6 @@ Though the [grafana-spark-dashboards](https://github.com/hammerlab/grafana-spark
 
 In addition, supporting other time series database or metrics collection servers (e.g. [StatsD](https://github.com/apache/spark/pull/4574), [InfluxDB](http://influxdb.com/), [OpenTSDB](http://opentsdb.net/)) would open up more avenues for users to monitor Spark at scale.
 
-Thanks to [Kostas Sakellis](https://github.com/ksakellis) @ Cloudera, [Andrew Johnson](https://github.com/ajsquared) @ Etsy, [Abe Stanway](https://github.com/astanway), and [Torkel Ödegaard](https://github.com/torkelo) of Grafana/Raintank for their input though this process, and to the Spark team for [many](https://github.com/apache/spark/pull/4212)[recent](https://github.com/apache/spark/pull/4213)[MetricsSystem-related](https://github.com/apache/spark/pull/4218)[code reviews](https://github.com/apache/spark/pull/4571).
+Thanks to [Kostas Sakellis](https://github.com/ksakellis) @ Cloudera, [Andrew Johnson](https://github.com/ajsquared) @ Etsy, [Abe Stanway](https://github.com/astanway), and [Torkel Ödegaard](https://github.com/torkelo) of Grafana/Raintank for their input through this process, and to the Spark team for [many](https://github.com/apache/spark/pull/4212)[recent](https://github.com/apache/spark/pull/4213)[MetricsSystem-related](https://github.com/apache/spark/pull/4218)[code reviews](https://github.com/apache/spark/pull/4571).
 
 [http://www.hammerlab.org/2015/02/27/monitoring-spark-with-graphite-and-grafana/ ](http://www.hammerlab.org/2015/02/27/monitoring-spark-with-graphite-and-grafana/)

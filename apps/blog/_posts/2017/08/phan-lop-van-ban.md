@@ -21,23 +21,23 @@ Các ứng dụng của phân lớp văn bản thường rất đa dạng như: 
 
 Sau mình sẽ giới thiệu vài nét rất tổng quát các bước để có thể phân lớp văn bản, một số kỹ thuật thường sử dụng, các thư viện, đưa ra từ khóa để tự tìm hiểu thêm và chi tiết ở các bài viết khác.
 
-Note: Đối tượng bài viết những ai đang tìm hiểu về NLP và Machine Learning. Mình sử dụng Python và R. Những điều mình viết có thể không được chính xác 100%, vậy những ai chuyên gia trong lĩnh vực này có thể giúp mình correct bài viết nhé.
+Note: Đối tượng bài viết là những ai đang tìm hiểu về NLP và Machine Learning. Mình sử dụng Python và R. Những điều mình viết có thể không được chính xác 100%, vậy những ai chuyên gia trong lĩnh vực này có thể giúp mình correct bài viết nhé.
 
 ## Quy trình tổng quát
 
 Việc phân lớp về cơ bản có thể có nhiều kỹ thuật, tổng quát đều thực hiện các bước sau:
 
-- **Tiền xử lý văn bản:** lọc bỏ dấu câu, chính tả, kỹ tự lỗi, ...
+- **Tiền xử lý văn bản:** lọc bỏ dấu câu, chính tả, ký tự lỗi, ...
 - **Biểu diễn văn bản** dưới dạng **vector** (thường gọi là mô hình hóa văn bản, vector hóa văn bản), thường phải làm các công việc như sau:
 
 - Tách từ (tokenizer, n-gram, ...; tiếng việt có thư viện [vnTokenizer](http://mim.hus.vnu.edu.vn/phuonglh/softwares/vnTokenizer) khá nổi tiếng), lọc bỏ stopwords (những từ xuất hiện nhiều nhưng không mang nhiều ý nghĩa (_a, the, in, of, ...; thì, là, nên, ..._).
 - Vector hóa văn bản (feature vector): sử dụng các kỹ thuật như [Bag of Words](https://en.wikipedia.org/wiki/Bag-of-words_model), [TF-IDF](https://en.wikipedia.org/wiki/Tf%E2%80%93idf), ...  
-  Số chiều của vector này bằng số từ được token (có thể lên tới 100.000 hay 10.000.00 chiều), đây của là một problem của feature vector, để giải quyết có thể sử dụng các kỹ thuật PCA, SVD, ...
+  Số chiều của vector này bằng số từ được token (có thể lên tới 100.000 hay 10.000.000 chiều), đây là một problem của feature vector, để giải quyết có thể sử dụng các kỹ thuật PCA, SVD, ...
 
-- **Phân lớp văn bản sau** sau khi văn bản được vector hóa, bước này ta chọn một mô hình, thuật toán ML phân lớp ([SVM](http://scikit-learn.org/stable/modules/svm.html), [CNN text classifier](https://github.com/dennybritz/cnn-text-classification-tf), [Native-Bayes](http://scikit-learn.org/stable/modules/naive_bayes.html), [Decision Trees](http://scikit-learn.org/stable/modules/tree.html), [K-means](http://scikit-learn.org/stable/modules/clustering.html), [LDA - topic clustering](http://scikit-learn.org/stable/modules/generated/sklearn.decomposition.LatentDirichletAllocation.html), ...). Bước này bao gồm:
+- **Phân lớp văn bản** sau khi văn bản được vector hóa, bước này ta chọn một mô hình, thuật toán ML phân lớp ([SVM](http://scikit-learn.org/stable/modules/svm.html), [CNN text classifier](https://github.com/dennybritz/cnn-text-classification-tf), [Naive-Bayes](http://scikit-learn.org/stable/modules/naive_bayes.html), [Decision Trees](http://scikit-learn.org/stable/modules/tree.html), [K-means](http://scikit-learn.org/stable/modules/clustering.html), [LDA - topic clustering](http://scikit-learn.org/stable/modules/generated/sklearn.decomposition.LatentDirichletAllocation.html), ...). Bước này bao gồm:
 
 - **Train** và **Evaluate** mô hình: chia dữ liệu thành 2 tập train và test để đánh giá mô hình.
-- Thử, thay đổi mô hình, tham số và đánh giá, đến khi nào được kết quả tối ưu, gọi là m*odel selection*.
+- Thử, thay đổi mô hình, tham số và đánh giá, đến khi nào được kết quả tối ưu, gọi là *model selection*.
 - Việc đánh giá mô hình có thể sử dụng: [ROC Curve](https://en.wikipedia.org/wiki/Receiver_operating_characteristic), [Precision/Recall](https://en.wikipedia.org/wiki/Precision_and_recall), [Lift](<https://en.wikipedia.org/wiki/Lift_(data_mining)>), ...
 
 - **Deploy**.

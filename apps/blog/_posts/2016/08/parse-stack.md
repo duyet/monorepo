@@ -29,7 +29,7 @@ cd parse-stack
 npm install
 ```
 
-2. Install MongoDB or simply by
+2. Install MongoDB, or simply run:
 
 ```bash
 npm install -g mongodb-runner
@@ -44,7 +44,7 @@ npm start
 
 ## Using it
 
-- Access to endpoint
+- Access the endpoints
 
 - Parse API: http://localhost:8080/parse
 - Parse Dashboard: http://localhost:8080/dashboard

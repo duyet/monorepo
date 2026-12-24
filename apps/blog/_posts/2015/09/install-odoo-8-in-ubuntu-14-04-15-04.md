@@ -13,7 +13,7 @@ category: Linux
 description: Cài đặt Odoo trên Ubuntu 14.04/15.04
 ---
 
-You can simply [download](https://www.odoo.com/page/download) a .deb (for Debian/Ubuntu type systems) or a. rpm (Redhat/CentOS) package of OpenERP and install that. Unfortunately that approach doesn’t provide us (Libertus Solutions) with enough fine-grained control over where things get installed, and it restricts our flexibility to modify & customise, hence I prefer to do it a slightly more manual way (this install process below should only take about 10-15 minutes once the host machine has been built).
+You can simply [download](https://www.odoo.com/page/download) a .deb (for Debian/Ubuntu type systems) or a .rpm (Redhat/CentOS) package of OpenERP and install that. Unfortunately that approach doesn’t provide us (Libertus Solutions) with enough fine-grained control over where things get installed, and it restricts our flexibility to modify & customise, hence I prefer to do it a slightly more manual way (this install process below should only take about 10-15 minutes once the host machine has been built).
 
 # Step 1. Create the Odoo user that will own and run the application
 
@@ -22,7 +22,7 @@ sudo adduser --system --home=/opt/odoo --group odoo
 ```
 
 - This is a **"system"** user. It is there to own and run the application, it isn’t supposed to be a person type user with a login etc.
-- I"ve specified a **"home"** of `/opt/odoo`, this is where the OpenERP server code will reside and is created automatically by the command above.
+- I've specified a **"home"** of `/opt/odoo`, this is where the OpenERP server code will reside and is created automatically by the command above.
 
 Note: How to run the Odoo server as the odoo system user from the command line if it has no shell. `bash sudo su - odoo -s /bin/bash`
 
@@ -135,7 +135,7 @@ Otherwise simply enter CTL+C to stop the server and then exit to leave the opene
 
 For the final step we need to install a script which will be used to start-up and shut down the server automatically and also run the application as the correct user. There is a script you can use in `/opt/odoo/debian/init` but this will need a few small modifications to work with the system installed the way I have described above. Here’s a link to the one I’ve already modified for Odoo version 8.
 
-TD;DR:
+TL;DR:
 
 ```
 sudo cp /opt/odoo/debian/init /etc/init.d/odoo-server
@@ -203,7 +203,7 @@ sudo update-rc.d odoo-server defaults
 
 ```
 
-You can now try rebooting you server if you like. Odoo should be running by the time you log back in.
+You can now try rebooting your server if you like. Odoo should be running by the time you log back in.
 
 If you type `ps aux | grep odoo` you should see a line similar to this:
 

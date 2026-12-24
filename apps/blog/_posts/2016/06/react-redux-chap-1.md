@@ -16,7 +16,7 @@ Mình sẽ dành 1 chuỗi bài để viết về [React](https://facebook.githu
 
 [![](https://3.bp.blogspot.com/-BE6HQe1NzmM/V2rk2jjMk8I/AAAAAAAAYAs/7yUcpn2MzPIWPTxqZ6eZ3S84OHd5opEOwCK4B/s400/React%2B1.0.png)](https://blog.duyet.net/2016/06/react-redux-chap-1.html)
 
-Một số kiến thức cần nằm trước
+Một số kiến thức cần nắm trước
 
 - Node.js, NPM
 - Sails.js: Xem lại bài [giới thiệu Sails.js](https://blog.duyet.net/2015/08/gioi-thieu-sailsjs-framework.html#.V2q8nYN97nU)
@@ -28,7 +28,7 @@ Một số kiến thức cần nằm trước
 React.JS là một thư viện Javascript dùng để xây dựng giao diện người dùng. React được ví như phần View của mô hình MVC.
 React được xây dựng xung quanh các Component, chứ không dùng template như các framework khác.
 
-Bạn có thể tạo ra một component bằng các gọi phương thức createClass của đối tượng React.
+Bạn có thể tạo ra một component bằng cách gọi phương thức createClass của đối tượng React.
 
 ```jsx
 var HelloMessage = React.createClass({
@@ -51,11 +51,11 @@ JSX render sẽ mô tả rõ nhất về những gì sẽ được hiển thị 
 
 ## Props & State
 
-Hai thuộc tính quan trọng của một React Component là Props và State. Sự khác biệt giữa hai kiểu thì hơi khó khăn để hiểu ngay từ ban đầu, ít nhất là về mặt khái niêm. Nhưng một khi bạn bắt đầu code, bạn sẽ nhanh chóng tách biệt được hai loại.
+Hai thuộc tính quan trọng của một React Component là Props và State. Sự khác biệt giữa hai kiểu thì hơi khó khăn để hiểu ngay từ ban đầu, ít nhất là về mặt khái niệm. Nhưng một khi bạn bắt đầu code, bạn sẽ nhanh chóng tách biệt được hai loại.
 
 ![](https://3.bp.blogspot.com/-FHsVtE24scg/V2rmbUfJytI/AAAAAAAAYBA/yGNf4ZsC2S46HVyteDYaqlsr7VA-TGslgCK4B/s400/screencapture-aeflash-com-imgs-data_flow2-svg-1466623529000.png)
 
-- State biểu diễn "trạng thải" của Component, state là private và chỉ có thể được thay đổi bên trong bản thân component.
+- State biểu diễn "trạng thái" của Component, state là private và chỉ có thể được thay đổi bên trong bản thân component.
 - Props thì mang tính external, và không bị kiểm soát bởi bản thân component. Nó được truyền từ component cao hơn theo phân cấp, hay có thể hiểu đơn giản là truyền từ component cha xuống component con. Ở ví dụ trên `<HelloMessage name="Duyệt" />` thì `name` là một props.
 
 State thay đổi, còn Props thì read-only trong mỗi Components. Chúng ta sẽ đi rõ ở các phần sau.

@@ -120,9 +120,9 @@ SELECT COLUMNS('URL.*ID') APPLY(toString) APPLY(length) APPLY(max) FROM hits;
 
 # Select from multiple tables
 
-[`merge()`](https://clickhouse.com/docs/en/sql-reference/table-functions/merge) create a temporary [Merge](https://clickhouse.com/docs/en/engines/table-engines/special/merge) table with structure is taken from the first table encountered that matches the regular expression.
+[`merge()`](https://clickhouse.com/docs/en/sql-reference/table-functions/merge) creates a temporary [Merge](https://clickhouse.com/docs/en/engines/table-engines/special/merge) table whose structure is taken from the first table encountered that matches the regular expression.
 
-When upgrading ClickHouse usually rename system table if schema changed in a new release: `system.query_log`, `system.query_log_0`, `system.query_log_1`, ... The query below help querying from all them:
+When upgrading, ClickHouse usually renames the system table if the schema changed in a new release: `system.query_log`, `system.query_log_0`, `system.query_log_1`, ... The query below helps query all of them:
 
 ```sql
 SELECT * FROM merge(system, '^query_log')

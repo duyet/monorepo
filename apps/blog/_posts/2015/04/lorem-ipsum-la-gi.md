@@ -15,11 +15,11 @@ Nếu bạn là người quen với việc thiết kế web, chắc chắn khôn
 
 ## Lorem Ipsum là gì?
 
-Lorem ipsum là dạng chữ mẫu được sử dụng trong ngành in ấn từ những năm 1500. Nó dần trở lên phổ biến kể từ những năm 1960 và cho đến ngày nay, hầu hết những giao diện và các phần mềm máy tính đều sử dụng Lorem Ipsum là chữ mẫu.
+Lorem ipsum là dạng chữ mẫu được sử dụng trong ngành in ấn từ những năm 1500. Nó dần trở nên phổ biến kể từ những năm 1960 và cho đến ngày nay, hầu hết những giao diện và các phần mềm máy tính đều sử dụng Lorem Ipsum là chữ mẫu.
 
 Thực chất Lorem Ipsum không phải là dòng chữ vô nghĩa được tạo ra một cách ngẫu nhiên, mà theo những nghiên cứu gần đây, người ta tin rằng nó được bắt nguồn từ một bài văn cổ đại, có niên đại khoảng 45 năm trước công nguyên.
 
-Nhưng cho dù hư thực thế nào đi chăng nữa, nhưng công dụng của nó trong việc thiết kế web là hiển nhiên. Người ta có thói quen hay bị cuốn hút vào những gì đọc được, đây là điều mà những người thiết kế giao diện không muốn. Họ muốn khách hàng tập trung hơn vào màu sắc, bố cục, các chi tiết khác hơn là chữ viết. Bởi vì trong việc thiết kế giao diện, ngoài những phần có bố cục hình ảnh, cũng sẽ phải có những phần sau này người dùng phải thêm chữ vào. Nếu cứ thêm dòng chữ "nội dung ở đây, nội dung ở đây, nội dung ở đây" lập đi lập lại. Về mặt thẩm mỹ nó không đẹp và về phương diện muốn người đọc tập trung hơn vào bố cục cũng không đặt.
+Nhưng cho dù hư thực thế nào đi chăng nữa, công dụng của nó trong việc thiết kế web là hiển nhiên. Người ta có thói quen hay bị cuốn hút vào những gì đọc được, đây là điều mà những người thiết kế giao diện không muốn. Họ muốn khách hàng tập trung hơn vào màu sắc, bố cục, các chi tiết khác hơn là chữ viết. Bởi vì trong việc thiết kế giao diện, ngoài những phần có bố cục hình ảnh, cũng sẽ phải có những phần sau này người dùng phải thêm chữ vào. Nếu cứ thêm dòng chữ "nội dung ở đây, nội dung ở đây, nội dung ở đây" lặp đi lặp lại. Về mặt thẩm mỹ nó không đẹp và về phương diện muốn người đọc tập trung hơn vào bố cục cũng không đạt.
 
 ![](https://4.bp.blogspot.com/-E6m4y8pwKVo/VS6LS5LUCmI/AAAAAAAACRU/8aSZgKRN-DI/s1600/lipsum.jpg)
 

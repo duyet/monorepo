@@ -20,7 +20,7 @@ Khi giá thay đổi, giảm hoặc dưới ngưỡng mong muốn, tracker sẽ 
 
 **Update 2021**: Sau một thời gian thì chi phí cho Firebase khá tốn kém, như một số bạn đã báo trước với mình như thế.
 Vì project này mình muốn thử các tính năng của Firebase thôi, do đó mình đã cho dừng một số API crawling.
-Khi có thời gian mình sẽ refactor tại với một infra mới hiệu quả và ít tốn kém hơn.
+Khi có thời gian mình sẽ refactor lại với một infra mới hiệu quả và ít tốn kém hơn.
 
 [![](https://1.bp.blogspot.com/-YI_vbZhajkU/XNl4r1H3CRI/AAAAAAABAgI/eZRSFuf3RXQsltqLb2_ObS_lWlE475n5wCLcBGAs/s1600/screenshot-detail.png)](https://1.bp.blogspot.com/-YI_vbZhajkU/XNl4r1H3CRI/AAAAAAABAgI/eZRSFuf3RXQsltqLb2_ObS_lWlE475n5wCLcBGAs/s1600/screenshot-detail.png)
 
@@ -38,13 +38,13 @@ Source code: [https://github.com/duyet/pricetrack](https://github.com/duyet/pri
 1.  User đăng nhập vào frontend. Thêm các URL sản phẩm cần theo dõi
 2.  Các worker (thực chất là firebase functions) sẽ chạy định kỳ 15 phút, crawl và lấy thông tin sản phẩm bao gồm giá, tên, tồn kho, ...
 3.  Nếu có thay đổi sẽ trigger function alert theo thông tin trên Firestore DB.
-4.  Chức năng cashback hoàn tiền được cung cập bởi [Accesstrade](https://s.duyet.net/r/accesstrade)
+4.  Chức năng cashback hoàn tiền được cung cấp bởi [Accesstrade](https://s.duyet.net/r/accesstrade)
 
 Mỗi URL chạy 15 phút, với số lượng nhỏ tầm 500 urls trên hệ thống này thì chi phí gọi functions và read/write Firestore cũng cần được quan tâm. Mình có dự định move các worker này sang các platform khác tiết kiệm hơn. Serverless chưa chắc là đã ít tốn kém hơn truyền thống.
 
 [![](https://4.bp.blogspot.com/-yjLFKumnkqU/XNl8gozJj2I/AAAAAAABAgs/SZGXZ2gb4jUTS9RKbBvemyoN3UwUEzGGwCLcBGAs/s1600/Screen%2BShot%2B2019-05-13%2Bat%2B9.17.24%2BPM.png)](https://4.bp.blogspot.com/-yjLFKumnkqU/XNl8gozJj2I/AAAAAAABAgs/SZGXZ2gb4jUTS9RKbBvemyoN3UwUEzGGwCLcBGAs/s1600/Screen%2BShot%2B2019-05-13%2Bat%2B9.17.24%2BPM.png)
 
-Với khoản 300 urls mình tốn hơn 31.000 lần gọi functions một ngày
+Với khoảng 300 urls mình tốn hơn 31.000 lần gọi functions một ngày
 
 Nếu có thời gian mình sẽ có một bài chi tiết để build pricetracker trên Firebase step-by-step, nhược điểm và khó khăn khi sử dụng Firebase. Sau đây là screenshot quảng cáo.
 

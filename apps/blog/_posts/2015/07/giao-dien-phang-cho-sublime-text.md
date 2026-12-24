@@ -46,7 +46,10 @@ Theme bên dưới mình đang sử dụng là itg.flat, để cài đặt:
 2. Gõ `Install Package`, nhấn Enter.
 3. Gõ: `itg.flat`, nhấn Enter, đợi một lúc.
 
-![](https://3.bp.blogspot.com/-_C9oEjU0vic/Va0lXnXGdnI/AAAAAAAACqE/mjQjBLtmoyE/s1600/Screenshot%2Bfrom%2B2015-07-20%2B23%253A42%253A56.png) 4. Mở Menu: References > Settings - User 5. Thêm vào file Settings User đoạn json sau rồi save lai
+![](https://3.bp.blogspot.com/-_C9oEjU0vic/Va0lXnXGdnI/AAAAAAAACqE/mjQjBLtmoyE/s1600/Screenshot%2Bfrom%2B2015-07-20%2B23%253A42%253A56.png)
+
+4. Mở Menu: Preferences > Settings - User
+5. Thêm vào file Settings User đoạn json sau rồi save lại
 
 [![](https://2.bp.blogspot.com/-MDvC1cBAQ7Q/Va0lqiG-IZI/AAAAAAAACqM/WYRRgPlpBbo/s1600/Screenshot%2Bfrom%2B2015-07-20%2B23%253A44%253A59.png)](https://2.bp.blogspot.com/-MDvC1cBAQ7Q/Va0lqiG-IZI/AAAAAAAACqM/WYRRgPlpBbo/s1600/Screenshot%2Bfrom%2B2015-07-20%2B23%253A44%253A59.png)
 

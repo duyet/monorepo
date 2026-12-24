@@ -9,10 +9,10 @@ modified_time: '2016-02-03T14:22:58.956+07:00'
 thumbnail: https://4.bp.blogspot.com/-ye71o5GWvp0/VrGoa5MFAQI/AAAAAAAAPCg/EplwAJ4v5yk/s1600/password-protection-flat_1.png
 slug: /2016/02/nodejs-ma-hoa-mat-khau
 category: Javascript
-description: Mã hóa mật khẩu người dùng trước khi lưu vào database là 1 chuyện bắt buộc phải làm đối với bất cứ 1 website nào. Không riêng gì ai, Nodejs cũng hỗ trợ khá nhiều thư viện để hỗ trợ việc mã hóa này.
+description: Mã hóa mật khẩu người dùng trước khi lưu vào database là 1 chuyện bắt buộc phải làm đối với bất cứ 1 website nào. Không riêng gì các ngôn ngữ khác, Nodejs cũng hỗ trợ khá nhiều thư viện để hỗ trợ việc mã hóa này.
 ---
 
-Mã hóa mật khẩu người dùng trước khi lưu vào database là 1 chuyện bắt buộc phải làm đối với bất cứ 1 website nào. Không riêng gì ai, Nodejs cũng hỗ trợ khá nhiều thư viện để hỗ trợ việc mã hóa này.
+Mã hóa mật khẩu người dùng trước khi lưu vào database là 1 chuyện bắt buộc phải làm đối với bất cứ 1 website nào. Không riêng gì các ngôn ngữ khác, Nodejs cũng hỗ trợ khá nhiều thư viện để hỗ trợ việc mã hóa này.
 
 [![Ảnh: http://websitedesign.schoolsict.co.uk](https://4.bp.blogspot.com/-ye71o5GWvp0/VrGoa5MFAQI/AAAAAAAAPCg/EplwAJ4v5yk/s400/password-protection-flat_1.png)](https://blog.duyet.net/2016/02/nodejs-ma-hoa-mat-khau.html)
 

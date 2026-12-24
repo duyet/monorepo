@@ -82,7 +82,7 @@ TO raw_events
 AS SELECT * FROM kafka_table
 ```
 
-It captures data from the `kafka_table` table and inserts it into the `raw_events` table. This allows you to persist the data being consumed from Kafka and store it in a table for further processing or analysis. It acts as a view that you can query just like any other table. This means that you can perform `SELECT` queries on the Materialized View to retrieve the data that has been captured from Kafka and stored in the `raw_data` table. For example:
+It captures data from the `kafka_table` table and inserts it into the `raw_events` table. This allows you to persist the data being consumed from Kafka and store it in a table for further processing or analysis. It acts as a view that you can query just like any other table. This means that you can perform `SELECT` queries on the Materialized View to retrieve the data that has been captured from Kafka and stored in the `raw_events` table. For example:
 
 ```sql
 SELECT * FROM kafka_to_clickhouse
@@ -163,10 +163,10 @@ You can follow the detailed official document here to integrate Kafka with Click
 
 ![](/media/2023/01/data_platform_clickhouse_docs.png)
 
-# RelicatedMergeTree Engine and Distributed table engine
+# ReplicatedMergeTree Engine and Distributed table engine
 
-ClickHouse also makes use of two other advanced features to improve its scalability and performance: the [`RelicatedMergeTree`](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/replication/) engine and
-the [`Distributed`](https://clickhouse.com/docs/en/engines/table-engines/special/distributed/) table engine. The `RelicatedMergeTree` engine is a distributed version of the MergeTree engine that allows for data to be stored in multiple clusters.
+ClickHouse also makes use of two other advanced features to improve its scalability and performance: the [`ReplicatedMergeTree`](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/replication/) engine and
+the [`Distributed`](https://clickhouse.com/docs/en/engines/table-engines/special/distributed/) table engine. The `ReplicatedMergeTree` engine is a distributed version of the MergeTree engine that allows for data to be stored in multiple clusters.
 This allows for increased scalability and performance, making it perfect for large datasets. On the other hand, the Distributed table engine allows for data to be stored in multiple tables, making it easier to manage and query large datasets.
 
 ![](/media/2023/01/data_platform_clickhouse_replicated.png)
@@ -183,5 +183,5 @@ I hope this helps. Was this a good idea? Please let me know.
 - ClickHouse Playground - [https://play.clickhouse.com/play](https://play.clickhouse.com/play)
 - [MergeTree Engine](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/)
 - [Kafka Integration](https://clickhouse.com/docs/en/operations/table_engines/kafka/)
-- [RelicatedMergeTree Engine](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/replication/)
+- [ReplicatedMergeTree Engine](https://clickhouse.com/docs/en/engines/table-engines/mergetree-family/replication/)
 - [Distributed Table Engine](https://clickhouse.com/docs/en/engines/table-engines/special/distributed/)

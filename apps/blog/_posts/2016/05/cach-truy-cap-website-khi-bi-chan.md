@@ -19,7 +19,7 @@ Sử dụng một trong các cách sau:
 
 ## 1.1.1.1
 
-1.1.1.1 Wrap là dịch vụ VPN miễn phí của Cloudflare. Nếu như bạn dùng kết hợp 1.1.1.1 với WARP thì kết nối của bạn sẽ an toàn hơn rất nhiều vì khi đó nó sẽ thay đổi phương thức kết nối giữa điện thoại của bạn bằng một giao thức mới hiện đại và tối ưu hơn rất nhiều.
+1.1.1.1 WARP là dịch vụ VPN miễn phí của Cloudflare. Nếu như bạn dùng kết hợp 1.1.1.1 với WARP thì kết nối của bạn sẽ an toàn hơn rất nhiều vì khi đó nó sẽ thay đổi phương thức kết nối giữa điện thoại của bạn bằng một giao thức mới hiện đại và tối ưu hơn rất nhiều.
 
 Hiện tại thì 1.1.1.1 WARP đang cung cấp 2 phiên bản trên IOS và Android, các bạn có thể lên Android Play Store hoặc AppStore search 1.1.1.1 hoặc click vào link sau:
 
@@ -64,7 +64,7 @@ Sau khi cài đặt thành công, bạn mở ứng dụng ZenMate và đăng nh�
 
 #### 2.3. ZenMate for Desktop
 
-ZenMate cũng cung cấp App cho Desktop (Windows và Mac). Truy cập trang Downdload để cài đặt cho phù hợp mới máy của mình: [https://zenmate.com/products/](https://zenmate.com/products/)
+ZenMate cũng cung cấp App cho Desktop (Windows và Mac). Truy cập trang Download để cài đặt cho phù hợp với máy của mình: [https://zenmate.com/products/](https://zenmate.com/products/)
 
 ![](https://1.bp.blogspot.com/-nGZqzdb-5QY/VzdKCvCIDuI/AAAAAAAAVEc/kaFhFdptSmgUv-zdVSx0ZBae-batLKiogCLcB/s1600/screencapture-zenmate-com-products-1463241047991.png)
 

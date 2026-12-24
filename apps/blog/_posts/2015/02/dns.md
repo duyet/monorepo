@@ -17,7 +17,7 @@ DNS là từ viết tắt trong tiếng Anh của Domain Name System, là Hệ t
 
 ## Chức năng của DNS
 
-Mỗi Website có một tên (là tên miền hay đường dẫn URL: Universal Resource Locator ) và một địa chỉ IP.
+Mỗi Website có một tên (là tên miền hay đường dẫn URL: Uniform Resource Locator ) và một địa chỉ IP.
 Địa chỉ IP gồm 4 nhóm số cách nhau bằng dấu chấm. Khi mở một trình duyệt Web và nhập tên website, trình duyệt sẽ đến thẳng website mà không cần phải thông qua việc nhập địa chỉ IP của trang web.
 Quá trình "dịch" tên miền thành địa chỉ IP để cho trình duyệt hiểu và truy cập được vào website là công việc của một DNS server. Các DNS trợ giúp qua lại với nhau để dịch địa chỉ "IP" thành "tên" và ngược lại.
 Người sử dụng chỉ cần nhớ "tên", không cần phải nhớ địa chỉ IP (địa chỉ IP là những con số rất khó nhớ).

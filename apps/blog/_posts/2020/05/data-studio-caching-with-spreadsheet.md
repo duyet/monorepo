@@ -12,7 +12,7 @@ slug: /2020/05/data-studio-caching-with-spreadsheet
 description: Normally, with BigQuery as a data source of Data Studio, users (of Data Studio Dashboard) might end up generating a lot of queries on your behalf — and that means you can end up with a huge BigQuery bill. It’s taken so long to refresh data when you change something in development mode. How to solve this problem with Spreadsheet, for free?
 ---
 
-Normally, with BigQuery as a data source of Data Studio, it’s should be:
+Normally, with BigQuery as a data source of Data Studio, it should be:
 
 ![](/media/2020/data-studio-spreadsheet/data-studio-bigquery.svg)
 
@@ -24,7 +24,7 @@ The problems:
 
 # Google Sheets as a Caching layer
 
-With the Sheets data connector for BigQuery, you can cache the calculated data for Data Studio. Then, use Data Studio connects to that sheet to reduce the time load and avoid pushing queries to BigQuery, and Spreadsheet is free.
+With the Sheets data connector for BigQuery, you can cache the calculated data for Data Studio. Then, Data Studio connects to that sheet to reduce the load time and avoid pushing queries to BigQuery, and Spreadsheet is free.
 
 ![](/media/2020/data-studio-spreadsheet/caching-with-spreadsheet.png)
 

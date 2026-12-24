@@ -15,7 +15,7 @@ description: Strategy design pattern là một technique nhằm mục đích ph
 
 **Chuỗi bài viết [Rust Tiếng Việt](/tag/rust-tiếng-việt/) là một trong những nội dung nằm trong sách [**Rust Tiếng Việt**](https://rust-tieng-viet.github.io/?utm_source=blog.duyet.net&utm_medium=post&utm_campaign=launch_rust_tieng_viet)**
 
-**Strategy là một trong [những pattern](/tag/rust-design-patterns) thuộc nhóm **[**Behavioural Patterns**](/tag/behavioural-patterns)\*\*
+Strategy là một trong [những pattern](/tag/rust-design-patterns) thuộc nhóm **[Behavioural Patterns](/tag/behavioural-patterns)**.
 
 - Behavioural Patterns
   - [**Strategy Design Pattern**](/2021/12/rust-strategy-design-pattern.html)
@@ -27,7 +27,7 @@ description: Strategy design pattern là một technique nhằm mục đích ph
 tách software modules thông qua [Dependency Inversion](https://en.wikipedia.org/wiki/Dependency_inversion_principle).
 Ý tưởng cơ bản của Strategy pattern là chỉ cần define skeleton ở abstract level, chúng ta tách biệt phần implementation
 của logic thành nhiều phần. Client sử dụng có thể tự implement 1 số method theo cách riêng của nó nhưng vẫn giữ được
-cấu trúc của logic workflow gốc. Abstract class không không phụ thuộc vào implementation của lớp dẫn xuất (derived class),
+cấu trúc của logic workflow gốc. Abstract class không phụ thuộc vào implementation của lớp dẫn xuất (derived class),
 nhưng implementation của lớp dẫn xuất phải tuân thủ theo đặc tả của lớp abstract. Cho nên chúng có tên gọi là Dependency Inversion.
 
 Một thứ mình thấy rõ là các project Rust rất hay sử dụng Strategy Design Pattern này.
@@ -117,7 +117,7 @@ Có quá nhiều strategy đòi hỏi user phải biết sự khác nhau giữa 
 **Ưu điểm** là chúng ta có thể tách việc xử lý `Json`, `Text`, ... ra thành nhiều bài toán (strategy) nhỏ hơn theo như ví dụ trên.
 
 Ở ví dụ trên các strategy được đặt chung ở một file,
-thực tế người ta thưởng đặt ở nhiều module khác nhau hoặc mỗi strategy một file
+thực tế người ta thường đặt ở nhiều module khác nhau hoặc mỗi strategy một file
 (`formatter::json`, `formatter::csv`, ...). Việc tách này còn cho phép sử dụng compiler feature flags.
 
 Còn nếu chúng ta đang implement một `crate`, thì `crate` ở ví dụ trên user có thể dễ dàng custom một `Formatter` mới:

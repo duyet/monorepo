@@ -10,16 +10,16 @@ category: Linux
 modified_time: '2015-02-17T19:48:16.078+07:00'
 thumbnail: https://4.bp.blogspot.com/-NPt92Fq9HCQ/VOMvXySpZSI/AAAAAAAACIA/12wdtDOP7ZA/s1600/Screenshot%2Bfrom%2B2015-02-17%2B19%3A07%3A47.png
 slug: /2015/02/linux-giao-dien-phang-cho-ubuntu
-description: Giao diện phẳng ngày nay tại đang là trào lưu rất mạnh mẽ và Ubuntu đã có dự định chuyển sang giao diện phẳng. Gần đây nhiều bạn có hỏi giao diện hiện mình đang dùng là gì. Bài viết này sẽ hướng dẫn các bạn thay đổi theme tạo giao diện phẳng đẹp mắt cho Ubuntu cũng như các Distros khác của Linux.
+description: Giao diện phẳng ngày nay đang là trào lưu rất mạnh mẽ và Ubuntu đã có dự định chuyển sang giao diện phẳng. Gần đây nhiều bạn có hỏi giao diện hiện mình đang dùng là gì. Bài viết này sẽ hướng dẫn các bạn thay đổi theme tạo giao diện phẳng đẹp mắt cho Ubuntu cũng như các Distros khác của Linux.
 ---
 
-Giao diện phẳng ngày nay tại đang là trào lưu rất mạnh mẽ và Ubuntu đã có dự định chuyển sang giao diện phẳng. Gần đây nhiều bạn có hỏi giao diện hiện mình đang dùng là gì. Bài viết này sẽ hướng dẫn các bạn thay đổi theme tạo giao diện phẳng đẹp mắt cho Ubuntu cũng như các Distros khác của Linux.
+Giao diện phẳng ngày nay đang là trào lưu rất mạnh mẽ và Ubuntu đã có dự định chuyển sang giao diện phẳng. Gần đây nhiều bạn có hỏi giao diện hiện mình đang dùng là gì. Bài viết này sẽ hướng dẫn các bạn thay đổi theme tạo giao diện phẳng đẹp mắt cho Ubuntu cũng như các Distros khác của Linux.
 
 ![](https://4.bp.blogspot.com/-NPt92Fq9HCQ/VOMvXySpZSI/AAAAAAAACIA/12wdtDOP7ZA/s1600/Screenshot%2Bfrom%2B2015-02-17%2B19%3A07%3A47.png)
 
 ## Unity Tweak Tool
 
-Unity Tweak Tool là một tiện ích dùng để tinh chỉnh Unity Destop. Với Unity Tweak Tool chúng ta có thể chỉnh Launcher, Dash, Panel, Switcher, Webapp… và nhiều thứ khác nữa. Nếu bạn nào đã cài thì bỏ qua bước này.
+Unity Tweak Tool là một tiện ích dùng để tinh chỉnh Unity Desktop. Với Unity Tweak Tool chúng ta có thể chỉnh Launcher, Dash, Panel, Switcher, Webapp… và nhiều thứ khác nữa. Nếu bạn nào đã cài thì bỏ qua bước này.
 Đầu tiên mở Terminal, gõ lệnh sau để cài đặt
 
 ```bash
@@ -64,6 +64,6 @@ Bộ icon tuyệt đẹp của Numix
 
 ## Bonus
 
-Bạn thấy đấy, với Linux: nguồn mở - mọi thứ đều rất dễ để tùy chỉnh. Bạn có thể search thêm theme trên Google, download thêm một số bộ font của Material (Lato, Seoge, ...), chỉnh sửa tùy thích trên Tweak để có giao diện vừa ý nhé.
+Bạn thấy đấy, với Linux: nguồn mở - mọi thứ đều rất dễ để tùy chỉnh. Bạn có thể search thêm theme trên Google, download thêm một số bộ font của Material (Lato, Segoe, ...), chỉnh sửa tùy thích trên Tweak để có giao diện vừa ý nhé.
 
 Thắc mắc có thể comment bên dưới, chúc thành công :]]

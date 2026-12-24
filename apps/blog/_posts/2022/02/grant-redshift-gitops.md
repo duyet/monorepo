@@ -15,7 +15,7 @@ description: The grant project aims to manage Postgres and Redshift database rol
 
 # **What is GitOps?**
 
-According [Gitlab](https://about.gitlab.com/topics/gitops/), GitOps is an operational framework that takes DevOps best practices used for application development such as version control, collaboration, compliance, and CI/CD, and applies them to infrastructure automation.
+According to [Gitlab](https://about.gitlab.com/topics/gitops/), GitOps is an operational framework that takes DevOps best practices used for application development such as version control, collaboration, compliance, and CI/CD, and applies them to infrastructure automation.
 
 GitOps requires the system's desired state to be stored in version control such that anyone can view the entire audit trail of changes.
 
@@ -74,9 +74,9 @@ SUBCOMMANDS:
     validate    Validate a configuration file or a target directory that contains configuration files
 ```
 
-## \***\*Generate new project structure\*\***
+## Generate new project structure
 
-This will generate the new Postgres/Redshift IaC managed by `grant`. You can make it in anyway.
+This will generate the new Postgres/Redshift IaC managed by `grant`. You can make it any way.
 
 ```bash
 $ grant gen --target ./<database name>
@@ -101,7 +101,7 @@ $ tree .
     └── config.yml
 ```
 
-Let see the structure of yaml files:
+Let's see the structure of yaml files:
 
 ```bash
 $ cat db_prd/config.yaml
@@ -117,17 +117,17 @@ There are three parts:
 
 ### `connection`
 
-This is the root connection string, and need to have the admin privileges to create/update other users and manage their permissions. The `url` also support env variables to securing the password, for example, `postgres://postgres:${DB_PASSWORD}@localhost:5432/postgres`
+This is the root connection string, and it needs to have the admin privileges to create/update other users and manage their permissions. The `url` also supports env variables to secure the password, for example, `postgres://postgres:${DB_PASSWORD}@localhost:5432/postgres`
 
 ### `roles[]`
 
-`roles[]` will contains the list of roles, each role will have
+`roles[]` will contain the list of roles, each role will have
 
 - `name` the virtual role name
 - `grants[]` list of grant statement for the role type.
 - `type` the role type level, the `type` should be `database`, `schema` or `table`
 
-Let see the example below
+Let's see the example below
 
 ```yaml
 roles:
@@ -166,7 +166,7 @@ roles:
 
 ### `users[]`
 
-The list of users and associate roles. Each user may contain a password which is in plaintext or hashed by `grant gen-pass`
+The list of users and associated roles. Each user may contain a password which is in plaintext or hashed by `grant gen-pass`
 
 ```bash
 $ grant gen-pass -u duyet
@@ -197,7 +197,7 @@ users:
 
 ## Apply configuration to cluster
 
-Final, to apply all these configurations to the cluster, using the `grant apply`
+Finally, to apply all these configurations to the cluster, using the `grant apply`
 
 ```bash
 $ grant apply -f ./db_prd/config.yaml
@@ -250,7 +250,7 @@ $ grant gen-pass --no-special --username duyet
 
 ## Apply to CI/CD
 
-`grant` support `--dryrun` apply mode. You can run the grant dry run on pull requests for reviewing and without it on PRs merged.
+`grant` supports `--dryrun` apply mode. You can run the grant dry run on pull requests for reviewing and without it on PRs merged.
 
 ```bash
 # on pull requests
@@ -262,7 +262,7 @@ $ grant apply -f ./
 
 # Summary & references
 
-This project is still in the early stages of development, you can find the checklist and public roadmap on the Github Repo page. I greatly appreciate if you have any ideas or make a PR to this project.
+This project is still in the early stages of development, you can find the checklist and public roadmap on the Github Repo page. I'd greatly appreciate it if you have any ideas or make a PR to this project.
 
 References:
 

@@ -49,7 +49,7 @@ Let’s review the most important changes.
 
 One reason for creating io.js in the first place were unpredictable and long release cycles.
 
-Node.js and io.js heavily depend on Googles V8 JavaScript engine which is under constant development and improvement and the project was falling behind quickly.
+Node.js and io.js heavily depend on Google's V8 JavaScript engine which is under constant development and improvement and the project was falling behind quickly.
 
 Node.js 4.0.0 now uses a recent version of V8 (4.5 compared to 3.28.x in node 0.12, to be exact) – this is great because it offers new language features (see below) but comes with a cost:
 
@@ -61,11 +61,11 @@ With Node.js 4.0.0 Nan took the chance to do some refactoring and also bumped it
 
 This means that a native module needs to be modified to use Nan 2.x to work with Node.js 4.0.0.
 
-For regular users of Node.js the consequence is that some native modules used their projects may cease to work if there is no update available. This might be a deal breaker for some but maybe this is also a chance to closely review all the modules used and look for actively maintained alternatives.
+For regular users of Node.js the consequence is that some native modules used in their projects may cease to work if there is no update available. This might be a deal breaker for some but maybe this is also a chance to closely review all the modules used and look for actively maintained alternatives.
 
 You are also free to fork modules and port them to Nan2. I just did this with node-gc-profiler. Here’s also a diff that shows the changes that were necessary.
 
-After covering the not-so-exiting implications let’s look at what you get in return:
+After covering the not-so-exciting implications let’s look at what you get in return:
 
 ### Extended ES6 support
 
@@ -89,7 +89,7 @@ First I wanted to know the difference in request performance and collected the n
 
 ![](https://1.bp.blogspot.com/-XHZNq3GGTx8/Ve_P0jZLTiI/AAAAAAAAC3s/9vfHvoG1BBc/s1600/600x307xexpress_performance1-600x307.png.pagespeed.ic.Uo4X4tIjj9.png)
 
-Overall performance of Node.js 4.0.0 compared to 0.12 and and 0.10
+Overall performance of Node.js 4.0.0 compared to 0.12 and 0.10
 
 We clearly see that there is a performance gain of roughly 20% between the examined Node.js versions. 0.12 was even slower than 0.10 and 4.0.0 is much faster than both.
 
@@ -99,7 +99,7 @@ Using process.memoryUsage() I also graphed out the memory usage split into Resid
 
 Comparing Memory Usage
 
-The results are neither exiting nor disappointing although we see at a first glance that 0.10 demands less overall memory and 4.0.0 the most heap but V8 does a good job in reserving memory that is available on the system. So the higher figures for 0.12 and 4.0.0 may simply mean that V8’s memory handling has changed between the versions and that it now simply allocates more resources beforehand. I’ve also collected some metrics and charts that justify this but this would go beyond the scope of this post, so I will do a separate one on Node.js memory handling and garbage collection in the near future.
+The results are neither exciting nor disappointing although we see at a first glance that 0.10 demands less overall memory and 4.0.0 the most heap but V8 does a good job in reserving memory that is available on the system. So the higher figures for 0.12 and 4.0.0 may simply mean that V8’s memory handling has changed between the versions and that it now simply allocates more resources beforehand. I’ve also collected some metrics and charts that justify this but this would go beyond the scope of this post, so I will do a separate one on Node.js memory handling and garbage collection in the near future.
 
 After all we can say that you can expect significant performance gains with 4.0.0 and that you may probably want to keep an eye on your memory usage.
 
@@ -122,7 +122,7 @@ There is a [dedicated LTS sub-project on GitHub](https://github.com/nodejs/LTS).
 
 ## Dynatrace and Node.js 4.0.0
 
-While we already working on porting the native parts of our Node.js agent to Nan 2 we have decided that we will align with Nodes new LTS schedule and ship a new version in early November.
+While we are already working on porting the native parts of our Node.js agent to Nan 2 we have decided that we will align with Node's new LTS schedule and ship a new version in early November.
 
 ## TL/DR
 

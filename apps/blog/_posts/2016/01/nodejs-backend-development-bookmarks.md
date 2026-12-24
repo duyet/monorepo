@@ -35,7 +35,7 @@ Nhiều bạn hỏi, tôi note lại một số bài viết hữu ích về node
 - [Experiences with Node.js: Porting a RESTful Service Written in Java](http://www.ziggytech.net/technology/web-development/experiences-with-node-js-porting-a-restful-service-written-in-java/)
 - [Experiences with Node.js: Final Thoughts](http://www.ziggytech.net/technology/web-development/experiences-with-node-js-final-thoughts/)
 
-- Peformance and V8 Debate (dated)
+- Performance and V8 Debate (dated)
 - [NodeJS: To V8 or not to V8](http://www.olympum.com/future/nodejs-to-v8-or-not-to-v8/)
 - [On Bruno's Concern About the Current Coupling of node.js and V8](http://joyent.com/blog/on-brunos-concern-about-the-current-coupling-of-node-js-and-v8)
 - [Answering Jason on V8 governance and impact to NodeJS](http://www.olympum.com/future/answering-jason-on-v8-governance-and-impact-to-nodejs/)
@@ -44,7 +44,7 @@ Nhiều bạn hỏi, tôi note lại một số bài viết hữu ích về node
 
 - Frameworks
 - Express.js
-- [Hello Boilderplate](https://github.com/vdrnn/expressjs-hello-boilerplate) is a bootstrap web app including Bower, Grunt, Twitter Bootstrap, jQuery and EJS.
+- [Hello Boilerplate](https://github.com/vdrnn/expressjs-hello-boilerplate) is a bootstrap web app including Bower, Grunt, Twitter Bootstrap, jQuery and EJS.
 
 - [Hapi](http://walmartlabs.github.com/hapi/): A rich framework for building restful API services.
 - [Deployd](http://www.deployd.com/)
@@ -96,7 +96,7 @@ Nhiều bạn hỏi, tôi note lại một số bài viết hữu ích về node
 
 - Error Handling
 - [connect error handler middleware](http://www.senchalabs.org/connect/errorHandler.html)
-- [node-errormailer](https://github.com/mcollina/node-errormailer):Sending email for each error in your node app was never easier! It fully support connect and express
+- [node-errormailer](https://github.com/mcollina/node-errormailer):Sending email for each error in your node app was never easier! It fully supports connect and express
 - [outcome](https://npmjs.org/package/outcome)
 - [node-bunyan](https://github.com/trentm/node-bunyan): a simple and fast JSON logging module for node.js services
 - [Chrome Logger](http://craig.is/writing/chrome-logger/)

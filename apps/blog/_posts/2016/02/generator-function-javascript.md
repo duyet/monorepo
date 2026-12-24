@@ -34,7 +34,7 @@ function* name([param[, param[, ... param]]]) {
 - param: tham số đầu vào của hàm, tối đa 255 tham số.
 - statements: nội dung của hàm.
 
-Hàm sẽ không được thực thi ngay sau khi gọi, mà thay vào đó generator function trả về iterator, giống như con trỏ trong vòng lặp. Sau khi hàm `next()` của iterator được gọi, generator function sẽ thực thi hàm cho đến khi gặp từ khóa `yield` đầu tiên. Yield sẽ trả về giá trị cho iterator, generator function kết thúc cho đến khi hết giá trị để yield.
+Hàm sẽ không được thực thi ngay sau khi gọi, mà thay vào đó generator function trả về iterator, giống như con trỏ trong vòng lặp. Sau khi hàm `next()` của iterator được gọi, generator function sẽ thực thi hàm cho đến khi gặp từ khóa `yield` đầu tiên. Yield trả về giá trị cho iterator và tạm dừng. Generator chỉ kết thúc khi hết giá trị để yield.
 
 ## Ví dụ
 
@@ -54,9 +54,9 @@ console.log(gen.next().value) // 2
 console.log(gen.next().value) // undefined
 ```
 
-`yield` sẽ được gọi 3 lần trong vòng lặp for, do đó khi gọi đến lần thứ 4 thì log sẽ trả về undefined.
+`yield` sẽ được gọi 3 lần trong vòng lặp while, do đó khi gọi đến lần thứ 4 thì log sẽ trả về undefined.
 
-Ở ví dụ trên, `gen.next()` sẽ trả về một object có 2 tham số là `value` và `done`. Kiểm tra có còn `next()` được nữa hay không thì chỉ cần kiểm tra giá trị `done`
+Ở ví dụ trên, `gen.next()` sẽ trả về một object có 2 thuộc tính là `value` và `done`. Kiểm tra có còn `next()` được nữa hay không thì chỉ cần kiểm tra giá trị `done`
 
 ```js
 console.log(gen.next()) // { value: 0, done: false }
@@ -93,7 +93,7 @@ Generator function là một trong những tính năng cực kì hữu ích tron
 yield còn dùng để khử callback phức tạp của Javascript, khử promise - hiện còn làm nhiều bạn lúng túng khi mới bắt đầu với nodejs. Tôi sẽ viết 1 bài hướng dẫn sau.
 
 **Lưu ý cập nhật (2025)**: Hiện nay, `async/await` (ra mắt ES2017) đã trở thành cách tiêu chuẩn để xử lý bất đồng bộ và thay thế hầu hết các trường hợp sử dụng generators. Tuy nhiên, generators vẫn còn hữu ích cho việc tạo iterators, lazy evaluation, và các mẫu nâng cao khác.
-Từ bản nodejs 0.12 trở lên đã được hỗ trợ chức năng generator function,với node v0.12 phải có tham số `--harmony` để có thể sử dụng yield/function\*, còn node 4.0 trở lên thì không cần. (Lưu ý: Bài viết này từ 2016, hiện tại Node.js phiên bản 20+ đã hỗ trợ native generators mà không cần cấu hình thêm).
+Từ bản nodejs 0.12 trở lên đã được hỗ trợ chức năng generator function, với node v0.12 phải có tham số `--harmony` để có thể sử dụng yield/function\*, còn node 4.0 trở lên thì không cần. (Lưu ý: Bài viết này từ 2016, hiện tại Node.js phiên bản 20+ đã hỗ trợ native generators mà không cần cấu hình thêm).
 
 ```bash
 node --harmony ./app.js

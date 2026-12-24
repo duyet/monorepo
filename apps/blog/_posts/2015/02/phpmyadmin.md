@@ -35,4 +35,4 @@ Giao diện phpMyAdmin như hình trên, trong đó:
 ## Tạo bảng trong CSDL
 
 - Chọn CSDL ở cột bên trái, sau đó click vào nút New dưới tên CSDL để tạo bảng.
-- Điền tên các côt, kiểu dữ liệu, khóa chính khóa ngoại các kiểu.
+- Điền tên các cột, kiểu dữ liệu, khóa chính khóa ngoại các kiểu.

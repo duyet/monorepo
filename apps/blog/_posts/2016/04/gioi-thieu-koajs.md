@@ -8,7 +8,7 @@ modified_time: '2017-08-06T11:41:14.315+07:00'
 thumbnail: https://4.bp.blogspot.com/-sCicwYtVpcY/VyS-dwEy4YI/AAAAAAAAUBM/5Q1QZ6zVR5YcsV7lgN8MYWfkZvrz6AXtgCK4B/s1600/Screen-Shot-2014-04-11-at-7.49.09-AM.png
 slug: /2016/04/gioi-thieu-koajs
 category: Javascript
-description: Về Node.js, ắt hẳn mọi người đều đã quá quen với Expressjs. Nên nay tôi giới thiệu một framework mới cũng khá hay, hiệu năng cao và dễ sử dụng KoaJs
+description: Về Node.js, ắt hẳn mọi người đều đã quá quen với Expressjs. Nên nay tôi giới thiệu một framework mới cũng khá hay, hiệu năng cao và dễ sử dụng - KoaJs
 ---
 
 Về Node.js, ắt hẳn mọi người đều đã quá quen với Expressjs. Nên nay tôi giới thiệu một framework mới cũng khá hay, hiệu năng cao và dễ sử dụng - [Koajs - next generation web framework for node.js](http://koajs.com/)
@@ -19,7 +19,7 @@ Về Node.js, ắt hẳn mọi người đều đã quá quen với Expressjs. N
 
 Koa là một Web framework Nodejs, được viết bởi team của Expressjs. Koa sử dụng nhiều chức năng mới của ES6, được xem là chưa ổn định với các bản Nodejs dưới 4.0, nhưng mới vừa rồi [Node v6 vừa ra mắt](https://blog.duyet.net/2016/04/ra-mat-nodejs-v6.html), đánh dấu Koajs sẽ là 1 framework mạnh và ổn định hơn.
 
-Koa.js yêu cầu sử dụng Node.js v4.0 trở lên, với các bản 4.0 trở về trước yêu cầu sử dụng thêm flag --harmony để kích hoạt các chức năng mở rộng của Javascript (cụ thể là generator).
+Koa.js yêu cầu sử dụng Node.js v4.0 trở lên, với các bản trước 4.0 yêu cầu sử dụng thêm flag --harmony để kích hoạt các chức năng mở rộng của Javascript (cụ thể là generator).
 
 ```
 node --harmony app.js
@@ -66,7 +66,7 @@ Truy cập trình duyệt bằng địa chỉ: [http://localhost:3000](http://lo
 Koa được viết dựa trên co - giúp xử lý generators, thay vì sử dụng callback, Koa nhờ đó có cú pháp đơn giản và sạch sẽ hơn.
 Bạn nên đọc thêm về generators và co-routines ở bài viết này: [https://medium.com/code-adventures/174f1fe66127](https://medium.com/code-adventures/174f1fe66127)
 
-Tôi sẽ ví dụ nhanh, với Express từ trước đến giờ, mỗi khi cần truy suất vào database thì chỉ có mỗi cách gọi callback như sau:
+Tôi sẽ ví dụ nhanh, với Express từ trước đến giờ, mỗi khi cần truy xuất vào database thì chỉ có mỗi cách gọi callback như sau:
 
 ```
 function(req, res) {
@@ -87,7 +87,7 @@ function *(next) {
 }
 ```
 
-Koa có thể điều khiển luồng dữ liệu 1 cách trực quan nhất, cái bạn thấy đầu tiên là không cần sử dụng callback. Koa còn tương thích nhiều với các package co-\*, cách tiếp cận khác khi làm việc với xử lý bất đồng bộ trong Nodejs. Tôi sẽ nó sâu hơn về co trong một dịp khác.
+Koa có thể điều khiển luồng dữ liệu 1 cách trực quan nhất, cái bạn thấy đầu tiên là không cần sử dụng callback. Koa còn tương thích nhiều với các package co-\*, cách tiếp cận khác khi làm việc với xử lý bất đồng bộ trong Nodejs. Tôi sẽ nói sâu hơn về co trong một dịp khác.
 
 ## Cascading Middleware
 
@@ -95,7 +95,7 @@ Nếu bạn đã sử dụng qua Promises hay các framework control flow khác,
 
 Theo ghi ở trang chủ, thì koa: yields "downstream", then control flows back "upstream".
 
-Để giải thích, hay xem qua ví dụ về Koa logging sau:
+Để giải thích, hãy xem qua ví dụ về Koa logging sau:
 
 ```
 app.use(function *(next){
@@ -135,7 +135,7 @@ Có nhiều chức năng mà bạn sẽ cần phải cài thêm khi sử dụng 
 
 Một số middleware nổi bật nên cài như:
 
-- [koa-static](https://github.com/koajs/route)
+- [koa-static](https://github.com/koajs/static)
 - [koa-router](https://github.com/alexmingoia/koa-router)
 - [koa-body-parser](https://github.com/thomseddon/koa-body-parser)
 - [co-views](https://github.com/visionmedia/co-views)

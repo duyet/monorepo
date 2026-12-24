@@ -42,7 +42,7 @@ Sẽ có những lúc đang làm cắm cúi và anh KH từ đâu lao đến né
 
 ![](https://3.bp.blogspot.com/-IQ-YtYUp2Eg/VadEyA7oX9I/AAAAAAAACn0/Q7fX39B3Osw/s1600/s4.png)
 
-Và tất nhiên bạn không thể nào từ chối dược, đành quay sang fix trước cho lão ấy. Khi đó, chỉ cần chuyển về branch `master` (lưu ý phải commit hết code lên branch đang làm trước khi chuyển branch) bằng câu lệnh `checkout`
+Và tất nhiên bạn không thể nào từ chối được, đành quay sang fix trước cho lão ấy. Khi đó, chỉ cần chuyển về branch `master` (lưu ý phải commit hết code lên branch đang làm trước khi chuyển branch) bằng câu lệnh `checkout`
 
 ![](https://1.bp.blogspot.com/-7QZMuA8jUzU/VadE5IcZCOI/AAAAAAAACn8/WhsufMSvR8g/s1600/s5.png)
 
@@ -72,6 +72,6 @@ Và quay về master, dùng lệnh `git merge` để nhập các chức năng v�
 
 Mặc dù sử dụng branch có vẻ tốn rất nhiều thao tác, nhưng đây là một việc hết sức cần thiết. Để tiện lợi hơn, thay vì gõ lệnh bằng tay, bạn có thể sử dụng một số công cụ như `SourceTree`, rất trực quan và rất mạnh.
 
-Để kết thúc bài viết, các bạn hãy làm một bài tập nho nhỏ: Nhìn vào cây branch dưới đây và hình dung lại những thao tác đã làm trong bài ví dụ trên, tương ứng với với mỗi một node.
+Để kết thúc bài viết, các bạn hãy làm một bài tập nho nhỏ: Nhìn vào cây branch dưới đây và hình dung lại những thao tác đã làm trong bài ví dụ trên, tương ứng với mỗi một node.
 
 ![](https://2.bp.blogspot.com/-iEzhN7GcC0Y/VadFsF9kmgI/AAAAAAAACo0/gp-zYf7bmWE/s1600/s12b.png)

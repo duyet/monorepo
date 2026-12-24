@@ -27,7 +27,7 @@ function foo(mustBeProvided = mandatory()) {
 }
 ```
 
-Hàm mandotory() sẽ được chạy khi tham số mustBeProvided bị thiếu.
+Hàm mandatory() sẽ được chạy khi tham số mustBeProvided bị thiếu.
 
 ```
 > foo()

@@ -23,7 +23,7 @@ Autotrack vừa mới ra mắt phiên bản ổn định 1.0, hiện cung cấp 
 
 ### Để sử dụng:
 
-1. Chèn autotrack,js vào website
+1. Chèn autotrack.js vào website
 
 ```html
 <script

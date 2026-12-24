@@ -155,7 +155,7 @@ CMD ["npm","start"]
 
 ## Build image
 
-Cd đến thư mục chứa Dockerfile, chạy lệnh bên dưới để build image. --tag dùng để đặt tên cho ảnh dễ nhớ, nhớ đừng bỏ xót dấu chấm ở cuối
+Cd đến thư mục chứa Dockerfile, chạy lệnh bên dưới để build image. --tag dùng để đặt tên cho ảnh dễ nhớ, nhớ đừng bỏ sót dấu chấm ở cuối
 
 ```
 $ docker build -t duyetdev/saveto .

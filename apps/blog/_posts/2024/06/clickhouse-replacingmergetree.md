@@ -96,7 +96,7 @@ OPTIMIZE TABLE events_replacing FINAL
 
 As I mentioned above, the `FINAL` modifier for `SELECT` statements applies the replacing logic at query time. However, this can potentially take longer and run out of memory because it needs to merge before returning the data.
 
-In the latest version of ClickHouse, assuming we can `PARTITION KEY` on the table, we can use the setting `do_not_merge_across_partitions_select_final=1` to improve the performance of `FINAL` queries. This setting ensures that only current partitions are merged and processed independently.
+In the latest version of ClickHouse, assuming the table has a `PARTITION KEY`, we can use the setting `do_not_merge_across_partitions_select_final=1` to improve the performance of `FINAL` queries. This setting ensures that only current partitions are merged and processed independently.
 
 ```sql
 SELECT * FROM events_replacing FINAL
@@ -105,7 +105,7 @@ SETTINGS do_not_merge_across_partitions_select_final = 1
 
 # PRIMARY KEY
 
-By default, if you do not specify a `PRIMARY KEY` in your table creation DDL, the `PRIMARY KEY` will be the `ORDER BY` columns. The PRIMARY index is stored in RAM, so we increase RAM usage by the size of all deduplication keys.
+By default, if you do not specify a `PRIMARY KEY` in your table creation DDL, the `PRIMARY KEY` will be the `ORDER BY` columns. The PRIMARY index is stored in RAM, so this increases RAM usage by the size of all deduplication keys.
 
 ```sql
 CREATE TABLE events_replacing

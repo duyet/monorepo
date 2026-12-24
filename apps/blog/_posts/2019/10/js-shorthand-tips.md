@@ -16,7 +16,7 @@ These Javascript shorthand tips will make your code look more cool and clean. Le
 
 # 1. '+': Integer typecasting
 
-Most of use do not known that "+" can be use for Integer typecasting. Like this example:
+Most of us do not know that "+" can be used for Integer typecasting. Like this example:
 
 ```js
 // longhand
@@ -30,7 +30,7 @@ let float = +'69.69'
 
 # 2. Merge array, object by Spread Operator
 
-ES6 intro us the most powerful syntax is Spread Operator, I think. It can be used to replace centain array, object functions. The spread operator is simply a series of three dots.
+ES6 introduced us to the most powerful syntax, the Spread Operator, I think. It can be used to replace certain array and object functions. The spread operator is simply a series of three dots.
 
 ```js
 const a = [1, 2, 3]
@@ -125,7 +125,7 @@ Math.floor(4.9) === 4 // true
 
 # 6. Object Property Value
 
-If you want to define an object who's keys have the same name as variables pass-in as properties, try this tip.
+If you want to define an object whose keys have the same name as the variables passed in as properties, try this tip.
 
 ```js
 const cat = 'Miaow'

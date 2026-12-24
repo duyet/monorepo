@@ -9,11 +9,11 @@ modified_time: '2016-05-16T20:57:35.599+07:00'
 thumbnail: https://1.bp.blogspot.com/-2tFGxZVRXY8/VznC82-aNtI/AAAAAAAAVLg/nL2_UJPqxrAG5BSQVhCjR3f-OpM8tESyQCK4B/s1600/Screenshot%2Bfrom%2B2016-05-16%2B19-50-27.png
 slug: /2016/05/console-log
 category: Javascript
-description: Là một lập trình viên Javascript/Nodejs, ắt hẳn ai cũng đã quen với các hàm `console.*` để debug. Nay tôi xin giới thiệu các tính năng cách sử dụng hay và ít được biết đến của các hàm `console.*` này.
+description: Là một lập trình viên Javascript/Nodejs, ắt hẳn ai cũng đã quen với các hàm `console.*` để debug. Nay tôi xin giới thiệu các tính năng, cách sử dụng hay và ít được biết đến của các hàm `console.*` này.
 ---
 
 Là một lập trình viên Javascript/Nodejs, ắt hẳn ai cũng đã quen với các hàm `console.*` để debug.
-Nay tôi xin giới thiệu các tính năng cách sử dụng hay và ít được biết đến của các hàm `console.*` này.
+Nay tôi xin giới thiệu các tính năng, cách sử dụng hay và ít được biết đến của các hàm `console.*` này.
 
 [![](https://1.bp.blogspot.com/-2tFGxZVRXY8/VznC82-aNtI/AAAAAAAAVLg/nL2_UJPqxrAG5BSQVhCjR3f-OpM8tESyQCK4B/s1600/Screenshot%2Bfrom%2B2016-05-16%2B19-50-27.png)](https://blog.duyet.net/2016/05/console-log.html)
 Truy cập [https://saveto.co](https://saveto.co/) và bấm F12
@@ -32,7 +32,7 @@ Cùng ôn lại các hàm của `console`. Bạn có thể test ngay bằng các
 
 ## Định dạng css cho console.log
 
-Ta có thể định dạng lại các message in ra consolebằng CSS. Chỉ cần viết thêm tham số `%c` và CSS vào tham số cuối cùng. Ví dụ:
+Ta có thể định dạng lại các message in ra console bằng CSS. Chỉ cần viết thêm tham số `%c` và CSS vào tham số cuối cùng. Ví dụ:
 
 ```js
 var css =

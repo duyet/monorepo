@@ -15,7 +15,7 @@ Khi bạn bắt đầu làm quen với việc xây dựng 1 trang web với Node
 
 ## Giới thiệu
 
-`package.json` là file đặc biệt, bạn có thể hiểu nó là 1 document giúp bạn biết được trong cái đống code này cần có những gói nào (Nói thêm nodejs xây dựng dựa trên nhiều module gọi là package, quản lý thông quan npm). `Package.json` là file cấu hình của npm, giúp cho npm hiểu nó cần phải cài đặt cái gì, thông tin về ứng dụng, phiên bản, ...
+`package.json` là file đặc biệt, bạn có thể hiểu nó là 1 document giúp bạn biết được trong cái đống code này cần có những gói nào (Nói thêm nodejs xây dựng dựa trên nhiều module gọi là package, quản lý thông qua npm). `Package.json` là file cấu hình của npm, giúp cho npm hiểu nó cần phải cài đặt cái gì, thông tin về ứng dụng, phiên bản, ...
 
 File `package.json` được viết bằng json
 
@@ -58,12 +58,12 @@ Tên của project hoặc package, nên viết hoa cho thuộc tính name. Đây
 
 ### version
 
-Phiên bản của project. Cách ghi version hiện nay được quy đinh bởi 1 ông nào đó tên Semantic Versioning. Ông quy định thế này, phiên bản phải gồm 3 phần `MAJOR.MINOR.PATCH`
+Phiên bản của project. Cách ghi version hiện nay được quy định bởi 1 ông nào đó tên Semantic Versioning. Ông quy định thế này, phiên bản phải gồm 3 phần `MAJOR.MINOR.PATCH`
 Theo nguyên văn, trong đó:
 
 - `MAJOR` version when you make incompatible API changes
 - `MINOR` version when you add functionality in a backwards-compatible manner
-- `PATCH` version when you make backwards-compatible bug fixe
+- `PATCH` version when you make backwards-compatible bug fixes
 
 Ví dụ:
 
@@ -76,7 +76,7 @@ Ví dụ:
 
 ### description
 
-Đoạn mô tả của project. Chú ý viết ngắn gọn xúc tích rõ ràng dễ hiểu, không hư cấu nhé.
+Đoạn mô tả của project. Chú ý viết ngắn gọn súc tích rõ ràng dễ hiểu, không hư cấu nhé.
 
 ### author
 
@@ -118,7 +118,7 @@ $ npm install
 À, cách ghi version cũng khá quan trọng nhé, nhìn vào ví dụ bạn sẽ thấy 1 số cách ghi sau
 
 - `"*"` Nếu như này thì npm sẽ install cho bạn phiên bản mới nhất của package.
-- `"~1.5.2"` dấu ~ cho quy định cho npm sẽ tìm tất cả các phiên bản có dạng 1.5.x (từ >=1.5.0 đến <1.6.0 )
+- `"~1.5.2"` dấu ~ cho phép npm cài các bản 1.5.x từ >=1.5.2 đến <1.6.0
 - `"^1.0.5"` version từ 1.0.5 đến <2.0.0 (cho phép thay đổi MINOR và PATCH)
 - `">0.10.0"` version phải lớn hơn 0.10.0
 

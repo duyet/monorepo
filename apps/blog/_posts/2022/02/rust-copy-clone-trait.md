@@ -11,14 +11,14 @@ tags:
 slug: /2022/02/rust-copy-clone-trait
 twitterCommentUrl: https://twitter.com/search?q=https%3A%2F%2Fblog.duyet.net%2F2022%2F02%2Frust-copy-clone-trait.html
 thumbnail: https://i.imgur.com/shjfLWK.png
-description: 'Có một số kiểu dữ liệu trong Rust rất đơn giản (simple types), bao gồm integers, floats, booleans (true và false), và char. Các simple types này nằm trên stack bởi vì complier biết chính xác size của nó. Chúng được gọi là copy types. Bởi vì nó simple và nhỏ gọn nên dễ dàng để copy, do đó compiler luôn copy nếu bạn bỏ nó vào function.'
+description: 'Có một số kiểu dữ liệu trong Rust rất đơn giản (simple types), bao gồm integers, floats, booleans (true và false), và char. Các simple types này nằm trên stack bởi vì compiler biết chính xác size của nó. Chúng được gọi là copy types. Bởi vì nó simple và nhỏ gọn nên dễ dàng để copy, do đó compiler luôn copy nếu bạn bỏ nó vào function.'
 ---
 
 <div class="noti">Chuỗi bài viết <a href="/tag/rust-tiếng-việt/">Rust Tiếng Việt</a> là một trong những nội dung nằm trong sách <a href="https://rust-tieng-viet.github.io/?utm_source=blog.duyet.net&utm_medium=post&utm_campaign=launch_rust_tieng_viet" target="_blank"><strong>Rust Tiếng Việt</strong></a></div>
 
 Có một số kiểu dữ liệu trong Rust rất đơn giản (simple types),
 bao gồm integers, floats, booleans (`true` và `false`), và `char`.
-Các simple types này nằm trên stack bởi vì complier biết chính xác size của nó.
+Các simple types này nằm trên stack bởi vì compiler biết chính xác size của nó.
 Chúng được gọi là **copy types**. Bởi vì nó simple và nhỏ gọn nên dễ dàng để copy,
 do đó compiler luôn copy nếu bạn bỏ nó vào function.
 
@@ -105,7 +105,7 @@ fn main() {
 
 [(Playground)](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=f14599c873454b103cf461f692d11c59)
 
-String rất lớn, do đó `.copy()` sẽ tốn rất nhiều bộ nhớ. Sử dụng `&` để reference sẽ nhanh hơn, nếu có thể.
+String rất lớn, do đó `.clone()` sẽ tốn rất nhiều bộ nhớ. Sử dụng `&` để reference sẽ nhanh hơn, nếu có thể.
 
 ### (2) Sử dụng `&` reference
 
@@ -140,7 +140,7 @@ fn main() {
 ```
 
 `&str` là một kiểu hơi phức tạp.
-Nó có thể vừa là String literals `let s = "I am &str";`. Trường hợp này `s` có kiểu `&'static` bởi vì nó được ghi trực tiếp vào binary. `&str` cũng có thể là borrowed của `str` hoặc `String`.
+Nó có thể là String literals `let s = "I am &str";`. Trường hợp này `s` có kiểu `&'static` bởi vì nó được ghi trực tiếp vào binary. `&str` cũng có thể là borrowed của `str` hoặc `String`.
 
 # Bonus: uninitialized variable
 
@@ -156,7 +156,7 @@ Rust sẽ không compile và bạn sẽ không thể sử dụng cho đến khi 
 
 - Khai báo uninitialized variable.
 - Gán giá trị cho nó trong 1 scope khác
-- Vẫn giữ được giá trị của của variable đó khi ra khỏi scope.
+- Vẫn giữ được giá trị của variable đó khi ra khỏi scope.
 
 ```rust
 fn main() {
