@@ -329,12 +329,8 @@ function Page() {
 
   return (
     <>
-      <header className="mx-auto flex w-full max-w-[var(--rd-maxw)] flex-wrap items-baseline gap-x-4 gap-y-1 px-[var(--rd-pad)] pt-5 pb-2">
+      <header className="mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-5 pb-2">
         <LetterTitle />
-        <p className="text-sm text-muted-foreground">
-          Backgrounds & designs · {patterns.length} collected, scored and
-          credited.
-        </p>
       </header>
 
       <section className="mx-auto w-full max-w-[1800px] flex-1 px-1 py-3">
