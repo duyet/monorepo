@@ -13,8 +13,6 @@ description: "I am building AnyRouter to solve my problem of collecting free LLM
 x: https://x.com/_duyet/status/2078848270064066623
 hackerNews: https://news.ycombinator.com/item?id=49898751
 changelog:
-  - date: "2026-12"
-    note: "Follow-up: AnyRouter 2026, at /2026/12/anyrouter-2026."
   - date: "2026-09"
     note: "duyetbot is now an instance of Grok Bot"
   - date: "2026-07"
