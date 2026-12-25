@@ -45,7 +45,7 @@ export function paint({ scale }) {
   });
   art.frame(on, art.still);
 
-  // The dot screen: cells of 5px over the top 32 rows.
+  // The dot screen: cells of 5px, fading in over the first 24 rows.
   const cell = 5;
   const rows = 24;
   on.globalCompositeOperation = "destination-out";

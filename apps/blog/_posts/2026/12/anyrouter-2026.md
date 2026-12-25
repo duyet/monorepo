@@ -59,8 +59,8 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
 ## What we did
 
 - One LLM API for 500+ models, with BYOK and a shared key pool, serving up to 14.8B tokens on the busiest days
-- One unified [AnyRouter MCP](https://anyrouter.dev/docs/mcp) for all the agents, with 40 connectors across code, docs, web data, files, messages, tickets, payments and more
-- [AnyRouter Artifacts](https://anyrouter.dev/artifacts) work with every coding agent, with no lock-in like Claude Artifacts
+- One unified [AnyRouter MCP](https://anyrouter.dev/docs/mcp) for all the agents, with 32 ready connectors across code, docs, web data, files, messages, tickets, payments and more
+- [AnyRouter Artifacts](https://anyrouter.dev/artifacts) work with every coding agent, without the lock-in of Claude Artifacts
 - The [`anyr`](https://anyr.dev/cli) CLI wraps coding agents, so they run on AnyRouter models and reach all the tools of the platform
 - [AnyRouter for iOS](https://anyrouter.dev/ios)
 - Built on top of the free models: [AI;DR](https://aidr.today) and [AI;DR for iOS](https://apps.apple.com/us/app/ai-dr-daily-ai-news/id6840882766)
@@ -208,7 +208,7 @@ AI news, ranked and published in English and Vietnamese on [aidr.today](https://
 
 <figure class="ar26-fig is-text">
 <div class="ar26-shot">
-  <img src="/media/2026/12/anyrouter-2026/aidr-brief.jpg" alt="The AI;DR daily brief in English, with a lead story and six more" width="2306" height="1370" loading="lazy" />
+  <img src="/media/2026/12/anyrouter-2026/aidr-brief.jpg" alt="The AI;DR daily brief in English, with a lead story and six more" width="2306" height="1400" loading="lazy" />
   <img src="/media/2026/12/anyrouter-2026/aidr-list.jpg" alt="The AI;DR ranked list in Vietnamese, twelve stories" width="2250" height="1440" loading="lazy" />
 </div>
 <figcaption><b>Figure 6:</b> <a href="https://aidr.today">aidr.today</a>: the daily brief in English and the ranked list in Vietnamese.</figcaption>
