@@ -95,6 +95,8 @@ Some tips that work for me:
 - Work directly on main, and remove CI from that path. The agents were faster than the pipeline, and the pipeline was where weird things happened
 - Check more when the risk is higher. UI changes only need lint and a look, API changes need tests, billing and auth need another agent to review
 - Tell the master agent clearly what you want and how to verify it. A verification skill is a must, so agents can check their own work: write one, or let pstack make it with `/pstack:create-verification-skill`. Give it every check you can think of
+- Ask your agents to learn from mistakes and write notes to a local knowledge base over time
+- Turn repeating jobs into local skills, and ask the agent to review and clean them up every week
 - Drop worktrees. I am still trying to do this one
 
 Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a/4arfAOI1OSeQZ1BN)):
