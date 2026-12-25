@@ -935,108 +935,876 @@
   font-weight: 600;
 }
 
-/* AnyRouter 2026. Two radios, one chart. The week bar stays on the
- * real scale (36 / 20,638). Picking a figure only changes the note. */
-.post-reader .typeset .ar26 {
-  margin: 2rem 0;
-  padding: 1.25rem 0 0.25rem;
-  border-top: 1px solid var(--reader-line);
-  border-bottom: 1px solid var(--reader-line);
+/* AnyRouter 2026: one post, its own look. Nothing here reaches another post.
+ * The post has a <figure class="ar26-fig ar26-post">, and page-level rules
+ * hang on `.post-reader:has(.ar26-post)`. Everything else is `.ar26…`. */
+.post-reader:has(.ar26-post) {
+  --ar-text: color-mix(in srgb, var(--rd-text) 86%, var(--rd-bg));
+  --ar-ground: #faf9f5;
+  --ar-ink: #1a1915;
+  --ar-soft: #6b6962;
+  --ar-grid: #dedcd1;
+  --ar-stone: #8a8880;
+  --ar-neutral: #ebe8dd;
+  --ar-sage: #6f9686;
+  --ar-sage-pale: #c0d1cb;
+  --ar-clay: #d97041;
+  --ar-clay-pale: #f2cdb9;
 }
 
-.post-reader .typeset .ar26 > input {
+.dark .post-reader:has(.ar26-post) {
+  --ar-ground: #1c1b19;
+  --ar-ink: #f3f1ea;
+  --ar-soft: #aaa79d;
+  --ar-grid: #38362f;
+  --ar-stone: #8f8d85;
+  --ar-neutral: #302e29;
+  --ar-sage: #7fa695;
+  --ar-sage-pale: #3f574e;
+  --ar-clay: #de7c50;
+  --ar-clay-pale: #6b3d28;
+}
+
+/* ----- Text ------------------------------------------------------- */
+
+.post-reader:has(.ar26-post) > header > :is(h1, div) {
+  justify-content: center;
+  text-align: center;
+}
+
+/* No cover on the page. Lists and share cards still use the thumbnail. */
+.post-reader:has(.ar26-post) > header > div + div {
+  display: none;
+}
+
+.post-reader:has(.ar26-post) > header h1 {
+  font-size: clamp(1.875rem, 4.6vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.post-reader:has(.ar26-post) .typeset {
+  --rd-surface: var(--rd-bg-sub);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--ar-text);
+}
+
+.post-reader:has(.ar26-post) .typeset > p {
+  margin-bottom: 1.25em;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.post-reader:has(.ar26-post) .typeset > .ar26-dek {
+  margin: -1.75rem 0 3.5rem;
+  text-align: center;
+  color: var(--reader-muted);
+}
+
+.post-reader:has(.ar26-post) .typeset > p:has(+ :is(ul, pre, .ar26p)) {
+  margin-bottom: 0.6em;
+}
+
+.post-reader:has(.ar26-post) .typeset > :is(h2, h3) {
+  line-height: 1.3;
+  margin-bottom: 0.65em;
+}
+
+.post-reader:has(.ar26-post) .typeset > h2 {
+  margin-top: 1.75em;
+  font-size: 1.5rem;
+}
+
+.post-reader:has(.ar26-post) .typeset > h3 {
+  margin-top: 1.4em;
+  font-size: 1.25rem;
+}
+
+.post-reader:has(.ar26-post) .typeset > h2 + h3 {
+  margin-top: 0.4em;
+}
+
+.post-reader:has(.ar26-post) .typeset > ul {
+  margin-bottom: 1.25em;
+}
+
+.post-reader:has(.ar26-post) .typeset > ul > li {
+  margin: 0.4em 0;
+}
+
+.post-reader:has(.ar26-post) .typeset > :is(p, ul) a {
+  color: var(--reader-muted);
+  text-decoration-color: color-mix(in srgb, var(--rd-text) 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+.post-reader:has(.ar26-post) .typeset > :is(p, ul) a:hover {
+  color: var(--reader-ink);
+}
+
+.post-reader:has(.ar26-post) .typeset .ar26p pre {
+  margin: 0;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+}
+
+.post-reader:has(.ar26-post) .typeset .ar26p pre code {
+  color: var(--ar-text);
+}
+
+.post-reader:has(.ar26-post) .typeset > :is(p, ul) code {
+  border-radius: 4px;
+}
+
+/* ----- Figures ---------------------------------------------------- */
+
+/* Wider than the text, with the caption back on the text column. */
+.post-reader .typeset > figure.ar26-fig {
+  position: relative;
+  justify-self: center;
+  width: min(55rem, var(--post-wide));
+  margin: 2rem 0;
+  font-family: var(--reader-sans);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--reader-ink);
+}
+
+.post-reader .typeset .ar26-fig p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.post-reader .typeset .ar26-fig > figcaption {
+  max-width: 40rem;
+  margin: 1.25rem auto 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--reader-muted);
+}
+
+.post-reader .typeset .ar26-fig > figcaption b {
+  font-weight: 600;
+}
+
+/* The widest the page allows. */
+.post-reader .typeset > figure.ar26-fig.is-wide {
+  width: var(--post-wide);
+}
+
+/* Screenshots sit on a tinted panel. */
+.post-reader .typeset :is(.ar26-shot, .ar26-phones) {
+  width: 100%;
+  margin: 0;
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: var(--ar-neutral);
+}
+
+.post-reader .typeset .ar26-shot > img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 6px;
+}
+
+/* One image per theme. The theme toggle puts .dark on <html> (light is the
+ * default), so only one image of a pair is shown. */
+.post-reader .typeset .ar26-shot > .ar26-shot-dark,
+.dark .post-reader .typeset .ar26-shot > .ar26-shot-light {
+  display: none;
+}
+
+.dark .post-reader .typeset .ar26-shot > .ar26-shot-dark {
+  display: block;
+}
+
+/* The charts sit on one warm panel. */
+.post-reader .typeset > figure:is(.ar26-post, .ar26-flow) {
+  box-sizing: border-box;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: var(--ar-ground);
+  color: var(--ar-ink);
+}
+
+.post-reader .typeset :is(.ar26-post, .ar26-flow) > figcaption {
+  color: var(--ar-soft);
+}
+
+/* Drawn by components/custom/routes. The box keeps its size until then. */
+.post-reader .typeset .ar26-art {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 1060 / 380;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ar-ground);
+  color: var(--ar-soft);
+}
+
+.post-reader .typeset .ar26-art:has(svg) {
+  display: block;
+}
+
+/* The demo fills this box after the page loads. The height it needs is held
+ * from the start, so the text below does not jump. */
+.post-reader .typeset .ar26-demo {
+  display: grid;
+  align-content: center;
+  min-height: 43rem;
+  border-radius: 12px;
+  text-align: center;
+  color: var(--reader-muted);
+}
+
+.post-reader .typeset .ar26-demo:not(:has(*)) {
+  padding: 1.25rem;
+  background: var(--ar-neutral);
+}
+
+.post-reader .typeset .ar26-demo > * {
+  text-align: left;
+}
+
+.post-reader .typeset .ar26-phones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.post-reader .typeset .ar26-phones.is-pair {
+  grid-template-columns: repeat(2, minmax(0, 15rem));
+  justify-content: center;
+  gap: 2rem;
+}
+
+.post-reader .typeset .ar26-phones > img {
+  width: 100%;
+  max-height: none;
+  border-radius: 14px;
+}
+
+/* ----- Figure 1: monthly bars and running total ------------------- */
+
+/* Three radios, no script. --s sign-ups, --t tokens, --m models: bar heights
+ * against 15k, 120B, 180. --sc, --tc, --mc: totals against 24k, 210B, 600. */
+.post-reader .typeset .ar26c-in {
   position: absolute;
+  top: 0;
+  left: 0;
   opacity: 0;
   pointer-events: none;
 }
 
-.post-reader .typeset .ar26-picks {
+.post-reader .typeset .ar26c-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem 1.75rem;
+  gap: 0.375rem;
   margin: 0 0 1.25rem;
 }
 
-.post-reader .typeset .ar26-picks label {
-  display: grid;
-  gap: 0.15rem;
-  margin: 0;
+.post-reader .typeset .ar26c-tabs label {
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  white-space: nowrap;
   cursor: pointer;
-  font-family: var(--reader-mono);
-  font-size: 0.75rem;
-  color: var(--reader-muted);
 }
 
-.post-reader .typeset .ar26-picks b {
-  font-family: var(--reader-sans);
-  font-size: 1.65rem;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: inherit;
+.post-reader .typeset .ar26c-tabs label:hover {
+  background: var(--ar-neutral);
 }
 
-.post-reader .typeset .ar26-sign:checked ~ .ar26-picks label[for="ar26-sign"],
-.post-reader .typeset .ar26-world:checked ~ .ar26-picks label[for="ar26-world"],
-.post-reader .typeset .ar26-money:checked ~ .ar26-picks label[for="ar26-money"] {
-  color: var(--reader-ink);
+.post-reader .typeset .ar26c-in-s:checked ~ .ar26c-tabs [for="ar26c-s"],
+.post-reader .typeset .ar26c-in-t:checked ~ .ar26c-tabs [for="ar26c-t"],
+.post-reader .typeset .ar26c-in-m:checked ~ .ar26c-tabs [for="ar26c-m"] {
+  background: var(--ar-ink);
+  color: var(--ar-ground);
 }
 
-.post-reader .typeset .ar26-chart {
-  display: grid;
-  gap: 0.55rem;
-  margin: 0;
+.post-reader .typeset .ar26c-in-s:focus-visible ~ .ar26c-tabs [for="ar26c-s"],
+.post-reader .typeset .ar26c-in-t:focus-visible ~ .ar26c-tabs [for="ar26c-t"],
+.post-reader .typeset .ar26c-in-m:focus-visible ~ .ar26c-tabs [for="ar26c-m"] {
+  outline: 2px solid var(--ar-clay);
+  outline-offset: 2px;
 }
 
-.post-reader .typeset .ar26-row {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
-  gap: 0.75rem;
+.post-reader .typeset .ar26c-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0 0 1.25rem;
+}
+
+.post-reader .typeset .ar26c-legend span {
+  display: inline-flex;
   align-items: center;
-  margin: 0;
-  font-family: var(--reader-mono);
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+.post-reader .typeset .ar26c-legend i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ar-sage);
+}
+
+.post-reader .typeset .ar26c-legend :is(.is-total, .is-mine) i {
+  background: var(--ar-clay);
+}
+
+.post-reader .typeset .ar26c-legend .is-comes i {
+  background: var(--ar-stone);
+}
+
+.post-reader .typeset .ar26c-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+}
+
+/* Title on the left, what it counts on the right. */
+.post-reader .typeset .ar26c-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1rem;
+}
+
+.post-reader .typeset .ar26c-panel + .ar26c-panel {
+  margin-left: 2rem;
+}
+
+.post-reader .typeset .ar26c-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.post-reader .typeset .ar26c-sub {
+  color: var(--ar-soft);
+}
+
+.post-reader .typeset .ar26c-sub b {
+  font-weight: 600;
+  color: var(--ar-ink);
+}
+
+.post-reader .typeset .ar26c-plot {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 14rem;
+  margin: 1.75rem 0 1.75rem 2.25rem;
   font-size: 0.75rem;
+  line-height: 1rem;
   font-variant-numeric: tabular-nums;
-  color: var(--reader-muted);
 }
 
-.post-reader .typeset .ar26-track {
-  height: 0.55rem;
-  background: color-mix(in srgb, var(--reader-ink) 8%, transparent);
+.post-reader .typeset .ar26c-y {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px solid var(--ar-grid);
 }
 
-.post-reader .typeset .ar26-track i {
-  display: block;
+.post-reader .typeset .ar26c-y:nth-child(1) {
+  bottom: 100%;
+}
+
+.post-reader .typeset .ar26c-y:nth-child(2) {
+  bottom: 66.667%;
+}
+
+.post-reader .typeset .ar26c-y:nth-child(3) {
+  bottom: 33.333%;
+}
+
+.post-reader .typeset .ar26c-y:nth-child(4) {
+  bottom: 0;
+  z-index: 1;
+  border-top-color: var(--ar-stone);
+}
+
+.post-reader .typeset .ar26c-y > span {
+  position: absolute;
+  top: -0.5rem;
+  left: -2.25rem;
+  width: 1.85rem;
+  text-align: right;
+  color: var(--ar-soft);
+}
+
+.post-reader .typeset .ar26c-cols {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.post-reader .typeset .ar26c-col {
+  position: relative;
   height: 100%;
-  background: var(--reader-ink);
 }
 
-.post-reader .typeset .ar26-track .is-week {
-  width: 0.174%;
-  min-width: 2px;
-  background: var(--reader-muted);
+.post-reader .typeset .ar26c-bar {
+  position: absolute;
+  right: 14%;
+  bottom: 0;
+  left: 14%;
+  height: var(--h);
+  background: var(--ar-sage);
 }
 
-.post-reader .typeset .ar26-track .is-now {
-  width: 100%;
+.post-reader .typeset .ar26c-val {
+  position: absolute;
+  right: -0.5rem;
+  bottom: calc(var(--h) + 0.2rem);
+  left: -0.5rem;
+  text-align: center;
+  font-weight: 500;
 }
 
-.post-reader .typeset .ar26-note {
+.post-reader .typeset .ar26c-val.is-none {
+  font-weight: 400;
+  color: var(--ar-soft);
+}
+
+.post-reader .typeset .ar26c-month {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  padding-top: 0.4rem;
+  text-align: center;
+}
+
+.post-reader .typeset .ar26c-area {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--ar-clay);
+  -webkit-mask: var(--line) 0 0 / 100% 100% no-repeat;
+  mask: var(--line) 0 0 / 100% 100% no-repeat;
+}
+
+.post-reader .typeset .ar26c-dot {
+  position: absolute;
+  bottom: calc(var(--c) - 4px);
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ar-clay);
+  box-shadow: 0 0 0 2px var(--ar-ground);
+}
+
+/* Hatched: the first and last month are not whole. Tokens start on Sep 29. */
+.post-reader .typeset .ar26c-legend .is-part i,
+.post-reader .typeset .ar26c-col:nth-child(9) .ar26c-bar,
+.post-reader .typeset .ar26c-col:nth-child(1) .ar26c-bar,
+.post-reader
+  .typeset
+  .ar26c-in-t:checked
+  ~ .ar26c-panels
+  .ar26c-col:nth-child(6)
+  .ar26c-bar {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--ar-stone) 0 1px,
+    transparent 1px 4px
+  );
+  box-shadow: inset 0 0 0 1px var(--ar-stone);
+}
+
+.post-reader .typeset .ar26c-in-s:checked ~ .ar26c-panels .ar26c-col {
+  --h: var(--s);
+  --c: var(--sc);
+}
+
+.post-reader .typeset .ar26c-in-t:checked ~ .ar26c-panels .ar26c-col {
+  --h: var(--t);
+  --c: var(--tc);
+}
+
+.post-reader .typeset .ar26c-in-m:checked ~ .ar26c-panels .ar26c-col {
+  --h: var(--m);
+  --c: var(--mc);
+}
+
+.post-reader .typeset .ar26c-col:nth-child(1) {
+  --s: max(2px, 0.27%);
+  --t: 0%;
+  --m: max(2px, 17.22%);
+  --sc: 0.17%;
+  --tc: 0.00%;
+  --mc: 5.17%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(2) {
+  --s: max(2px, 0.79%);
+  --t: 0%;
+  --m: max(2px, 18.33%);
+  --sc: 0.66%;
+  --tc: 0.00%;
+  --mc: 10.67%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(3) {
+  --s: max(2px, 5.81%);
+  --t: 0%;
+  --m: max(2px, 15.00%);
+  --sc: 4.29%;
+  --tc: 0.00%;
+  --mc: 15.17%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(4) {
+  --s: max(2px, 6.05%);
+  --t: 0%;
+  --m: max(2px, 18.89%);
+  --sc: 8.07%;
+  --tc: 0.00%;
+  --mc: 20.83%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(5) {
+  --s: max(2px, 5.84%);
+  --t: 0%;
+  --m: max(2px, 12.22%);
+  --sc: 11.72%;
+  --tc: 0.00%;
+  --mc: 24.50%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(6) {
+  --s: max(2px, 3.24%);
+  --t: max(2px, 0.01%);
+  --m: max(2px, 25.00%);
+  --sc: 13.75%;
+  --tc: 0.00%;
+  --mc: 32.00%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(7) {
+  --s: max(2px, 75.71%);
+  --t: max(2px, 45.30%);
+  --m: max(2px, 64.44%);
+  --sc: 61.06%;
+  --tc: 25.89%;
+  --mc: 51.33%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(8) {
+  --s: max(2px, 24.89%);
+  --t: max(2px, 68.75%);
+  --m: max(2px, 86.67%);
+  --sc: 76.62%;
+  --tc: 65.18%;
+  --mc: 77.33%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(9) {
+  --s: max(2px, 15.05%);
+  --t: max(2px, 40.42%);
+  --m: max(2px, 38.33%);
+  --sc: 86.02%;
+  --tc: 88.27%;
+  --mc: 88.83%;
+}
+
+.post-reader .typeset .ar26c-in-s:checked ~ .ar26c-panels .ar26c-area {
+  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M5.56 99.83L16.67 99.34L27.78 95.71L38.89 91.93L50 88.28L61.11 86.25L72.22 38.94L83.33 23.38L94.44 13.98' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.post-reader .typeset .ar26c-in-t:checked ~ .ar26c-panels .ar26c-area {
+  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M61.11 100L72.22 74.11L83.33 34.82L94.44 11.73' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.post-reader .typeset .ar26c-in-m:checked ~ .ar26c-panels .ar26c-area {
+  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M5.56 94.83L16.67 89.33L27.78 84.83L38.89 79.17L50 75.5L61.11 68L72.22 48.67L83.33 22.67L94.44 11.17' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.post-reader .typeset .ar26c-in-s:checked ~ * :is(.ar26c-t, .ar26c-m),
+.post-reader
+  .typeset
+  .ar26c-in-t:checked
+  ~ *
+  :is(.ar26c-s, .ar26c-m, .is-early),
+.post-reader .typeset .ar26c-in-m:checked ~ * :is(.ar26c-s, .ar26c-t) {
   display: none;
-  margin: 0.9rem 0 0.85rem;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--reader-muted);
-}
-
-.post-reader .typeset .ar26-sign:checked ~ .ar26-note-sign,
-.post-reader .typeset .ar26-world:checked ~ .ar26-note-world,
-.post-reader .typeset .ar26-money:checked ~ .ar26-note-money {
-  display: block;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .post-reader .typeset .ar26-track i {
-    transition: width 180ms ease-out;
+  .post-reader .typeset .ar26c-bar {
+    transition: height 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+/* ----- Prompts: three tabs ---------------------------------------- */
+
+/* Same hidden radios and pills as Figure 1, one prompt at a time. */
+.post-reader .typeset .ar26p {
+  position: relative;
+  margin: 0 0 0.75rem;
+}
+
+.post-reader .typeset .ar26p > .ar26c-tabs {
+  margin: 0 0 0.625rem;
+  color: var(--reader-ink);
+}
+
+.post-reader .typeset .ar26p-in-p:checked ~ .ar26c-tabs [for="ar26p-p"],
+.post-reader .typeset .ar26p-in-t:checked ~ .ar26c-tabs [for="ar26p-t"],
+.post-reader .typeset .ar26p-in-l:checked ~ .ar26c-tabs [for="ar26p-l"] {
+  background: var(--ar-ink);
+  color: var(--ar-ground);
+}
+
+.post-reader .typeset .ar26p-in-p:focus-visible ~ .ar26c-tabs [for="ar26p-p"],
+.post-reader .typeset .ar26p-in-t:focus-visible ~ .ar26c-tabs [for="ar26p-t"],
+.post-reader .typeset .ar26p-in-l:focus-visible ~ .ar26c-tabs [for="ar26p-l"] {
+  outline: 2px solid var(--ar-clay);
+  outline-offset: 2px;
+}
+
+.post-reader .typeset .ar26p-in-p:not(:checked) ~ .ar26p-p,
+.post-reader .typeset .ar26p-in-t:not(:checked) ~ .ar26p-t,
+.post-reader .typeset .ar26p-in-l:not(:checked) ~ .ar26p-l {
+  display: none;
+}
+
+/* ----- Figure 3: automation flow ---------------------------------- */
+
+/* Two rows meet at Agents: what comes in, through GitHub, and my own input.
+ * Everything after that spans both rows. */
+.post-reader .typeset .ar26d {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.35fr) 1.5rem minmax(0, 1.05fr) 1.5rem minmax(0, 0.95fr)
+    1.5rem minmax(0, 1.15fr) 1.5rem minmax(0, 0.8fr) 1.5rem minmax(0, 1.15fr);
+  grid-template-rows: 1fr auto;
+  row-gap: 0.75rem;
+}
+
+.post-reader .typeset .ar26d > * {
+  grid-row: 1 / span 2;
+}
+
+.post-reader .typeset .ar26d > :is(.is-in, .is-a1, .is-issues, .is-a2) {
+  grid-row: 1;
+}
+
+.post-reader .typeset .ar26d > :is(.is-input, .is-a3) {
+  grid-row: 2;
+}
+
+.post-reader .typeset .ar26d > .is-input {
+  grid-column: 1 / span 3;
+}
+
+.post-reader .typeset .ar26d-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.875rem 0.5rem;
+  border-radius: 8px;
+  background: var(--ar-neutral);
+  text-align: center;
+}
+
+.post-reader .typeset .ar26d-box :is(b, span) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.post-reader .typeset .ar26d-box b {
+  flex-wrap: wrap;
+  row-gap: 0.1rem;
+  font-weight: 600;
+}
+
+.post-reader .typeset .ar26d-items {
+  display: grid;
+  gap: 0.35rem;
+}
+
+/* Rows with a logo line up on the logo. */
+.post-reader .typeset .ar26d-items > span:has(img) {
+  justify-content: flex-start;
+}
+
+.post-reader .typeset .ar26d > .is-input > .ar26d-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1rem;
+}
+
+.post-reader .typeset .ar26d-box img.ar26d-logo {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0 !important;
+  border-radius: 0;
+}
+
+.dark .post-reader .typeset .ar26d-logo.is-mono {
+  filter: invert(1);
+}
+
+.post-reader .typeset .ar26d-box.is-auto {
+  background: var(--ar-sage-pale);
+}
+
+.post-reader .typeset .ar26d-box.is-me {
+  background: var(--ar-clay-pale);
+}
+
+.post-reader .typeset .ar26d-arrow {
+  position: relative;
+}
+
+.post-reader .typeset .ar26d-arrow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  left: 4px;
+  height: 1px;
+  background: var(--ar-stone);
+}
+
+.post-reader .typeset .ar26d-arrow::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 3px);
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--ar-stone);
+  border-right: 1px solid var(--ar-stone);
+  transform: rotate(45deg);
+}
+
+/* ----- Phones ----------------------------------------------------- */
+
+/* Too narrow for one row: the two inputs sit side by side on top, both go
+ * down into Agents, and the rest stacks below. */
+@media (max-width: 960px) {
+  .post-reader .typeset .ar26d {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: 0 0.75rem;
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+
+  .post-reader .typeset .ar26d > * {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+
+  .post-reader .typeset .ar26d > :is(.is-in, .is-a1, .is-issues, .is-a2) {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .post-reader .typeset .ar26d > .is-input {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+  }
+
+  .post-reader .typeset .ar26d > .is-a3 {
+    grid-row: 4;
+    grid-column: 2;
+  }
+
+  .post-reader .typeset .ar26d > .is-input > .ar26d-items {
+    display: grid;
+  }
+
+  .post-reader .typeset .ar26d > .is-input ~ .ar26d-box > .ar26d-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 1rem;
+  }
+
+  .post-reader .typeset .ar26d-arrow {
+    height: 1.75rem;
+  }
+
+  .post-reader .typeset .ar26d-arrow::before {
+    top: 4px;
+    right: auto;
+    bottom: 4px;
+    left: 50%;
+    width: 1px;
+    height: auto;
+  }
+
+  .post-reader .typeset .ar26d-arrow::after {
+    top: auto;
+    right: auto;
+    bottom: 4px;
+    left: calc(50% - 3px);
+    transform: rotate(135deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .post-reader .typeset .ar26c-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .post-reader .typeset .ar26c-panel + .ar26c-panel {
+    margin: 0.75rem 0 0;
+  }
+
+  .post-reader .typeset .ar26c-panel + .ar26c-panel .ar26c-plot {
+    height: 9rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .post-reader .typeset > figure:is(.ar26-post, .ar26-flow) {
+    padding: 1rem 0.875rem;
+  }
+
+  .post-reader .typeset .ar26-art {
+    aspect-ratio: 2.4;
+  }
+
+  .post-reader:has(.ar26-post) .typeset {
+    font-size: 1.0625rem;
+  }
+
+  .post-reader .typeset .ar26c-plot {
+    font-size: 0.6875rem;
+  }
+
+  .post-reader .typeset :is(.ar26-shot, .ar26-phones) {
+    padding: 0.625rem;
+  }
+
+  .post-reader .typeset :is(.ar26-phones, .ar26-phones.is-pair) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
   }
 }

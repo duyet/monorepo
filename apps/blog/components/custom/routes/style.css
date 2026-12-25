@@ -1,0 +1,68 @@
+/* The drawing at the top of the AnyRouter 2026 post. */
+.post-reader .routes-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  & .is-line {
+    fill: none;
+    stroke: var(--tone);
+    stroke-width: 1;
+    stroke-linecap: round;
+  }
+
+  & .is-heavy > .is-line {
+    stroke-width: 2.25;
+  }
+
+  & .is-line.is-exit {
+    stroke-width: 3;
+  }
+
+  & circle {
+    fill: var(--tone);
+  }
+
+  & .is-ink {
+    --tone: var(--ar-stone);
+  }
+
+  & .is-sage {
+    --tone: var(--ar-sage);
+  }
+
+  & .is-pale {
+    --tone: var(--ar-sage-pale);
+  }
+
+  & .is-clay {
+    --tone: var(--ar-clay);
+  }
+
+  & .is-hatch {
+    --tone: var(--ar-stone);
+  }
+
+  & .is-hatch > circle {
+    stroke: var(--ar-stone);
+  }
+
+  & .is-hatch-line {
+    stroke: var(--ar-stone);
+    stroke-width: 1.6;
+  }
+
+  & .is-gate {
+    fill: var(--ar-clay);
+  }
+
+  & .is-gate-ring {
+    fill: none;
+    stroke: var(--ar-ground);
+    stroke-width: 2;
+  }
+
+  & .is-gate-core {
+    fill: var(--ar-ground);
+  }
+}

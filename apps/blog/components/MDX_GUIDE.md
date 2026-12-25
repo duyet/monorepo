@@ -2,6 +2,21 @@
 
 This blog supports interactive MDX components inspired by [HTML Effectiveness Patterns](https://thariqs.github.io/html-effectiveness/). These components make your posts more engaging and readable.
 
+## A component for one post
+
+For something only one post needs, such as a clickable demo:
+
+1. Add `components/custom/<name>/index.tsx` with a default export. Keep its data and CSS in the same folder.
+2. Put a slot in the post, `.md` or `.mdx`, on its own line. The text inside is what the static page and the raw `.md` file show:
+
+```html
+<div data-component="<name>">What to show without JavaScript.</div>
+```
+
+There is nothing to register. Each folder is its own chunk, so other posts do not download it. The build fails if a post names a folder that does not exist. See `components/custom/posting-app` for an example.
+
+---
+
 ## Available Components
 
 ### Collapsible

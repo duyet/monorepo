@@ -17,9 +17,11 @@ changelog:
 
 <p class="ar26-dek">Eight months after anyrouter.dev opened, there are 20,646 sign-ups, a bigger pool, a few apps around it, and agents still building it.</p>
 
-Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), this is the follow-up. There is also a public page for the year at [anyrouter.dev/2026](https://anyrouter.dev/2026).
+<figure class="ar26-fig">
+<div class="ar26-art" data-component="routes">Many routes meeting at one gateway, drawn by code.</div>
+</figure>
 
-We opened late April with just a few users, and as of now there are 20,646 accounts.
+Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-ups, $1,600+ revenue. I think this is a small success for trying to make a product that actually runs mostly autonomously and gains some profit. AnyRouter is still my foundation of a free pool of models, to build more things around it, and it is able to build itself and keep improving.
 
 <figure class="ar26-fig ar26-post">
 <input class="ar26c-in ar26c-in-s" type="radio" name="ar26c" id="ar26c-s" checked />
@@ -30,7 +32,7 @@ We opened late April with just a few users, and as of now there are 20,646 accou
 <label for="ar26c-t">Tokens</label>
 <label for="ar26c-m">Models added</label>
 </div>
-<div class="ar26c-legend"><span><i></i>Full month</span><span class="is-part"><i></i>Part of a month</span></div>
+<div class="ar26c-legend"><span><i></i>Full month</span><span class="is-part"><i></i>Part of a month</span><span class="is-total"><i></i>Running total</span></div>
 <div class="ar26c-panels">
 <div class="ar26c-panel">
 <p class="ar26c-title"><span class="ar26c-s">Sign-ups</span><span class="ar26c-t">Tokens</span><span class="ar26c-m">Models added</span></p>
@@ -78,7 +80,6 @@ We opened late April with just a few users, and as of now there are 20,646 accou
 </div>
 </div>
 </div>
-<p class="ar26c-foot">189 countries · $1,600+ revenue for the year</p>
 <figcaption><b>Figure 1:</b> Sign-ups, tokens and models added by month, with the running total. <span class="ar26c-s">April starts at launch (16th), December runs to the 25th.</span><span class="ar26c-t">The daily token counter starts on Sep 29, so there is nothing before that.</span><span class="ar26c-m">Models listed today, by the month they were added. 41 aliases are not counted.</span></figcaption>
 </figure>
 
@@ -95,12 +96,19 @@ The shared pool is also bigger than it was in July, but I am not sure about the 
 
 ## How we did it
 
-One principle I keep: the product is built by agents and keeps improving itself, with very little babysitting from me. That is how I can scale more. I still never open the codebase ([I don't read code anymore](/2026/09/i-dont-read-code-anymore/)). Agents do the long-running work: look for what is broken or missing, ship releases, write blog posts and announce them. Now AnyRouter is built with the `anyr` CLI and its own model.
+People keep asking me how to use coding agents, or how to build a good agent. Well, the models are so smart now and keep getting better every day, so it all comes back to something much simpler than you think. I did nothing, just giving them a bunch of ideas.
+
+I am an experienced software engineer and spent a decade trying to learn how to write good code. We are really cooked. We need to move on to building products, not writing code.
+
+One principle I keep: AnyRouter and all the apps I built around it are 100% built by agents and keep improving themselves, with very little babysitting from me. That is how I can scale more. But it is actually more annoying than I expected from something that should free me. You will know why. I still never open the codebase ([I don't read code anymore](/2026/09/i-dont-read-code-anymore/)).
+
+Agents do the long-running work: look for what is broken or missing, ship releases, write blog posts and announce them. Now AnyRouter is built with the `anyr` CLI and its own model.
 
 Some tips that work for me:
 
 - One manager agent that plans and reviews, and does not write code. Child agents do the work ([how I use Herdr](/2026/10/herdr/))
 - Give the agent a [goal and a loop](/2026/06/goal-and-loop/), not step by step instructions
+- I learned to make agents keep getting insights and keep optimizing everything
 - Work directly on main, and remove CI from that path. The agents were faster than the pipeline, and the pipeline was where weird things happened
 - Check more when the risk is higher. UI changes only need lint and a look, API changes need tests, billing and auth need another agent to review
 - A verification skill is a must, so your agents can check their own work. Give it every check you can think of, and stop writing long task descriptions
@@ -108,94 +116,82 @@ Some tips that work for me:
 
 Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a/4arfAOI1OSeQZ1BN)):
 
+<div class="ar26p">
+<input class="ar26c-in ar26p-in-p" type="radio" name="ar26p" id="ar26p-p" checked />
+<input class="ar26c-in ar26p-in-t" type="radio" name="ar26p" id="ar26p-t" />
+<input class="ar26c-in ar26p-in-l" type="radio" name="ar26p" id="ar26p-l" />
+<div class="ar26c-tabs">
+<label for="ar26p-p">Parallel</label>
+<label for="ar26p-t">Testing</label>
+<label for="ar26p-l">Loop</label>
+</div>
+<div class="ar26p-p">
+
 ```prompt
 Code in parallel on main. PRs waste a lot of time. Keep more agents working
 in parallel without conflicts, commit, push, merge and deploy fast.
 ```
+
+</div>
+<div class="ar26p-t">
 
 ```prompt
 UI changes don't need complex tests. Only run tests for API and core changes.
 Note this rule for each project, and remove UI tests which are not useful.
 ```
 
+</div>
+<div class="ar26p-l">
+
 ```prompt
 Plan first, then start subagents to implement it all. Keep looping: build,
 upload to TestFlight and auto fix, wait for feedback, pull it, fix it.
 ```
 
+</div>
+</div>
+
 ### Automation around it
 
 For the social accounts, the posting app drafts a post when there is a new model, for the daily digest, or for usage numbers, and those drafts wait for my OK. Once a post is scheduled, it sends to X, Facebook, LinkedIn or YouTube by itself at that time.
 
-<figure class="ar26-fig">
-<div class="ar26-shot">
-  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/posting-calendar-light.webp" alt="The posting app calendar" width="1588" height="1421" loading="lazy" />
-  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/posting-calendar-dark.webp" alt="The posting app calendar" width="1588" height="1421" loading="lazy" />
-</div>
-<figcaption><b>Figure 2:</b> The posting app calendar.</figcaption>
-</figure>
-
-<figure class="ar26-fig">
-<div class="ar26-shot">
-  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/posting-list-light.webp" alt="Scheduled posts as a list, going to X, Facebook and LinkedIn" width="1600" height="943" loading="lazy" />
-  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/posting-list-dark.webp" alt="Scheduled posts as a list, going to X, Facebook and LinkedIn" width="1600" height="943" loading="lazy" />
-</div>
-<figcaption><b>Figure 3:</b> Scheduled posts as a list, going to X, Facebook and LinkedIn.</figcaption>
+<figure class="ar26-fig is-wide">
+<div class="ar26-demo" data-component="posting-app">A clickable demo of the posting app, which needs JavaScript.</div>
+<figcaption><b>Figure 2:</b> A demo of the posting app, with made-up data.</figcaption>
 </figure>
 
 For things coming in, emails to support become GitHub issues. Error spikes, failed smoke tests and new model releases too. Then agents pick them up on a schedule.
 
 And for my own input, I send an email, or I talk to Hermes agents or Claude Duet (it took over from [Grok Bot](/2026/08/grok-bot/) for me).
 
-<figure class="ar26-fig">
+<figure class="ar26-fig is-wide ar26-flow">
+<div class="ar26c-legend"><span class="is-comes"><i></i>Comes in</span><span><i></i>Runs by itself</span><span class="is-mine"><i></i>Where I step in</span></div>
 <div class="ar26d">
-<div class="ar26d-lane">
-<p class="ar26d-name">Social accounts</p>
-<div class="ar26d-row">
-<div class="ar26d-box"><b>When there is</b><span>a new model</span><span>the daily digest</span><span>usage numbers</span></div>
+<div class="ar26d-box is-in"><b>Things coming in</b><div class="ar26d-items"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-email.svg" alt="" width="16" height="16" />support emails</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-spike.svg" alt="" width="16" height="16" />error spikes</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-failed.svg" alt="" width="16" height="16" />failed smoke tests</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-new.svg" alt="" width="16" height="16" />new models</span></div></div>
+<i class="ar26d-arrow is-a1"></i>
+<div class="ar26d-box is-issues"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-github.svg" alt="" width="16" height="16" />GitHub issues</b></div>
+<i class="ar26d-arrow is-a2"></i>
+<div class="ar26d-box is-me is-input"><b>My own input</b><div class="ar26d-items"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-email.svg" alt="" width="16" height="16" />an email</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-hermes.svg" alt="" width="16" height="16" />Hermes agents</span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-claude.svg" alt="" width="16" height="16" />Claude Duet</span></div></div>
+<i class="ar26d-arrow is-a3"></i>
+<div class="ar26d-box is-auto"><b>Agents</b><div class="ar26d-items"><span>pick up issues on a schedule</span></div></div>
 <i class="ar26d-arrow"></i>
-<div class="ar26d-box is-auto"><b>Posting app</b><span>drafts a post</span></div>
+<div class="ar26d-box is-auto"><b><span>Posting app</span> <span>+ <img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter MCP</span></b><div class="ar26d-items"><span>drafts for a new model, the daily digest, usage numbers</span></div></div>
 <i class="ar26d-arrow"></i>
-<div class="ar26d-box is-me"><b>My OK</b><span>drafts wait for it</span></div>
+<div class="ar26d-box is-me"><b>My OK</b><div class="ar26d-items"><span>drafts wait for it</span></div></div>
 <i class="ar26d-arrow"></i>
-<div class="ar26d-box is-auto"><b>Scheduled post</b><span>sends by itself</span><span>at that time</span></div>
-<i class="ar26d-arrow"></i>
-<div class="ar26d-box"><b>Goes to</b><span>X</span><span>Facebook</span><span>LinkedIn</span><span>YouTube</span></div>
+<div class="ar26d-box is-auto"><b>Scheduled post</b><div class="ar26d-items"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-x.svg" alt="" width="16" height="16" />X</span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-facebook.svg" alt="" width="16" height="16" />Facebook</span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-linkedin.svg" alt="" width="16" height="16" />LinkedIn</span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-youtube.svg" alt="" width="16" height="16" />YouTube</span></div></div>
 </div>
-</div>
-<div class="ar26d-two">
-<div class="ar26d-lane">
-<p class="ar26d-name">Things coming in</p>
-<div class="ar26d-row">
-<div class="ar26d-box"><b>Sources</b><span>support emails</span><span>error spikes</span><span>failed smoke tests</span><span>new model releases</span></div>
-<i class="ar26d-arrow"></i>
-<div class="ar26d-box is-auto is-solo"><b>GitHub issues</b></div>
-<i class="ar26d-arrow"></i>
-<div class="ar26d-box is-auto"><b>Agents</b><span>pick them up</span><span>on a schedule</span></div>
-</div>
-</div>
-<div class="ar26d-lane">
-<p class="ar26d-name">My own input</p>
-<div class="ar26d-row">
-<div class="ar26d-box is-me"><b>I send</b><span>an email</span></div>
-<i class="ar26d-gap"></i>
-<div class="ar26d-box is-me"><b>I talk to</b><span>Hermes agents</span><span>Claude Duet</span></div>
-</div>
-</div>
-</div>
-</div>
-<figcaption><b>Figure 4:</b> What runs by itself, and where I step in.</figcaption>
+<figcaption><b>Figure 3:</b> One flow, from what comes in to what gets posted.</figcaption>
 </figure>
 
 ## Mistakes
 
-- Cloudflare billing kept surprising me. I want to move off, but I have not had the time yet
-- We built too many things: API, MCP, dashboard, playground, apps, etc. All of them need to keep working
-- The UI keeps changing, and honestly without much taste
-- In the beginning I gave $2 free credit to every new signup, and thousands of spam accounts showed up
-- I am really bad at marketing. People still found it somehow, and I have no idea how to tell the next person
+- **Cloudflare billing:** I made a lot of mistakes with Cloudflare that cost me money, and the billing kept surprising me. I posted about it [when I started paying](https://x.com/i/web/status/2119357604401217618), [when I thought about moving away](https://x.com/i/web/status/2120062868003705013), and [with four months of cost](https://x.com/i/web/status/2123139731219419647). I want to move off, but I have not had the time yet
+- **Lost focus:** I built too many things: API, MCP, dashboard, playground, apps, and all of them need to keep working. I know the secret to a good product is... anyway, here is one more thing, and a new UI, honestly without much taste
+- **Spam attack:** In the beginning I gave $2 free credit to every new signup, and thousands of spam accounts showed up
+- **Marketing:** I am really bad at marketing. People still found it somehow, and I have no idea how to tell the next person
 
-## What we are building around it
+## AnyRouter is the foundation
 
 ### AnyRouter on iPhone
 
@@ -206,7 +202,7 @@ A chat app where you can use Apple's on-device model, download open models (GGUF
   <img src="/media/2026/12/anyrouter-2026/anyrouter-ios-chat.webp" alt="AnyRouter on iPhone, a chat with code" loading="lazy" />
   <img src="/media/2026/12/anyrouter-2026/anyrouter-ios-models.webp" alt="AnyRouter on iPhone, local models" loading="lazy" />
 </div>
-<figcaption><b>Figure 5:</b> AnyRouter on iPhone, a chat with code and the local models.</figcaption>
+<figcaption><b>Figure 4:</b> AnyRouter on iPhone, a chat with code and the local models.</figcaption>
 </figure>
 
 ### AI;DR
@@ -218,15 +214,15 @@ It collects AI news from 65 sources every 30 minutes, then publishes one edition
   <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/aidr-web-light.webp" alt="The AI;DR website, today's edition" width="1028" height="476" loading="lazy" />
   <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/aidr-web-dark.webp" alt="The AI;DR website, today's edition" width="1028" height="476" loading="lazy" />
 </div>
-<figcaption><b>Figure 6:</b> The AI;DR website.</figcaption>
+<figcaption><b>Figure 5:</b> The AI;DR website.</figcaption>
 </figure>
 
 <figure class="ar26-fig">
 <div class="ar26-phones">
-  <img src="/media/2026/12/anyrouter-2026/aidr-ios-today-en.webp" alt="AI;DR on iPhone, the daily page in English" loading="lazy" />
-  <img src="/media/2026/12/anyrouter-2026/aidr-ios-today-vi.webp" alt="AI;DR on iPhone, the daily page in Vietnamese" loading="lazy" />
-  <img src="/media/2026/12/anyrouter-2026/aidr-ios-story-en.webp" alt="AI;DR on iPhone, a story in English" loading="lazy" />
-  <img src="/media/2026/12/anyrouter-2026/aidr-ios-story-vi.webp" alt="AI;DR on iPhone, a story in Vietnamese" loading="lazy" />
+  <img src="/media/2026/12/anyrouter-2026/aidr-design-feed.webp" alt="AI;DR for iPhone design mockup, the feed with one story" loading="lazy" />
+  <img src="/media/2026/12/anyrouter-2026/aidr-design-explain.webp" alt="AI;DR for iPhone design mockup, a story with a simple explanation under the summary" loading="lazy" />
+  <img src="/media/2026/12/anyrouter-2026/aidr-design-ask.webp" alt="AI;DR for iPhone design mockup, the Ask sheet, answering questions about a story" loading="lazy" />
+  <img src="/media/2026/12/anyrouter-2026/aidr-design-lock.webp" alt="AI;DR for iPhone design mockup, the lock screen with a widget and two notifications" loading="lazy" />
 </div>
-<figcaption><b>Figure 7:</b> AI;DR on iPhone, the daily page and a story, in English and Vietnamese.</figcaption>
+<figcaption><b>Figure 6:</b> Design mockups for AI;DR on iPhone: the feed, a story with an explanation, the Ask sheet and the lock screen. They are drawings, not screenshots of the shipped app. All twelve are in the <a href="https://anyrouter.dev/a/uieyDNakQDk6tbMY">design concept</a>.</figcaption>
 </figure>

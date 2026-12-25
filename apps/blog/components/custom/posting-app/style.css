@@ -1,0 +1,771 @@
+/* The posting app demo. Sizes follow the box (container queries), not the
+ * screen, so it fits any column. `.post-reader .pa` outranks the article's own
+ * list and image rules. */
+.post-reader .pa {
+  --pa-bg: #ffffff;
+  --pa-side: #fafafa;
+  --pa-raised: #f1f1f1;
+  --pa-line: #e5e5e5;
+  --pa-text: #0a0a0a;
+  --pa-muted: #666666;
+  --pa-select: #737373;
+  --pa-blue: #2c5cc5;
+  --pa-blue-bg: #e6edfc;
+
+  position: relative;
+  container: pa / inline-size;
+  width: 100%;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--pa-text);
+}
+
+.dark .post-reader .pa {
+  --pa-bg: #0a0a0a;
+  --pa-side: #171717;
+  --pa-raised: #262626;
+  --pa-line: #2b2b2b;
+  --pa-text: #fafafa;
+  --pa-muted: #a3a3a3;
+  --pa-select: #cf8448;
+  --pa-blue: #82aaff;
+  --pa-blue-bg: #182643;
+}
+
+.post-reader .pa {
+  & ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  & li {
+    margin: 0;
+    padding: 0;
+  }
+
+  & b {
+    font-weight: 600;
+  }
+
+  & svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  & button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  & button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  & :is(button, .pa-list):focus-visible {
+    outline: 2px solid var(--pa-blue);
+    outline-offset: 1px;
+  }
+
+  /* ----- Window and sidebar --------------------------------------- */
+
+  & .pa-window {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    min-height: 43rem;
+    overflow: hidden;
+    border: 1px solid var(--pa-line);
+    border-radius: 12px;
+    background: var(--pa-side);
+  }
+
+  & .pa-side {
+    padding: 0.75rem 0.5rem;
+  }
+
+  & .pa-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.25rem 0.5rem 1rem;
+    line-height: 1.25;
+
+    & img {
+      width: 1.25rem;
+      height: 1.25rem;
+      margin: 0;
+      border-radius: 0;
+    }
+
+    & small {
+      display: block;
+      font-size: 0.6875rem;
+      color: var(--pa-muted);
+    }
+  }
+
+  & .pa-side li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.125rem;
+    padding: 0.4rem 0.5rem;
+    border-radius: 8px;
+    color: var(--pa-muted);
+
+    &[aria-current] {
+      background: var(--pa-raised);
+      color: var(--pa-text);
+    }
+
+    & .pa-count {
+      margin-left: auto;
+    }
+  }
+
+  & .pa-count {
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--pa-muted);
+  }
+
+  & .pa-main {
+    min-width: 0;
+    padding: 0.75rem 1rem 1rem;
+    border-left: 1px solid var(--pa-line);
+    border-radius: 12px 0 0 12px;
+    background: var(--pa-bg);
+  }
+
+  /* ----- Toolbars and controls ------------------------------------ */
+
+  & :is(.pa-top, .pa-bar) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  & .pa-heading {
+    margin-right: auto;
+    font-weight: 500;
+  }
+
+  & .pa-month {
+    margin-right: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  & .pa-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-left: auto;
+  }
+
+  & .pa-switch {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 999px;
+    background: var(--pa-raised);
+
+    & button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 1.75rem;
+      padding: 0 0.75rem;
+      border-radius: 999px;
+      color: var(--pa-muted);
+    }
+
+    & button[aria-pressed="true"] {
+      background: var(--pa-bg);
+      color: var(--pa-text);
+      box-shadow: 0 0 0 1px var(--pa-line);
+    }
+  }
+
+  & .pa-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 1.875rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--pa-line);
+    border-radius: 999px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    &.is-primary {
+      border-color: var(--pa-text);
+      background: var(--pa-text);
+      color: var(--pa-bg);
+    }
+  }
+
+  & .pa-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: 999px;
+  }
+
+  & .pa-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  & .pa-nets {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    & > span {
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+
+  & .pa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 1.5rem;
+    padding: 0 0.55rem;
+    border-radius: 999px;
+    background: var(--pa-raised);
+    font-size: 0.75rem;
+    white-space: nowrap;
+
+    & svg {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+
+    &[aria-pressed="false"] {
+      background: none;
+      color: var(--pa-muted);
+      box-shadow: inset 0 0 0 1px var(--pa-line);
+      text-decoration: line-through;
+    }
+  }
+
+  /* ----- Month and week ------------------------------------------- */
+
+  & .pa-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    align-items: start;
+    gap: 0.75rem;
+  }
+
+  & .pa-grid {
+    overflow: hidden;
+    border: 1px solid var(--pa-line);
+    border-radius: 12px;
+    background: var(--pa-line);
+  }
+
+  & .pa-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1px;
+
+    & + & {
+      margin-top: 1px;
+    }
+  }
+
+  & .pa-weekdays {
+    gap: 0;
+    background: var(--pa-side);
+    font-size: 0.75rem;
+    color: var(--pa-muted);
+
+    & span {
+      padding: 0.4rem 0.5rem;
+    }
+  }
+
+  & .pa-day {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    min-width: 0;
+    min-height: 8.25rem;
+    padding: 0.25rem;
+    background: var(--pa-bg);
+    font-size: 0.6875rem;
+    line-height: 1.3;
+    text-align: left;
+
+    &:hover {
+      background: var(--pa-side);
+    }
+
+    &[aria-pressed="true"] {
+      box-shadow: inset 0 0 0 1px var(--pa-select);
+    }
+
+    &[data-over] {
+      box-shadow: inset 0 0 0 2px var(--pa-blue);
+    }
+
+    /* The grid clips its corners, so the ring goes inside. */
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  & .pa-grid.is-week .pa-day {
+    min-height: 22rem;
+  }
+
+  & .pa-date {
+    padding: 0.125rem 0.25rem;
+    font-size: 0.75rem;
+  }
+
+  & .pa-date-name {
+    display: none;
+  }
+
+  & .pa-day[aria-current] .pa-date-number {
+    display: inline-block;
+    min-width: 1.25rem;
+    margin: -0.1rem -0.2rem;
+    padding: 0.1rem 0.2rem;
+    border-radius: 999px;
+    background: var(--pa-text);
+    color: var(--pa-bg);
+    text-align: center;
+  }
+
+  & .pa-chip {
+    display: block;
+    padding: 0.2rem 0.3rem;
+    border: 1px solid var(--pa-line);
+    border-radius: 5px;
+
+    /* Colour alone does not tell: a draft is dashed, a scheduled post filled. */
+    &[data-status="draft"] {
+      border-style: dashed;
+      border-color: var(--pa-muted);
+    }
+
+    &[data-status="scheduled"] {
+      border-color: transparent;
+      background: var(--pa-blue-bg);
+    }
+
+    &[data-status="sent"] {
+      color: var(--pa-muted);
+    }
+
+    & .pa-nets {
+      margin-top: 0.25rem;
+    }
+
+    & .pa-nets svg {
+      width: 0.8125rem;
+      height: 0.8125rem;
+    }
+  }
+
+  & .pa-chip-time {
+    display: block;
+    color: var(--pa-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .pa-chip-title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  & .is-week .pa-chip-title {
+    -webkit-line-clamp: 5;
+  }
+
+  & .pa-more {
+    padding: 0 0.3rem;
+    color: var(--pa-muted);
+  }
+
+  /* ----- Posts of one day ----------------------------------------- */
+
+  & .pa-panel {
+    overflow: hidden;
+    border: 1px solid var(--pa-line);
+    border-radius: 12px;
+    background: var(--pa-side);
+  }
+
+  & .pa-panel-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.7rem 0.75rem;
+
+    & span {
+      color: var(--pa-muted);
+    }
+  }
+
+  & .pa-group {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem 0.1rem;
+    border-top: 1px solid var(--pa-line);
+    font-size: 0.75rem;
+    color: var(--pa-muted);
+  }
+
+  & .pa-post {
+    display: grid;
+    grid-template-columns: 3.75rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 0.6rem;
+    padding: 0.6rem 0.75rem;
+
+    & + & {
+      border-top: 1px solid var(--pa-line);
+    }
+
+    &[draggable="true"] {
+      cursor: grab;
+    }
+  }
+
+  & .pa-post-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .pa-post-title {
+    grid-column: 1 / 3;
+    overflow-wrap: anywhere;
+  }
+
+  & .pa-post > .pa-button {
+    grid-column: 3;
+  }
+
+  /* Stands in for a post picture: two colours and the title, tiny. */
+  & .pa-thumb {
+    height: 2.25rem;
+    overflow: hidden;
+    padding: 0.25rem 1.5rem 0 0.25rem;
+    border-radius: 6px;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--hue) 45% 85%) 66%,
+      hsl(var(--hue) 40% 38%) 66%
+    );
+    font-size: 0.3125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: hsl(var(--hue) 45% 18%);
+  }
+
+  & .pa-pill {
+    justify-self: end;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--pa-raised);
+    font-size: 0.75rem;
+
+    &[data-status="scheduled"] {
+      background: var(--pa-blue-bg);
+      color: var(--pa-blue);
+    }
+
+    &[data-status="draft"] {
+      background: none;
+      box-shadow: inset 0 0 0 1px var(--pa-line);
+    }
+  }
+
+  & :is(.pa-empty, .pa-hint) {
+    padding: 0.7rem 0.75rem;
+    border-top: 1px solid var(--pa-line);
+    color: var(--pa-muted);
+  }
+
+  /* ----- List ----------------------------------------------------- */
+
+  & .pa-list {
+    height: 33rem;
+    margin-top: 0.5rem;
+    overflow-y: auto;
+  }
+
+  & .pa-list > .pa-empty {
+    border: 0;
+  }
+
+  & .pa-list-day {
+    padding: 1rem 0.5rem 0.5rem;
+    border-bottom: 1px solid var(--pa-line);
+    font-size: 0.9375rem;
+    color: var(--pa-muted);
+
+    & b {
+      margin-right: 0.35rem;
+      color: var(--pa-text);
+    }
+  }
+
+  & .pa-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.5rem;
+
+    & .pa-nets {
+      margin-left: auto;
+    }
+  }
+
+  & .pa-row-time {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    width: 5rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--pa-muted);
+  }
+}
+
+.dark .post-reader .pa .pa-brand img {
+  filter: invert(1);
+}
+
+/* ----- Narrower boxes ---------------------------------------------- */
+
+/* The sidebar becomes a row on top, and the day goes under the calendar. */
+@container pa (max-width: 860px) {
+  .post-reader .pa {
+    & .pa-window {
+      display: block;
+      min-height: 0;
+    }
+
+    & .pa-side {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+
+      & ul {
+        display: flex;
+      }
+
+      & li {
+        margin: 0;
+      }
+    }
+
+    & .pa-brand {
+      padding: 0;
+    }
+
+    & .pa-main {
+      border-top: 1px solid var(--pa-line);
+      border-left: 0;
+      border-radius: 0;
+    }
+
+    & .pa-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* Phone: a month cell is a number and bars, and a week is seven rows. */
+@container pa (max-width: 600px) {
+  .post-reader .pa {
+    & .pa-side li {
+      padding: 0.4rem;
+
+      /* Icons only, but a screen reader still gets the names. */
+      & > span:not(.pa-count) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+
+    & .pa-main {
+      padding: 0.75rem 0.625rem;
+    }
+
+    & .pa-heading {
+      display: none;
+    }
+
+    & .pa-top {
+      justify-content: space-between;
+    }
+
+    & .pa-month {
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    & .pa-filter {
+      order: 1;
+      width: 100%;
+    }
+
+    & :is(.pa-badge[aria-pressed], .pa-button, .pa-switch button) {
+      min-height: 2.25rem;
+    }
+
+    & .pa-icon {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+
+    & .pa-weekdays span {
+      padding: 0.35rem 0;
+      text-align: center;
+    }
+
+    & .pa-grid:not(.is-week) .pa-day {
+      align-items: center;
+      min-height: 3.25rem;
+
+      & .pa-chip {
+        width: 60%;
+        height: 0.3125rem;
+        padding: 0;
+        border-radius: 999px;
+        font-size: 0;
+
+        & > * {
+          display: none;
+        }
+      }
+
+      & .pa-chip[data-status="scheduled"] {
+        background: var(--pa-blue);
+      }
+
+      & .pa-chip[data-status="sent"] {
+        border-color: transparent;
+        background: color-mix(in srgb, var(--pa-muted) 45%, transparent);
+      }
+
+      & .pa-more {
+        display: none;
+      }
+    }
+
+    & .pa-grid.is-week {
+      & .pa-weekdays {
+        display: none;
+      }
+
+      & .pa-week {
+        grid-template-columns: minmax(0, 1fr);
+        margin: 0;
+      }
+
+      & .pa-day {
+        min-height: 2.5rem;
+        padding: 0.4rem;
+      }
+
+      & .pa-date-name {
+        display: inline;
+        margin-right: 0.35rem;
+        color: var(--pa-muted);
+      }
+
+      & .pa-chip {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      & .pa-chip .pa-nets {
+        margin: 0 0 0 auto;
+      }
+    }
+
+    & .pa-row {
+      flex-wrap: wrap;
+      gap: 0.35rem 0.5rem;
+      padding: 0.6rem 0.25rem;
+      border-bottom: 1px solid var(--pa-line);
+
+      & .pa-row-time {
+        width: 4rem;
+      }
+
+      & .pa-row-title {
+        flex: 1 0 calc(100% - 5rem);
+        max-width: calc(100% - 4.5rem);
+      }
+
+      & .pa-nets {
+        margin: 0;
+      }
+
+      & .pa-button {
+        margin-left: auto;
+      }
+    }
+  }
+}
+
+/* No drag on a touch screen. The Approve button does the same. */
+@media (hover: none) {
+  .post-reader .pa .pa-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .post-reader .pa {
+    & :is(button, .pa-chip, .pa-pill) {
+      transition:
+        background-color 160ms ease-out,
+        box-shadow 160ms ease-out,
+        color 160ms ease-out;
+    }
+
+    & .pa-button:active {
+      transform: scale(0.97);
+    }
+
+    & [data-flash] {
+      animation: pa-approved 700ms ease-out;
+    }
+  }
+
+  @keyframes pa-approved {
+    from {
+      background-color: var(--pa-blue);
+    }
+  }
+}

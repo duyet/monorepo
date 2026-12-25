@@ -152,6 +152,8 @@ function sanitize(html: string): string {
       source: ["src", "type"],
       // CSS-only tab groups in posts (radio inputs + labels, no JS).
       input: ["type", "name", "checked"],
+      // Slot for a component made for one post (apps/blog/components/custom).
+      div: ["data-component"],
       label: ["for"],
       path: ["d", "fill", "stroke", "stroke-width", "class"],
     },

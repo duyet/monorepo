@@ -139,6 +139,11 @@ Edit `lib/category-metadata.ts` to add metadata for new category.
 
 Edit `components/MdxComponents.tsx` to override how MDX elements render.
 
+### Add a Component for One Post
+
+Add `components/custom/<name>/index.tsx` and put `<div data-component="<name>">fallback</div>`
+in the post. See `components/MDX_GUIDE.md`.
+
 ### RSS Feed
 
 Auto-generated at `/feed` from all posts. No manual updates needed.

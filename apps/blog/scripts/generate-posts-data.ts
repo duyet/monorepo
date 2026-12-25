@@ -42,6 +42,7 @@ import { embedXPosts } from "../lib/x-embed";
 const PUBLIC_DIR = join(import.meta.dirname!, "..", "public");
 const CONTENT_DIR = join(PUBLIC_DIR, "posts-content");
 const WIDGETS_DIR = join(import.meta.dirname!, "..", "public", "widgets");
+const CUSTOM_DIR = join(import.meta.dirname!, "..", "components", "custom");
 
 mkdirSync(PUBLIC_DIR, { recursive: true });
 // Wipe stale content files (e.g. *.html.json from older slug formats) so the
@@ -251,6 +252,11 @@ for (const post of allPostsWithContent) {
           conversionFailures.push(`${key}: empty HTML output`);
       } else {
         htmlConverted++;
+      }
+      for (const [, name] of payload.html.matchAll(/data-component="([^"]*)"/g)) {
+        if (!existsSync(join(CUSTOM_DIR, name, "index.tsx"))) {
+          conversionFailures.push(`${key}: no components/custom/${name}`);
+        }
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
