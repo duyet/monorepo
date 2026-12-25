@@ -1474,6 +1474,9 @@ importers:
 
   packages/art:
     dependencies:
+      '@duyet/art-engine':
+        specifier: github:duyet/art-engine#339fb6ccfc2767f9cebcd148f5fe1dfdefde5009
+        version: git+https://github.com/duyet/art-engine.git#339fb6ccfc2767f9cebcd148f5fe1dfdefde5009
       sharp:
         specifier: '*'
         version: 0.35.6(@types/node@26.6.12)
@@ -2554,6 +2557,12 @@ packages:
 
   '@duckdb/node-bindings@1.5.2-r.2':
     resolution: {integrity: sha512-A17A6pXB7SEBAm93POdmEG+f4vQWMSujUP8/hNUfDWjaqp4C5mUWFnyuBM4XiB4qyXXH3vbjis2TYsnxAN2xEQ==}
+
+  '@duyet/art-engine@git+https://github.com/duyet/art-engine.git#339fb6ccfc2767f9cebcd148f5fe1dfdefde5009':
+    resolution: {commit: 339fb6ccfc2767f9cebcd148f5fe1dfdefde5009, repo: https://github.com/duyet/art-engine.git, type: git}
+    version: 0.1.0
+    engines: {node: '>=22.2'}
+    hasBin: true
 
   '@emnapi/runtime@1.11.3':
     resolution: {integrity: sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==}
@@ -10298,6 +10307,8 @@ snapshots:
       '@duckdb/node-bindings-linux-x64-musl': 1.5.2-r.2
       '@duckdb/node-bindings-win32-arm64': 1.5.2-r.2
       '@duckdb/node-bindings-win32-x64': 1.5.2-r.2
+
+  '@duyet/art-engine@git+https://github.com/duyet/art-engine.git#339fb6ccfc2767f9cebcd148f5fe1dfdefde5009': {}
 
   '@emnapi/runtime@1.11.3':
     dependencies:

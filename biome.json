@@ -24,7 +24,6 @@
       "!**/.output",
       "!**/llm-timeline/lib/data.ts",
       "!**/x-algo/src/routeTree.gen.ts",
-      "!packages/art/src",
       "!**/.claude",
       "!**/.cursor",
       "!**/routeTree.gen.ts",
