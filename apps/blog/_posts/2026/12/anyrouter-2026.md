@@ -199,7 +199,7 @@ AI news, ranked and published in English and Vietnamese on [aidr.today](https://
 
 <figure class="ar26-fig is-wide">
 <div class="ar26-demo" data-component="aidr-site">The AI;DR website is at <a href="https://aidr.today">aidr.today</a>.</div>
-<figcaption><b>Figure 5:</b> A rebuild of the AI;DR website in code, with sample stories.</figcaption>
+<figcaption><b>Figure 5:</b> A simple version of the AI;DR website, with sample stories.</figcaption>
 </figure>
 
 <figure class="ar26-fig">
