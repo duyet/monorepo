@@ -49,18 +49,13 @@
   object-fit: cover;
 }
 
-/* The soft light keeps the title clear of the art. */
+/* The art keeps its middle clear for the title. */
 .post-reader[data-design="anyrouter-2026"] .ar26-cover > h1 {
   position: absolute;
   inset: 0;
   display: grid;
   place-content: center;
   margin: 0;
-  background: radial-gradient(
-    ellipse 40% 46% at 50% 50%,
-    rgb(250 243 228 / 0.9) 35%,
-    rgb(250 243 228 / 0)
-  );
   font-family: var(--reader-sans);
   font-size: 9cqw;
   font-weight: 500;
