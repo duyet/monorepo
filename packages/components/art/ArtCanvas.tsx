@@ -202,7 +202,15 @@ export function TextArt({
 const LETTER =
   '"Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif';
 
-function LetterArt({ char, art }: { char: string; art: ArtSpec }) {
+function LetterArt({
+  char,
+  art,
+  size,
+}: {
+  char: string;
+  art: ArtSpec;
+  size: string;
+}) {
   const box = useRef<HTMLSpanElement>(null);
   const word = useRef<HTMLSpanElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -225,7 +233,7 @@ function LetterArt({ char, art }: { char: string; art: ArtSpec }) {
       ref={box}
       data-slot="letter-art"
       className="relative block overflow-hidden font-medium whitespace-nowrap"
-      style={{ fontFamily: LETTER, fontSize: "2rem", lineHeight: 1 }}
+      style={{ fontFamily: LETTER, fontSize: size, lineHeight: 1 }}
     >
       <span
         ref={word}
@@ -248,9 +256,11 @@ function LetterArt({ char, art }: { char: string; art: ArtSpec }) {
 export function WordArt({
   word,
   className,
+  size = "2rem",
 }: {
   word: ArtWord;
   className?: string;
+  size?: string;
 }) {
   const base = WORD_ARTS[word];
   return (
@@ -264,6 +274,7 @@ export function WordArt({
           <LetterArt
             key={`${word}-${index}`}
             char={char}
+            size={size}
             art={{
               ...base,
               seed: hashOf(`${word}:${char}:${index}`) % 100_000,

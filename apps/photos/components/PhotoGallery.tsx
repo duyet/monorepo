@@ -32,7 +32,7 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
       <div>
         <div className={`${tw.wrap} pt-12 pb-2`}>
           <section aria-labelledby="intro-heading">
-            <WordArt word="photos" className="mb-3" />
+            <WordArt word="photos" size="4.75rem" className="mb-4" />
             <h1 id="intro-heading" className="sr-only">
               Photos
             </h1>

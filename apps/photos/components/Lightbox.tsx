@@ -267,10 +267,10 @@ export default function Lightbox({
   return (
     <Dialog.Root open={isOpen} onOpenChange={onClose}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/95 backdrop-blur-sm" />
+        <Dialog.Overlay className="fixed inset-0 z-[1000] bg-black/95 backdrop-blur-sm" />
         <Dialog.Content
           className={cn(
-            "fixed inset-0 z-50",
+            "fixed inset-0 z-[1000]",
             isFullscreen
               ? "overflow-hidden p-0"
               : "flex items-center justify-center p-4"
