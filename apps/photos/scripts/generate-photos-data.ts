@@ -8,7 +8,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getAllPhotos } from "../lib/photo-provider";
-import { mergePhotoLists, photosDataExitCode } from "./photos-data-result";
+import { addMissingPhotos, photosDataExitCode } from "./photos-data-result";
 
 const outputDir = join(import.meta.dirname!, "../public");
 const outputPath = join(outputDir, "photos-data.json");
@@ -17,7 +17,7 @@ const tokenConfigured = Boolean(process.env.UNSPLASH_ACCESS_KEY);
 console.log("Generating photos data...");
 
 function writePhotos(photos: readonly unknown[]) {
-  writeFileSync(outputPath, JSON.stringify(photos, null, 2), "utf-8");
+  writeFileSync(outputPath, `${JSON.stringify(photos, null, 2)}\n`, "utf-8");
 }
 
 function readExistingPhotos(): { id: string; created_at: string }[] {
@@ -39,11 +39,23 @@ function refuseEmptyGallery() {
 try {
   mkdirSync(outputDir, { recursive: true });
   const existing = readExistingPhotos();
-  const photos = mergePhotoLists(await getAllPhotos(), existing);
-  writePhotos(photos);
-  console.log(`✓ Wrote ${photos.length} photos to ${outputPath}`);
-  if (photosDataExitCode(photos, tokenConfigured) !== 0) {
-    refuseEmptyGallery();
+  if (!tokenConfigured) {
+    console.log(
+      `No UNSPLASH_ACCESS_KEY. Keeping ${existing.length} photos from the git list.`
+    );
+    if (photosDataExitCode(existing, tokenConfigured) !== 0) {
+      refuseEmptyGallery();
+    }
+  } else {
+    const photos = addMissingPhotos(existing, await getAllPhotos());
+    writePhotos(photos);
+    const added = photos.length - existing.length;
+    console.log(
+      `✓ Wrote ${photos.length} photos to ${outputPath} (${added} new)`
+    );
+    if (photosDataExitCode(photos, tokenConfigured) !== 0) {
+      refuseEmptyGallery();
+    }
   }
 } catch (err) {
   console.error("Failed to generate photos data:", err);

@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, test } from "vitest";
-import { mergePhotoLists, photosDataExitCode } from "../photos-data-result";
+import {
+  addMissingPhotos,
+  mergePhotoLists,
+  photosDataExitCode,
+} from "../photos-data-result";
 
 const emptyGallery = JSON.parse(
   readFileSync(
@@ -21,6 +25,22 @@ describe("photosDataExitCode", () => {
 
   test("accepts a non-empty list when a token is configured", () => {
     expect(photosDataExitCode([{ id: "fixture-photo" }], true)).toBe(0);
+  });
+});
+
+describe("addMissingPhotos", () => {
+  test("adds a photo the saved list does not have and keeps the saved copy", () => {
+    const merged = addMissingPhotos(
+      [{ id: "saved", created_at: "2025-11-30", label: "git" }],
+      [
+        { id: "saved", created_at: "2025-11-30", label: "api" },
+        { id: "new", created_at: "2026-12-25T08:56:25Z" },
+      ]
+    );
+    expect(merged).toEqual([
+      { id: "new", created_at: "2026-12-25T08:56:25Z" },
+      { id: "saved", created_at: "2025-11-30", label: "git" },
+    ]);
   });
 });
 

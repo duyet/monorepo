@@ -1,7 +1,10 @@
 import type { PhotoFetchError } from "./errors";
 import { UnknownPhotoError } from "./errors";
 import type { Photo, UnsplashPhoto } from "./types";
-import { getAllUserPhotos as getUnsplashPhotos } from "./unsplash";
+import {
+  getAllUserPhotos as getUnsplashPhotos,
+  getUserPhotos,
+} from "./unsplash";
 
 /**
  * Result type for getAllUnsplashPhotos
@@ -57,6 +60,28 @@ export function unsplashToPhoto(unsplashPhoto: UnsplashPhoto): Photo {
  * Get all photos from Unsplash in generic Photo format
  * Returns a result object containing either photos or an error
  */
+/**
+ * The gallery list, without the per-photo detail calls.
+ * One request per page. Enough to add photos the saved list does not have yet.
+ */
+export async function listUnsplashPhotos(): Promise<UnsplashFetchResult> {
+  try {
+    const photos: UnsplashPhoto[] = [];
+    for (let page = 1; page <= 20; page++) {
+      const batch = await getUserPhotos(page, 30, "latest");
+      photos.push(...batch);
+      if (batch.length < 30) break;
+    }
+    return { success: true, photos: photos.map(unsplashToPhoto), error: null };
+  } catch (error) {
+    const photoFetchError =
+      error && typeof error === "object" && "type" in error
+        ? (error as PhotoFetchError)
+        : new UnknownPhotoError(error);
+    return { success: false, photos: [], error: photoFetchError };
+  }
+}
+
 export async function getAllUnsplashPhotos(): Promise<UnsplashFetchResult> {
   try {
     const unsplashPhotos = await getUnsplashPhotos();

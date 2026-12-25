@@ -1,11 +1,10 @@
 import { getAllCloudinaryPhotos } from "./cloudinary-provider";
-import { getAllDuckDBPhotos } from "./duckdb-provider";
 import type { PhotoFetchError } from "./errors";
 import { UnknownPhotoError } from "./errors";
 import { getFallbackPhotos } from "./fallback-provider";
 import { getAllR2Photos } from "./r2-provider";
 import type { Photo } from "./types";
-import { getAllUnsplashPhotos } from "./unsplash-provider";
+import { listUnsplashPhotos } from "./unsplash-provider";
 
 // Re-export Photo type for convenience
 export type { Photo } from "./types";
@@ -35,81 +34,65 @@ async function loadHostedPhotos(): Promise<Photo[]> {
 
 /**
  * Get all photos from all enabled providers.
- * Priority: DuckDB cache > Unsplash API > hosted files > Fallback
+ * Priority: Unsplash API > hosted files > Fallback
  *
- * ClickHouse is skipped. The snapshot is dead, and it was older than Unsplash,
- * so a build that trusted it dropped the newer photos.
+ * ClickHouse and the DuckDB copy of it are deprecated. Both were behind
+ * Unsplash, and a build that trusted them dropped the newer photos.
  *
- * - DuckDB: local cache, used when this machine has one
  * - Unsplash API: the live list, when UNSPLASH_ACCESS_KEY is set
  * - R2: resized files on the CDN. Used instead of Cloudinary once the manifest has photos
  * - Cloudinary: only when the R2 manifest is still empty
- * - Fallback: Sample photos when all providers fail
+ * - Fallback: Sample photos when Unsplash and hosted files both fail
  *
  * Always returns photos, never throws.
  */
 export async function getAllPhotos(): Promise<Photo[]> {
-  console.log("📸 Fetching photos from all providers...");
+  console.log("📸 Fetching photos from Unsplash...");
   console.log("");
 
   const allPhotos: Photo[] = [];
   const errors: PhotoFetchError[] = [];
 
-  // Local cache only. ClickHouse itself is not called.
-  const duckDBPhotos = await getAllDuckDBPhotos();
-  if (duckDBPhotos.length > 0) {
-    console.log("🦆 DuckDB cache available - using as primary source");
-    allPhotos.push(...duckDBPhotos);
-  }
+  const [unsplashResult, hostedResult] = await Promise.allSettled([
+    listUnsplashPhotos(),
+    loadHostedPhotos(),
+  ]);
 
-  // ClickHouse is down and its copy of the gallery is stale. Do not call it.
-  if (allPhotos.length === 0) {
-    console.log("⚠️  No local cache — falling back to API providers");
-
-    const [unsplashResult, hostedResult] = await Promise.allSettled([
-      getAllUnsplashPhotos(),
-      loadHostedPhotos(),
-    ]);
-
-    // Handle Unsplash result
-    if (unsplashResult.status === "fulfilled") {
-      const result = unsplashResult.value;
-      if (result.success) {
-        allPhotos.push(...result.photos);
-        console.log(`✅ Unsplash: ${result.photos.length} photos`);
-      } else {
-        console.error(
-          `❌ Unsplash error: ${result.error.userMessage} (${result.error.type})`
-        );
-        errors.push(result.error);
-      }
+  // Handle Unsplash result
+  if (unsplashResult.status === "fulfilled") {
+    const result = unsplashResult.value;
+    if (result.success) {
+      allPhotos.push(...result.photos);
+      console.log(`✅ Unsplash: ${result.photos.length} photos`);
     } else {
       console.error(
-        "❌ Unexpected error fetching Unsplash photos:",
-        unsplashResult.reason
+        `❌ Unsplash error: ${result.error.userMessage} (${result.error.type})`
       );
-      errors.push(new UnknownPhotoError(unsplashResult.reason));
-    }
-
-    if (hostedResult.status === "fulfilled") {
-      allPhotos.push(...hostedResult.value);
-    } else {
-      console.error("❌ Error fetching hosted photos:", hostedResult.reason);
-      errors.push(new UnknownPhotoError(hostedResult.reason));
-    }
-
-    // If both providers failed and we have no photos, use fallback
-    if (allPhotos.length === 0 && errors.length > 0) {
-      console.log("");
-      console.log("🚫 All photo providers failed to return photos.");
-      console.log("   📦 Using fallback photos...");
-
-      const fallbackPhotos = await getFallbackPhotos();
-      allPhotos.push(...fallbackPhotos);
+      errors.push(result.error);
     }
   } else {
-    const hostedPhotos = await loadHostedPhotos();
-    allPhotos.push(...hostedPhotos);
+    console.error(
+      "❌ Unexpected error fetching Unsplash photos:",
+      unsplashResult.reason
+    );
+    errors.push(new UnknownPhotoError(unsplashResult.reason));
+  }
+
+  if (hostedResult.status === "fulfilled") {
+    allPhotos.push(...hostedResult.value);
+  } else {
+    console.error("❌ Error fetching hosted photos:", hostedResult.reason);
+    errors.push(new UnknownPhotoError(hostedResult.reason));
+  }
+
+  // If both providers failed and we have no photos, use fallback
+  if (allPhotos.length === 0 && errors.length > 0) {
+    console.log("");
+    console.log("🚫 All photo providers failed to return photos.");
+    console.log("   📦 Using fallback photos...");
+
+    const fallbackPhotos = await getFallbackPhotos();
+    allPhotos.push(...fallbackPhotos);
   }
 
   // Sort all photos by creation date (newest first) and deduplicate by ID

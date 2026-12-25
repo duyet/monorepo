@@ -57,6 +57,10 @@ const KNOWN_UNREACHABLE: Record<string, string> = {
     "component's own data, and colocating it keeps the two in step. " +
     "Tripwire applies — a production import makes it reachable and retires " +
     "this entry.",
+  "apps/photos/lib/duckdb-provider.ts":
+    "Local DuckDB copy of the ClickHouse gallery. Deprecated with " +
+    "clickhouse.ts: the build reads Unsplash and the git list instead. " +
+    "A production import makes this reachable and retires the entry.",
   "apps/photos/lib/clickhouse.ts":
     "ClickHouse client for the gallery. The snapshot is down, so " +
     "photo-provider no longer calls it. Kept for when that source is back. " +

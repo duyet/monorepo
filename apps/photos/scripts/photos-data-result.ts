@@ -14,10 +14,29 @@ export function photosDataExitCode(
 type DatedPhoto = { id: string; created_at: string };
 
 /**
- * ClickHouse and the DuckDB cache lag Unsplash. A build that only writes
- * the fresh list drops photos already saved in photos-data.json.
- * Fresh copies win when an id is in both. The result is newest first.
+ * Photos already saved win. Fresh photos are added only when their id is new.
+ * A later Unsplash pull cannot replace the git list with a thinner copy.
  */
+export function addMissingPhotos<T extends DatedPhoto>(
+  saved: readonly T[],
+  fresh: readonly T[]
+): T[] {
+  const byId = new Map<string, T>();
+  for (const photo of saved) byId.set(photo.id, photo);
+  for (const photo of fresh) {
+    if (!byId.has(photo.id)) byId.set(photo.id, photo);
+  }
+  return [...byId.values()].sort(byNewest);
+}
+
+function byNewest<T extends DatedPhoto>(a: T, b: T): number {
+  const aTime = new Date(a.created_at).getTime();
+  const bTime = new Date(b.created_at).getTime();
+  if (Number.isNaN(aTime) || Number.isNaN(bTime)) return 0;
+  return bTime - aTime;
+}
+
+/** Fresh copies win when an id is in both. Newest first. */
 export function mergePhotoLists<T extends DatedPhoto>(
   fresh: readonly T[],
   kept: readonly T[]
@@ -25,10 +44,5 @@ export function mergePhotoLists<T extends DatedPhoto>(
   const byId = new Map<string, T>();
   for (const photo of kept) byId.set(photo.id, photo);
   for (const photo of fresh) byId.set(photo.id, photo);
-  return [...byId.values()].sort((a, b) => {
-    const aTime = new Date(a.created_at).getTime();
-    const bTime = new Date(b.created_at).getTime();
-    if (Number.isNaN(aTime) || Number.isNaN(bTime)) return 0;
-    return bTime - aTime;
-  });
+  return [...byId.values()].sort(byNewest);
 }

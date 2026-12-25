@@ -1,3 +1,7 @@
+/**
+ * Deprecated. The gallery build no longer reads this ClickHouse cache.
+ * The photo list in git comes from Unsplash.
+ */
 import { existsSync } from "node:fs";
 import { DuckDBInstance } from "@duckdb/node-api";
 import { ANALYTICS_CACHE_PATH } from "../../insights/lib/analytics-cache-path";

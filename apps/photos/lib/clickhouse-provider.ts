@@ -3,6 +3,7 @@ import { UNSPLASH_USERNAME } from "./config";
 import type { Photo } from "./types";
 
 /**
+ * Deprecated. The gallery build no longer reads ClickHouse.
  * ClickHouse row type matching monorepo_unsplash_photos table schema.
  * This is what comes back from ClickHouse queries.
  */
