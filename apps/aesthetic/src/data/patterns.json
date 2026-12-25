@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:17:58.612Z",
+  "generatedAt": "2026-12-25T14:50:19.145Z",
   "patterns": [
     {
       "id": "intricate-vintage-textile-pattern-5516e6",
@@ -7154,6 +7154,42 @@
       "collectedAt": "2026-12-21T16:23:24.850Z"
     },
     {
+      "id": "dear-subscribers-just-uploaded-these-blu-9d77a1",
+      "title": "dear Subscribers, just uploaded these blue gradients to Blue folder in (3/8)",
+      "image": "/p/dear-subscribers-just-uploaded-these-blu-9d77a1.webp",
+      "thumb": "/p/dear-subscribers-just-uploaded-these-blu-9d77a1-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": [
+        "#6d96ec",
+        "#1a3c92",
+        "#2e52ac",
+        "#f3b492",
+        "#d0d2e6"
+      ],
+      "tags": [
+        "indigo",
+        "ochre",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2136472366972612867",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 61,
+        "resolution": 85,
+        "sharpness": 26,
+        "color": 100,
+        "vintage": 23,
+        "pattern": 95
+      },
+      "collectedAt": "2026-12-25T14:48:33.041Z"
+    },
+    {
       "id": "vintage-wallpaper-i-free2use-tex-f80236",
       "title": "vintage wallpaper I - free2use TEX",
       "image": "/p/vintage-wallpaper-i-free2use-tex-f80236.webp",
@@ -8324,6 +8360,42 @@
       "collectedAt": "2026-12-24T11:17:54.905Z"
     },
     {
+      "id": "dear-subscribers-just-uploaded-these-blu-70bb18",
+      "title": "dear Subscribers, just uploaded these blue gradients to Blue folder in (6/8)",
+      "image": "/p/dear-subscribers-just-uploaded-these-blu-70bb18.webp",
+      "thumb": "/p/dear-subscribers-just-uploaded-these-blu-70bb18-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": [
+        "#4d71ce",
+        "#19266a",
+        "#181a35",
+        "#151d4f",
+        "#b0cbeb"
+      ],
+      "tags": [
+        "indigo",
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2136472366972612867",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 57,
+        "resolution": 85,
+        "sharpness": 24,
+        "color": 79,
+        "vintage": 27,
+        "pattern": 92
+      },
+      "collectedAt": "2026-12-25T14:48:37.164Z"
+    },
+    {
       "id": "i-am-lost-midjourney-9-3-4-c80255",
       "title": "I am lost \nMidjourney 9 (3/4)",
       "image": "/p/i-am-lost-midjourney-9-3-4-c80255.webp",
@@ -8501,6 +8573,42 @@
         "pattern": 98
       },
       "collectedAt": "2026-12-23T12:37:58.101Z"
+    },
+    {
+      "id": "dear-subscribers-just-uploaded-these-blu-5c38a2",
+      "title": "dear Subscribers, just uploaded these blue gradients to Blue folder in (1/8)",
+      "image": "/p/dear-subscribers-just-uploaded-these-blu-5c38a2.webp",
+      "thumb": "/p/dear-subscribers-just-uploaded-these-blu-5c38a2-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": [
+        "#0f338e",
+        "#0b4cb0",
+        "#4f77f0",
+        "#2f74ed",
+        "#528fef"
+      ],
+      "tags": [
+        "teal",
+        "indigo",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2136472366972612867",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 56,
+        "resolution": 85,
+        "sharpness": 23,
+        "color": 100,
+        "vintage": 8,
+        "pattern": 94
+      },
+      "collectedAt": "2026-12-25T14:48:30.770Z"
     },
     {
       "id": "tile-f00056",
@@ -8718,6 +8826,41 @@
       "collectedAt": "2026-12-21T16:23:33.797Z"
     },
     {
+      "id": "dear-subscribers-just-uploaded-these-blu-9cdfc7",
+      "title": "dear Subscribers, just uploaded these blue gradients to Blue folder in (2/8)",
+      "image": "/p/dear-subscribers-just-uploaded-these-blu-9cdfc7.webp",
+      "thumb": "/p/dear-subscribers-just-uploaded-these-blu-9cdfc7-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": [
+        "#212a4b",
+        "#1f2336",
+        "#20253b",
+        "#21366e",
+        "#234893"
+      ],
+      "tags": [
+        "indigo",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2136472366972612867",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 55,
+        "resolution": 85,
+        "sharpness": 23,
+        "color": 70,
+        "vintage": 24,
+        "pattern": 93
+      },
+      "collectedAt": "2026-12-25T14:48:31.920Z"
+    },
+    {
       "id": "with-you-2-4-77707a",
       "title": "with you (2/4)",
       "image": "/p/with-you-2-4-77707a.webp",
@@ -8931,6 +9074,42 @@
       "collectedAt": "2026-12-24T11:17:52.573Z"
     },
     {
+      "id": "dear-subscribers-just-uploaded-these-blu-65254f",
+      "title": "dear Subscribers, just uploaded these blue gradients to Blue folder in (4/8)",
+      "image": "/p/dear-subscribers-just-uploaded-these-blu-65254f.webp",
+      "thumb": "/p/dear-subscribers-just-uploaded-these-blu-65254f-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": [
+        "#10192c",
+        "#10264e",
+        "#1554ad",
+        "#11326f",
+        "#11141d"
+      ],
+      "tags": [
+        "teal",
+        "indigo",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2136472366972612867",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 54,
+        "resolution": 85,
+        "sharpness": 23,
+        "color": 84,
+        "vintage": 13,
+        "pattern": 90
+      },
+      "collectedAt": "2026-12-25T14:48:34.620Z"
+    },
+    {
       "id": "tile-e74f9e",
       "title": "Tile",
       "image": "/p/tile-e74f9e.webp",
@@ -9035,6 +9214,41 @@
         "pattern": 50
       },
       "collectedAt": "2026-12-22T16:29:30.528Z"
+    },
+    {
+      "id": "dear-subscribers-just-uploaded-these-blu-7da8ed",
+      "title": "dear Subscribers, just uploaded these blue gradients to Blue folder in (8/8)",
+      "image": "/p/dear-subscribers-just-uploaded-these-blu-7da8ed.webp",
+      "thumb": "/p/dear-subscribers-just-uploaded-these-blu-7da8ed-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": [
+        "#172c51",
+        "#b1c6ec",
+        "#6c92d7",
+        "#2d4e8f",
+        "#19396b"
+      ],
+      "tags": [
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2136472366972612867",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 53,
+        "resolution": 85,
+        "sharpness": 21,
+        "color": 67,
+        "vintage": 24,
+        "pattern": 92
+      },
+      "collectedAt": "2026-12-25T14:48:38.940Z"
     },
     {
       "id": "the-unaccounted-for-midjourney-v9-4-9-c89ba2",
@@ -9282,6 +9496,42 @@
         "pattern": 74
       },
       "collectedAt": "2026-12-23T08:07:12.534Z"
+    },
+    {
+      "id": "dear-subscribers-just-uploaded-these-blu-45bef3",
+      "title": "dear Subscribers, just uploaded these blue gradients to Blue folder in (5/8)",
+      "image": "/p/dear-subscribers-just-uploaded-these-blu-45bef3.webp",
+      "thumb": "/p/dear-subscribers-just-uploaded-these-blu-45bef3-thumb.webp",
+      "width": 1024,
+      "height": 2048,
+      "palette": [
+        "#2f53af",
+        "#346ad2",
+        "#2f5dc4",
+        "#b3c9ea",
+        "#2d4893"
+      ],
+      "tags": [
+        "indigo",
+        "teal",
+        "x"
+      ],
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2136472366972612867",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "rating": {
+        "score": 52,
+        "resolution": 85,
+        "sharpness": 28,
+        "color": 71,
+        "vintage": 15,
+        "pattern": 86
+      },
+      "collectedAt": "2026-12-25T14:48:35.920Z"
     },
     {
       "id": "i-am-lost-midjourney-9-2-4-f2a037",

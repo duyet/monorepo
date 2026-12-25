@@ -17,20 +17,25 @@ export const FAMILIES = {
   vista: ["hills", "coast"],
   horizon: ["moon", "float", "dune", "tide"],
   atelier: ["collage", "astrolabe", "dots", "grid"],
+  blue: ["pool", "night", "fold", "arc", "dune", "ribbon", "halo"],
 } as const;
 
 export type Family = keyof typeof FAMILIES;
 
 export const FAMILY_ORDER = Object.keys(FAMILIES) as Family[];
 
-/** Stacks skip dial: an instrument reads wrong under other drawings. */
+/** Stacks skip dial and the matched blue scenes. */
 export const COMBINE_FAMILIES: readonly Family[] = FAMILY_ORDER.filter(
-  (family) => family !== "dial"
+  (family) => family !== "dial" && family !== "blue"
 );
 
 /** A single drawing when a photo has no twin. Not a wash or an instrument. */
 export const STRUCTURAL_FAMILIES: readonly Family[] = FAMILY_ORDER.filter(
-  (family) => family !== "dial" && family !== "grain" && family !== "horizon"
+  (family) =>
+    family !== "dial" &&
+    family !== "grain" &&
+    family !== "horizon" &&
+    family !== "blue"
 );
 
 export const ANTHROPIC_FAMILIES: readonly Family[] = [
@@ -57,6 +62,7 @@ export const FAMILY_LABEL: Record<Family, string> = {
   vista: "Vista",
   horizon: "Horizon",
   atelier: "Atelier",
+  blue: "Blue",
 };
 
 export type Blend = "normal" | "multiply" | "overlay";
@@ -245,6 +251,19 @@ const VARIANT_ABOUT: Record<string, { tag: string; about: string }> = {
     tag: "bloom",
     about: "soft pools of light drifting past each other",
   },
+  "blue/pool": { tag: "pool", about: "a smooth blue field with one warm pool" },
+  "blue/night": {
+    tag: "night",
+    about: "stars over a green and peach horizon",
+  },
+  "blue/fold": {
+    tag: "fold",
+    about: "a dark fold with an orange rim and a white point",
+  },
+  "blue/arc": { tag: "arc", about: "a bright blue arc and two stars" },
+  "blue/dune": { tag: "dune", about: "one star over a lit ridge" },
+  "blue/ribbon": { tag: "ribbon", about: "a pale ribbon that turns gold" },
+  "blue/halo": { tag: "halo", about: "a thin warm arc over a soft glow" },
   "collage/bench": { tag: "bench", about: "a lab bench of graphs and ripples" },
   "collage/loom": { tag: "loom", about: "cloth, threads, and punched cards" },
   "collage/weather": {
@@ -382,6 +401,7 @@ const FAMILY_ABOUT: Record<Family, { tag: string; about: string }> = {
     tag: "atelier",
     about: "a sheet from a print studio, paper and a few marks",
   },
+  blue: { tag: "gradient", about: "a smooth blue field of light" },
 };
 
 export interface PieceMeaning {

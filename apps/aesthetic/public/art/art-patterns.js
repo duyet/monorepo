@@ -317,6 +317,76 @@ const FIELDS = {
   strata: { columns: true, make: (r, n, A) => { const E = [0]; while (E[E.length - 1] < 1.3) E.push(E[E.length - 1] + 0.09 + r() * 0.17); const o = r() * 40, T = E.map(() => [r() * 0.55, 0.35 + r() * 0.6, r() < 0.5]); return (t) => (x) => { const e = E.map((q, i) => q - 0.1 + 0.05 * n(x * 1.2 + o, i * 0.7, t * 0.05) + 0.012 * n(x * 7, i)); return (y) => { let i = 1; while (i < e.length - 1 && y > e[i]) i++; const u = clamp((y - e[i - 1]) / (e[i] - e[i - 1])), [a, d, up] = T[i]; return clamp(a + d * (up ? u : 1 - u) ** 1.6) } } } },
   bloom: { coarse: 6, make: (r, n, A) => { const B = Array.from({ length: 5 }, (_, i) => ({ x: r() * A, y: r(), q: 0.26 + r() * 0.3, v: i % 2 ? 0.9 : -0.75, p: r() * TAU })); return (t) => { const C = B.map((b) => [b.x + 0.1 * cos(t * 0.09 + b.p), b.y + 0.09 * sin(t * 0.11 + b.p), b.q * b.q, b.v]); return (x, y) => { let s = 0.52 + 0.1 * n(x * 1.6, y * 1.6, t * 0.04); for (const [u, v, q, k] of C) s += k * 0.62 * Math.exp((-(x - u) * (x - u) - (y - v) * (y - v)) / q); return s } } } },
 }
+/* Matched to the unseen blue gradients: glows, curves and stars. Not a grain wash.
+   pal.quiet leaves the film specks off. */
+function glow(ctx, x, y, rx, ry, stops) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(rx, ry);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+  for (const [t, c] of stops) g.addColorStop(t, c);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 1, 0, TAU); ctx.fill(); ctx.restore();
+}
+function flare(ctx, x, y, arm, core, color) {
+  ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.strokeStyle = ctx.fillStyle = color;
+  ctx.lineWidth = max(0.6, core * 0.45); ctx.beginPath();
+  ctx.moveTo(x - arm, y); ctx.lineTo(x + arm, y); ctx.moveTo(x, y - arm); ctx.lineTo(x, y + arm); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x, y, core, 0, TAU); ctx.fill(); ctx.restore();
+}
+function bow(ctx, a, b, c, width, color, blur) {
+  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.shadowColor = color; ctx.shadowBlur = blur; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(b[0], b[1], c[0], c[1]); ctx.stroke(); ctx.restore();
+}
+function blueScene(kind) {
+  return (env) => {
+    const { w, h, pal } = env, dust = pal.quiet ? () => {} : film(env, null, 0.28);
+    return (ctx) => {
+      const sky = ctx.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, pal.sky || pal.back || "#163a86"); sky.addColorStop(1, pal.ground || pal.back || "#163a86");
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+      if (kind === "pool") {
+        glow(ctx, w * 0.18, h * 0.08, w * 0.9, h * 0.42, [[0, "#7eb6ff"], [1, "rgba(0,0,0,0)"]]);
+        glow(ctx, w * 0.78, h * 0.7, w * 0.42, h * 0.28, [[0, "#fff4c4"], [0.22, "#ffb14a"], [0.48, "#f07440"], [1, "rgba(0,0,0,0)"]]);
+        glow(ctx, w * 0.28, h * 0.82, w * 0.55, h * 0.36, [[0, "#3d78e4"], [0.6, "#2458c0"], [1, "rgba(0,0,0,0)"]]);
+      } else if (kind === "night") {
+        glow(ctx, w * 0.2, h * 0.62, w * 0.55, h * 0.08, [[0, "#b8ffd4"], [0.45, "#f0a070"], [1, "rgba(0,0,0,0)"]]);
+        bow(ctx, [0, h * 0.66], [w * 0.42, h * 0.5], [w, h * 0.58], h * 0.045, "#ffd0b0", 18);
+        ctx.fillStyle = "#061018"; ctx.beginPath(); ctx.moveTo(0, h * 0.7); ctx.quadraticCurveTo(w * 0.45, h * 0.58, w, h * 0.64); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.fill();
+        glow(ctx, w * 0.72, h * 0.78, w * 0.5, h * 0.12, [[0, "#ffc4a0"], [1, "rgba(0,0,0,0)"]]);
+        for (const [x, y, arm, core, color] of [[0.22, 0.16, 5, 1.1, "#9ec4ff"], [0.3, 0.3, 4, 1.2, "#ffb060"], [0.7, 0.1, 11, 1.6, "#fff"], [0.6, 0.26, 4, 0.9, "#d0e4ff"], [0.55, 0.36, 4, 1.1, "#ffb060"], [0.78, 0.46, 6, 1.2, "#7dffc4"], [0.16, 0.5, 8, 1.3, "#ffb0c8"], [0.84, 0.56, 4, 1, "#ffb060"]]) flare(ctx, x * w, y * h, arm, core, color);
+      } else if (kind === "fold") {
+        ctx.fillStyle = "#12306e"; ctx.beginPath(); ctx.moveTo(0, h * 0.42); ctx.quadraticCurveTo(w * 0.4, h * 0.5, w, h * 0.36); ctx.lineTo(w, h * 0.58); ctx.quadraticCurveTo(w * 0.5, h * 0.7, 0, h * 0.62); ctx.fill();
+        bow(ctx, [0, h * 0.46], [w * 0.55, h * 0.52], [w * 0.78, h * 0.48], h * 0.012, "#ff8a3a", 10);
+        glow(ctx, w * 0.62, h * 0.5, w * 0.16, h * 0.06, [[0, "#fff"], [0.35, "#ffd0a0"], [1, "rgba(0,0,0,0)"]]);
+        glow(ctx, w * 0.4, h * 0.68, w * 0.38, h * 0.16, [[0, "#ffe0a0"], [0.4, "#ff9850"], [1, "rgba(0,0,0,0)"]]);
+      } else if (kind === "arc") {
+        ctx.fillStyle = "#050c18"; ctx.beginPath(); ctx.ellipse(w * 0.85, h * 0.42, w * 0.55, h * 0.22, -0.4, 0, TAU); ctx.fill();
+        bow(ctx, [w * 0.05, h * 0.92], [w * 0.28, h * 0.38], [w, h * 0.16], h * 0.07, "#d8f4ff", 28);
+        bow(ctx, [w * 0.08, h * 0.9], [w * 0.32, h * 0.42], [w, h * 0.2], h * 0.018, "#fff", 8);
+        flare(ctx, w * 0.62, h * 0.22, 12, 1.7, "#fff"); flare(ctx, w * 0.22, h * 0.72, 8, 1.3, "#fff");
+      } else if (kind === "dune") {
+        for (let i = 0; i < 4; i++) {
+          const y = h * (0.52 + i * 0.1);
+          ctx.beginPath(); ctx.moveTo(0, h);
+          for (let x = 0; x <= w; x += 8) ctx.lineTo(x, y + sin(x * 0.008 + i) * h * 0.02 + sin(x * 0.02 + i * 2) * h * 0.008);
+          ctx.lineTo(w, h); ctx.closePath(); ctx.fillStyle = i % 2 ? "#1d4e9a" : "#4a86d4"; ctx.fill();
+        }
+        bow(ctx, [w * 0.18, h * 0.64], [w * 0.42, h * 0.58], [w * 0.62, h * 0.6], h * 0.016, "#fff4e0", 12);
+        flare(ctx, w * 0.5, h * 0.28, 14, 1.8, "#fff");
+      } else if (kind === "ribbon") {
+        bow(ctx, [0, h * 0.22], [w * 0.35, h * 0.48], [w * 0.55, h * 0.58], h * 0.09, "#d7ecff", 24);
+        bow(ctx, [w * 0.4, h * 0.52], [w * 0.7, h * 0.7], [w, h * 0.95], h * 0.12, "#f0c070", 20);
+        glow(ctx, w * 0.48, h * 0.56, w * 0.08, h * 0.04, [[0, "#ffb060"], [1, "rgba(0,0,0,0)"]]);
+        for (const [x, y] of [[0.3, 0.18], [0.72, 0.3], [0.6, 0.72], [0.8, 0.84]]) flare(ctx, x * w, y * h, 4, 0.8, "#fff6e0");
+      } else {
+        bow(ctx, [w * 0.05, h * 0.28], [w * 0.4, h * 0.22], [w * 0.85, h * 0.4], h * 0.012, "#ffb060", 14);
+        glow(ctx, w * 0.42, h * 0.48, w * 0.22, h * 0.16, [[0, "#ffe0a8"], [0.5, "#ffb060"], [1, "rgba(0,0,0,0)"]]);
+        ctx.fillStyle = "#0c1838"; ctx.beginPath(); ctx.moveTo(0, h * 0.78); ctx.quadraticCurveTo(w * 0.5, h * 0.62, w, h * 0.84); ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.fill();
+        bow(ctx, [0, h * 0.8], [w * 0.5, h * 0.66], [w, h * 0.86], h * 0.01, "#ffc090", 8);
+        flare(ctx, w * 0.55, h * 0.32, 6, 1, "#fff"); flare(ctx, w * 0.82, h * 0.4, 5, 0.9, "#fff");
+      }
+      dust(ctx);
+    };
+  };
+}
 const gradient = (kind) => (env) => {
   const { w, h, seed, pal } = env, F = FIELDS[kind], s = max(1, sqrt((w * h) / 4.2e5)), W = ceil(w / s), H = ceil(h / s), r = rng(seed), A = w / h, field = F.make(r, noise(seed + 1), A), c = env.canvas(W, H), x = c.getContext("2d"), d = x.createImageData(W, H), px = new Uint32Array(d.data.buffer), G = new Float32Array(W * H), V = new Float32Array(W * H), q = rng(seed + 5)
   for (let i = 0; i < G.length; i++) G[i] = q() + q() - 1
@@ -1265,6 +1335,21 @@ export const PATTERNS = {
     Clay: { paper: "#f1ece1", ink: "#241c16", accent: "#c96442", soft: "#dfc3a5", flat: ["#c96442", "#8aa8c4", "#d9c46a", "#e6d9c3", "#3f6b52"] },
     Sage: { paper: "#eceee3", ink: "#1d261f", accent: "#d97757", soft: "#c2d0b8", flat: ["#7c9c78", "#c2d0b8", "#d97757", "#e8d8b0", "#3f5c4e"] },
     Slate: { paper: "#e8e7e2", ink: "#1d2229", accent: "#d97757", soft: "#a9bfd3", flat: ["#6e8fb2", "#a9bfd3", "#d97757", "#d6d3c8", "#4a5b6e"] } } },
+  blue: { name: "Blue", still: 8, variants: {
+    pool: { name: "Pool", make: blueScene("pool"), note: "A smooth blue field with one warm pool." },
+    night: { name: "Night", make: blueScene("night"), note: "Stars over a green and peach horizon." },
+    fold: { name: "Fold", make: blueScene("fold"), note: "A dark fold, an orange rim, and a white point." },
+    arc: { name: "Arc", make: blueScene("arc"), note: "A bright blue arc and two stars." },
+    dune: { name: "Dune", make: blueScene("dune"), note: "One star over a lit ridge." },
+    ribbon: { name: "Ribbon", make: blueScene("ribbon"), note: "A pale ribbon that turns gold." },
+    halo: { name: "Halo", make: blueScene("halo"), note: "A thin warm arc over a soft glow." } }, palettes: {
+    Pool: { back: "#2a62c4", sky: "#1a4ec8", ground: "#3d78e0", quiet: 1 },
+    Night: { back: "#0c1a3a", sky: "#071428", ground: "#16325a" },
+    Fold: { back: "#2a5cb8", sky: "#1a408c", ground: "#4a86d0", quiet: 1 },
+    Arc: { back: "#071428", sky: "#071018", ground: "#12305a" },
+    Dune: { back: "#2f6ec4", sky: "#3a78d4", ground: "#2a62b8" },
+    Ribbon: { back: "#122a68", sky: "#0c1848", ground: "#1a3a88" },
+    Halo: { back: "#2a5aaa", sky: "#1a3068", ground: "#3a6cb8", quiet: 1 } } },
 }
 
 /* ====================  RUNNING IT  ==================== */
