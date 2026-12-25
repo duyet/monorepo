@@ -9,6 +9,7 @@
     "./render": "./node/render.ts"
   },
   "scripts": {
+    "art:anyrouter-2026": "tsx anyrouter-2026/generate.ts",
     "lint": "biome lint .",
     "check-types": "tsrs --noEmit"
   },
