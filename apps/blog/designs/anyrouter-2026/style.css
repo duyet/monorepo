@@ -150,6 +150,11 @@
   width: var(--post-wide);
 }
 
+/* No wider than the text. */
+.post-reader[data-design="anyrouter-2026"] .typeset > figure.ar26-fig.is-text {
+  width: 100%;
+}
+
 /* Screenshots sit on a tinted panel. */
 .post-reader[data-design="anyrouter-2026"]
   .typeset
