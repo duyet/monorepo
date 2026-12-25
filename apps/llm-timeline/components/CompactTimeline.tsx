@@ -1,5 +1,6 @@
 import { useWindowVirtualizer } from "@tanstack/react-virtual";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { OrgAvatar } from "@/components/org-avatar";
 import type { Model } from "@/lib/data";
 
 const MONTHS = [
@@ -69,7 +70,7 @@ export function buildTimelineEntries(models: Model[]): TimelineEntry[] {
 }
 
 const YEAR_HEIGHT = 36;
-const ROW_HEIGHT = 28;
+const ROW_HEIGHT = 32;
 
 export function CompactTimeline({ models }: { models: Model[] }) {
   const parentRef = useRef<HTMLDivElement>(null);
@@ -170,7 +171,7 @@ function ModelRow({ model }: { model: Model }) {
   );
 
   return (
-    <div className="flex h-7 items-center gap-3 pl-5">
+    <div className="flex h-8 items-center gap-2.5 pl-5">
       <span
         aria-hidden
         className={`absolute left-px top-1/2 h-[5px] w-[5px] -translate-y-1/2 rounded-full ${LICENSE_DOT[model.license]}`}
@@ -181,6 +182,7 @@ function ModelRow({ model }: { model: Model }) {
       >
         {formatTimelineDate(model.date)}
       </time>
+      <OrgAvatar org={model.org} size="xs" />
       {model.link ? (
         <a
           href={model.link}
