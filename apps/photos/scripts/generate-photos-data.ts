@@ -5,10 +5,10 @@
  *
  * Usage: bun scripts/generate-photos-data.ts
  */
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { getAllPhotos } from "../lib/photo-provider";
-import { photosDataExitCode } from "./photos-data-result";
+import { mergePhotoLists, photosDataExitCode } from "./photos-data-result";
 
 const outputDir = join(import.meta.dirname!, "../public");
 const outputPath = join(outputDir, "photos-data.json");
@@ -20,16 +20,26 @@ function writePhotos(photos: readonly unknown[]) {
   writeFileSync(outputPath, JSON.stringify(photos, null, 2), "utf-8");
 }
 
+function readExistingPhotos(): { id: string; created_at: string }[] {
+  try {
+    const parsed = JSON.parse(readFileSync(outputPath, "utf-8"));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 function refuseEmptyGallery() {
   console.error(
-    "Refusing to publish an empty gallery while UNSPLASH_ACCESS_KEY is set",
+    "Refusing to publish an empty gallery while UNSPLASH_ACCESS_KEY is set"
   );
   process.exit(1);
 }
 
 try {
   mkdirSync(outputDir, { recursive: true });
-  const photos = await getAllPhotos();
+  const existing = readExistingPhotos();
+  const photos = mergePhotoLists(await getAllPhotos(), existing);
   writePhotos(photos);
   console.log(`✓ Wrote ${photos.length} photos to ${outputPath}`);
   if (photosDataExitCode(photos, tokenConfigured) !== 0) {
