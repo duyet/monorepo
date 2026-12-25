@@ -1,8 +1,8 @@
 import { SubscribeCapture } from "@duyet/components/subscribe/SubscribeCapture";
-import { formatReadingTime } from "@duyet/libs/date";
 import { getSlug } from "@duyet/libs/getSlug";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { type CommentLink, CommentMenu } from "@/components/CommentMenu";
 import { PostCover } from "@/components/home/PostCover";
 import { useBrokenImage } from "@/lib/hooks/use-broken-image";
 import { type ArticleLang, splitPostSlug } from "@/lib/translation";
@@ -11,13 +11,10 @@ import { LanguageSwitch } from "./-language-switch";
 import { MarkdownMenuWrapper } from "./-markdown-menu-wrapper";
 import type { LoadedPost } from "./-types";
 
-const commentLinkClass =
-  "text-[0.8125rem] text-[var(--rd-text-3)] no-underline hover:text-[var(--rd-text)]";
-
 const heroMediaClass = "mt-6 block h-auto w-full";
 
-function HackerNewsLink({ href }: { href: string }) {
-  const id = href.match(/item\?id=(\d+)/)?.[1];
+function useHnCount(href: string | undefined): number | null {
+  const id = href?.match(/item\?id=(\d+)/)?.[1];
   const [count, setCount] = useState<number | null>(null);
 
   useEffect(() => {
@@ -34,21 +31,31 @@ function HackerNewsLink({ href }: { href: string }) {
     return () => controller.abort();
   }, [id]);
 
-  const label =
-    count === null
-      ? "Comment on HN ↗"
-      : `Comment on HN · ${count} ${count === 1 ? "comment" : "comments"} ↗`;
+  return count;
+}
 
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={commentLinkClass}
-    >
-      {label}
-    </a>
-  );
+function commentLinks(post: LoadedPost, hnCount: number | null): CommentLink[] {
+  const count =
+    hnCount === null
+      ? ""
+      : ` · ${hnCount} ${hnCount === 1 ? "comment" : "comments"}`;
+  const links: CommentLink[] = [];
+  if (post.hackerNews) {
+    links.push({
+      href: post.hackerNews,
+      label: `Hacker News${count} ↗`,
+    });
+  }
+  if (post.x) {
+    links.push({ href: post.x, label: "X ↗" });
+  }
+  if (links.length === 1 && post.hackerNews) {
+    links[0] = { href: post.hackerNews, label: `Comment on HN${count} ↗` };
+  }
+  if (links.length === 1 && post.x && !post.hackerNews) {
+    links[0] = { href: post.x, label: "Comment on X ↗" };
+  }
+  return links;
 }
 
 export function PostHero({
@@ -61,14 +68,12 @@ export function PostHero({
   hasEnglish?: boolean;
 }) {
   const { broken, image } = useBrokenImage(post.thumbnail);
+  const hnCount = useHnCount(post.hackerNews);
   const date = new Date(post.date).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
   });
-  const readingTime = post.readingTime
-    ? formatReadingTime(post.readingTime)
-    : null;
   const parts = splitPostSlug(post.slug);
   const showLanguage = hasEnglish && parts !== null;
   const markdownPath = post.slug.replace(/\.html$/, "");
@@ -79,7 +84,9 @@ export function PostHero({
 
   return (
     <header className="pt-12">
-      <h1 className="mx-auto w-full max-w-[var(--rd-maxw)] px-[var(--rd-pad)] text-left text-[clamp(1.5rem,3.1vw,1.75rem)] font-medium leading-[1.2] tracking-[-0.025em] text-balance text-[var(--rd-text)] min-[45rem]:text-center">
+      <h1
+        className={`${tw.wrap} ${tw.pageTitle} text-left min-[45rem]:text-center`}
+      >
         {post.title}
       </h1>
 
@@ -96,7 +103,6 @@ export function PostHero({
             >
               {post.category}
             </Link>
-            {readingTime ? ` · ${readingTime}` : null}
           </span>
         </p>
         {showLanguage && parts ? (
@@ -123,17 +129,7 @@ export function PostHero({
           />
         )}
         <SubscribeCapture source="blog" />
-        {post.hackerNews && <HackerNewsLink href={post.hackerNews} />}
-        {post.x && (
-          <a
-            href={post.x}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={commentLinkClass}
-          >
-            Comment on X ↗
-          </a>
-        )}
+        <CommentMenu links={commentLinks(post, hnCount)} />
       </div>
 
       <div className={tw.wrap}>

@@ -57,8 +57,8 @@ describe("PostHero", () => {
     expect(container.querySelector("img")).toBeNull();
   });
 
-  it("renders comment links for Hacker News and X when set", () => {
-    const { getByText } = render(
+  it("puts Hacker News and X behind one Comment menu", () => {
+    const { getByRole, queryByRole } = render(
       <PostHero
         post={{
           ...post,
@@ -67,18 +67,41 @@ describe("PostHero", () => {
         }}
       />
     );
-    expect(getByText("Comment on HN ↗").getAttribute("href")).toBe(
-      "https://news.ycombinator.com/item?id=49869107"
+    expect(queryByRole("menuitem")).toBeNull();
+    fireEvent.click(getByRole("button", { name: "Comment" }));
+    expect(
+      getByRole("menuitem", { name: "Hacker News ↗" }).getAttribute("href")
+    ).toBe("https://news.ycombinator.com/item?id=49869107");
+    expect(getByRole("menuitem", { name: "X ↗" }).getAttribute("href")).toBe(
+      "https://x.com/search?q=post"
     );
+  });
+
+  it("keeps a single comment destination as a link", () => {
+    const { getByText, queryByRole } = render(
+      <PostHero
+        post={{
+          ...post,
+          x: "https://x.com/search?q=post",
+        }}
+      />
+    );
+    expect(queryByRole("button", { name: "Comment" })).toBeNull();
     expect(getByText("Comment on X ↗").getAttribute("href")).toBe(
       "https://x.com/search?q=post"
     );
   });
 
-  it("omits comment links that are not set", () => {
-    const { queryByText } = render(<PostHero post={post} />);
+  it("omits the comment menu when neither link is set", () => {
+    const { queryByRole, queryByText } = render(<PostHero post={post} />);
+    expect(queryByRole("button", { name: "Comment" })).toBeNull();
     expect(queryByText("Comment on HN ↗")).toBeNull();
     expect(queryByText("Comment on X ↗")).toBeNull();
+  });
+
+  it("does not show a reading time", () => {
+    const { queryByText } = render(<PostHero post={post} />);
+    expect(queryByText(/min read/)).toBeNull();
   });
 
   it("centers the title at the page size and leaves updates to the changelog", () => {

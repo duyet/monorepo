@@ -1,6 +1,7 @@
 import { dateFormat } from "@duyet/libs/date";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { type ReactElement, Suspense } from "react";
+import { CommentMenu } from "@/components/CommentMenu";
 import { Markdown } from "@/components/Markdown";
 import { buildArticleHead } from "@/lib/head";
 import { ogAbsolute, ogNoteCardPath } from "@/lib/og";
@@ -111,27 +112,27 @@ function NotePage(): ReactElement {
           />
         </div>
         {note.hackerNews || note.x ? (
-          <div className="mt-4 flex items-center gap-4 flex-wrap">
-            {note.hackerNews ? (
-              <a
-                href={note.hackerNews}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-text-4)] hover:text-[var(--rd-text)] transition-colors"
-              >
-                Comment on HN ↗
-              </a>
-            ) : null}
-            {note.x ? (
-              <a
-                href={note.x}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-[var(--rd-text-3)] text-[12.5px] underline underline-offset-4 decoration-[var(--rd-text-4)] hover:text-[var(--rd-text)] transition-colors"
-              >
-                Comment on X ↗
-              </a>
-            ) : null}
+          <div className="mt-4">
+            <CommentMenu
+              links={[
+                ...(note.hackerNews
+                  ? [
+                      {
+                        href: note.hackerNews,
+                        label: note.x ? "Hacker News ↗" : "Comment on HN ↗",
+                      },
+                    ]
+                  : []),
+                ...(note.x
+                  ? [
+                      {
+                        href: note.x,
+                        label: note.hackerNews ? "X ↗" : "Comment on X ↗",
+                      },
+                    ]
+                  : []),
+              ]}
+            />
           </div>
         ) : null}
         {note.title ? (
