@@ -26,10 +26,13 @@ describe("PhotoGallery fallback copy", () => {
     expect(text).not.toContain("from Unsplash");
   });
 
-  it("still presents the real dataset as a curated collection", async () => {
+  it("presents the real dataset as photos the owner took", async () => {
     const text = await readGallery(photosData as Photo[]);
 
-    expect(text).toContain("A curated selection of");
+    expect(text).toContain("photos I took");
+    expect(text).not.toContain("Photography Collection");
+    expect(text).not.toContain("from Unsplash");
+    expect(text).not.toContain("and Cloudinary");
     expect(text).not.toContain("sample photos");
   });
 
@@ -52,7 +55,7 @@ describe("PhotoGallery fallback copy", () => {
     };
     const text = await readGallery([real]);
 
-    expect(text).toContain("A curated selection of 1 photos");
+    expect(text).toContain("1 photo I took");
     expect(text).not.toContain("sample photos");
   });
 });

@@ -33,8 +33,8 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
         <div className={`${tw.wrap} pt-12 pb-2`}>
           <section aria-labelledby="intro-heading">
             <WordArt word="photos" className="mb-5" />
-            <h1 id="intro-heading" className={tw.pageTitle}>
-              Photography Collection
+            <h1 id="intro-heading" className="sr-only">
+              Photos
             </h1>
             <p className={`${tw.lead} !mb-6`}>
               {isFallback ? (
@@ -48,17 +48,7 @@ export default function PhotoGallery({ photos }: PhotoGalleryProps) {
                 </>
               ) : (
                 <>
-                  A curated selection of {totalPhotos} photos from{" "}
-                  <a
-                    href="https://unsplash.com/@_duyet"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
-                  >
-                    Unsplash
-                  </a>{" "}
-                  and Cloudinary. Explore landscapes, architecture, and moments
-                  captured through the lens.
+                  {totalPhotos} {totalPhotos === 1 ? "photo" : "photos"} I took.
                 </>
               )}{" "}
               Prefer a narrative experience?{" "}
