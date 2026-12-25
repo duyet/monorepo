@@ -19,22 +19,21 @@ const post: LoadedPost = {
 };
 
 describe("post designs", () => {
-  it("opens AnyRouter 2026 with the picture as its only title, then the metadata", () => {
+  it("opens AnyRouter 2026 with the title over the picture, then the metadata", () => {
     const Header = postDesign(post.design)?.Header;
     if (!Header) throw new Error("the design has no Header");
     const { container } = render(<Header post={post} />);
 
     const titles = container.querySelectorAll("h1");
     expect(titles).toHaveLength(1);
-    // The title is drawn in the picture. Printed text would show it twice.
-    expect(container.textContent).not.toContain(post.title);
-    const img = titles[0].querySelector("img");
-    expect(img?.getAttribute("alt")).toBe(post.title);
+    expect(titles[0].textContent).toBe(post.title);
+    const cover = titles[0].parentElement;
+    const img = cover?.querySelector("img");
     expect(img?.getAttribute("src")).toBe(post.thumbnail);
     expect(img?.getAttribute("width")).toBe("1200");
     expect(img?.getAttribute("height")).toBe("630");
 
-    const meta = titles[0].nextElementSibling;
+    const meta = cover?.parentElement?.nextElementSibling;
     expect(meta?.textContent).toContain("Dec 25, 2026");
     expect(meta?.textContent).toContain("Subscribe");
   });

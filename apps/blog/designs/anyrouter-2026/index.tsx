@@ -4,21 +4,28 @@ import {
 } from "@/src/routes/$year/$month/-post-meta";
 import "./style.css";
 
-/** The thumbnail has the title drawn in it, so its alt text is the `<h1>`. */
+/** The title is set over the picture. The last word, the year, is large. */
 export function Header({ post, lang, hasEnglish }: PostHeaderProps) {
+  const split = post.title.lastIndexOf(" ") + 1;
+
   return (
     <header className="pt-8">
-      <h1 className="m-0 px-[var(--rd-pad)]">
-        <img
-          src={post.thumbnail}
-          alt={post.title}
-          width={1200}
-          height={630}
-          loading="eager"
-          fetchPriority="high"
-          className="mx-auto block h-auto w-[min(var(--post-wide),1200px)] rounded-[12px]"
-        />
-      </h1>
+      <div className="px-[var(--rd-pad)]">
+        <div className="ar26-cover">
+          <img
+            src={post.thumbnail}
+            alt=""
+            width={1200}
+            height={630}
+            loading="eager"
+            fetchPriority="high"
+          />
+          <h1>
+            {post.title.slice(0, split)}
+            <span>{post.title.slice(split)}</span>
+          </h1>
+        </div>
+      </div>
       <PostMeta
         post={post}
         lang={lang}
