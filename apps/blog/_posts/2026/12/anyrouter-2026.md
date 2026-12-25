@@ -89,7 +89,7 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
 
 - One API for 500+ models, with BYOK and a shared key pool
 - One [MCP](https://anyrouter.dev/docs/mcp) for all the agents, and [artifacts](https://anyrouter.dev/artifacts) they can all read
-- The [`anyr`](https://anyrouter.dev) CLI
+- The [`anyr`](https://anyr.dev/cli) CLI
 - [AnyRouter for iPhone](https://anyrouter.dev/ios), on TestFlight
 - [AI;DR](https://aidr.today), on the web and on the App Store
 - Official accounts on [X](https://x.com/AnyRouterHQ), [LinkedIn](https://www.linkedin.com/company/anyrouter/), [GitHub](https://github.com/AnyRouterHQ) and Facebook, and an internal posting app for agents to control them
