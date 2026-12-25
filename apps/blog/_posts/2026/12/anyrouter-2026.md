@@ -19,10 +19,6 @@ changelog:
 
 <p class="ar26-dek">Eight months after anyrouter.dev opened, there are 20,646 sign-ups, a bigger pool, a few apps around it, and agents still building it.</p>
 
-<figure class="ar26-fig">
-<div class="ar26-art" data-component="routes">Many routes meeting at one gateway, drawn by code.</div>
-</figure>
-
 Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-ups, $1,600+ revenue. I think this is a small success for trying to make a product that actually runs mostly autonomously and gains some profit. AnyRouter is still my foundation of a free pool of models, to build more things around it, and it is able to build itself and keep improving.
 
 <figure class="ar26-fig ar26-post">
@@ -34,7 +30,7 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
 <label for="ar26c-t">Tokens</label>
 <label for="ar26c-m">Models added</label>
 </div>
-<div class="ar26c-legend"><span><i></i>Full month</span><span class="is-part"><i></i>Part of a month</span><span class="is-total"><i></i>Running total</span></div>
+<div class="ar26c-legend"><span><i></i>Full month</span><span class="is-part"><i></i>Part of a month</span></div>
 <div class="ar26c-panels">
 <div class="ar26c-panel">
 <p class="ar26c-title"><span class="ar26c-s">Sign-ups</span><span class="ar26c-t">Tokens</span><span class="ar26c-m">Models added</span></p>
@@ -57,32 +53,8 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
 </div>
 </div>
 </div>
-<div class="ar26c-panel">
-<p class="ar26c-title">Running total</p>
-<p class="ar26c-sub ar26c-s"><b>20,646</b> sign-ups</p>
-<p class="ar26c-sub ar26c-t"><b>185B</b> tokens</p>
-<p class="ar26c-sub ar26c-m"><b>533</b> models</p>
-<div class="ar26c-plot">
-<div class="ar26c-y"><span><span class="ar26c-s">24k</span><span class="ar26c-t">210B</span><span class="ar26c-m">600</span></span></div>
-<div class="ar26c-y"><span><span class="ar26c-s">16k</span><span class="ar26c-t">140B</span><span class="ar26c-m">400</span></span></div>
-<div class="ar26c-y"><span><span class="ar26c-s">8k</span><span class="ar26c-t">70B</span><span class="ar26c-m">200</span></span></div>
-<div class="ar26c-y"><span><span class="ar26c-s">0</span><span class="ar26c-t">0</span><span class="ar26c-m">0</span></span></div>
-<div class="ar26c-area"></div>
-<div class="ar26c-cols">
-<div class="ar26c-col"><i class="ar26c-dot is-early"></i><span class="ar26c-month">Apr</span></div>
-<div class="ar26c-col"><i class="ar26c-dot is-early"></i><span class="ar26c-month">May</span></div>
-<div class="ar26c-col"><i class="ar26c-dot is-early"></i><span class="ar26c-month">Jun</span></div>
-<div class="ar26c-col"><i class="ar26c-dot is-early"></i><span class="ar26c-month">Jul</span></div>
-<div class="ar26c-col"><i class="ar26c-dot is-early"></i><span class="ar26c-month">Aug</span></div>
-<div class="ar26c-col"><i class="ar26c-dot"></i><span class="ar26c-month">Sep</span></div>
-<div class="ar26c-col"><i class="ar26c-dot"></i><span class="ar26c-month">Oct</span></div>
-<div class="ar26c-col"><i class="ar26c-dot"></i><span class="ar26c-month">Nov</span></div>
-<div class="ar26c-col"><i class="ar26c-dot"></i><span class="ar26c-month">Dec</span></div>
 </div>
-</div>
-</div>
-</div>
-<figcaption><b>Figure 1:</b> Sign-ups, tokens and models added by month, with the running total. <span class="ar26c-s">April starts at launch (16th), December runs to the 25th.</span><span class="ar26c-t">The daily token counter starts on Sep 29, so there is nothing before that.</span><span class="ar26c-m">Models listed today, by the month they were added. 41 aliases are not counted.</span></figcaption>
+<figcaption><b>Figure 1:</b> Sign-ups, tokens and models added by month. <span class="ar26c-s">April starts at launch (16th), December runs to the 25th.</span><span class="ar26c-t">The daily token counter starts on Sep 29, so there is nothing before that.</span><span class="ar26c-m">Models listed today, by the month they were added. 41 aliases are not counted.</span></figcaption>
 </figure>
 
 ## What we did

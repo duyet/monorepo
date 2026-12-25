@@ -204,21 +204,6 @@
   color: var(--ar-soft);
 }
 
-/* Drawn by components/custom/routes. The box keeps its size until then. */
-.post-reader[data-design="anyrouter-2026"] .typeset .ar26-art {
-  display: grid;
-  place-content: center;
-  aspect-ratio: 1060 / 380;
-  overflow: hidden;
-  border-radius: 12px;
-  background: var(--ar-ground);
-  color: var(--ar-soft);
-}
-
-.post-reader[data-design="anyrouter-2026"] .typeset .ar26-art:has(svg) {
-  display: block;
-}
-
 /* The demo fills this box after the page loads. The height it needs is held
  * from the start, so the text below does not jump. */
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26-demo {
@@ -381,7 +366,7 @@
 .post-reader[data-design="anyrouter-2026"]
   .typeset
   .ar26c-legend
-  :is(.is-total, .is-mine)
+  .is-mine
   i {
   background: var(--ar-clay);
 }
@@ -392,7 +377,7 @@
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-panels {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 20rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 /* Title on the left, what it counts on the right. */
@@ -401,13 +386,6 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   column-gap: 1rem;
-}
-
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26c-panel
-  + .ar26c-panel {
-  margin-left: 2rem;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-title {
@@ -517,28 +495,6 @@
   text-align: center;
 }
 
-.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-area {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background: var(--ar-clay);
-  -webkit-mask: var(--line) 0 0 / 100% 100% no-repeat;
-  mask: var(--line) 0 0 / 100% 100% no-repeat;
-}
-
-.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-dot {
-  position: absolute;
-  bottom: calc(var(--c) - 4px);
-  left: calc(50% - 4px);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ar-clay);
-  box-shadow: 0 0 0 2px var(--ar-ground);
-}
-
 /* Hatched: the first and last month are not whole. Tokens start on Sep 29. */
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-legend .is-part i,
 .post-reader[data-design="anyrouter-2026"]
@@ -569,7 +525,6 @@
   ~ .ar26c-panels
   .ar26c-col {
   --h: var(--s);
-  --c: var(--sc);
 }
 
 .post-reader[data-design="anyrouter-2026"]
@@ -578,7 +533,6 @@
   ~ .ar26c-panels
   .ar26c-col {
   --h: var(--t);
-  --c: var(--tc);
 }
 
 .post-reader[data-design="anyrouter-2026"]
@@ -587,112 +541,60 @@
   ~ .ar26c-panels
   .ar26c-col {
   --h: var(--m);
-  --c: var(--mc);
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(1) {
   --s: max(2px, 0.27%);
   --t: 0%;
   --m: max(2px, 17.22%);
-  --sc: 0.17%;
-  --tc: 0.00%;
-  --mc: 5.17%;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(2) {
   --s: max(2px, 0.79%);
   --t: 0%;
   --m: max(2px, 18.33%);
-  --sc: 0.66%;
-  --tc: 0.00%;
-  --mc: 10.67%;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(3) {
   --s: max(2px, 5.81%);
   --t: 0%;
   --m: max(2px, 15.00%);
-  --sc: 4.29%;
-  --tc: 0.00%;
-  --mc: 15.17%;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(4) {
   --s: max(2px, 6.05%);
   --t: 0%;
   --m: max(2px, 18.89%);
-  --sc: 8.07%;
-  --tc: 0.00%;
-  --mc: 20.83%;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(5) {
   --s: max(2px, 5.84%);
   --t: 0%;
   --m: max(2px, 12.22%);
-  --sc: 11.72%;
-  --tc: 0.00%;
-  --mc: 24.50%;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(6) {
   --s: max(2px, 3.24%);
   --t: max(2px, 0.01%);
   --m: max(2px, 25.00%);
-  --sc: 13.75%;
-  --tc: 0.00%;
-  --mc: 32.00%;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(7) {
   --s: max(2px, 75.71%);
   --t: max(2px, 45.30%);
   --m: max(2px, 64.44%);
-  --sc: 61.06%;
-  --tc: 25.89%;
-  --mc: 51.33%;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(8) {
   --s: max(2px, 24.89%);
   --t: max(2px, 68.75%);
   --m: max(2px, 86.67%);
-  --sc: 76.62%;
-  --tc: 65.18%;
-  --mc: 77.33%;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(9) {
   --s: max(2px, 15.05%);
   --t: max(2px, 40.42%);
   --m: max(2px, 38.33%);
-  --sc: 86.02%;
-  --tc: 88.27%;
-  --mc: 88.83%;
-}
-
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26c-in-s:checked
-  ~ .ar26c-panels
-  .ar26c-area {
-  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M5.56 99.83L16.67 99.34L27.78 95.71L38.89 91.93L50 88.28L61.11 86.25L72.22 38.94L83.33 23.38L94.44 13.98' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-}
-
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26c-in-t:checked
-  ~ .ar26c-panels
-  .ar26c-area {
-  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M61.11 100L72.22 74.11L83.33 34.82L94.44 11.73' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-}
-
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26c-in-m:checked
-  ~ .ar26c-panels
-  .ar26c-area {
-  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M5.56 94.83L16.67 89.33L27.78 84.83L38.89 79.17L50 75.5L61.11 68L72.22 48.67L83.33 22.67L94.44 11.17' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
 
 .post-reader[data-design="anyrouter-2026"]
@@ -704,7 +606,7 @@
   .typeset
   .ar26c-in-t:checked
   ~ *
-  :is(.ar26c-s, .ar26c-m, .is-early),
+  :is(.ar26c-s, .ar26c-m),
 .post-reader[data-design="anyrouter-2026"]
   .typeset
   .ar26c-in-m:checked
@@ -1099,36 +1001,11 @@
   }
 }
 
-@media (max-width: 760px) {
-  .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-panels {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .post-reader[data-design="anyrouter-2026"]
-    .typeset
-    .ar26c-panel
-    + .ar26c-panel {
-    margin: 0.75rem 0 0;
-  }
-
-  .post-reader[data-design="anyrouter-2026"]
-    .typeset
-    .ar26c-panel
-    + .ar26c-panel
-    .ar26c-plot {
-    height: 9rem;
-  }
-}
-
 @media (max-width: 640px) {
   .post-reader[data-design="anyrouter-2026"]
     .typeset
     > figure:is(.ar26-post, .ar26-flow) {
     padding: 1rem 0.875rem;
-  }
-
-  .post-reader[data-design="anyrouter-2026"] .typeset .ar26-art {
-    aspect-ratio: 2.4;
   }
 
   .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-plot {
