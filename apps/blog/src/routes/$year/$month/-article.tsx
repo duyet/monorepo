@@ -1,6 +1,7 @@
 import type { Post, Series } from "@duyet/interfaces";
 import { PostFollowUp, PostQuote } from "@/components/post/PostQuote";
 import { ReadingProgress } from "@/components/post/ReadingProgress";
+import { postDesign } from "@/designs";
 import type { ArticleData, ChildArticleData } from "@/lib/load-article";
 import type { ChildNavItem } from "@/lib/posts";
 import { ChildBreadcrumb } from "./-breadcrumb";
@@ -10,14 +11,25 @@ import { PostFooter } from "./-post-footer";
 import { PostHero } from "./-post-hero";
 import { TableOfContents } from "./-toc";
 
+function PostHeader({ data }: { data: ArticleData | ChildArticleData }) {
+  const Header = postDesign(data.post.design)?.Header ?? PostHero;
+  return (
+    <Header post={data.post} lang={data.lang} hasEnglish={data.hasEnglish} />
+  );
+}
+
 export function ArticleView({ data }: { data: ArticleData }) {
   const { post, series, related, children, quoted, followUps } = data;
   const hasChildren = children.length > 0;
 
   return (
-    <div className="post-reader overflow-x-hidden pb-0" lang={data.contentLang}>
+    <div
+      className="post-reader overflow-x-hidden pb-0"
+      lang={data.contentLang}
+      data-design={post.design}
+    >
       <ReadingProgress />
-      <PostHero post={post} lang={data.lang} hasEnglish={data.hasEnglish} />
+      <PostHeader data={data} />
 
       <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-14">
         {quoted ? (
@@ -60,7 +72,11 @@ export function ChildArticleView({
   const { post, parentTitle, siblings, series, related } = data;
 
   return (
-    <div className="post-reader overflow-x-hidden pb-0" lang={data.contentLang}>
+    <div
+      className="post-reader overflow-x-hidden pb-0"
+      lang={data.contentLang}
+      data-design={post.design}
+    >
       <ReadingProgress />
       <ChildBreadcrumb
         parentTitle={parentTitle}
@@ -68,7 +84,7 @@ export function ChildArticleView({
         currentTitle={post.title}
         siblings={siblings}
       />
-      <PostHero post={post} lang={data.lang} hasEnglish={data.hasEnglish} />
+      <PostHeader data={data} />
 
       <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-14">
         <div className="post-body min-w-0">

@@ -61,6 +61,7 @@ apps/blog/
 │   ├── layout/             # Layout components (Header, Footer)
 │   ├── ui/                 # Generic UI components
 │   └── MdxComponents.tsx   # MDX component overrides
+├── designs/                # One folder per post with its own look
 ├── lib/
 │   ├── mdx.ts              # MDX parsing and processing
 │   ├── hooks/              # Custom React hooks
@@ -95,6 +96,9 @@ series: "series-name"
 
 `ogImage: /media/...` (optional) uses a finished 1200x630 PNG as the social card
 as is, instead of the generated one.
+
+`design: <name>` (optional) gives the post its own header and CSS from
+`designs/<name>/`. The build fails if the folder does not exist.
 
 Two optional fields link posts together:
 
@@ -146,6 +150,12 @@ Edit `components/MdxComponents.tsx` to override how MDX elements render.
 
 Add `components/custom/<name>/index.tsx` and put `<div data-component="<name>">fallback</div>`
 in the post. See `components/MDX_GUIDE.md`.
+
+### Give One Post Its Own Design
+
+Add `designs/<name>/index.tsx` (optional `Header` export) and `style.css`, then
+set `design: <name>` in the post. See `components/MDX_GUIDE.md`. Do not add rules
+for one post to `styles/post-reader.css`.
 
 ### RSS Feed
 

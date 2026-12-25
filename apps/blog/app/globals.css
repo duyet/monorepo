@@ -6,5 +6,6 @@
 
 @source "../src/**/*.{ts,tsx}";
 @source "../components/**/*.{ts,tsx}";
+@source "../designs/**/*.{ts,tsx}";
 @source "../lib/**/*.{ts,tsx}";
 @source "../../../packages/components";

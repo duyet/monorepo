@@ -276,6 +276,10 @@ const FIELD_HANDLERS = defineFieldHandlers({
     post.ogImage = trimmedString(data.ogImage);
   },
 
+  design(post, data) {
+    post.design = trimmedString(data.design);
+  },
+
   video(post, data) {
     post.video = trimmedString(data.video);
   },

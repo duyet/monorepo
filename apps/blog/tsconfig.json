@@ -12,6 +12,8 @@
     "src/**/*.tsx",
     "components/**/*.ts",
     "components/**/*.tsx",
+    "designs/**/*.ts",
+    "designs/**/*.tsx",
     "lib/**/*.ts",
     "lib/**/*.tsx",
     "scripts/**/*.ts",

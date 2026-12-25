@@ -16,6 +16,8 @@ export type Post = {
   thumbnail?: string;
   /** A finished 1200x630 PNG under `public/`, used as the social card as is. */
   ogImage?: string;
+  /** A folder in `apps/blog/designs` that gives this post its own look. */
+  design?: string;
   video?: string;
   author?: string;
   content?: string;

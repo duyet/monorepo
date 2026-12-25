@@ -99,6 +99,9 @@ const ROOT_PATTERNS = [
   "functions",
   "scripts",
   "migrations",
+  // Loaded by folder name through `import.meta.glob` in apps/blog.
+  "components/custom",
+  "designs",
 ];
 
 /**

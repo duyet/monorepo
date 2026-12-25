@@ -38,11 +38,13 @@ import {
   readingMinutes,
 } from "../lib/translation";
 import { embedXPosts } from "../lib/x-embed";
+import { hasPostFolder } from "./post-folder";
 
 const PUBLIC_DIR = join(import.meta.dirname!, "..", "public");
 const CONTENT_DIR = join(PUBLIC_DIR, "posts-content");
 const WIDGETS_DIR = join(import.meta.dirname!, "..", "public", "widgets");
 const CUSTOM_DIR = join(import.meta.dirname!, "..", "components", "custom");
+const DESIGNS_DIR = join(import.meta.dirname!, "..", "designs");
 
 mkdirSync(PUBLIC_DIR, { recursive: true });
 // Wipe stale content files (e.g. *.html.json from older slug formats) so the
@@ -53,9 +55,6 @@ mkdirSync(CONTENT_DIR, { recursive: true });
 console.log("Generating posts data...");
 
 // ── Components made for one post ────────────────────────────────────────────────
-// The folder name exactly, so a name that passes here is also found in the page.
-const COMPONENT_NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-
 /** Names on real `<div data-component>` tags, not text that looks like one. */
 function componentSlots(html: string): string[] {
   const names: string[] = [];
@@ -171,6 +170,7 @@ const metaFields = [
   "snippet",
   "thumbnail",
   "ogImage",
+  "design",
   "video",
   "author",
   "x",
@@ -189,6 +189,9 @@ const slugs = new Set(allPosts.map((p) => p.slug.replace(/\.html$/, "")));
 for (const post of allPosts) {
   if (post.quote && !slugs.has(post.quote)) {
     throw new Error(`${post.slug} quotes an unknown post: ${post.quote}`);
+  }
+  if (post.design && !hasPostFolder(DESIGNS_DIR, post.design)) {
+    throw new Error(`${post.slug} uses an unknown design: ${post.design}`);
   }
 }
 
@@ -275,10 +278,7 @@ for (const post of allPostsWithContent) {
         htmlConverted++;
       }
       for (const name of componentSlots(payload.html)) {
-        if (
-          !COMPONENT_NAME.test(name) ||
-          !existsSync(join(CUSTOM_DIR, name, "index.tsx"))
-        ) {
+        if (!hasPostFolder(CUSTOM_DIR, name)) {
           conversionFailures.push(`${key}: no components/custom/${name}`);
         }
       }

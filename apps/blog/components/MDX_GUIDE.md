@@ -17,6 +17,20 @@ There is nothing to register. Each folder is its own chunk, so other posts do no
 
 ---
 
+## A design for one post
+
+A post can have its own header and styles. Without `design` it keeps the normal title, metadata and cover.
+
+1. Add `designs/<name>/index.tsx`. Export a `Header` to replace the top of the page, or leave it out to keep the normal one. `Header` gets `post`, `lang` and `hasEnglish`.
+2. Put the CSS in `designs/<name>/style.css` and import it from `index.tsx`. Start every rule with `.post-reader[data-design="<name>"]`, because the file loads with every post.
+3. Set `design: <name>` in the frontmatter. The build fails if the folder does not exist.
+
+A `Header` must have exactly one `<h1>`. If the title is drawn in the picture, put the `<img>` in the `<h1>` and the title in its `alt`. Use `PostMeta` (`src/routes/$year/$month/-post-meta.tsx`) for the date, category, language, markdown, subscribe and comment row.
+
+The header is in the static HTML, so keep the design small. A heavy demo stays a component in `components/custom`. See `designs/anyrouter-2026` for an example.
+
+---
+
 ## Available Components
 
 ### Collapsible
