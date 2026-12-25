@@ -401,6 +401,7 @@ const FAMILY_ABOUT: Record<Family, { tag: string; about: string }> = {
     tag: "atelier",
     about: "a sheet from a print studio, paper and a few marks",
   },
+  blue: { tag: "gradient", about: "a smooth blue field of light" },
 };
 
 export interface PieceMeaning {
