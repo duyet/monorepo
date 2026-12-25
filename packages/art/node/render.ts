@@ -1,12 +1,12 @@
 /** Draws plates and the share cards that carry them, as image files. */
 import { fileURLToPath } from "node:url";
-import sharp, { type Sharp } from "sharp";
 import {
   type Cover,
   create,
   PATTERNS,
   type PlatePalette,
-} from "../src/index.js";
+} from "@duyet/art-engine";
+import sharp, { type Sharp } from "sharp";
 import { Lettering, PlateCanvas } from "./canvas";
 
 /** Heavier than the engine's default, as in the approved preview. */

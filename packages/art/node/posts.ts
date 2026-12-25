@@ -1,5 +1,5 @@
 /** Picks the plate of every post, so that neighbours in a list differ. */
-import { type Cover, coverFor, hashOf, SUBJECTS } from "../src/index.js";
+import { type Cover, coverFor, hashOf, SUBJECTS } from "@duyet/art-engine";
 
 /** The set of plates in use. A newer one would redraw what readers know. */
 const EDITION = 3;
