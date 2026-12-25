@@ -175,7 +175,9 @@ And for my own input, I send an email, or I talk to Hermes agents or Claude Duet
 <i class="ar26d-arrow is-a3"></i>
 <div class="ar26d-box is-auto"><b>Agents</b><div class="ar26d-items"><span>pick up issues on a schedule</span></div></div>
 <i class="ar26d-arrow"></i>
-<div class="ar26d-box is-auto"><b><span>Posting app</span> <span>+ <img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter MCP</span></b><div class="ar26d-items"><span>drafts for a new model, the daily digest, usage numbers</span></div></div>
+<div class="ar26d-box is-auto"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter MCP</b><div class="ar26d-items"><span>one for all the agents</span></div></div>
+<i class="ar26d-arrow"></i>
+<div class="ar26d-box is-auto"><b>Posting app</b><div class="ar26d-items"><span>drafts for a new model, the daily digest, usage numbers</span></div></div>
 <i class="ar26d-arrow"></i>
 <div class="ar26d-box is-me"><b>My OK</b><div class="ar26d-items"><span>drafts wait for it</span></div></div>
 <i class="ar26d-arrow"></i>
@@ -197,12 +199,16 @@ And for my own input, I send an email, or I talk to Hermes agents or Claude Duet
 
 A chat app where you can use Apple's on-device model, download open models (GGUF or MLX), or use cloud models with your AnyRouter account, all from the same model picker. It asks you before the first cloud chat. The code is [open source](https://github.com/AnyRouterHQ/AnyRouterApp) (Apache 2.0). It is not on the App Store yet.
 
-<figure class="ar26-fig">
-<div class="ar26-phones is-pair">
-  <img src="/media/2026/12/anyrouter-2026/anyrouter-ios-chat.webp" alt="AnyRouter on iPhone, a chat with code" loading="lazy" />
-  <img src="/media/2026/12/anyrouter-2026/anyrouter-ios-models.webp" alt="AnyRouter on iPhone, local models" loading="lazy" />
+<figure class="ar26-fig is-wide">
+<div class="ar26-phones is-slider" role="group" aria-label="AnyRouter on iPhone, six screenshots" tabindex="0">
+  <img src="/media/2026/12/anyrouter-2026/anyrouter-ios-chat.webp" alt="AnyRouter on iPhone, a chat with code" width="660" height="1434" loading="lazy" />
+  <img src="/media/2026/12/anyrouter-2026/anyrouter-ios-models.webp" alt="AnyRouter on iPhone, local models" width="660" height="1434" loading="lazy" />
+  <img src="/media/2026/12/anyrouter-2026/anyrouter-ios-apps.webp" alt="AnyRouter on iPhone, the Apps list" width="660" height="1434" loading="lazy" />
+  <img src="/media/2026/12/anyrouter-2026/anyrouter-ios-decision.webp" alt="AnyRouter on iPhone, an email triage result" width="660" height="1434" loading="lazy" />
+  <img src="/media/2026/12/anyrouter-2026/anyrouter-ios-extract.webp" alt="AnyRouter on iPhone, fields read from a receipt" width="660" height="1434" loading="lazy" />
+  <img src="/media/2026/12/anyrouter-2026/anyrouter-ios-start.webp" alt="AnyRouter on iPhone, an empty chat" width="660" height="1434" loading="lazy" />
 </div>
-<figcaption><b>Figure 4:</b> AnyRouter on iPhone, a chat with code and the local models.</figcaption>
+<figcaption><b>Figure 4:</b> AnyRouter on iPhone: a chat with code, the local models, the Apps list, an email triage result, fields read from a receipt and an empty chat. Swipe or scroll for more.</figcaption>
 </figure>
 
 ### AI;DR
@@ -218,11 +224,13 @@ It collects AI news from 65 sources every 30 minutes, then publishes one edition
 </figure>
 
 <figure class="ar26-fig">
-<div class="ar26-phones">
-  <img src="/media/2026/12/anyrouter-2026/aidr-design-feed.webp" alt="AI;DR for iPhone design mockup, the feed with one story" loading="lazy" />
-  <img src="/media/2026/12/anyrouter-2026/aidr-design-explain.webp" alt="AI;DR for iPhone design mockup, a story with a simple explanation under the summary" loading="lazy" />
-  <img src="/media/2026/12/anyrouter-2026/aidr-design-ask.webp" alt="AI;DR for iPhone design mockup, the Ask sheet, answering questions about a story" loading="lazy" />
-  <img src="/media/2026/12/anyrouter-2026/aidr-design-lock.webp" alt="AI;DR for iPhone design mockup, the lock screen with a widget and two notifications" loading="lazy" />
+<div class="ar26-phones is-slider is-three" role="group" aria-label="AI;DR for iPhone, three design mockups" tabindex="0">
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/aidr-design-lock-light.webp" alt="AI;DR for iPhone design mockup, the lock screen with a morning summary and grouped notifications" width="720" height="1559" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/aidr-design-lock-dark.webp" alt="AI;DR for iPhone design mockup, the lock screen with a morning summary and grouped notifications" width="720" height="1559" loading="lazy" />
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/aidr-design-offline-light.webp" alt="AI;DR for iPhone design mockup, the Today page while offline" width="720" height="1559" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/aidr-design-offline-dark.webp" alt="AI;DR for iPhone design mockup, the Today page while offline" width="720" height="1559" loading="lazy" />
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/aidr-design-settings-light.webp" alt="AI;DR for iPhone design mockup, the AI answers page in Settings" width="720" height="1559" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/aidr-design-settings-dark.webp" alt="AI;DR for iPhone design mockup, the AI answers page in Settings" width="720" height="1559" loading="lazy" />
 </div>
-<figcaption><b>Figure 6:</b> Design mockups for AI;DR on iPhone: the feed, a story with an explanation, the Ask sheet and the lock screen. They are drawings, not screenshots of the shipped app. All twelve are in the <a href="https://anyrouter.dev/a/uieyDNakQDk6tbMY">design concept</a>.</figcaption>
+<figcaption><b>Figure 6:</b> Design mockups for AI;DR on iPhone: the lock screen with iOS summaries, reading offline, and the AI answers settings. They are drawings, not screenshots of the shipped app. All twelve are in the <a href="https://anyrouter.dev/a/uieyDNakQDk6tbMY">design concept</a>.<span class="ar26-swipe"> Swipe for more.</span></figcaption>
 </figure>

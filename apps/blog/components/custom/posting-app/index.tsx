@@ -71,6 +71,8 @@ const plural = (count: number, word: string) =>
   `${count} ${word}${count === 1 ? "" : "s"}`;
 const byTime = (a: DemoPost, b: DemoPost) =>
   a.day - b.day || a.time.localeCompare(b.time);
+/** Days a draft can move to. */
+const OPEN_DAYS = Array.from({ length: DAYS - TODAY + 1 }, (_, i) => TODAY + i);
 const longDate = (day: number) => `${weekday(day)}, ${MONTH} ${day}`;
 
 function Networks({ of, labels }: { of: Network[]; labels?: boolean }) {
@@ -247,8 +249,14 @@ function DayPanel({
   day,
   posts,
   flash,
+  onMove,
   ...actions
-}: Actions & { day: number; posts: DemoPost[]; flash: number | null }) {
+}: Actions & {
+  day: number;
+  posts: DemoPost[];
+  flash: number | null;
+  onMove: (post: DemoPost, day: number) => void;
+}) {
   const groups = (["sent", "scheduled", "draft"] as const)
     .map((status) => ({
       status,
@@ -298,13 +306,28 @@ function DayPanel({
               </span>
               <span className="pa-post-title">{post.title}</span>
               <PostAction post={post} {...actions} />
+              {post.status === "draft" && (
+                <select
+                  className="pa-move"
+                  aria-label={`Day for ${post.title}`}
+                  value={post.day}
+                  onChange={(event) => onMove(post, Number(event.target.value))}
+                >
+                  {OPEN_DAYS.map((on) => (
+                    <option key={on} value={on}>
+                      {longDate(on)}
+                    </option>
+                  ))}
+                </select>
+              )}
             </li>
           )),
         ])}
       </ul>
       {posts.some((post) => post.status === "draft") && (
         <div className="pa-hint">
-          Approve a draft, or drag it to another day.
+          Approve a draft, pick another day for it, or drag it to a day to
+          schedule it.
         </div>
       )}
     </div>
@@ -417,6 +440,14 @@ export default function PostingApp() {
     setMessage(`Scheduled: ${post.title}, ${longDate(on)} at ${post.time}`);
   };
 
+  // Still a draft. The panel follows it, so the day picker keeps focus.
+  const move = (post: DemoPost, on: number) => {
+    update(post.id, { day: on });
+    setDay(on);
+    setFlash(null);
+    setMessage(`Moved to ${longDate(on)}: ${post.title}`);
+  };
+
   const undo = (post: DemoPost) => {
     update(post.id, { status: "draft" });
     setFlash(null);
@@ -439,7 +470,10 @@ export default function PostingApp() {
     setNetworks(NETWORK_IDS);
     setDay(on);
     setTab("draft");
-    setMessage(`New draft on ${longDate(on)}`);
+    // The count makes each message new, so a repeat is announced too.
+    setMessage(
+      `New draft on ${longDate(on)}, ${plural(waiting + 1, "draft")} waiting`
+    );
   };
 
   const toggleNetwork = (id: Network) =>
@@ -593,6 +627,7 @@ export default function PostingApp() {
                 day={day}
                 posts={visible.filter((post) => post.day === day)}
                 flash={flash}
+                onMove={move}
                 onApprove={schedule}
                 onUndo={undo}
               />

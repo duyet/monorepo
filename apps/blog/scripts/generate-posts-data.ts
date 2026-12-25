@@ -52,6 +52,26 @@ mkdirSync(CONTENT_DIR, { recursive: true });
 
 console.log("Generating posts data...");
 
+// ── Components made for one post ────────────────────────────────────────────────
+// The folder name exactly, so a name that passes here is also found in the page.
+const COMPONENT_NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+/** Names on real `<div data-component>` tags, not text that looks like one. */
+function componentSlots(html: string): string[] {
+  const names: string[] = [];
+  sanitizeHtml(html, {
+    allowedTags: ["div"],
+    transformTags: {
+      div: (tagName, attribs) => {
+        const name = attribs["data-component"];
+        if (name !== undefined) names.push(name);
+        return { tagName, attribs };
+      },
+    },
+  });
+  return names;
+}
+
 // ── Widget HTML sanitization config ─────────────────────────────────────────────
 // Reuse the same config from markdownToHtml.ts for consistency
 function sanitizeWidgetHtml(html: string): string {
@@ -253,8 +273,11 @@ for (const post of allPostsWithContent) {
       } else {
         htmlConverted++;
       }
-      for (const [, name] of payload.html.matchAll(/data-component="([^"]*)"/g)) {
-        if (!existsSync(join(CUSTOM_DIR, name, "index.tsx"))) {
+      for (const name of componentSlots(payload.html)) {
+        if (
+          !COMPONENT_NAME.test(name) ||
+          !existsSync(join(CUSTOM_DIR, name, "index.tsx"))
+        ) {
           conversionFailures.push(`${key}: no components/custom/${name}`);
         }
       }

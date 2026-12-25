@@ -153,7 +153,8 @@ function sanitize(html: string): string {
       // CSS-only tab groups in posts (radio inputs + labels, no JS).
       input: ["type", "name", "checked"],
       // Slot for a component made for one post (apps/blog/components/custom).
-      div: ["data-component"],
+      // role, aria-label and tabindex: rows that scroll sideways, reachable by keyboard.
+      div: ["data-component", "role", "aria-label", "tabindex"],
       label: ["for"],
       path: ["d", "fill", "stroke", "stroke-width", "class"],
     },

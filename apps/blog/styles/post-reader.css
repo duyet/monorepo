@@ -1113,12 +1113,12 @@
 
 /* One image per theme. The theme toggle puts .dark on <html> (light is the
  * default), so only one image of a pair is shown. */
-.post-reader .typeset .ar26-shot > .ar26-shot-dark,
-.dark .post-reader .typeset .ar26-shot > .ar26-shot-light {
+.post-reader .typeset :is(.ar26-shot, .ar26-phones) > .ar26-shot-dark,
+.dark .post-reader .typeset :is(.ar26-shot, .ar26-phones) > .ar26-shot-light {
   display: none;
 }
 
-.dark .post-reader .typeset .ar26-shot > .ar26-shot-dark {
+.dark .post-reader .typeset :is(.ar26-shot, .ar26-phones) > .ar26-shot-dark {
   display: block;
 }
 
@@ -1170,22 +1170,46 @@
   text-align: left;
 }
 
+/* Phones in a row that scrolls sideways and snaps, no script. --show is how
+ * many fit: fewer on a smaller screen, one on a phone. */
 .post-reader .typeset .ar26-phones {
+  --show: 5;
+  --gap: 1.25rem;
+  box-sizing: border-box;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(
+    (100% - (var(--show) - 1) * var(--gap)) /
+    var(--show)
+  );
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 1.25rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ar-stone) transparent;
 }
 
-.post-reader .typeset .ar26-phones.is-pair {
-  grid-template-columns: repeat(2, minmax(0, 15rem));
-  justify-content: center;
-  gap: 2rem;
+.post-reader .typeset .ar26-phones.is-three {
+  --show: 3;
+}
+
+.post-reader .typeset .ar26-phones:focus-visible {
+  outline: 2px solid var(--ar-clay);
+  outline-offset: 2px;
 }
 
 .post-reader .typeset .ar26-phones > img {
   width: 100%;
+  height: auto;
   max-height: none;
   border-radius: 14px;
+  scroll-snap-align: start;
+}
+
+.post-reader .typeset .ar26-swipe {
+  display: none;
 }
 
 /* ----- Figure 1: monthly bars and running total ------------------- */
@@ -1591,8 +1615,9 @@
 .post-reader .typeset .ar26d {
   display: grid;
   grid-template-columns:
-    minmax(0, 1.35fr) 1.5rem minmax(0, 1.05fr) 1.5rem minmax(0, 0.95fr)
-    1.5rem minmax(0, 1.15fr) 1.5rem minmax(0, 0.8fr) 1.5rem minmax(0, 1.15fr);
+    minmax(0, 1.35fr) 1.25rem minmax(0, 1fr) 1.25rem minmax(0, 0.95fr)
+    1.25rem minmax(0, 1.05fr) 1.25rem minmax(0, 1.1fr) 1.25rem
+    minmax(0, 0.8fr) 1.25rem minmax(0, 1fr);
   grid-template-rows: 1fr auto;
   row-gap: 0.75rem;
 }
@@ -1706,7 +1731,7 @@
 
 /* Too narrow for one row: the two inputs sit side by side on top, both go
  * down into Agents, and the rest stacks below. */
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .post-reader .typeset .ar26d {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: none;
@@ -1768,6 +1793,18 @@
   }
 }
 
+@media (max-width: 1200px) {
+  .post-reader .typeset .ar26-phones:not(.is-three) {
+    --show: 4;
+  }
+}
+
+@media (max-width: 900px) {
+  .post-reader .typeset .ar26-phones:not(.is-three) {
+    --show: 3;
+  }
+}
+
 @media (max-width: 760px) {
   .post-reader .typeset .ar26c-panels {
     grid-template-columns: minmax(0, 1fr);
@@ -1803,8 +1840,20 @@
     padding: 0.625rem;
   }
 
-  .post-reader .typeset :is(.ar26-phones, .ar26-phones.is-pair) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.625rem;
+  .post-reader .typeset .ar26-phones:is(.is-slider, .is-three) {
+    --show: 1;
+    --gap: 0.625rem;
+    scroll-padding-inline: 0.625rem;
+  }
+
+  .post-reader .typeset .ar26-phones > img {
+    justify-self: center;
+    max-width: 17rem;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .post-reader .typeset .ar26-swipe {
+    display: inline;
   }
 }

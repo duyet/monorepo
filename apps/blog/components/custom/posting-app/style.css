@@ -65,7 +65,7 @@
     cursor: default;
   }
 
-  & :is(button, .pa-list):focus-visible {
+  & :is(button, select, .pa-list):focus-visible {
     outline: 2px solid var(--pa-blue);
     outline-offset: 1px;
   }
@@ -462,6 +462,19 @@
 
   & .pa-post > .pa-button {
     grid-column: 3;
+  }
+
+  & .pa-move {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: 100%;
+    min-height: 1.875rem;
+    padding: 0 0.5rem;
+    border: 1px solid var(--pa-line);
+    border-radius: 6px;
+    background: var(--pa-bg);
+    font: inherit;
+    color: inherit;
   }
 
   /* Stands in for a post picture: two colours and the title, tiny. */
