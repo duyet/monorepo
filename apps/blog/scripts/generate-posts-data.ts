@@ -170,6 +170,7 @@ const metaFields = [
   "readingTime",
   "snippet",
   "thumbnail",
+  "ogImage",
   "video",
   "author",
   "x",

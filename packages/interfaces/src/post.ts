@@ -14,6 +14,8 @@ export type Post = {
   tags_slug: string[];
   featured: boolean;
   thumbnail?: string;
+  /** A finished 1200x630 PNG under `public/`, used as the social card as is. */
+  ogImage?: string;
   video?: string;
   author?: string;
   content?: string;

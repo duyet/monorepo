@@ -93,6 +93,9 @@ series: "series-name"
 ---
 ```
 
+`ogImage: /media/...` (optional) uses a finished 1200x630 PNG as the social card
+as is, instead of the generated one.
+
 Two optional fields link posts together:
 
 - `parent: /yyyy/mm/slug` nests a post under another one. The parent lists its

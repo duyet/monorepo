@@ -9,6 +9,7 @@ tags:
   - Agents
 slug: /2026/12/anyrouter-2026
 thumbnail: /media/2026/12/anyrouter-2026/thumbnail-2026.png
+ogImage: /media/2026/12/anyrouter-2026/thumbnail-2026.png
 description: "Eight months after anyrouter.dev opened, there are 20,646 sign-ups, a bigger pool, a few apps around it, and agents still building it."
 changelog:
   - date: "2026-12"

@@ -33,7 +33,14 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
-import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import {
+  copyFile,
+  mkdir,
+  readdir,
+  readFile,
+  rm,
+  writeFile,
+} from "node:fs/promises";
 import { join } from "node:path";
 import {
   type CardInput,
@@ -128,6 +135,7 @@ type RawPost = {
   description?: string;
   readingTime?: number;
   thumbnail?: string;
+  ogImage?: string;
   parent?: string;
 };
 
@@ -137,6 +145,8 @@ type Card = {
   /** Public URL path, e.g. `/og/2026-09-foo.png`. */
   path: string;
   input: CardInput;
+  /** A finished card on disk (`ogImage`), copied to `out` instead of drawn. */
+  source?: string;
 };
 
 // ── Card content helpers ──────────────────────────────────────────────────────
@@ -208,6 +218,7 @@ function postCard(post: RawPost): Card {
       siteName: OG_SITE_NAME,
       image: resolveThumbnail(post.thumbnail),
     },
+    source: post.ogImage && join(PUBLIC_DIR, post.ogImage),
   };
 }
 
@@ -309,6 +320,7 @@ function cardHash(card: Card): string {
     .update(JSON.stringify(card.input))
     .update("\0")
     .update(JSON.stringify(LIGHT_THEME))
+    .update(card.source ?? "")
     .digest("hex")
     .slice(0, 32);
 }
@@ -318,6 +330,11 @@ async function render(
   cache: Cache,
   force: boolean
 ): Promise<Outcome> {
+  if (card.source) {
+    await copyFile(card.source, card.out);
+    return { card, status: "written", usedImage: false };
+  }
+
   const hash = cardHash(card);
   const hit = cache[card.path];
   if (!force && hit?.hash === hash && existsSync(card.out)) {
