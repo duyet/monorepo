@@ -48,19 +48,29 @@ export function PostFooter({
         {/* Changelog */}
         {hasChangelog && post.changelog && (
           <div>
-            <p className={`${tw.secTitle} mb-2`}>Changelog</p>
-            <div>
-              {post.changelog.map((entry) => (
-                <div key={entry.date} className="py-2">
+            <p className={`${tw.secTitle} mb-3`}>Changelog</p>
+            <ol className="m-0 list-none p-0">
+              {post.changelog.map((entry, index) => (
+                <li key={entry.date} className="relative pb-4 pl-5 last:pb-0">
+                  {index < (post.changelog?.length ?? 0) - 1 ? (
+                    <span
+                      aria-hidden
+                      className="absolute top-[0.65rem] -bottom-[0.65rem] left-[3px] w-px bg-[var(--rd-text-4)]"
+                    />
+                  ) : null}
+                  <span
+                    aria-hidden
+                    className="absolute top-[0.4rem] left-0 z-10 size-[7px] rounded-full bg-[var(--rd-text)]"
+                  />
                   <span className="font-mono text-[12px] text-[var(--rd-text-3)] tabular-nums">
                     {entry.date}
                   </span>
-                  <p className="text-[13.5px] text-[var(--rd-text-2)] leading-snug mt-1">
+                  <p className="mt-1 text-[13.5px] text-[var(--rd-text-2)] leading-snug">
                     {entry.note}
                   </p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         )}
 
