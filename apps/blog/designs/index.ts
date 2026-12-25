@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { PostHeaderProps } from "@/src/routes/$year/$month/-post-meta";
 
 /**
@@ -12,6 +12,15 @@ import type { PostHeaderProps } from "@/src/routes/$year/$month/-post-meta";
 export interface PostDesign {
   /** Takes the place of the title, metadata and cover at the top. */
   Header?: ComponentType<PostHeaderProps>;
+  /** Frames the post's picture wherever it is listed. */
+  Cover?: ComponentType<PostCoverProps>;
+}
+
+export interface PostCoverProps {
+  title: string;
+  className?: string;
+  /** The picture itself. */
+  children: ReactNode;
 }
 
 const DESIGNS = import.meta.glob<PostDesign>("./*/index.tsx", { eager: true });

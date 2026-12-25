@@ -6,7 +6,7 @@
  * browser to draw with. What the picture means is in `art.js`.
  */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -26,13 +26,7 @@ const MEDIA = join(
 );
 const engine = import.meta.resolve("@duyet/art-engine");
 
-const options = {
-  svg: readFileSync(join(MEDIA, "logo-anyrouter.svg"), "utf8").replace(
-    /<metadata>.*<\/metadata>/s,
-    ""
-  ),
-  scale: 2,
-};
+const options = { scale: 2 };
 const page = `<!doctype html><script type="importmap">${JSON.stringify({
   imports: {
     "@duyet/art-engine": engine,
@@ -70,7 +64,7 @@ const cover = await sharp(art)
   .toFile(join(MEDIA, "thumbnail-2026.png"));
 
 // Set as the header of the post sets it.
-const title = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" text-anchor="middle" font-family="Geist" font-weight="500"><text x="598" y="245" font-size="108" letter-spacing="-4.3" fill="#25231e">AnyRouter</text><text x="593" y="453" font-size="240" letter-spacing="-13.2" fill="#a8452c">2026</text></svg>`;
+const title = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" text-anchor="middle" font-family="Geist" font-weight="500"><text x="598" y="180" font-size="108" letter-spacing="-4.3" fill="#25231e">AnyRouter</text><text x="593" y="388" font-size="240" letter-spacing="-13.2" fill="#a8452c">2026</text></svg>`;
 const card = await sharp(await sharp(art).resize(1200, 630).png().toBuffer())
   .composite([{ input: Buffer.from(title) }])
   .png({ palette: true, quality: 90, effort: 10, dither: 0 })
