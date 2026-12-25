@@ -502,7 +502,6 @@
 }
 
 /* Hatched: the first and last month are not whole. Tokens start on Sep 29. */
-.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-legend .is-part i,
 .post-reader[data-design="anyrouter-2026"]
   .typeset
   .ar26c-col:nth-child(9)

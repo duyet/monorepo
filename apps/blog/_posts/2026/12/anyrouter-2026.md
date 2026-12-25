@@ -30,7 +30,6 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
 <label for="ar26c-t">Tokens</label>
 <label for="ar26c-m">Models added</label>
 </div>
-<div class="ar26c-legend"><span><i></i>Full month</span><span class="is-part"><i></i>Part of a month</span></div>
 <div class="ar26c-panels">
 <div class="ar26c-panel">
 <p class="ar26c-title"><span class="ar26c-s">Sign-ups</span><span class="ar26c-t">Tokens</span><span class="ar26c-m">Models added</span></p>
