@@ -1,6 +1,6 @@
 # Photos App - Photography Portfolio with Build-Time Metadata Extraction
 
-A Vite + TanStack Start photography portfolio application that displays photos from both Unsplash and local files, with comprehensive EXIF metadata inspection. Photos are scanned and metadata is extracted at build time for optimal performance.
+A Vite + TanStack Start photography portfolio. Unsplash stays one source. Owned photos are resized locally and served from R2 at `https://storage.duyet.net`. See [R2.md](./R2.md).
 
 ## Features
 

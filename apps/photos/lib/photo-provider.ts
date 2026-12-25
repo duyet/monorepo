@@ -4,6 +4,7 @@ import { getAllDuckDBPhotos } from "./duckdb-provider";
 import type { PhotoFetchError } from "./errors";
 import { UnknownPhotoError } from "./errors";
 import { getFallbackPhotos } from "./fallback-provider";
+import { getAllR2Photos } from "./r2-provider";
 import type { Photo } from "./types";
 import { getAllUnsplashPhotos } from "./unsplash-provider";
 
@@ -11,12 +12,36 @@ import { getAllUnsplashPhotos } from "./unsplash-provider";
 export type { Photo } from "./types";
 
 /**
+ * Hosted files sit beside Unsplash.
+ * A non-empty R2 manifest replaces Cloudinary, so a migrated photo is not listed twice.
+ */
+async function loadHostedPhotos(): Promise<Photo[]> {
+  const r2Photos = await getAllR2Photos();
+  if (r2Photos.length > 0) {
+    console.log(`✅ R2 CDN: ${r2Photos.length} photos`);
+    return r2Photos;
+  }
+  if (!process.env.CLOUDINARY_CLOUD_NAME) return [];
+  try {
+    const cloudinaryPhotos = await getAllCloudinaryPhotos();
+    if (cloudinaryPhotos.length > 0) {
+      console.log(`✅ Cloudinary: ${cloudinaryPhotos.length} photos`);
+    }
+    return cloudinaryPhotos;
+  } catch (error) {
+    console.error("❌ Error fetching Cloudinary photos:", error);
+    return [];
+  }
+}
+
+/**
  * Get all photos from all enabled providers.
- * Priority: ClickHouse (if available) > Unsplash API > Cloudinary > Fallback
+ * Priority: ClickHouse (if available) > Unsplash API > hosted files > Fallback
  *
  * - ClickHouse: Fast, no rate limits, weekly sync
  * - Unsplash API: Fallback when ClickHouse unavailable/empty
- * - Cloudinary: Always fetched as additional photo source
+ * - R2: resized files on the CDN. Used instead of Cloudinary once the manifest has photos
+ * - Cloudinary: only when the R2 manifest is still empty
  * - Fallback: Sample photos when all providers fail
  *
  * Always returns photos, never throws.
@@ -49,9 +74,9 @@ export async function getAllPhotos(): Promise<Photo[]> {
   if (allPhotos.length === 0) {
     console.log("⚠️  No ClickHouse data - falling back to API providers");
 
-    const [unsplashResult, cloudinaryResult] = await Promise.allSettled([
+    const [unsplashResult, hostedResult] = await Promise.allSettled([
       getAllUnsplashPhotos(),
-      getAllCloudinaryPhotos(),
+      loadHostedPhotos(),
     ]);
 
     // Handle Unsplash result
@@ -74,16 +99,11 @@ export async function getAllPhotos(): Promise<Photo[]> {
       errors.push(new UnknownPhotoError(unsplashResult.reason));
     }
 
-    // Handle Cloudinary result
-    if (cloudinaryResult.status === "fulfilled") {
-      allPhotos.push(...cloudinaryResult.value);
-      console.log(`✅ Cloudinary: ${cloudinaryResult.value.length} photos`);
+    if (hostedResult.status === "fulfilled") {
+      allPhotos.push(...hostedResult.value);
     } else {
-      console.error(
-        "❌ Error fetching Cloudinary photos:",
-        cloudinaryResult.reason
-      );
-      errors.push(new UnknownPhotoError(cloudinaryResult.reason));
+      console.error("❌ Error fetching hosted photos:", hostedResult.reason);
+      errors.push(new UnknownPhotoError(hostedResult.reason));
     }
 
     // If both providers failed and we have no photos, use fallback
@@ -96,14 +116,8 @@ export async function getAllPhotos(): Promise<Photo[]> {
       allPhotos.push(...fallbackPhotos);
     }
   } else {
-    // ClickHouse succeeded - still fetch Cloudinary for additional photos
-    const cloudinaryResult = await getAllCloudinaryPhotos().catch(() => []);
-    if (cloudinaryResult.length > 0) {
-      allPhotos.push(...cloudinaryResult);
-      console.log(
-        `✅ Cloudinary (additional): ${cloudinaryResult.length} photos`
-      );
-    }
+    const hostedPhotos = await loadHostedPhotos();
+    allPhotos.push(...hostedPhotos);
   }
 
   // Sort all photos by creation date (newest first) and deduplicate by ID

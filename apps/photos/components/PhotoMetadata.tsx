@@ -69,7 +69,11 @@ export default function PhotoMetadata({
           <div className="space-y-1 text-[11px] text-foreground">
             {/* Provider */}
             <div className="font-medium">
-              {photo.provider === "cloudinary" ? "CDN: cloudinary" : "Unsplash"}
+              {photo.provider === "r2"
+                ? "CDN"
+                : photo.provider === "cloudinary"
+                  ? "CDN: cloudinary"
+                  : "Unsplash"}
             </div>
 
             {/* Date */}

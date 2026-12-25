@@ -1,5 +1,7 @@
 # Cloudinary Integration
 
+Serving has moved to R2. See [R2.md](./R2.md). Cloudinary is only the import source for `pnpm run r2:publish`, and only until `data/r2-photos.json` has photos. The gallery itself is Unsplash plus the R2 CDN.
+
 This photos app now supports **mixed content from multiple providers**: Unsplash and Cloudinary.
 
 ## Configuration

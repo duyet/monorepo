@@ -89,7 +89,7 @@ When the user asks for Tailscale / tailnet / remote access to a local Vite app:
 - `apps/blog`: statically prerendered Vite blog for `https://blog.duyet.net`, Auth0 auth, Vercel KV comments, Markdown posts with KaTeX.
 - `apps/cv`: CV host for `https://cv.duyet.net`.
 - `apps/insights`: analytics dashboard for `https://insights.duyet.net`, using Cloudflare Analytics, GitHub, PostHog, WakaTime, ClickHouse, and TanStack Start prerendering.
-- `apps/photos`: photo gallery for `https://photos.duyet.net`, Unsplash and Cloudinary-related workflows.
+- `apps/photos`: photo gallery for `https://photos.duyet.net`. Unsplash stays a source. Owned files are resized locally and served from the `duyet` R2 bucket at `https://storage.duyet.net/photos/…` (`apps/photos/R2.md`, `pnpm --filter photos run r2:publish`). Cloudinary is only the import side, and only while `data/r2-photos.json` is empty.
 - `apps/homelab`: homelab docs and resources for `https://homelab.duyet.net`.
 - `apps/llm-timeline`: LLM release timeline for `https://llm-timeline.duyet.net`, with sync, RSS, sitemap, and llms.txt generation.
 - `apps/agent-ui`: Cloudflare Pages chat UI for `https://agents.duyet.net`. Clerk auth, AI SDK `useChat`, `@duyet/components` `ChatTranscript` (MessageScroller / Message / Bubble / Attachment / Marker) against `apps/agent-api`.

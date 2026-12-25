@@ -103,6 +103,10 @@ export default function PhotoCard({
                   <span className="inline-flex items-center text-xs text-white/90">
                     CDN: cloudinary
                   </span>
+                ) : photo.provider === "r2" ? (
+                  <span className="inline-flex items-center text-xs text-white/90">
+                    CDN
+                  </span>
                 ) : photo.provider === "unsplash" ? (
                   <span className="inline-flex items-center text-xs text-white/90">
                     Unsplash
@@ -136,11 +140,7 @@ export default function PhotoCard({
         )}
         {location && (
           <p className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted-foreground">
-            <span
-              className="shrink-0 text-sm"
-              role="img"
-              aria-label="Location"
-            >
+            <span className="shrink-0 text-sm" role="img" aria-label="Location">
               📍
             </span>
             <span className="min-w-0 truncate">{location}</span>

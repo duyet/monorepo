@@ -149,7 +149,7 @@ export interface CloudinaryPhoto {
 }
 
 // Photo Provider Type
-export type PhotoProvider = "unsplash" | "cloudinary";
+export type PhotoProvider = "unsplash" | "cloudinary" | "r2";
 
 // Generic Photo interface that works with both providers
 export interface Photo {

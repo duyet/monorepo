@@ -223,6 +223,7 @@ export async function getFallbackPhotos(): Promise<Photo[]> {
     "      • ClickHouse: CLICKHOUSE_HOST, CLICKHOUSE_PASSWORD, CLICKHOUSE_DATABASE"
   );
   console.log("      • Unsplash: UNSPLASH_ACCESS_KEY");
+  console.log("      • R2 CDN: pnpm --filter photos run r2:publish");
   console.log("      • Cloudinary: CLOUDINARY_CLOUD_NAME");
   console.log("      • Local photos: Place images in public/photos/ directory");
 
