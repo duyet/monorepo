@@ -47,10 +47,14 @@ try {
   }
 } catch (err) {
   console.error("Failed to generate photos data:", err);
-  // Write empty array so the app still works (shows fallback UI)
-  writePhotos([]);
-  console.log("✓ Wrote empty photos-data.json as fallback");
-  if (photosDataExitCode([], tokenConfigured) !== 0) {
-    refuseEmptyGallery();
+  const existing = readExistingPhotos();
+  if (existing.length > 0) {
+    console.log(`Keeping ${existing.length} photos already on disk`);
+  } else {
+    writePhotos([]);
+    console.log("✓ Wrote empty photos-data.json as fallback");
+    if (photosDataExitCode([], tokenConfigured) !== 0) {
+      refuseEmptyGallery();
+    }
   }
 }

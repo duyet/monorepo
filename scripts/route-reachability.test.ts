@@ -57,6 +57,14 @@ const KNOWN_UNREACHABLE: Record<string, string> = {
     "component's own data, and colocating it keeps the two in step. " +
     "Tripwire applies — a production import makes it reachable and retires " +
     "this entry.",
+  "apps/photos/lib/clickhouse.ts":
+    "ClickHouse client for the gallery. The snapshot is down, so " +
+    "photo-provider no longer calls it. Kept for when that source is back. " +
+    "A production import makes this reachable and retires the entry.",
+  "apps/photos/lib/clickhouse-provider.ts":
+    "ClickHouse photo query. Skipped with clickhouse.ts while that " +
+    "snapshot is down, so the build cannot replace newer Unsplash photos " +
+    "with the stale November copy. Wire it back and this entry goes stale.",
 };
 
 /** Apps that have at least one positive control, so the walk is validated. */

@@ -1,4 +1,3 @@
-import { getAllClickHousePhotos } from "./clickhouse-provider";
 import { getAllCloudinaryPhotos } from "./cloudinary-provider";
 import { getAllDuckDBPhotos } from "./duckdb-provider";
 import type { PhotoFetchError } from "./errors";
@@ -36,10 +35,13 @@ async function loadHostedPhotos(): Promise<Photo[]> {
 
 /**
  * Get all photos from all enabled providers.
- * Priority: ClickHouse (if available) > Unsplash API > hosted files > Fallback
+ * Priority: DuckDB cache > Unsplash API > hosted files > Fallback
  *
- * - ClickHouse: Fast, no rate limits, weekly sync
- * - Unsplash API: Fallback when ClickHouse unavailable/empty
+ * ClickHouse is skipped. The snapshot is dead, and it was older than Unsplash,
+ * so a build that trusted it dropped the newer photos.
+ *
+ * - DuckDB: local cache, used when this machine has one
+ * - Unsplash API: the live list, when UNSPLASH_ACCESS_KEY is set
  * - R2: resized files on the CDN. Used instead of Cloudinary once the manifest has photos
  * - Cloudinary: only when the R2 manifest is still empty
  * - Fallback: Sample photos when all providers fail
@@ -53,26 +55,16 @@ export async function getAllPhotos(): Promise<Photo[]> {
   const allPhotos: Photo[] = [];
   const errors: PhotoFetchError[] = [];
 
-  // Try the local DuckDB cache first so builds still have data when ClickHouse
-  // is temporarily unreachable.
+  // Local cache only. ClickHouse itself is not called.
   const duckDBPhotos = await getAllDuckDBPhotos();
   if (duckDBPhotos.length > 0) {
     console.log("🦆 DuckDB cache available - using as primary source");
     allPhotos.push(...duckDBPhotos);
   }
 
-  // Try ClickHouse next (fastest remote source, no Unsplash rate limits)
-  const clickhousePhotos =
-    allPhotos.length === 0 ? await getAllClickHousePhotos() : [];
-
-  if (clickhousePhotos.length > 0) {
-    console.log("🚀 ClickHouse data available - using as primary source");
-    allPhotos.push(...clickhousePhotos);
-  }
-
-  // If no ClickHouse photos, fall back to API providers
+  // ClickHouse is down and its copy of the gallery is stale. Do not call it.
   if (allPhotos.length === 0) {
-    console.log("⚠️  No ClickHouse data - falling back to API providers");
+    console.log("⚠️  No local cache — falling back to API providers");
 
     const [unsplashResult, hostedResult] = await Promise.allSettled([
       getAllUnsplashPhotos(),
