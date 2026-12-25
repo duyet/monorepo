@@ -492,11 +492,7 @@
   .post-reader .typeset .post-table:has(tr > :nth-child(5)) :is(th, td) {
     min-width: 6.75rem;
   }
-  .post-reader
-    .typeset
-    .post-table:has(tr > :nth-child(4))
-    tr
-    > :first-child {
+  .post-reader .typeset .post-table:has(tr > :nth-child(4)) tr > :first-child {
     position: sticky;
     left: 0;
     min-width: 0;
@@ -984,54 +980,16 @@
   letter-spacing: -0.025em;
 }
 
+/* Text size, line height and spacing are the ones of every other post. */
 .post-reader:has(.ar26-post) .typeset {
   --rd-surface: var(--rd-bg-sub);
-  font-size: 1.125rem;
-  line-height: 1.5;
   color: var(--ar-text);
-}
-
-.post-reader:has(.ar26-post) .typeset > p {
-  margin-bottom: 1.25em;
-  line-height: 1.5;
-  text-wrap: pretty;
 }
 
 .post-reader:has(.ar26-post) .typeset > .ar26-dek {
   margin: -1.75rem 0 3.5rem;
   text-align: center;
   color: var(--reader-muted);
-}
-
-.post-reader:has(.ar26-post) .typeset > p:has(+ :is(ul, pre, .ar26p)) {
-  margin-bottom: 0.6em;
-}
-
-.post-reader:has(.ar26-post) .typeset > :is(h2, h3) {
-  line-height: 1.3;
-  margin-bottom: 0.65em;
-}
-
-.post-reader:has(.ar26-post) .typeset > h2 {
-  margin-top: 1.75em;
-  font-size: 1.5rem;
-}
-
-.post-reader:has(.ar26-post) .typeset > h3 {
-  margin-top: 1.4em;
-  font-size: 1.25rem;
-}
-
-.post-reader:has(.ar26-post) .typeset > h2 + h3 {
-  margin-top: 0.4em;
-}
-
-.post-reader:has(.ar26-post) .typeset > ul {
-  margin-bottom: 1.25em;
-}
-
-.post-reader:has(.ar26-post) .typeset > ul > li {
-  margin: 0.4em 0;
 }
 
 .post-reader:has(.ar26-post) .typeset > :is(p, ul) a {
@@ -1047,7 +1005,6 @@
 .post-reader:has(.ar26-post) .typeset .ar26p pre {
   margin: 0;
   border-radius: 8px;
-  font-size: 0.8125rem;
 }
 
 .post-reader:has(.ar26-post) .typeset .ar26p pre code {
@@ -1159,6 +1116,10 @@
   border-radius: 12px;
   text-align: center;
   color: var(--reader-muted);
+}
+
+.post-reader .typeset .ar26-demo[data-component="posting-app"] {
+  min-height: 30rem;
 }
 
 .post-reader .typeset .ar26-demo:not(:has(*)) {
@@ -1611,13 +1572,12 @@
 /* ----- Figure 3: automation flow ---------------------------------- */
 
 /* Two rows meet at Agents: what comes in, through GitHub, and my own input.
- * Everything after that spans both rows. */
+ * After Agents the flow splits in three. */
 .post-reader .typeset .ar26d {
   display: grid;
   grid-template-columns:
-    minmax(0, 1.35fr) 1.25rem minmax(0, 1fr) 1.25rem minmax(0, 0.95fr)
-    1.25rem minmax(0, 1.05fr) 1.25rem minmax(0, 1.1fr) 1.25rem
-    minmax(0, 0.8fr) 1.25rem minmax(0, 1fr);
+    minmax(0, 1.2fr) 1.25rem minmax(0, 0.95fr) 1.25rem minmax(0, 0.9fr)
+    minmax(0, 2.9fr);
   grid-template-rows: 1fr auto;
   row-gap: 0.75rem;
 }
@@ -1701,6 +1661,56 @@
   background: var(--ar-clay-pale);
 }
 
+/* One row per branch. --spine is where the line down the left side stands. */
+.post-reader .typeset .ar26d-outs {
+  --spine: 1.25rem;
+  --gap: 0.75rem;
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: var(--gap);
+}
+
+.post-reader .typeset .ar26d-out {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1.3fr) 1.25rem minmax(0, 1fr);
+}
+
+.post-reader .typeset .ar26d-out > .ar26d-arrow:first-child::before {
+  left: var(--spine);
+}
+
+.post-reader .typeset .ar26d-out::before,
+.post-reader .typeset .ar26d-outs::before {
+  content: "";
+  position: absolute;
+  background: var(--ar-stone);
+}
+
+.post-reader .typeset .ar26d-out::before {
+  top: 0;
+  bottom: calc(-1 * var(--gap));
+  left: var(--spine);
+  width: 1px;
+}
+
+.post-reader .typeset .ar26d-out:first-child::before {
+  top: 50%;
+}
+
+.post-reader .typeset .ar26d-out:last-child::before {
+  bottom: 50%;
+}
+
+/* From Agents to the line. */
+.post-reader .typeset .ar26d-outs::before {
+  top: 50%;
+  left: 4px;
+  width: calc(var(--spine) - 4px);
+  height: 1px;
+}
+
 .post-reader .typeset .ar26d-arrow {
   position: relative;
 }
@@ -1764,18 +1774,40 @@
     display: grid;
   }
 
-  .post-reader .typeset .ar26d > .is-input ~ .ar26d-box > .ar26d-items {
+  .post-reader .typeset .ar26d-out > .ar26d-box > .ar26d-items {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.35rem 1rem;
   }
 
-  .post-reader .typeset .ar26d-arrow {
+  /* The branches hang on a line that comes down from Agents. */
+  .post-reader .typeset .ar26d-outs {
+    --spine: 0.75rem;
+    padding-top: var(--gap);
+  }
+
+  .post-reader .typeset .ar26d-outs::before {
+    display: none;
+  }
+
+  .post-reader .typeset .ar26d-out {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+
+  .post-reader .typeset .ar26d-out > :not(:first-child) {
+    grid-column: 2;
+  }
+
+  .post-reader .typeset .ar26d-out:first-child::before {
+    top: calc(-1 * var(--gap));
+  }
+
+  .post-reader .typeset .ar26d-arrow:not(:first-child) {
     height: 1.75rem;
   }
 
-  .post-reader .typeset .ar26d-arrow::before {
+  .post-reader .typeset .ar26d-arrow:not(:first-child)::before {
     top: 4px;
     right: auto;
     bottom: 4px;
@@ -1784,7 +1816,7 @@
     height: auto;
   }
 
-  .post-reader .typeset .ar26d-arrow::after {
+  .post-reader .typeset .ar26d-arrow:not(:first-child)::after {
     top: auto;
     right: auto;
     bottom: 4px;
@@ -1826,10 +1858,6 @@
 
   .post-reader .typeset .ar26-art {
     aspect-ratio: 2.4;
-  }
-
-  .post-reader:has(.ar26-post) .typeset {
-    font-size: 1.0625rem;
   }
 
   .post-reader .typeset .ar26c-plot {

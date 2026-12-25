@@ -70,60 +70,13 @@
     outline-offset: 1px;
   }
 
-  /* ----- Window and sidebar --------------------------------------- */
+  /* ----- Window and toolbar --------------------------------------- */
 
   & .pa-window {
-    display: grid;
-    grid-template-columns: 10.5rem minmax(0, 1fr);
-    min-height: 43rem;
-    overflow: hidden;
+    padding: 0.75rem;
     border: 1px solid var(--pa-line);
     border-radius: 12px;
-    background: var(--pa-side);
-  }
-
-  & .pa-side {
-    padding: 0.75rem 0.5rem;
-  }
-
-  & .pa-brand {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    padding: 0.25rem 0.5rem 1rem;
-    line-height: 1.25;
-
-    & img {
-      width: 1.25rem;
-      height: 1.25rem;
-      margin: 0;
-      border-radius: 0;
-    }
-
-    & small {
-      display: block;
-      font-size: 0.6875rem;
-      color: var(--pa-muted);
-    }
-  }
-
-  & .pa-side li {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.125rem;
-    padding: 0.4rem 0.5rem;
-    border-radius: 8px;
-    color: var(--pa-muted);
-
-    &[aria-current] {
-      background: var(--pa-raised);
-      color: var(--pa-text);
-    }
-
-    & .pa-count {
-      margin-left: auto;
-    }
+    background: var(--pa-bg);
   }
 
   & .pa-count {
@@ -132,39 +85,29 @@
     color: var(--pa-muted);
   }
 
-  & .pa-main {
-    min-width: 0;
-    padding: 0.75rem 1rem 1rem;
-    border-left: 1px solid var(--pa-line);
-    border-radius: 12px 0 0 12px;
-    background: var(--pa-bg);
-  }
-
-  /* ----- Toolbars and controls ------------------------------------ */
-
-  & :is(.pa-top, .pa-bar) {
+  & .pa-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
-    margin-bottom: 0.75rem;
-  }
+    margin-bottom: 0.625rem;
 
-  & .pa-heading {
-    margin-right: auto;
-    font-weight: 500;
+    & img {
+      width: 1.125rem;
+      height: 1.125rem;
+      margin: 0;
+      border-radius: 0;
+    }
   }
 
   & .pa-month {
-    margin-right: 0.5rem;
-    font-size: 0.9375rem;
+    margin-right: 0.25rem;
+    font-size: 0.875rem;
   }
 
   & .pa-nav {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
-    margin-left: auto;
   }
 
   & .pa-switch {
@@ -219,8 +162,23 @@
 
   & .pa-filter {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
+    margin-left: auto;
+
+    /* Off is faded and crossed out, so it does not hang on colour. */
+    & [aria-pressed="false"] {
+      position: relative;
+      color: var(--pa-muted);
+      opacity: 0.6;
+
+      &::after {
+        content: "";
+        position: absolute;
+        width: 1.125rem;
+        height: 1px;
+        background: currentColor;
+        transform: rotate(-45deg);
+      }
+    }
   }
 
   & .pa-nets {
@@ -249,20 +207,13 @@
       width: 0.875rem;
       height: 0.875rem;
     }
-
-    &[aria-pressed="false"] {
-      background: none;
-      color: var(--pa-muted);
-      box-shadow: inset 0 0 0 1px var(--pa-line);
-      text-decoration: line-through;
-    }
   }
 
   /* ----- Month and week ------------------------------------------- */
 
   & .pa-split {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 17rem;
+    grid-template-columns: minmax(0, 1fr) 14.5rem;
     align-items: start;
     gap: 0.75rem;
   }
@@ -287,11 +238,11 @@
   & .pa-weekdays {
     gap: 0;
     background: var(--pa-side);
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     color: var(--pa-muted);
 
     & span {
-      padding: 0.4rem 0.5rem;
+      padding: 0.25rem 0.4rem;
     }
   }
 
@@ -299,10 +250,10 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 3px;
+    gap: 2px;
     min-width: 0;
-    min-height: 8.25rem;
-    padding: 0.25rem;
+    min-height: 4.25rem;
+    padding: 0.1875rem;
     background: var(--pa-bg);
     font-size: 0.6875rem;
     line-height: 1.3;
@@ -327,12 +278,11 @@
   }
 
   & .pa-grid.is-week .pa-day {
-    min-height: 22rem;
+    min-height: 13rem;
   }
 
   & .pa-date {
-    padding: 0.125rem 0.25rem;
-    font-size: 0.75rem;
+    padding: 0.0625rem 0.2rem;
   }
 
   & .pa-date-name {
@@ -350,29 +300,26 @@
     text-align: center;
   }
 
+  /* One line per post: the time and as much of the title as fits. */
   & .pa-chip {
-    display: block;
-    padding: 0.2rem 0.3rem;
-    border: 1px solid var(--pa-line);
-    border-radius: 5px;
+    display: flex;
+    gap: 0.25rem;
+    padding: 0 0.2rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    white-space: nowrap;
 
     /* Colour alone does not tell: a draft is dashed, a scheduled post filled. */
     &[data-status="draft"] {
-      border-style: dashed;
-      border-color: var(--pa-muted);
+      border: 1px dashed var(--pa-muted);
     }
 
     &[data-status="scheduled"] {
-      border-color: transparent;
       background: var(--pa-blue-bg);
     }
 
     &[data-status="sent"] {
       color: var(--pa-muted);
-    }
-
-    & .pa-nets {
-      margin-top: 0.25rem;
     }
 
     & .pa-nets svg {
@@ -382,20 +329,26 @@
   }
 
   & .pa-chip-time {
-    display: block;
+    flex: none;
     color: var(--pa-muted);
     font-variant-numeric: tabular-nums;
   }
 
   & .pa-chip-title {
-    display: -webkit-box;
     overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    text-overflow: ellipsis;
+  }
+
+  /* A week has the room for whole titles. */
+  & .is-week .pa-chip {
+    flex-wrap: wrap;
+    gap: 0 0.35rem;
+    padding: 0.15rem 0.3rem;
+    white-space: normal;
   }
 
   & .is-week .pa-chip-title {
-    -webkit-line-clamp: 5;
+    flex-basis: 100%;
   }
 
   & .pa-more {
@@ -416,7 +369,7 @@
     display: flex;
     justify-content: space-between;
     gap: 0.5rem;
-    padding: 0.7rem 0.75rem;
+    padding: 0.5rem 0.625rem;
 
     & span {
       color: var(--pa-muted);
@@ -426,7 +379,7 @@
   & .pa-group {
     display: flex;
     gap: 0.5rem;
-    padding: 0.6rem 0.75rem 0.1rem;
+    padding: 0.4rem 0.625rem 0;
     border-top: 1px solid var(--pa-line);
     font-size: 0.75rem;
     color: var(--pa-muted);
@@ -434,10 +387,10 @@
 
   & .pa-post {
     display: grid;
-    grid-template-columns: 3.75rem minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 0.25rem 0.6rem;
-    padding: 0.6rem 0.75rem;
+    gap: 0 0.5rem;
+    padding: 0.375rem 0.625rem;
 
     & + & {
       border-top: 1px solid var(--pa-line);
@@ -456,20 +409,22 @@
   }
 
   & .pa-post-title {
-    grid-column: 1 / 3;
+    grid-column: 1;
     overflow-wrap: anywhere;
   }
 
   & .pa-post > .pa-button {
-    grid-column: 3;
+    grid-row: 1 / span 2;
+    grid-column: 2;
   }
 
   & .pa-move {
     grid-column: 1 / -1;
     justify-self: start;
     max-width: 100%;
-    min-height: 1.875rem;
-    padding: 0 0.5rem;
+    min-height: 1.5rem;
+    margin-top: 0.25rem;
+    padding: 0 0.35rem;
     border: 1px solid var(--pa-line);
     border-radius: 6px;
     background: var(--pa-bg);
@@ -477,43 +432,8 @@
     color: inherit;
   }
 
-  /* Stands in for a post picture: two colours and the title, tiny. */
-  & .pa-thumb {
-    height: 2.25rem;
-    overflow: hidden;
-    padding: 0.25rem 1.5rem 0 0.25rem;
-    border-radius: 6px;
-    background: linear-gradient(
-      90deg,
-      hsl(var(--hue) 45% 85%) 66%,
-      hsl(var(--hue) 40% 38%) 66%
-    );
-    font-size: 0.3125rem;
-    font-weight: 600;
-    line-height: 1.25;
-    color: hsl(var(--hue) 45% 18%);
-  }
-
-  & .pa-pill {
-    justify-self: end;
-    padding: 0.1rem 0.5rem;
-    border-radius: 999px;
-    background: var(--pa-raised);
-    font-size: 0.75rem;
-
-    &[data-status="scheduled"] {
-      background: var(--pa-blue-bg);
-      color: var(--pa-blue);
-    }
-
-    &[data-status="draft"] {
-      background: none;
-      box-shadow: inset 0 0 0 1px var(--pa-line);
-    }
-  }
-
   & :is(.pa-empty, .pa-hint) {
-    padding: 0.7rem 0.75rem;
+    padding: 0.5rem 0.625rem;
     border-top: 1px solid var(--pa-line);
     color: var(--pa-muted);
   }
@@ -521,7 +441,7 @@
   /* ----- List ----------------------------------------------------- */
 
   & .pa-list {
-    height: 33rem;
+    height: 24rem;
     margin-top: 0.5rem;
     overflow-y: auto;
   }
@@ -531,9 +451,8 @@
   }
 
   & .pa-list-day {
-    padding: 1rem 0.5rem 0.5rem;
+    padding: 0.75rem 0.5rem 0.35rem;
     border-bottom: 1px solid var(--pa-line);
-    font-size: 0.9375rem;
     color: var(--pa-muted);
 
     & b {
@@ -546,8 +465,8 @@
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    min-height: 2.75rem;
-    padding: 0.35rem 0.5rem;
+    min-height: 2.25rem;
+    padding: 0.2rem 0.5rem;
 
     & .pa-nets {
       margin-left: auto;
@@ -565,92 +484,41 @@
   }
 }
 
-.dark .post-reader .pa .pa-brand img {
+.dark .post-reader .pa .pa-bar img {
   filter: invert(1);
 }
 
 /* ----- Narrower boxes ---------------------------------------------- */
 
-/* The sidebar becomes a row on top, and the day goes under the calendar. */
-@container pa (max-width: 860px) {
-  .post-reader .pa {
-    & .pa-window {
-      display: block;
-      min-height: 0;
-    }
-
-    & .pa-side {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.5rem 0.75rem;
-
-      & ul {
-        display: flex;
-      }
-
-      & li {
-        margin: 0;
-      }
-    }
-
-    & .pa-brand {
-      padding: 0;
-    }
-
-    & .pa-main {
-      border-top: 1px solid var(--pa-line);
-      border-left: 0;
-      border-radius: 0;
-    }
-
-    & .pa-split {
-      grid-template-columns: minmax(0, 1fr);
-    }
+/* The day goes under the calendar. */
+@container pa (max-width: 760px) {
+  .post-reader .pa .pa-split {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 /* Phone: a month cell is a number and bars, and a week is seven rows. */
 @container pa (max-width: 600px) {
   .post-reader .pa {
-    & .pa-side li {
-      padding: 0.4rem;
+    & .pa-window {
+      padding: 0.625rem;
+    }
 
-      /* Icons only, but a screen reader still gets the names. */
-      & > span:not(.pa-count) {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
+    & .pa-switch {
+      flex: 1;
+
+      & button {
+        flex: 1;
+        justify-content: center;
       }
     }
 
-    & .pa-main {
-      padding: 0.75rem 0.625rem;
-    }
-
-    & .pa-heading {
-      display: none;
-    }
-
-    & .pa-top {
-      justify-content: space-between;
-    }
-
-    & .pa-month {
-      flex: 1;
-      white-space: nowrap;
-    }
-
-    & .pa-filter {
-      order: 1;
-      width: 100%;
-    }
-
-    & :is(.pa-badge[aria-pressed], .pa-button, .pa-switch button) {
+    & :is(.pa-button, .pa-switch button) {
       min-height: 2.25rem;
+    }
+
+    & .pa-move {
+      min-height: 2rem;
     }
 
     & .pa-icon {
@@ -665,7 +533,7 @@
 
     & .pa-grid:not(.is-week) .pa-day {
       align-items: center;
-      min-height: 3.25rem;
+      min-height: 2.75rem;
 
       & .pa-chip {
         width: 60%;
@@ -715,9 +583,13 @@
       }
 
       & .pa-chip {
-        display: flex;
+        flex-wrap: nowrap;
         align-items: center;
         gap: 0.5rem;
+      }
+
+      & .pa-chip-title {
+        flex: 1;
       }
 
       & .pa-chip .pa-nets {
@@ -760,7 +632,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .post-reader .pa {
-    & :is(button, .pa-chip, .pa-pill) {
+    & :is(button, .pa-chip) {
       transition:
         background-color 160ms ease-out,
         box-shadow 160ms ease-out,

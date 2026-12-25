@@ -8,7 +8,7 @@ tags:
   - LLM
   - Agents
 slug: /2026/12/anyrouter-2026
-thumbnail: /media/2026/07/anyrouter/anyrouter-intro.png
+thumbnail: /media/2026/12/anyrouter-2026/thumbnail-2026.png
 description: "Eight months after anyrouter.dev opened, there are 20,646 sign-ups, a bigger pool, a few apps around it, and agents still building it."
 changelog:
   - date: "2026-12"
@@ -174,22 +174,30 @@ And for my own input, I send an email, or I talk to Hermes agents or Claude Duet
 <div class="ar26d-box is-me is-input"><b>My own input</b><div class="ar26d-items"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-email.svg" alt="" width="16" height="16" />an email</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-hermes.svg" alt="" width="16" height="16" />Hermes agents</span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-claude.svg" alt="" width="16" height="16" />Claude Duet</span></div></div>
 <i class="ar26d-arrow is-a3"></i>
 <div class="ar26d-box is-auto"><b>Agents</b><div class="ar26d-items"><span>pick up issues on a schedule</span></div></div>
+<div class="ar26d-outs">
+<div class="ar26d-out">
 <i class="ar26d-arrow"></i>
-<div class="ar26d-box is-auto"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter MCP</b><div class="ar26d-items"><span>one for all the agents</span></div></div>
-<i class="ar26d-arrow"></i>
-<div class="ar26d-box is-auto"><b>Posting app</b><div class="ar26d-items"><span>drafts for a new model, the daily digest, usage numbers</span></div></div>
-<i class="ar26d-arrow"></i>
-<div class="ar26d-box is-me"><b>My OK</b><div class="ar26d-items"><span>drafts wait for it</span></div></div>
+<div class="ar26d-box is-auto"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter Posting</b><div class="ar26d-items"><span>drafts for a new model, the daily digest, usage numbers</span></div></div>
 <i class="ar26d-arrow"></i>
 <div class="ar26d-box is-auto"><b>Scheduled post</b><div class="ar26d-items"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-x.svg" alt="" width="16" height="16" />X</span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-facebook.svg" alt="" width="16" height="16" />Facebook</span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-linkedin.svg" alt="" width="16" height="16" />LinkedIn</span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-youtube.svg" alt="" width="16" height="16" />YouTube</span></div></div>
 </div>
-<figcaption><b>Figure 3:</b> One flow, from what comes in to what gets posted.</figcaption>
+<div class="ar26d-out">
+<i class="ar26d-arrow"></i>
+<div class="ar26d-box is-auto"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter MCP</b><div class="ar26d-items"><span>one for all the agents</span></div></div>
+</div>
+<div class="ar26d-out">
+<i class="ar26d-arrow"></i>
+<div class="ar26d-box is-auto"><b>Deploy</b><div class="ar26d-items"><span>ship releases</span></div></div>
+</div>
+</div>
+</div>
+<figcaption><b>Figure 3:</b> What comes in goes to the agents, and from there to AnyRouter Posting, AnyRouter MCP or a deploy.</figcaption>
 </figure>
 
 ## Mistakes
 
 - **Cloudflare billing:** I made a lot of mistakes with Cloudflare that cost me money, and the billing kept surprising me. I posted about it [when I started paying](https://x.com/i/web/status/2119357604401217618), [when I thought about moving away](https://x.com/i/web/status/2120062868003705013), and [with four months of cost](https://x.com/i/web/status/2123139731219419647). I want to move off, but I have not had the time yet
-- **Lost focus:** I built too many things: API, MCP, dashboard, playground, apps, and all of them need to keep working. I know the secret to a good product is... anyway, here is one more thing, and a new UI, honestly without much taste
+- **Lost focus:** I have ADHD. I built too many things: API, MCP, dashboard, playground, apps, and all of them need to keep working. I know the secret to a good product is... anyway, here is one more thing, and a new UI, honestly without much taste
 - **Spam attack:** In the beginning I gave $2 free credit to every new signup, and thousands of spam accounts showed up
 - **Marketing:** I am really bad at marketing. People still found it somehow, and I have no idea how to tell the next person
 
@@ -215,12 +223,9 @@ A chat app where you can use Apple's on-device model, download open models (GGUF
 
 It collects AI news from 65 sources every 30 minutes, then publishes one edition in English and Vietnamese on [aidr.today](https://aidr.today). I don't pick the order. A model rates each story, and a [public formula](https://github.com/duyet/aidr/blob/master/apps/web/ALGORITHM.md) mixes that with age, discussion, sources and reader votes. Its model calls go through AnyRouter. The [iPhone app](https://apps.apple.com/us/app/ai-dr-daily-ai-news/id6840882766) works offline, has widgets, and it is free.
 
-<figure class="ar26-fig">
-<div class="ar26-shot">
-  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/aidr-web-light.webp" alt="The AI;DR website, today's edition" width="1028" height="476" loading="lazy" />
-  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/aidr-web-dark.webp" alt="The AI;DR website, today's edition" width="1028" height="476" loading="lazy" />
-</div>
-<figcaption><b>Figure 5:</b> The AI;DR website.</figcaption>
+<figure class="ar26-fig is-wide">
+<div class="ar26-demo" data-component="aidr-site">The AI;DR website is at <a href="https://aidr.today">aidr.today</a>.</div>
+<figcaption><b>Figure 5:</b> A rebuild of the AI;DR website in code, with sample stories.</figcaption>
 </figure>
 
 <figure class="ar26-fig">

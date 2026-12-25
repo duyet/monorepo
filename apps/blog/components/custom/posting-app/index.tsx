@@ -1,20 +1,14 @@
 import {
-  CalendarBlank,
   CaretLeft,
   CaretRight,
-  ChartBar,
   Clock,
-  EnvelopeSimple,
   FacebookLogo,
   type Icon,
-  Lightning,
   LinkedinLogo,
   Plus,
-  Tray,
   XLogo,
 } from "@phosphor-icons/react";
 import {
-  type CSSProperties,
   type DragEvent,
   type KeyboardEvent,
   useEffect,
@@ -50,14 +44,6 @@ const STATUS: Record<Status, string> = {
   scheduled: "Scheduled",
   sent: "Sent",
 };
-
-const NAV: [string, Icon][] = [
-  ["Inbox", Tray],
-  ["Calendar", CalendarBlank],
-  ["Email", EnvelopeSimple],
-  ["Automations", Lightning],
-  ["Analytics", ChartBar],
-];
 
 type View = "Month" | "Week" | "List";
 const VIEWS: View[] = ["Month", "Week", "List"];
@@ -168,7 +154,7 @@ function DayGrid({
             const items = posts.filter((post) => post.day === date);
             const drafts = items.filter((p) => p.status === "draft").length;
             const shown =
-              isWeek || items.length < 3 ? items : items.slice(0, 2);
+              isWeek || items.length < 4 ? items : items.slice(0, 2);
             const selected = date === day;
             return (
               <button
@@ -290,19 +276,9 @@ function DayPanel({
                 event.dataTransfer.setData(DRAG_TYPE, String(post.id))
               }
             >
-              <span
-                className="pa-thumb"
-                style={{ "--hue": (post.id * 67) % 360 } as CSSProperties}
-                aria-hidden
-              >
-                {post.title}
-              </span>
               <span className="pa-post-meta">
                 {post.time}
                 <Networks of={post.networks} />
-              </span>
-              <span className="pa-pill" data-status={post.status}>
-                {STATUS[post.status]}
               </span>
               <span className="pa-post-title">{post.title}</span>
               <PostAction post={post} {...actions} />
@@ -484,156 +460,121 @@ export default function PostingApp() {
   return (
     <div className="pa not-typeset" role="group" aria-label="Posting app demo">
       <div className="pa-window">
-        <div className="pa-side">
-          <div className="pa-brand">
-            <img src={LOGO} alt="" width="20" height="20" />
-            <span>
-              <b>AnyRouter</b>
-              <small>Demo workspace</small>
-            </span>
-          </div>
-          {/* Only Calendar exists here, so the rest is text and not a link. */}
-          <ul>
-            {NAV.map(([label, NavIcon]) => {
-              const active = label === "Calendar";
+        <div className="pa-bar">
+          <img src={LOGO} alt="AnyRouter" width="18" height="18" />
+          <b className="pa-month">
+            {MONTH} {YEAR}
+          </b>
+          {view !== "List" && (
+            <div className="pa-nav">
+              {view === "Week" && (
+                <button
+                  type="button"
+                  className="pa-icon"
+                  aria-label="Previous week"
+                  disabled={day <= 7}
+                  onClick={() => setDay(day - 7)}
+                >
+                  <CaretLeft aria-hidden />
+                </button>
+              )}
+              <button
+                type="button"
+                className="pa-button"
+                onClick={() => setDay(TODAY)}
+              >
+                Today
+              </button>
+              {view === "Week" && (
+                <button
+                  type="button"
+                  className="pa-icon"
+                  aria-label="Next week"
+                  disabled={day > DAYS - 7}
+                  onClick={() => setDay(day + 7)}
+                >
+                  <CaretRight aria-hidden />
+                </button>
+              )}
+            </div>
+          )}
+          <div className="pa-filter" role="group" aria-label="Networks">
+            {NETWORK_IDS.map((id) => {
+              const { label, Logo } = NETWORKS[id];
               return (
-                <li key={label} aria-current={active ? "page" : undefined}>
-                  <NavIcon aria-hidden />
-                  <span>{label}</span>
-                  {active && waiting > 0 && (
-                    <span className="pa-count">
-                      {waiting}
-                      <span className="sr-only"> drafts waiting</span>
-                    </span>
-                  )}
-                </li>
+                <button
+                  key={id}
+                  type="button"
+                  className="pa-icon"
+                  aria-label={label}
+                  title={label}
+                  aria-pressed={networks.includes(id)}
+                  onClick={() => toggleNetwork(id)}
+                >
+                  <Logo weight={id === "x" ? "regular" : "fill"} aria-hidden />
+                </button>
               );
             })}
-          </ul>
+          </div>
+          <div className="pa-switch" role="group" aria-label="View">
+            {VIEWS.map((name) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={view === name}
+                onClick={() => setView(name)}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="pa-button is-primary"
+            onClick={addDraft}
+          >
+            <Plus aria-hidden />
+            New post
+          </button>
         </div>
 
-        <div className="pa-main">
-          <div className="pa-top">
-            <b className="pa-heading">Calendar</b>
-            <div className="pa-switch" role="group" aria-label="View">
-              {VIEWS.map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  aria-pressed={view === name}
-                  onClick={() => setView(name)}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              className="pa-button is-primary"
-              onClick={addDraft}
-            >
-              <Plus aria-hidden />
-              New post
-            </button>
-          </div>
-
-          <div className="pa-bar">
-            <b className="pa-month">
-              {MONTH} {YEAR}
-            </b>
-            <div className="pa-filter" role="group" aria-label="Networks">
-              {NETWORK_IDS.map((id) => {
-                const { label, Logo } = NETWORKS[id];
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    className="pa-badge"
-                    aria-pressed={networks.includes(id)}
-                    onClick={() => toggleNetwork(id)}
-                  >
-                    <Logo
-                      weight={id === "x" ? "regular" : "fill"}
-                      aria-hidden
-                    />
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
-            {view !== "List" && (
-              <div className="pa-nav">
-                {view === "Week" && (
-                  <button
-                    type="button"
-                    className="pa-icon"
-                    aria-label="Previous week"
-                    disabled={day <= 7}
-                    onClick={() => setDay(day - 7)}
-                  >
-                    <CaretLeft aria-hidden />
-                  </button>
-                )}
-                <button
-                  type="button"
-                  className="pa-button"
-                  onClick={() => setDay(TODAY)}
-                >
-                  Today
-                </button>
-                {view === "Week" && (
-                  <button
-                    type="button"
-                    className="pa-icon"
-                    aria-label="Next week"
-                    disabled={day > DAYS - 7}
-                    onClick={() => setDay(day + 7)}
-                  >
-                    <CaretRight aria-hidden />
-                  </button>
-                )}
-              </div>
-            )}
-          </div>
-
-          {view === "List" ? (
-            <ListView
+        {view === "List" ? (
+          <ListView
+            posts={visible}
+            tab={tab}
+            onTab={setTab}
+            onApprove={schedule}
+            onUndo={undo}
+          />
+        ) : (
+          <div className="pa-split">
+            <DayGrid
+              days={Array.from(
+                { length: view === "Week" ? 7 : DAYS },
+                (_, i) => (view === "Week" ? weekStart : 1) + i
+              )}
               posts={visible}
-              tab={tab}
-              onTab={setTab}
+              day={day}
+              flash={flash}
+              isWeek={view === "Week"}
+              onSelect={setDay}
+              onDropPost={(id, on) => {
+                const post = posts.find((p) => p.id === id);
+                if (!post) return;
+                schedule(post, on);
+                setDay(on);
+              }}
+            />
+            <DayPanel
+              day={day}
+              posts={visible.filter((post) => post.day === day)}
+              flash={flash}
+              onMove={move}
               onApprove={schedule}
               onUndo={undo}
             />
-          ) : (
-            <div className="pa-split">
-              <DayGrid
-                days={Array.from(
-                  { length: view === "Week" ? 7 : DAYS },
-                  (_, i) => (view === "Week" ? weekStart : 1) + i
-                )}
-                posts={visible}
-                day={day}
-                flash={flash}
-                isWeek={view === "Week"}
-                onSelect={setDay}
-                onDropPost={(id, on) => {
-                  const post = posts.find((p) => p.id === id);
-                  if (!post) return;
-                  schedule(post, on);
-                  setDay(on);
-                }}
-              />
-              <DayPanel
-                day={day}
-                posts={visible.filter((post) => post.day === day)}
-                flash={flash}
-                onMove={move}
-                onApprove={schedule}
-                onUndo={undo}
-              />
-            </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
       <div className="sr-only" role="status">
         {message}
