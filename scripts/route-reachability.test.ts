@@ -19,7 +19,7 @@ import { analyzeApp, POSITIVE_CONTROLS } from "./route-reachability";
  *
  * ## The blind spot this cannot cover
  *
- * `llm-timeline/test-fixtures.ts` is test-only. The walk follows production
+ * `photos/__tests__/test-fixtures.ts` is test-only. The walk follows production
  * source, so a file that exists solely to feed a test looks dead by construction.
  * It is recorded below as a known blind spot rather than worked around, because
  * working around it would need a second graph over test files and the honest
@@ -36,10 +36,6 @@ import { analyzeApp, POSITIVE_CONTROLS } from "./route-reachability";
  * needs a root entry, not a deletion.
  */
 const KNOWN_UNREACHABLE: Record<string, string> = {
-  "apps/llm-timeline/test-fixtures.ts":
-    "Test-only. Used by filter-info.test.tsx, which tests filter-info.tsx — a " +
-    "live module. The walk follows production source, so a fixture looks dead " +
-    "by construction. Recorded as a stated blind spot.",
   "apps/photos/__tests__/test-fixtures.ts":
     "Test-only shared fixture (the Unsplash `urls` block), imported by " +
     "ImageOptimization.test.ts and LightboxSlideshow.test.tsx. Same blind " +

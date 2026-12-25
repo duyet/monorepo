@@ -1,19 +1,13 @@
 import { cn } from "@duyet/libs/utils";
-import { Calendar, CalendarDays, LayoutGrid, Table2 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ComparisonDock } from "@/components/compare/ComparisonDock";
-import { FilterInfo } from "@/components/filter-info";
+import { CompactTimeline } from "@/components/CompactTimeline";
 import {
   KeyboardHelpButton,
   KeyboardHelpTooltip,
   useKeyboardShortcuts,
 } from "@/components/KeyboardShortcuts";
-import { ModelCardGrid } from "@/components/ModelCardGrid";
-import { MonthGroupedTimeline } from "@/components/MonthGroupedTimeline";
-import { StatsCards } from "@/components/stats-cards";
-import { TimelineGrid } from "@/components/TimelineGrid";
-import { TimelineTable } from "@/components/TimelineTable";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { SearchAutocomplete } from "@/components/SearchAutocomplete";
 import type { Model } from "@/lib/data";
 import { organizations } from "@/lib/data";
 import {
@@ -21,82 +15,48 @@ import {
   type FilterState,
   filterModels,
   groupByOrg,
-  groupByYear,
+  slugify,
 } from "@/lib/utils";
 
 type View = "models" | "organizations";
-type Grouping = "year" | "month";
+type License = "all" | "open" | "closed" | "partial";
+
+const LICENSES: { id: License; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "open", label: "Open" },
+  { id: "closed", label: "Closed" },
+  { id: "partial", label: "Partial" },
+];
 
 interface StaticViewProps {
   models: Model[];
-  stats: {
-    models: number;
-    organizations: number;
-  };
-  sourceStats?: Record<string, number>;
   view: View;
-  license?: "all" | "open" | "closed" | "partial";
+  license?: License;
   year?: number;
   org?: string;
-  liteMode?: boolean;
 }
 
 export function StaticView({
   models: allModels,
-  stats,
-  sourceStats,
   view,
   license = "all",
   year,
   org,
-  liteMode: initialLiteMode = false,
 }: StaticViewProps) {
   const [searchQuery, setSearchQuery] = useState("");
-  const [licenseFilter, setLicenseFilter] = useState<
-    "all" | "open" | "closed" | "partial"
-  >(license);
-  const [orgFilter, setOrgFilter] = useState("");
-  const [liteMode, setLiteMode] = useState(initialLiteMode);
-  const [grouping, setGrouping] = useState<Grouping>("year");
-  const [viewMode, setViewMode] = useState<"grid" | "table">("grid");
-
-  const [comparisonMode, setComparisonMode] = useState(false);
-  const [selectedModels, setSelectedModels] = useState<Model[]>([]);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [licenseFilter, setLicenseFilter] = useState<License>(license);
+  const [orgFilter, setOrgFilter] = useState(org ?? "");
 
   useEffect(() => {
     const updateFromUrl = () => {
       const params = new URLSearchParams(window.location.search);
-      const initialSearch = params.get("search") || "";
-      const initialOrg = params.get("org") || "";
-      const isLite = params.get("lite") === "true";
-      setSearchQuery(initialSearch);
-      setOrgFilter(initialOrg);
-      setLiteMode(isLite);
-
-      if (!year && !org) {
-        const compareParam = params.get("compare");
-        if (compareParam) {
-          const slugs = compareParam.split(",").filter(Boolean).slice(0, 3);
-          const found: Model[] = [];
-          for (const slug of slugs) {
-            const model = allModels.find(
-              (m) =>
-                m.name.toLowerCase().replace(/\s+/g, "-") === slug.toLowerCase()
-            );
-            if (model && !found.find((f) => f.name === model.name)) {
-              found.push(model);
-            }
-          }
-          setSelectedModels(found);
-        }
-      }
+      setSearchQuery(params.get("search") || "");
+      if (!org) setOrgFilter(params.get("org") || "");
     };
-
     updateFromUrl();
     window.addEventListener("popstate", updateFromUrl);
     return () => window.removeEventListener("popstate", updateFromUrl);
-  }, [year, org, allModels]);
+  }, [org]);
 
   const filteredModels = useMemo(() => {
     const filters: FilterState = {
@@ -108,229 +68,109 @@ export function StaticView({
     return filterModels(allModels, filters);
   }, [allModels, searchQuery, licenseFilter, orgFilter]);
 
-  const yearCount = useMemo(
-    () => new Set(allModels.map((m) => new Date(m.date).getFullYear())).size,
-    [allModels]
-  );
-
-  const modelsByYear = useMemo(
-    () => groupByYear(filteredModels),
-    [filteredModels]
-  );
   const modelsByOrg = useMemo(
     () => groupByOrg(filteredModels),
     [filteredModels]
   );
 
-  const selectedModelNames = useMemo(
-    () => new Set(selectedModels.map((m) => m.name)),
-    [selectedModels]
-  );
+  const { showHelp, setShowHelp, shortcutOrgs } = useKeyboardShortcuts({
+    organizations,
+    onFilterByOrg: setOrgFilter,
+    onClearFilters: () => {
+      setOrgFilter(org ?? "");
+      setSearchQuery("");
+      setLicenseFilter(license);
+    },
+  });
 
-  const handleToggleSelection = (model: Model) => {
-    const isSelected = selectedModelNames.has(model.name);
-    if (isSelected) {
-      setSelectedModels(selectedModels.filter((m) => m.name !== model.name));
-    } else if (selectedModels.length < 3) {
-      setSelectedModels([...selectedModels, model]);
-    }
-  };
-
-  const removeModel = (modelName: string) => {
-    setSelectedModels(selectedModels.filter((m) => m.name !== modelName));
-  };
-
-  useEffect(() => {
-    if (year || org || typeof window === "undefined") return;
-
-    const params = new URLSearchParams(window.location.search);
-    if (selectedModels.length > 0) {
-      params.set(
-        "compare",
-        selectedModels
-          .map((m) => m.name.toLowerCase().replace(/\s+/g, "-"))
-          .join(",")
-      );
-    } else {
-      params.delete("compare");
-    }
-    const newUrl = params.toString() ? `/?${params}` : "/";
-    window.history.replaceState({}, "", newUrl);
-  }, [selectedModels, year, org]);
-
-  const { showBadges, showHelp, setShowHelp, shortcutOrgs } =
-    useKeyboardShortcuts({
-      organizations,
-      onFilterByOrg: setOrgFilter,
-      onClearFilters: () => {
-        setOrgFilter("");
-        setSearchQuery("");
-        setLicenseFilter("all");
-      },
-    });
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement ||
-        e.target instanceof HTMLSelectElement
-      ) {
-        return;
-      }
-
-      if (e.key === "c" && selectedModels.length >= 2) {
-        e.preventDefault();
-        setIsModalOpen(true);
-      }
-
-      if (e.key === "Escape" && isModalOpen) {
-        e.preventDefault();
-        setIsModalOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedModels.length, isModalOpen]);
-
-  const canCompare = selectedModels.length >= 2;
-  const enableComparisonToggle = !year && !org;
+  const countLabel =
+    view === "organizations"
+      ? `${modelsByOrg.size.toLocaleString()} organizations`
+      : `${filteredModels.length.toLocaleString()} models`;
 
   return (
     <>
-      <StatsCards
-        models={stats.models}
-        organizations={stats.organizations}
-        years={yearCount}
-        activeView={view}
-        sourceStats={sourceStats}
-      />
-
-      <div className="mb-6" />
-
-      <FilterInfo
-        resultCount={filteredModels.length}
-        totalCount={allModels.length}
-        view={view}
-        license={licenseFilter}
-        liteMode={liteMode}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        onLicenseChange={setLicenseFilter}
-        comparisonMode={comparisonMode}
-        onToggleComparisonMode={
-          enableComparisonToggle
-            ? () => setComparisonMode(!comparisonMode)
-            : undefined
-        }
-      />
-
-      {view === "models" && showBadges && !comparisonMode && (
-        <div className="mb-4 flex flex-wrap gap-1.5">
-          {shortcutOrgs.map((shortcutOrg, index) => (
-            <button
-              key={shortcutOrg.id}
-              onClick={() => setOrgFilter(shortcutOrg.name)}
-              className={cn(
-                "rounded-lg border px-3 py-1.5 text-sm transition-all",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                orgFilter === shortcutOrg.name
-                  ? "bg-foreground text-background border-foreground"
-                  : "border-border bg-card text-foreground hover:bg-accent"
-              )}
-            >
-              <span className="mr-1.5 font-mono text-xs opacity-50">
-                {index + 1}
-              </span>
-              {shortcutOrg.name}
-            </button>
-          ))}
+      <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center">
+        <div className="min-w-0 flex-1">
+          <SearchAutocomplete
+            value={searchQuery}
+            onChange={setSearchQuery}
+            inputClassName="h-8"
+            placeholder={
+              view === "organizations"
+                ? "Search organizations"
+                : "Search models"
+            }
+          />
         </div>
-      )}
-
-      {view === "models" && (
-        <Tabs
-          value={viewMode}
-          onValueChange={(v) => setViewMode(v as "grid" | "table")}
-        >
-          <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <div className="flex items-center gap-2">
-              <span className="rd-eyebrow">Layout</span>
-              <TabsList aria-label="Timeline layout">
-                <TabsTrigger value="grid">
-                  <LayoutGrid />
-                  grid
-                </TabsTrigger>
-                <TabsTrigger value="table">
-                  <Table2 />
-                  table
-                </TabsTrigger>
-              </TabsList>
-            </div>
-
-            {viewMode === "grid" && (
-              <div className="flex items-center gap-2">
-                <span className="rd-eyebrow">Group</span>
-                <Tabs
-                  value={grouping}
-                  onValueChange={(v) => setGrouping(v as Grouping)}
-                >
-                  <TabsList aria-label="Group models by">
-                    <TabsTrigger value="year">
-                      <Calendar />
-                      year
-                    </TabsTrigger>
-                    <TabsTrigger value="month">
-                      <CalendarDays />
-                      month
-                    </TabsTrigger>
-                  </TabsList>
-                </Tabs>
-              </div>
-            )}
+        {view === "models" && (
+          <div
+            className="flex items-center gap-1"
+            role="group"
+            aria-label="License"
+          >
+            {LICENSES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={licenseFilter === item.id}
+                onClick={() => setLicenseFilter(item.id)}
+                className={cn(
+                  "h-8 px-2 text-[0.8125rem]",
+                  licenseFilter === item.id
+                    ? "font-medium text-[var(--rd-text)]"
+                    : "text-[var(--rd-text-3)] hover:text-[var(--rd-text)]"
+                )}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
+        )}
+      </div>
 
-          <TabsContent value="grid">
-            {grouping === "year" ? (
-              <TimelineGrid
-                modelsByYear={modelsByYear}
-                comparisonMode={comparisonMode}
-                selectedModelNames={selectedModelNames}
-                onToggleSelection={handleToggleSelection}
-                grouping="year"
-              />
-            ) : (
-              <MonthGroupedTimeline
-                models={filteredModels}
-                comparisonMode={comparisonMode}
-                selectedModelNames={selectedModelNames}
-                onToggleSelection={handleToggleSelection}
-              />
-            )}
-          </TabsContent>
+      <div className="mb-2 flex items-center gap-3 font-[family-name:var(--font-mono)] text-[0.75rem] text-[var(--rd-text-3)]">
+        <span className="tabular-nums">{countLabel}</span>
+        {view === "models" && (
+          <span className="flex items-center gap-2">
+            <Dot label="Open" className="bg-[var(--rd-ok)]" />
+            <Dot label="Closed" className="bg-[var(--rd-down)]" />
+            <Dot label="Partial" className="bg-[var(--rd-accent)]" />
+          </span>
+        )}
+        {orgFilter && !org && (
+          <button
+            type="button"
+            onClick={() => setOrgFilter("")}
+            className="text-[var(--rd-text-2)] hover:text-[var(--rd-text)]"
+          >
+            {orgFilter} ×
+          </button>
+        )}
+        {year ? <span>{year}</span> : null}
+      </div>
 
-          <TabsContent value="table">
-            <TimelineTable modelsByYear={modelsByYear} />
-          </TabsContent>
-        </Tabs>
-      )}
+      {view === "models" && <CompactTimeline models={filteredModels} />}
 
       {view === "organizations" && (
-        <div className="grid gap-3 sm:grid-cols-2">
+        <ul className="m-0 list-none p-0">
           {Array.from(modelsByOrg.entries()).map(([orgName, orgModels]) => (
-            <ModelCardGrid
-              key={orgName}
-              model={
-                {
-                  ...orgModels[0],
-                  name: orgName,
-                  desc: `${orgModels.length} models`,
-                } as Model
-              }
-            />
+            <li key={orgName} className="border-b border-[var(--rd-line)]">
+              <Link
+                to="/org/$slug"
+                params={{ slug: slugify(orgName) }}
+                className="flex h-8 items-center justify-between gap-3 text-inherit no-underline"
+              >
+                <span className="truncate text-[0.9375rem] text-[var(--rd-text)]">
+                  {orgName}
+                </span>
+                <span className="font-[family-name:var(--font-mono)] text-[0.75rem] tabular-nums text-[var(--rd-text-3)]">
+                  {orgModels.length}
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
       <KeyboardHelpTooltip
@@ -339,17 +179,18 @@ export function StaticView({
         shortcutOrgs={shortcutOrgs}
       />
       <KeyboardHelpButton onClick={() => setShowHelp(true)} />
-
-      {enableComparisonToggle && (
-        <ComparisonDock
-          selectedModels={selectedModels}
-          canCompare={canCompare}
-          isModalOpen={isModalOpen}
-          onRemove={removeModel}
-          onOpenModal={() => setIsModalOpen(true)}
-          onCloseModal={() => setIsModalOpen(false)}
-        />
-      )}
     </>
+  );
+}
+
+function Dot({ label, className }: { label: string; className: string }) {
+  return (
+    <span className="inline-flex items-center gap-1">
+      <span
+        aria-hidden
+        className={cn("h-[5px] w-[5px] rounded-full", className)}
+      />
+      {label}
+    </span>
   );
 }

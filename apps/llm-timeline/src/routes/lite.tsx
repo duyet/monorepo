@@ -35,7 +35,7 @@ export const Route = createFileRoute("/lite")({
 function LitePage() {
   return (
     <PageLayout description={DESCRIPTION}>
-      <TimelinePage view="models" license="all" liteMode={true} />
+      <TimelinePage view="models" license="all" />
     </PageLayout>
   );
 }

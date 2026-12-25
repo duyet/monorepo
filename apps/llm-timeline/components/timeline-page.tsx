@@ -1,6 +1,6 @@
 import { StaticView } from "@/components/StaticView";
 import { models } from "@/lib/data";
-import { type FilterState, filterModels, getStats, slugify } from "@/lib/utils";
+import { type FilterState, filterModels, slugify } from "@/lib/utils";
 
 type View = "models" | "organizations";
 
@@ -9,7 +9,6 @@ interface TimelinePageProps {
   license?: "all" | "open" | "closed" | "partial";
   year?: number;
   orgSlug?: string;
-  liteMode?: boolean;
 }
 
 export function TimelinePage({
@@ -17,7 +16,6 @@ export function TimelinePage({
   license = "all",
   year,
   orgSlug,
-  liteMode = false,
 }: TimelinePageProps) {
   // Build filter state from props
   const baseFilters: FilterState = {
@@ -50,22 +48,13 @@ export function TimelinePage({
     }
   }
 
-  // Calculate stats from filtered models
-  const statsResult = getStats(filtered);
-  const stats = {
-    models: statsResult.models,
-    organizations: statsResult.organizations,
-  };
-
   return (
     <StaticView
       models={filtered}
-      stats={stats}
       view={view}
       license={license}
       year={year}
       org={orgName}
-      liteMode={liteMode}
     />
   );
 }
