@@ -43,15 +43,55 @@ function loadInlineScript(code: string): HTMLScriptElement {
 export default function AnalyticWrapper() {
   useEffect(() => {
     if (GA_MEASUREMENT_ID) {
-      loadScript(
+      const ga = loadScript(
         `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`
       );
       loadInlineScript(`
         window.dataLayer = window.dataLayer || [];
         function gtag(){window.dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', '${GA_MEASUREMENT_ID}');
+        gtag('config', '${GA_MEASUREMENT_ID}', {
+          cookie_domain: 'duyet.net',
+          linker: { domains: [] }
+        });
       `);
+      // gtag decorates a click with _gl when the next host differs. Register
+      // after gtag.js loads so this capture listener runs second and drops it
+      // for duyet.net, which already shares one cookie.
+      const stripGl = (event: MouseEvent) => {
+        const node = event.target;
+        if (!(node instanceof Element)) return;
+        const anchor = node.closest("a");
+        if (!anchor?.href) return;
+        let url: URL;
+        try {
+          url = new URL(anchor.href);
+        } catch {
+          return;
+        }
+        const host = url.hostname;
+        const ours = host === "duyet.net" || host.endsWith(".duyet.net");
+        if (!ours || !url.searchParams.has("_gl")) return;
+        url.searchParams.delete("_gl");
+        const next = url.toString();
+        anchor.href = next;
+        if (
+          event.defaultPrevented ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          event.button !== 0 ||
+          (anchor.target && anchor.target !== "_self")
+        ) {
+          return;
+        }
+        event.preventDefault();
+        window.location.assign(next);
+      };
+      ga.addEventListener("load", () => {
+        document.addEventListener("click", stripGl, true);
+      });
     }
 
     if (SELINE_TOKEN) {

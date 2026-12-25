@@ -66,7 +66,7 @@ export function AppSwitcher({ currentApp = "home" }: { currentApp?: AppKey }) {
       {open && (
         <div
           role="menu"
-          className="fixed inset-x-0 bottom-0 top-[var(--rd-nav-h)] z-[1000] overflow-y-auto bg-[var(--rd-bg)] px-6 py-8 md:absolute md:inset-auto md:top-[calc(100%+0.5rem)] md:right-auto md:bottom-auto md:left-0 md:w-[26rem] md:max-h-[min(70vh,32rem)] md:border md:border-[var(--rd-line)] md:px-4 md:py-3"
+          className="fixed inset-x-0 bottom-0 top-[var(--rd-nav-h)] z-[1000] overflow-y-auto bg-[var(--rd-bg)] px-6 py-8 md:absolute md:inset-auto md:top-[calc(100%+0.5rem)] md:right-auto md:bottom-auto md:left-0 md:w-[26rem] md:max-h-[calc(100dvh-var(--rd-nav-h)-1rem)] md:overflow-y-auto md:border md:border-[var(--rd-line)] md:px-4 md:py-3"
         >
           {CATEGORY_ORDER.map((category) => (
             <div key={category} className="mb-4 last:mb-0 md:mb-3">
