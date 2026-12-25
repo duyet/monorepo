@@ -24,7 +24,7 @@ let artModule: Promise<ArtModule> | null = null;
  * it stays framework-free and is only fetched when a card is on screen.
  * Bump the version whenever the engine changes: the file's URL is stable.
  */
-const ART_URL = "/art/art-patterns.js?v=6";
+const ART_URL = "/art/art-patterns.js?v=7";
 
 /** Film grain on a finished drawing. Lower layers stay quieter. */
 export const GRAIN = 0.55;

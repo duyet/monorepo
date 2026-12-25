@@ -54,13 +54,21 @@ const CODE_ASPECTS = [
 /** One code drawing every few images, so the mixed view stays mostly photos. */
 const CODE_EVERY = 4;
 const BLUE_POST = "https://x.com/unseenai/status/2136472366972612867";
-const BLUE_PALETTE = {
-  back: "#1d4e9a",
-  colors: ["#0b1c4e", "#f08a4a", "#f6d27a"],
-  speck: "#070d18",
-};
-/** One code drawing for each photo in that post. */
-const BLUE_TAKES = 8;
+/** One drawing per photo. Quiet scenes have no film specks. */
+const BLUE_SCENES: {
+  variant: string;
+  sky: string;
+  ground: string;
+  quiet?: boolean;
+}[] = [
+  { variant: "pool", sky: "#1a4ec8", ground: "#3d78e0", quiet: true },
+  { variant: "night", sky: "#071428", ground: "#16325a" },
+  { variant: "fold", sky: "#1a408c", ground: "#4a86d0", quiet: true },
+  { variant: "arc", sky: "#071018", ground: "#12305a" },
+  { variant: "dune", sky: "#3a78d4", ground: "#2a62b8" },
+  { variant: "ribbon", sky: "#0c1848", ground: "#1a3a88" },
+  { variant: "halo", sky: "#1a3068", ground: "#3a6cb8", quiet: true },
+];
 const ANTHROPIC_EVERY = 6;
 /** Distinct Anthropic mixes per pulled palette. */
 const ANTHROPIC_TAKES = 3;
@@ -215,12 +223,19 @@ function anthropicEntry(item: AnthropicItem, key: string, salt = 0): CodeEntry {
 }
 
 function blueEntry(index: number): CodeEntry {
+  const scene = BLUE_SCENES[index] ?? BLUE_SCENES[0];
   const seed = 1100 + index * 17;
+  const palette = {
+    back: scene.ground,
+    sky: scene.sky,
+    ground: scene.ground,
+    ...(scene.quiet ? { quiet: 1 } : {}),
+  };
   const layers: ArtLayer[] = [
     {
-      family: "grain",
-      variant: "blue",
-      palette: BLUE_PALETTE,
+      family: "blue",
+      variant: scene.variant,
+      palette,
       seed,
       blend: "normal",
       opacity: 1,
@@ -228,16 +243,16 @@ function blueEntry(index: number): CodeEntry {
   ];
   return withMeaning({
     kind: "code",
-    key: `blue-${index}`,
-    id: `blue-${index}`,
+    key: `blue-${scene.variant}`,
+    id: `blue-${scene.variant}`,
     title: "Blue",
-    label: "Blue",
+    label: scene.variant,
     seed,
     aspect: "aspect-[1/2]",
     layers,
-    animate: true,
-    colors: [...BLUE_PALETTE.colors, BLUE_PALETTE.back],
-    twin: { pattern: "grain", variant: "blue", seed },
+    animate: false,
+    colors: [scene.sky, scene.ground, "#f08a4a", "#f6d27a"],
+    twin: { pattern: "blue", variant: scene.variant, seed },
     sourceUrl: BLUE_POST,
     sourceName: "unseen",
     captionHref: BLUE_POST,
@@ -247,7 +262,7 @@ function blueEntry(index: number): CodeEntry {
 function buildEntries(filter: Filter, patterns: Pattern[]): Entry[] {
   const mixed: Entry[] = [];
   if (filter !== "original") {
-    for (let index = 0; index < BLUE_TAKES; index++) {
+    for (let index = 0; index < BLUE_SCENES.length; index++) {
       mixed.push(blueEntry(index));
     }
   }

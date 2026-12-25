@@ -3427,17 +3427,14 @@
     }
   },
   "dear-subscribers-just-uploaded-these-blu-9d77a1": {
-    "pattern": "grain",
-    "variant": "blue",
+    "pattern": "blue",
+    "variant": "fold",
     "seed": 63637,
     "palette": {
       "back": "#1d4e9a",
-      "colors": [
-        "#0b1c4e",
-        "#f08a4a",
-        "#f6d27a"
-      ],
-      "speck": "#070d18"
+      "sky": "#123a8a",
+      "ground": "#2456b8",
+      "quiet": 1
     }
   },
   "vintage-wallpaper-i-free2use-tex-f80236": {
@@ -4013,17 +4010,13 @@
     }
   },
   "dear-subscribers-just-uploaded-these-blu-70bb18": {
-    "pattern": "grain",
-    "variant": "blue",
+    "pattern": "blue",
+    "variant": "ribbon",
     "seed": 29310,
     "palette": {
       "back": "#1d4e9a",
-      "colors": [
-        "#0b1c4e",
-        "#f08a4a",
-        "#f6d27a"
-      ],
-      "speck": "#070d18"
+      "sky": "#123a8a",
+      "ground": "#2456b8"
     }
   },
   "i-am-lost-midjourney-9-3-4-c80255": {
@@ -4113,17 +4106,14 @@
     }
   },
   "dear-subscribers-just-uploaded-these-blu-5c38a2": {
-    "pattern": "grain",
-    "variant": "blue",
+    "pattern": "blue",
+    "variant": "pool",
     "seed": 38264,
     "palette": {
       "back": "#1d4e9a",
-      "colors": [
-        "#0b1c4e",
-        "#f08a4a",
-        "#f6d27a"
-      ],
-      "speck": "#070d18"
+      "sky": "#123a8a",
+      "ground": "#2456b8",
+      "quiet": 1
     }
   },
   "tile-f00056": {
@@ -4228,17 +4218,13 @@
     }
   },
   "dear-subscribers-just-uploaded-these-blu-9cdfc7": {
-    "pattern": "grain",
-    "variant": "blue",
+    "pattern": "blue",
+    "variant": "night",
     "seed": 85728,
     "palette": {
       "back": "#1d4e9a",
-      "colors": [
-        "#0b1c4e",
-        "#f08a4a",
-        "#f6d27a"
-      ],
-      "speck": "#070d18"
+      "sky": "#123a8a",
+      "ground": "#2456b8"
     }
   },
   "with-you-2-4-77707a": {
@@ -4352,17 +4338,13 @@
     }
   },
   "dear-subscribers-just-uploaded-these-blu-65254f": {
-    "pattern": "grain",
-    "variant": "blue",
+    "pattern": "blue",
+    "variant": "arc",
     "seed": 58902,
     "palette": {
       "back": "#1d4e9a",
-      "colors": [
-        "#0b1c4e",
-        "#f08a4a",
-        "#f6d27a"
-      ],
-      "speck": "#070d18"
+      "sky": "#123a8a",
+      "ground": "#2456b8"
     }
   },
   "tile-e74f9e": {
@@ -4420,17 +4402,14 @@
     }
   },
   "dear-subscribers-just-uploaded-these-blu-7da8ed": {
-    "pattern": "grain",
-    "variant": "blue",
+    "pattern": "blue",
+    "variant": "halo",
     "seed": 45171,
     "palette": {
       "back": "#1d4e9a",
-      "colors": [
-        "#0b1c4e",
-        "#f08a4a",
-        "#f6d27a"
-      ],
-      "speck": "#070d18"
+      "sky": "#123a8a",
+      "ground": "#2456b8",
+      "quiet": 1
     }
   },
   "the-unaccounted-for-midjourney-v9-4-9-c89ba2": {
@@ -4551,17 +4530,13 @@
     }
   },
   "dear-subscribers-just-uploaded-these-blu-45bef3": {
-    "pattern": "grain",
-    "variant": "blue",
+    "pattern": "blue",
+    "variant": "dune",
     "seed": 51757,
     "palette": {
       "back": "#1d4e9a",
-      "colors": [
-        "#0b1c4e",
-        "#f08a4a",
-        "#f6d27a"
-      ],
-      "speck": "#070d18"
+      "sky": "#123a8a",
+      "ground": "#2456b8"
     }
   },
   "i-am-lost-midjourney-9-2-4-f2a037": {

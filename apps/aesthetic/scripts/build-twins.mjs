@@ -121,13 +121,24 @@ let total = 0;
 const rows = [];
 for (const pattern of patterns) {
   const h = hash(pattern.id);
-  if (String(pattern.source?.url ?? "").includes("2136472366972612867")) {
-    twins[pattern.id] = spec("grain", "blue", h % 100000, {
+  const blueVariant = {
+    "dear-subscribers-just-uploaded-these-blu-5c38a2": ["pool", 1],
+    "dear-subscribers-just-uploaded-these-blu-9cdfc7": ["night", 0],
+    "dear-subscribers-just-uploaded-these-blu-9d77a1": ["fold", 1],
+    "dear-subscribers-just-uploaded-these-blu-65254f": ["arc", 0],
+    "dear-subscribers-just-uploaded-these-blu-45bef3": ["dune", 0],
+    "dear-subscribers-just-uploaded-these-blu-70bb18": ["ribbon", 0],
+    "dear-subscribers-just-uploaded-these-blu-7da8ed": ["halo", 1],
+  }[pattern.id];
+  if (blueVariant) {
+    const [variant, quiet] = blueVariant;
+    twins[pattern.id] = spec("blue", variant, h % 100000, {
       back: "#1d4e9a",
-      colors: ["#0b1c4e", "#f08a4a", "#f6d27a"],
-      speck: "#070d18",
+      sky: "#123a8a",
+      ground: "#2456b8",
+      ...(quiet ? { quiet: 1 } : {}),
     });
-    families.grain = (families.grain ?? 0) + 1;
+    families.blue = (families.blue ?? 0) + 1;
     continue;
   }
   const pool = pattern.rating.pattern >= 50 ? GRAPHIC : PHOTO;
