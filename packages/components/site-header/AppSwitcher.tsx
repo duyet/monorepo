@@ -23,11 +23,17 @@ export function AppSwitcher({ currentApp = "home" }: { currentApp?: AppKey }) {
       if (e.key === "Escape") setOpen(false);
     }
     const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const sheet = window.matchMedia("(max-width: 767px)");
+    const lock = () => {
+      document.body.style.overflow = sheet.matches ? "hidden" : previous;
+    };
+    lock();
+    sheet.addEventListener("change", lock);
     document.addEventListener("pointerdown", onDocPointerDown);
     document.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = previous;
+      sheet.removeEventListener("change", lock);
       document.removeEventListener("pointerdown", onDocPointerDown);
       document.removeEventListener("keydown", onKey);
     };
@@ -60,14 +66,14 @@ export function AppSwitcher({ currentApp = "home" }: { currentApp?: AppKey }) {
       {open && (
         <div
           role="menu"
-          className="fixed inset-x-0 bottom-0 top-[var(--rd-nav-h)] z-[1000] overflow-y-auto bg-[var(--rd-bg)] px-6 py-8"
+          className="fixed inset-x-0 bottom-0 top-[var(--rd-nav-h)] z-[1000] overflow-y-auto bg-[var(--rd-bg)] px-6 py-8 md:absolute md:inset-auto md:top-[calc(100%+0.5rem)] md:right-auto md:bottom-auto md:left-0 md:w-[26rem] md:max-h-[min(70vh,32rem)] md:border md:border-[var(--rd-line)] md:px-4 md:py-3"
         >
           {CATEGORY_ORDER.map((category) => (
-            <div key={category} className="mb-4 last:mb-0">
-              <p className="m-0 mb-2 text-[0.8125rem] font-medium text-[var(--rd-text-2)]">
+            <div key={category} className="mb-4 last:mb-0 md:mb-3">
+              <p className="m-0 mb-2 text-[0.8125rem] font-medium text-[var(--rd-text-2)] md:mb-1 md:text-[0.75rem] md:text-[var(--rd-text-3)]">
                 {category}
               </p>
-              <div className="grid grid-cols-2 gap-x-6">
+              <div className="grid grid-cols-2 gap-x-6 md:gap-x-1">
                 {APPS.filter((a) => a.category === category).map((app) => (
                   <a
                     key={app.key}
@@ -76,13 +82,23 @@ export function AppSwitcher({ currentApp = "home" }: { currentApp?: AppKey }) {
                     title={app.blurb}
                     aria-current={app.key === currentApp ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className="group/app flex h-14 items-center gap-3 text-[1.0625rem] text-[var(--rd-text)] no-underline hover:text-[var(--rd-text)] aria-[current=page]:text-[var(--rd-text)]"
+                    className={cn(
+                      "group/app flex items-center gap-3 text-[var(--rd-text)] no-underline",
+                      "h-14 text-[1.0625rem]",
+                      "md:h-auto md:gap-2.5 md:px-1.5 md:py-1.5 md:text-[0.875rem] md:hover:bg-[var(--rd-surface)]",
+                      app.key === currentApp && "md:bg-[var(--rd-surface)]"
+                    )}
                   >
                     <AppGlyph
                       appKey={app.key}
-                      className="h-8 w-8 shrink-0 text-[var(--rd-text)]"
+                      className="h-8 w-8 shrink-0 text-[var(--rd-text)] md:h-5 md:w-5"
                     />
-                    <span className="truncate">{app.name}</span>
+                    <span className="min-w-0">
+                      <span className="block truncate">{app.name}</span>
+                      <span className="hidden truncate text-[0.75rem] leading-tight text-[var(--rd-text-3)] md:block">
+                        {app.blurb}
+                      </span>
+                    </span>
                   </a>
                 ))}
               </div>
