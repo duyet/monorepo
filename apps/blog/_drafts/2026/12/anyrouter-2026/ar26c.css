@@ -1,0 +1,757 @@
+/* AnyRouter 2026: one post, its own look. Nothing here reaches another post.
+ * The post opens with <figure class="ar26-fig ar26-post">, and page-level rules
+ * hang on `.post-reader:has(.ar26-post)`. Everything else is `.ar26…`. */
+.post-reader:has(.ar26-post) {
+  --ar-text: color-mix(in srgb, var(--rd-text) 86%, var(--rd-bg));
+  --ar-rule: color-mix(in srgb, var(--rd-text) 9%, transparent);
+  --ar-blue: #1558c0;
+  --ar-blue-soft: #94b5e6;
+  --ar-blue-tint: #e9f0fb;
+  --ar-blue-ink: #14509f;
+  --ar-gray-tint: #f3f3f1;
+  --ar-amber-tint: #faf3e8;
+  --ar-amber-ink: #85560f;
+}
+
+.dark .post-reader:has(.ar26-post) {
+  --ar-blue: #6fa3f5;
+  --ar-blue-soft: #35568a;
+  --ar-blue-tint: #15233a;
+  --ar-blue-ink: #9cc0fa;
+  --ar-gray-tint: #1b1b1b;
+  --ar-amber-tint: #2a2115;
+  --ar-amber-ink: #e3b873;
+}
+
+/* ----- Text ------------------------------------------------------- */
+
+.post-reader:has(.ar26-post) > header > :is(h1, div) {
+  justify-content: center;
+  text-align: center;
+}
+
+/* No cover on the page. Lists and share cards still use the thumbnail. */
+.post-reader:has(.ar26-post) > header > div + div {
+  display: none;
+}
+
+.post-reader:has(.ar26-post) > header h1 {
+  font-size: clamp(1.875rem, 4.6vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.post-reader:has(.ar26-post) .typeset {
+  --rd-surface: var(--rd-bg-sub);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--ar-text);
+}
+
+.post-reader:has(.ar26-post) .typeset > p {
+  margin-bottom: 1.25em;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.post-reader:has(.ar26-post) .typeset > .ar26-dek {
+  margin: -1.75rem 0 3.5rem;
+  text-align: center;
+  color: var(--reader-muted);
+}
+
+.post-reader:has(.ar26-post) .typeset > p:has(+ :is(ul, pre)) {
+  margin-bottom: 0.6em;
+}
+
+.post-reader:has(.ar26-post) .typeset > :is(h2, h3) {
+  line-height: 1.3;
+  margin-bottom: 0.65em;
+}
+
+.post-reader:has(.ar26-post) .typeset > h2 {
+  margin-top: 1.75em;
+  font-size: 1.5rem;
+}
+
+.post-reader:has(.ar26-post) .typeset > h3 {
+  margin-top: 1.4em;
+  font-size: 1.25rem;
+}
+
+.post-reader:has(.ar26-post) .typeset > h2 + h3 {
+  margin-top: 0.4em;
+}
+
+.post-reader:has(.ar26-post) .typeset > ul {
+  margin-bottom: 1.25em;
+}
+
+.post-reader:has(.ar26-post) .typeset > ul > li {
+  margin: 0.4em 0;
+}
+
+.post-reader:has(.ar26-post) .typeset > :is(p, ul) a {
+  color: var(--reader-muted);
+  text-decoration-color: color-mix(in srgb, var(--rd-text) 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+.post-reader:has(.ar26-post) .typeset > :is(p, ul) a:hover {
+  color: var(--reader-ink);
+}
+
+.post-reader:has(.ar26-post) .typeset > pre {
+  margin: 0 0 0.75rem;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+}
+
+.post-reader:has(.ar26-post) .typeset > pre code {
+  color: var(--ar-text);
+}
+
+.post-reader:has(.ar26-post) .typeset > :is(p, ul) code {
+  border-radius: 4px;
+}
+
+/* ----- Figures ---------------------------------------------------- */
+
+/* Wider than the text, with the caption back on the text column. */
+.post-reader .typeset > figure.ar26-fig {
+  position: relative;
+  justify-self: center;
+  width: min(55rem, var(--post-wide));
+  margin: 2rem 0;
+  font-family: var(--reader-sans);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--reader-ink);
+}
+
+.post-reader .typeset .ar26-fig p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.post-reader .typeset .ar26-fig > figcaption {
+  max-width: 40rem;
+  margin: 1.25rem auto 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--reader-muted);
+}
+
+.post-reader .typeset .ar26-fig > figcaption b {
+  font-weight: 600;
+}
+
+/* Screenshots sit on a tinted panel. */
+.post-reader .typeset :is(.ar26-shot, .ar26-phones) {
+  width: 100%;
+  margin: 0;
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: var(--ar-gray-tint);
+}
+
+.post-reader .typeset .ar26-shot > img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 6px;
+}
+
+/* One image per theme. The theme toggle puts .dark on <html> (light is the
+ * default), so only one image of a pair is shown. */
+.post-reader .typeset .ar26-shot > .ar26-shot-dark,
+.dark .post-reader .typeset .ar26-shot > .ar26-shot-light {
+  display: none;
+}
+
+.dark .post-reader .typeset .ar26-shot > .ar26-shot-dark {
+  display: block;
+}
+
+.post-reader .typeset .ar26-phones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.post-reader .typeset .ar26-phones.is-pair {
+  grid-template-columns: repeat(2, minmax(0, 15rem));
+  justify-content: center;
+  gap: 2rem;
+}
+
+.post-reader .typeset .ar26-phones > img {
+  width: 100%;
+  max-height: none;
+  border-radius: 14px;
+}
+
+/* ----- Figure 1: monthly bars and running total ------------------- */
+
+/* Three radios, no script. --s sign-ups, --t tokens, --m models: bar heights
+ * against 15k, 120B, 180. --sc, --tc, --mc: totals against 24k, 210B, 600. */
+.post-reader .typeset .ar26c-in {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.post-reader .typeset .ar26c-tabs {
+  display: flex;
+  gap: 0.375rem;
+  margin: 0 0 1rem -0.75rem;
+}
+
+.post-reader .typeset .ar26c-tabs label {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.post-reader .typeset .ar26c-tabs label:hover {
+  background: var(--ar-gray-tint);
+}
+
+.post-reader .typeset .ar26c-in-s:checked ~ .ar26c-tabs [for="ar26c-s"],
+.post-reader .typeset .ar26c-in-t:checked ~ .ar26c-tabs [for="ar26c-t"],
+.post-reader .typeset .ar26c-in-m:checked ~ .ar26c-tabs [for="ar26c-m"] {
+  background: var(--rd-surface-2);
+}
+
+.post-reader .typeset .ar26c-in-s:focus-visible ~ .ar26c-tabs [for="ar26c-s"],
+.post-reader .typeset .ar26c-in-t:focus-visible ~ .ar26c-tabs [for="ar26c-t"],
+.post-reader .typeset .ar26c-in-m:focus-visible ~ .ar26c-tabs [for="ar26c-m"] {
+  outline: 2px solid var(--ar-blue);
+  outline-offset: 2px;
+}
+
+.post-reader .typeset .ar26c-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0 0 1.25rem;
+}
+
+.post-reader .typeset .ar26c-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+.post-reader .typeset .ar26c-legend i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--ar-blue);
+}
+
+.post-reader .typeset .ar26c-legend .is-part i {
+  background: var(--ar-blue-soft);
+}
+
+.post-reader .typeset .ar26c-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+}
+
+.post-reader .typeset .ar26c-panel + .ar26c-panel {
+  margin-left: 1.25rem;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--reader-line);
+}
+
+.post-reader .typeset .ar26c-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.post-reader .typeset .ar26c-sub {
+  color: var(--reader-muted);
+}
+
+.post-reader .typeset .ar26c-sub b {
+  font-weight: 400;
+}
+
+.post-reader .typeset .ar26c-plot {
+  position: relative;
+  height: 14rem;
+  margin: 1.75rem 0 1.75rem 2.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-reader .typeset .ar26c-y {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px solid var(--ar-rule);
+}
+
+.post-reader .typeset .ar26c-y:nth-child(1) {
+  bottom: 100%;
+}
+
+.post-reader .typeset .ar26c-y:nth-child(2) {
+  bottom: 66.667%;
+}
+
+.post-reader .typeset .ar26c-y:nth-child(3) {
+  bottom: 33.333%;
+}
+
+.post-reader .typeset .ar26c-y:nth-child(4) {
+  bottom: 0;
+  z-index: 1;
+  border-top-color: var(--reader-muted);
+}
+
+.post-reader .typeset .ar26c-y > span {
+  position: absolute;
+  top: -0.5rem;
+  left: -2.25rem;
+  width: 1.85rem;
+  text-align: right;
+  color: var(--reader-muted);
+}
+
+.post-reader .typeset .ar26c-cols {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.post-reader .typeset .ar26c-col {
+  position: relative;
+  height: 100%;
+}
+
+.post-reader .typeset .ar26c-bar {
+  position: absolute;
+  right: 14%;
+  bottom: 0;
+  left: 14%;
+  height: var(--h);
+  border-radius: 2px 2px 0 0;
+  background: var(--ar-blue);
+}
+
+.post-reader .typeset .ar26c-val {
+  position: absolute;
+  right: -0.5rem;
+  bottom: calc(var(--h) + 0.2rem);
+  left: -0.5rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.post-reader .typeset .ar26c-val.is-none {
+  font-weight: 400;
+  color: var(--reader-muted);
+}
+
+.post-reader .typeset .ar26c-month {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  padding-top: 0.4rem;
+  text-align: center;
+}
+
+.post-reader .typeset .ar26c-area {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--ar-blue-soft);
+  opacity: 0.45;
+}
+
+.post-reader .typeset .ar26c-dot {
+  position: absolute;
+  bottom: calc(var(--c) - 3px);
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ar-blue);
+}
+
+/* The first and last month are not whole. Tokens start on Sep 29. */
+.post-reader .typeset .ar26c-col:nth-child(9) .ar26c-bar,
+.post-reader .typeset .ar26c-col:nth-child(1) .ar26c-bar,
+.post-reader
+  .typeset
+  .ar26c-in-t:checked
+  ~ .ar26c-panels
+  .ar26c-col:nth-child(6)
+  .ar26c-bar {
+  background: var(--ar-blue-soft);
+}
+
+.post-reader .typeset .ar26c-in-s:checked ~ .ar26c-panels .ar26c-col {
+  --h: var(--s);
+  --c: var(--sc);
+}
+
+.post-reader .typeset .ar26c-in-t:checked ~ .ar26c-panels .ar26c-col {
+  --h: var(--t);
+  --c: var(--tc);
+}
+
+.post-reader .typeset .ar26c-in-m:checked ~ .ar26c-panels .ar26c-col {
+  --h: var(--m);
+  --c: var(--mc);
+}
+
+.post-reader .typeset .ar26c-col:nth-child(1) {
+  --s: max(2px, 0.27%);
+  --t: 0%;
+  --m: max(2px, 17.22%);
+  --sc: 0.17%;
+  --tc: 0.00%;
+  --mc: 5.17%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(2) {
+  --s: max(2px, 0.79%);
+  --t: 0%;
+  --m: max(2px, 18.33%);
+  --sc: 0.66%;
+  --tc: 0.00%;
+  --mc: 10.67%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(3) {
+  --s: max(2px, 5.81%);
+  --t: 0%;
+  --m: max(2px, 15.00%);
+  --sc: 4.29%;
+  --tc: 0.00%;
+  --mc: 15.17%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(4) {
+  --s: max(2px, 6.05%);
+  --t: 0%;
+  --m: max(2px, 18.89%);
+  --sc: 8.07%;
+  --tc: 0.00%;
+  --mc: 20.83%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(5) {
+  --s: max(2px, 5.84%);
+  --t: 0%;
+  --m: max(2px, 12.22%);
+  --sc: 11.72%;
+  --tc: 0.00%;
+  --mc: 24.50%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(6) {
+  --s: max(2px, 3.24%);
+  --t: max(2px, 0.01%);
+  --m: max(2px, 25.00%);
+  --sc: 13.75%;
+  --tc: 0.00%;
+  --mc: 32.00%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(7) {
+  --s: max(2px, 75.71%);
+  --t: max(2px, 45.30%);
+  --m: max(2px, 64.44%);
+  --sc: 61.06%;
+  --tc: 25.89%;
+  --mc: 51.33%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(8) {
+  --s: max(2px, 24.89%);
+  --t: max(2px, 68.75%);
+  --m: max(2px, 86.67%);
+  --sc: 76.62%;
+  --tc: 65.18%;
+  --mc: 77.33%;
+}
+
+.post-reader .typeset .ar26c-col:nth-child(9) {
+  --s: max(2px, 15.05%);
+  --t: max(2px, 40.42%);
+  --m: max(2px, 38.33%);
+  --sc: 86.02%;
+  --tc: 88.27%;
+  --mc: 88.83%;
+}
+
+.post-reader .typeset .ar26c-in-s:checked ~ .ar26c-panels .ar26c-area {
+  clip-path: polygon(
+    5.56% 100%,
+    5.56% 99.83%,
+    16.67% 99.34%,
+    27.78% 95.71%,
+    38.89% 91.93%,
+    50.00% 88.28%,
+    61.11% 86.25%,
+    72.22% 38.94%,
+    83.33% 23.38%,
+    94.44% 13.98%,
+    94.44% 100%
+  );
+}
+
+.post-reader .typeset .ar26c-in-t:checked ~ .ar26c-panels .ar26c-area {
+  clip-path: polygon(
+    61.11% 100%,
+    61.11% 100.00%,
+    72.22% 74.11%,
+    83.33% 34.82%,
+    94.44% 11.73%,
+    94.44% 100%
+  );
+}
+
+.post-reader .typeset .ar26c-in-m:checked ~ .ar26c-panels .ar26c-area {
+  clip-path: polygon(
+    5.56% 100%,
+    5.56% 94.83%,
+    16.67% 89.33%,
+    27.78% 84.83%,
+    38.89% 79.17%,
+    50.00% 75.50%,
+    61.11% 68.00%,
+    72.22% 48.67%,
+    83.33% 22.67%,
+    94.44% 11.17%,
+    94.44% 100%
+  );
+}
+
+.post-reader .typeset .ar26c-in-s:checked ~ * :is(.ar26c-t, .ar26c-m),
+.post-reader
+  .typeset
+  .ar26c-in-t:checked
+  ~ *
+  :is(.ar26c-s, .ar26c-m, .is-early),
+.post-reader .typeset .ar26c-in-m:checked ~ * :is(.ar26c-s, .ar26c-t) {
+  display: none;
+}
+
+.post-reader .typeset .ar26-fig > .ar26c-foot {
+  max-width: 40rem;
+  margin: 1.25rem auto 0;
+}
+
+.post-reader .typeset .ar26c-foot + figcaption {
+  margin-top: 0.35rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .post-reader .typeset .ar26c-bar {
+    transition: height 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+/* ----- Figure 4: automation flow ---------------------------------- */
+
+.post-reader .typeset .ar26d-two {
+  display: flex;
+  gap: 2rem 2.5rem;
+  margin-top: 2rem;
+}
+
+.post-reader .typeset .ar26d-two > .ar26d-lane {
+  flex: 3 1 0;
+  min-width: 0;
+}
+
+.post-reader .typeset .ar26d-two > .ar26d-lane + .ar26d-lane {
+  flex-grow: 2;
+}
+
+.post-reader .typeset .ar26d-name {
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--reader-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.post-reader .typeset .ar26d-row {
+  display: flex;
+  align-items: stretch;
+  margin-top: 0.75rem;
+}
+
+.post-reader .typeset .ar26d-box {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0.75rem 0.6rem 0.9rem;
+  border-radius: 8px;
+  background: var(--ar-gray-tint);
+  text-align: center;
+}
+
+.post-reader .typeset .ar26d-box b {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.post-reader .typeset .ar26d-box.is-solo {
+  display: grid;
+  align-content: center;
+}
+
+.post-reader .typeset .ar26d-box span {
+  display: block;
+}
+
+.post-reader .typeset .ar26d-box.is-auto {
+  background: var(--ar-blue-tint);
+}
+
+.post-reader .typeset .ar26d-box.is-auto b {
+  color: var(--ar-blue-ink);
+}
+
+.post-reader .typeset .ar26d-box.is-me {
+  background: var(--ar-amber-tint);
+}
+
+.post-reader .typeset .ar26d-box.is-me b {
+  color: var(--ar-amber-ink);
+}
+
+.post-reader .typeset .ar26d-arrow {
+  position: relative;
+  flex: none;
+  width: 1.75rem;
+}
+
+.post-reader .typeset .ar26d-gap {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.post-reader .typeset .ar26d-arrow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  left: 4px;
+  height: 1px;
+  background: var(--ar-blue);
+}
+
+.post-reader .typeset .ar26d-arrow::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 3px);
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--ar-blue);
+  border-right: 1px solid var(--ar-blue);
+  transform: rotate(45deg);
+}
+
+/* ----- Phones ----------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .post-reader .typeset .ar26c-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .post-reader .typeset .ar26d-two {
+    flex-direction: column;
+  }
+
+  .post-reader .typeset .ar26d-two > .ar26d-lane {
+    flex: none;
+  }
+
+  .post-reader .typeset .ar26c-panel + .ar26c-panel {
+    margin: 0.5rem 0 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--reader-line);
+    border-left: 0;
+  }
+
+  .post-reader .typeset .ar26c-panel + .ar26c-panel .ar26c-plot {
+    height: 9rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .post-reader:has(.ar26-post) .typeset {
+    font-size: 1.0625rem;
+  }
+
+  .post-reader .typeset .ar26c-plot {
+    font-size: 0.6875rem;
+  }
+
+  .post-reader .typeset :is(.ar26-shot, .ar26-phones) {
+    padding: 0.625rem;
+  }
+
+  .post-reader .typeset :is(.ar26-phones, .ar26-phones.is-pair) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+
+  .post-reader .typeset .ar26d-row {
+    flex-direction: column;
+  }
+
+  .post-reader .typeset .ar26d-box {
+    flex: none;
+  }
+
+  .post-reader .typeset .ar26d-arrow {
+    width: auto;
+    height: 1.75rem;
+  }
+
+  .post-reader .typeset .ar26d-arrow::before {
+    top: 4px;
+    right: auto;
+    bottom: 4px;
+    left: 50%;
+    width: 1px;
+    height: auto;
+  }
+
+  .post-reader .typeset .ar26d-arrow::after {
+    top: auto;
+    right: auto;
+    bottom: 4px;
+    left: calc(50% - 3px);
+    transform: rotate(135deg);
+  }
+}
