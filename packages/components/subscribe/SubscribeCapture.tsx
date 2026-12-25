@@ -124,17 +124,16 @@ function SubscribeForm({
 
 function SubscribeArtPanel(): JSX.Element {
   return (
-    <ArtCanvas
-      art={SITE_ARTS.library}
-      className="max-sm:hidden min-h-[13.5rem] self-stretch"
-    >
-      <div className="relative z-10 flex min-h-[13.5rem] flex-col justify-end gap-1 bg-[linear-gradient(to_top,rgb(0_0_0/0.55),transparent_62%)] p-5">
-        <p className="text-xs text-white/80">duyet.net</p>
-        <p className="text-[1.35rem] leading-[1.05] tracking-[-0.03em] text-white">
-          Get updates
-        </p>
-      </div>
-    </ArtCanvas>
+    <div className="relative hidden min-h-[16rem] self-stretch sm:block">
+      <ArtCanvas art={SITE_ARTS.library} className="absolute inset-0 size-full">
+        <div className="relative z-10 flex h-full flex-col justify-end gap-1 bg-[linear-gradient(to_top,rgb(0_0_0/0.55),transparent_62%)] p-5">
+          <p className="text-xs text-white/80">duyet.net</p>
+          <p className="text-[1.35rem] leading-[1.05] tracking-[-0.03em] text-white">
+            Get updates
+          </p>
+        </div>
+      </ArtCanvas>
+    </div>
   );
 }
 
@@ -205,7 +204,7 @@ export function SubscribeCapture({
         </button>
       </DialogTrigger>
       <DialogContent
-        className="grid w-[min(540px,calc(100vw-2rem))] gap-0 overflow-hidden border border-[var(--rd-border)] bg-[var(--rd-bg)] p-0 shadow-none sm:max-w-[540px] sm:grid-cols-[minmax(140px,0.42fr)_1fr]"
+        className="grid w-[min(540px,calc(100vw-2rem))] gap-0 overflow-hidden rounded-lg border-0 bg-[var(--rd-bg)] p-0 shadow-none sm:max-w-[540px] sm:grid-cols-[minmax(168px,0.44fr)_1fr]"
         showCloseButton
       >
         <SubscribeArtPanel />

@@ -18,11 +18,14 @@ describe("ArchiveTimeline", () => {
 
     const columns = container.querySelector("[role=img]")?.children ?? [];
     expect(columns).toHaveLength(3);
-    expect(columns[1].childElementCount).toBe(0);
+    expect(columns[1].querySelector("[role=tooltip]")).not.toBeNull();
+    expect(columns[1].textContent).toContain("No posts");
+    expect(columns[0].textContent).toContain("Git");
     expect(getByText("2015")).toBeTruthy();
-    expect(getByText("Git")).toBeTruthy();
+    expect(container.querySelector("ul")).toBeNull();
     const git = container.querySelector(`[style*="${categoryColor("Git")}"]`);
     expect(git).not.toBeNull();
     expect(getByRole("img", { name: "Posts in 2015" })).toBeTruthy();
+    expect(container.querySelector("[role=img]")?.className).toContain("h-12");
   });
 });

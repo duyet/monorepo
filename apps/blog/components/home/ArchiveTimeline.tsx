@@ -1,5 +1,4 @@
 import { archiveTimeline, type TimelineMonth } from "@/lib/archive-timeline";
-import { tw } from "@/lib/tw";
 
 const MONTH = [
   "January",
@@ -20,7 +19,17 @@ function columnLabel(month: TimelineMonth): string {
   const name = MONTH[month.month];
   if (month.total === 0) return `${name} ${month.year}. No posts.`;
   const posts = month.total === 1 ? "post" : "posts";
-  return `${name} ${month.year}. ${month.total} ${posts}.`;
+  const parts = Object.entries(month.counts)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([category, count]) => `${category} ${count}`);
+  return `${name} ${month.year}. ${month.total} ${posts}. ${parts.join(", ")}.`;
+}
+
+/** Keep the label on screen when the column is at either edge. */
+function tipAlign(index: number, count: number): string {
+  if (index < 8) return "left-0";
+  if (index > count - 9) return "right-0";
+  return "left-1/2 -translate-x-1/2";
 }
 
 /**
@@ -43,19 +52,26 @@ export function ArchiveTimeline({
       : `Posts from ${timeline.fromYear} to ${timeline.toYear}`;
 
   return (
-    <figure className="relative left-1/2 mt-8 w-screen -translate-x-1/2">
-      <figcaption className="sr-only">{label}, colored by category.</figcaption>
+    <figure className="relative left-1/2 mt-8 box-border w-screen -translate-x-1/2 px-4 sm:px-8">
+      <figcaption className="sr-only">{label}.</figcaption>
       <div
-        className="flex h-7 items-end border-b border-[var(--rd-text-4)]"
+        className="flex h-12 items-end border-b border-[var(--rd-text-4)]"
         role="img"
         aria-label={label}
       >
-        {timeline.months.map((month) => (
+        {timeline.months.map((month, index) => (
           <div
             key={`${month.year}-${month.month}`}
-            className="flex h-full min-w-0 flex-1 items-end"
-            title={columnLabel(month)}
+            className="group relative flex h-full min-w-0 flex-1 items-end"
           >
+            <div
+              role="tooltip"
+              className={`pointer-events-none absolute bottom-full z-20 mb-1.5 hidden w-max max-w-56 border border-[var(--rd-text-4)] bg-[var(--rd-bg)] px-2 py-1.5 text-left group-hover:block ${tipAlign(index, timeline.months.length)}`}
+            >
+              <p className="m-0 font-[family-name:var(--font-mono)] text-[11px] text-[var(--rd-text)]">
+                {columnLabel(month)}
+              </p>
+            </div>
             {month.total > 0 ? (
               <div
                 className="flex w-full flex-col-reverse"
@@ -93,23 +109,6 @@ export function ArchiveTimeline({
           </div>
         ))}
       </div>
-      <ul
-        className={`${tw.wrap} mt-3 flex list-none flex-wrap gap-x-3 gap-y-1 p-0`}
-      >
-        {timeline.categories.map((category) => (
-          <li
-            key={category.name}
-            className={`${tw.time} inline-flex items-center gap-1.5`}
-          >
-            <span
-              aria-hidden="true"
-              className="inline-block size-2 shrink-0"
-              style={{ backgroundColor: category.color }}
-            />
-            {category.name}
-          </li>
-        ))}
-      </ul>
     </figure>
   );
 }

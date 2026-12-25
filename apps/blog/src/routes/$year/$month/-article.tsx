@@ -1,10 +1,10 @@
 import type { Post, Series } from "@duyet/interfaces";
 import { PostFollowUp, PostQuote } from "@/components/post/PostQuote";
 import { ReadingProgress } from "@/components/post/ReadingProgress";
-import type { ChildArticleData, ArticleData } from "@/lib/load-article";
+import type { ArticleData, ChildArticleData } from "@/lib/load-article";
 import type { ChildNavItem } from "@/lib/posts";
-import { Chapters } from "./-chapters";
 import { ChildBreadcrumb } from "./-breadcrumb";
+import { Chapters } from "./-chapters";
 import Content from "./-content";
 import { PostFooter } from "./-post-footer";
 import { PostHero } from "./-post-hero";
@@ -19,7 +19,7 @@ export function ArticleView({ data }: { data: ArticleData }) {
       <ReadingProgress />
       <PostHero post={post} lang={data.lang} hasEnglish={data.hasEnglish} />
 
-      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-6">
+      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-14">
         {quoted ? (
           <PostQuote post={quoted} by={post} className="mt-7 mb-8" />
         ) : null}
@@ -70,7 +70,7 @@ export function ChildArticleView({
       />
       <PostHero post={post} lang={data.lang} hasEnglish={data.hasEnglish} />
 
-      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-6">
+      <div className="mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-14">
         <div className="post-body min-w-0">
           <Content post={post} />
         </div>
