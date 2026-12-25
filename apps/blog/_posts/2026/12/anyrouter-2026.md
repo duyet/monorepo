@@ -92,7 +92,6 @@ Some tips that work for me:
 
 - Work through one master agent most of the time, and let it manage and do the work through child agents ([how I use Herdr](/2026/10/herdr/), now Rex). Give it access to every tool it needs: Cloudflare, mail, everything
 - Give the agent a [goal and a loop](/2026/06/goal-and-loop/), not step by step instructions
-- I learned to make agents keep getting insights and keep optimizing everything
 - Work directly on main, and remove CI from that path. The agents were faster than the pipeline, and the pipeline was where weird things happened
 - Check more when the risk is higher. UI changes only need lint and a look, API changes need tests, billing and auth need another agent to review
 - Tell the master agent clearly what you want and how to verify it. A verification skill is a must, so agents can check their own work: write one, or let pstack make it with `/pstack:create-verification-skill`. Give it every check you can think of
