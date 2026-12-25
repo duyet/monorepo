@@ -110,7 +110,7 @@ When the user asks for Tailscale / tailnet / remote access to a local Vite app:
 
 ## Shared Packages
 
-- `packages/art`: plates, the build-time pictures of blog posts.
+- `packages/art`: plates, the build-time pictures of blog posts, drawn by the pinned `github:duyet/art-engine`.
 - `packages/components`: shared React chrome (`site-header/`), shadcn `ui/` primitives, and official chat components (`chat/`).
 - `packages/libs`: shared utility functions.
 - `packages/interfaces`: shared TypeScript interfaces.

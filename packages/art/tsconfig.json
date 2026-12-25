@@ -4,6 +4,6 @@
     "lib": ["ES2022", "DOM"],
     "noEmit": true
   },
-  "include": ["src/index.d.ts", "node/**/*"],
+  "include": ["node/**/*"],
   "exclude": ["node_modules"]
 }

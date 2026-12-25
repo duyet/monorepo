@@ -5,10 +5,6 @@
   "description": "Plates drawn by code for blog posts, at build time",
   "type": "module",
   "exports": {
-    ".": {
-      "types": "./src/index.d.ts",
-      "default": "./src/index.js"
-    },
     "./posts": "./node/posts.ts",
     "./render": "./node/render.ts"
   },
@@ -17,6 +13,7 @@
     "check-types": "tsrs --noEmit"
   },
   "dependencies": {
+    "@duyet/art-engine": "github:duyet/art-engine#339fb6ccfc2767f9cebcd148f5fe1dfdefde5009",
     "sharp": "*"
   },
   "devDependencies": {
