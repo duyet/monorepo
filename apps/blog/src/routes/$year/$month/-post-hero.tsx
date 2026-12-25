@@ -90,37 +90,28 @@ export function PostHero({
         {post.title}
       </h1>
 
-      <div className={`${tw.wrap} relative`}>
-        <p
-          className={`${tw.heroMeta} mb-0 justify-start text-left min-[45rem]:justify-center min-[45rem]:text-center`}
-        >
-          <span>
-            {date} ·{" "}
-            <Link
-              to="/category/$category/"
-              params={{ category: getSlug(post.category) }}
-              className="text-inherit no-underline hover:text-[var(--rd-text)]"
-            >
-              {post.category}
-            </Link>
-          </span>
-        </p>
-        {showLanguage && parts ? (
-          <div className="mt-1 flex justify-start min-[45rem]:absolute min-[45rem]:top-0 min-[45rem]:right-0 min-[45rem]:mt-0">
-            <LanguageSwitch
-              lang={lang}
-              year={parts.year}
-              month={parts.month}
-              slug={parts.slug}
-              child={parts.child}
-            />
-          </div>
-        ) : null}
-      </div>
-
       <div
-        className={`${tw.wrap} mt-3 flex flex-wrap items-center gap-x-4 gap-y-2`}
+        className={`${tw.wrap} mt-2 flex flex-wrap items-center justify-start gap-x-4 gap-y-2 text-left font-[family-name:var(--font-mono)] text-[0.75rem] text-[var(--rd-text-3)] min-[45rem]:justify-center`}
       >
+        <span>
+          {date} ·{" "}
+          <Link
+            to="/category/$category/"
+            params={{ category: getSlug(post.category) }}
+            className="text-inherit no-underline hover:text-[var(--rd-text)]"
+          >
+            {post.category}
+          </Link>
+        </span>
+        {showLanguage && parts ? (
+          <LanguageSwitch
+            lang={lang}
+            year={parts.year}
+            month={parts.month}
+            slug={parts.slug}
+            child={parts.child}
+          />
+        ) : null}
         {post.markdown_content && (
           <MarkdownMenuWrapper
             markdownUrl={markdownUrl}

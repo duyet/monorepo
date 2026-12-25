@@ -126,6 +126,11 @@ describe("PostHero", () => {
     expect(title?.className).toContain("1.75rem");
     expect(title?.className).not.toContain("52rem");
     expect(queryByText(/updated/i)).toBeNull();
+    const meta = title?.nextElementSibling;
+    expect(meta?.textContent).toContain("Aug 1, 2026");
+    expect(meta?.textContent).toContain("dev");
+    expect(meta?.textContent).toContain("Subscribe");
+    expect(meta?.className).toContain("min-[45rem]:justify-center");
   });
 
   it("hides the language switch until an English version exists", () => {
