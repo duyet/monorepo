@@ -195,7 +195,7 @@ A chat app where you can use Apple's on-device model, download open models (GGUF
 
 ### AI;DR
 
-It collects AI news from 65 sources every 30 minutes, then publishes one edition in English and Vietnamese on [aidr.today](https://aidr.today). I don't pick the order. A model rates each story, and a [public formula](https://github.com/duyet/aidr/blob/master/apps/web/ALGORITHM.md) mixes that with age, discussion, sources and reader votes. Its model calls go through AnyRouter. The [iPhone app](https://apps.apple.com/us/app/ai-dr-daily-ai-news/id6840882766) works offline and it is free. Home Screen widgets are only in the TestFlight build for now.
+AI news, ranked and published in English and Vietnamese on [aidr.today](https://aidr.today). It took 1.2M requests in ten weeks (Oct 16 to Dec 24, bots included), 800K of them in the last four. Its model calls go through AnyRouter, and the [iPhone app](https://apps.apple.com/us/app/ai-dr-daily-ai-news/id6840882766) is free.
 
 <figure class="ar26-fig is-wide">
 <div class="ar26-demo" data-component="aidr-site">The AI;DR website is at <a href="https://aidr.today">aidr.today</a>.</div>
