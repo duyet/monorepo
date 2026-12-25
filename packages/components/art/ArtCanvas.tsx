@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { type ArtSpec, type ArtWord, baseOf, WORD_ARTS } from "./arts";
+import { type ArtSpec, type ArtWord, baseOf, hashOf, WORD_ARTS } from "./arts";
 import type { Build, Play, RunOptions } from "./live";
 
 type Live = typeof import("./live");
@@ -195,7 +195,56 @@ export function TextArt({
   );
 }
 
-/** The big word that opens a page, always in the same art. */
+/**
+ * Anthropic's headlines are a compact serif, not a billboard. Each letter is
+ * cut from its own picture so the word is a row of art, not one texture.
+ */
+const LETTER =
+  '"Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif';
+
+function LetterArt({ char, art }: { char: string; art: ArtSpec }) {
+  const box = useRef<HTMLSpanElement>(null);
+  const word = useRef<HTMLSpanElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [ready, setReady] = useState(false);
+  useLive(
+    box,
+    canvas,
+    async (live) => {
+      const source = word.current;
+      if (!source) throw new Error("LetterArt is not mounted");
+      const css = getComputedStyle(source);
+      await document.fonts.load(`${css.fontWeight} 32px ${css.fontFamily}`);
+      return (w, h) => live.pixels(art, 2, live.letters(source, 2))(w, h);
+    },
+    { every: 80, onReady: () => setReady(true) },
+    `${char}/${keyOf(art)}`
+  );
+  return (
+    <span
+      ref={box}
+      data-slot="letter-art"
+      className="relative block overflow-hidden font-medium whitespace-nowrap"
+      style={{ fontFamily: LETTER, fontSize: "2rem", lineHeight: 1 }}
+    >
+      <span
+        ref={word}
+        className={cn("block", ready && "text-transparent")}
+        style={ready ? undefined : { color: baseOf(art) }}
+      >
+        {char}
+      </span>
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <canvas
+          ref={canvas}
+          className="block max-w-none [image-rendering:pixelated]"
+        />
+      </span>
+    </span>
+  );
+}
+
+/** The word that opens a page: one generated letter at a time. */
 export function WordArt({
   word,
   className,
@@ -203,9 +252,25 @@ export function WordArt({
   word: ArtWord;
   className?: string;
 }) {
+  const base = WORD_ARTS[word];
   return (
-    <TextArt art={WORD_ARTS[word]} className={className}>
-      {word}
-    </TextArt>
+    <span className={cn("inline-flex items-end gap-[0.12em]", className)}>
+      {Array.from(word).map((char, index) =>
+        char === " " ? (
+          <span key={`${word}-${index}`} className="inline-block w-[0.35em]">
+            {" "}
+          </span>
+        ) : (
+          <LetterArt
+            key={`${word}-${index}`}
+            char={char}
+            art={{
+              ...base,
+              seed: hashOf(`${word}:${char}:${index}`) % 100_000,
+            }}
+          />
+        )
+      )}
+    </span>
   );
 }

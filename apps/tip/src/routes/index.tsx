@@ -15,7 +15,7 @@ function Page() {
           top padding. */}
       <div className="my-auto flex w-full max-w-[640px] flex-col gap-8 sm:gap-10">
         <header>
-          <WordArt word="coffee" className="mb-5" />
+          <WordArt word="coffee" className="mb-3" />
           <h1 className={tw.pageTitle}>Buy me a coffee</h1>
           <p className={tw.lead}>
             If something here helped you, a small tip keeps everything up and

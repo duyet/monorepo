@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ArtCanvas, TextArt } from "../art/ArtCanvas";
+import { ArtCanvas, TextArt, WordArt } from "../art/ArtCanvas";
 import {
   type ArtSpec,
   artAt,
@@ -77,6 +77,23 @@ describe("art choices", () => {
     expect(artFor("/2026/07/anyrouter")).not.toEqual(
       artFor("/2026/08/grok-bot")
     );
+  });
+});
+
+describe("WordArt", () => {
+  it("keeps every letter as text, each in its own picture", () => {
+    const { container } = render(<WordArt word="photos" />);
+    expect(container.textContent).toBe("photos");
+    expect(container.querySelectorAll("canvas")).toHaveLength(6);
+    expect(container.querySelectorAll("[data-slot='letter-art']")).toHaveLength(
+      6
+    );
+  });
+
+  it("leaves a gap for a space instead of a blank letter", () => {
+    const { container } = render(<WordArt word="x algo" />);
+    expect(container.textContent).toBe("x algo");
+    expect(container.querySelectorAll("canvas")).toHaveLength(5);
   });
 });
 

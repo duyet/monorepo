@@ -16,7 +16,7 @@ function Page() {
   return (
     <article className="space-y-16">
       <header className={tw.pageHead}>
-        <WordArt word="x algo" className="mb-5" />
+        <WordArt word="x algo" className="mb-3" />
         <p className={tw.eyebrow}>For You · open-sourced 2026</p>
         <h1 className={tw.pageTitle}>
           X ranks posts by what it thinks you will do next.

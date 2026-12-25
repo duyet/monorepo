@@ -16,7 +16,7 @@ function OverviewHeader({ generatedAt }: { generatedAt: string | null }) {
   return (
     <>
       {/* ---- Header ---- */}
-      <WordArt word="insights" className="mb-5" />
+      <WordArt word="insights" className="mb-3" />
       <Eyebrow>Insights · Last 30 days</Eyebrow>
       <h1 className={`${tw.pageTitle} !mt-3 max-w-[32ch]`}>
         A quiet view of what shipped, what ran, and what was read.

@@ -23,7 +23,7 @@ export function Page() {
         <header className={tw.pageHead}>
           <div className="grid gap-4">
             <div>
-              <WordArt word="ai %" className="mb-5" />
+              <WordArt word="ai %" className="mb-3" />
               <h1 className={tw.pageTitle}>
                 Measuring how much code is written with AI.
               </h1>
