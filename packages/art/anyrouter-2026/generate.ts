@@ -66,7 +66,7 @@ if (!found) throw new Error("The page drew nothing");
 const art = Buffer.from(found[1], "base64");
 
 const cover = await sharp(art)
-  .png({ palette: true, quality: 82, effort: 10, dither: 0 })
+  .png({ palette: true, quality: 68, effort: 10, dither: 0 })
   .toFile(join(MEDIA, "thumbnail-2026.png"));
 
 // Set as the header of the post sets it.
