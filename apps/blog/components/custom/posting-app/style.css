@@ -95,7 +95,7 @@
     & img {
       width: 1.125rem;
       height: 1.125rem;
-      margin: 0;
+      margin: 0 !important;
       border-radius: 0;
     }
   }
