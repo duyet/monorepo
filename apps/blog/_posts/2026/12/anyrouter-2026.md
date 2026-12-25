@@ -194,11 +194,14 @@ A chat app where you can use Apple's on-device model, download open models (GGUF
 
 ### AI;DR
 
-AI news, ranked and published in English and Vietnamese on [aidr.today](https://aidr.today). In the last 30 days Cloudflare counted 592K pageviews and 5M requests, bots included. Its model calls go through AnyRouter, and the [iPhone app](https://apps.apple.com/us/app/ai-dr-daily-ai-news/id6840882766) is free.
+AI news, ranked and published in English and Vietnamese on [aidr.today](https://aidr.today). In the last 30 days Cloudflare counted 592K pageviews and 5M requests, bots included. It runs as a pipeline: collect, deduplicate, score, translate and summarize, then a public [ranking algorithm](https://github.com/duyet/aidr/blob/master/apps/web/ALGORITHM.md) orders the day. The LLM steps run on AnyRouter models. The [iPhone app](https://apps.apple.com/us/app/ai-dr-daily-ai-news/id6840882766) is free.
 
 <figure class="ar26-fig is-wide">
-<div class="ar26-demo" data-component="aidr-site">The AI;DR website is at <a href="https://aidr.today">aidr.today</a>.</div>
-<figcaption><b>Figure 5:</b> A simple version of the AI;DR website, with sample stories.</figcaption>
+<div class="ar26-shot">
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/aidr-web-light.jpg" alt="The AI;DR website at aidr.today: the day's brief with a lead story and four more" width="1520" height="1184" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/aidr-web-dark.jpg" alt="The AI;DR website at aidr.today: the day's brief with a lead story and four more" width="1520" height="1184" loading="lazy" />
+</div>
+<figcaption><b>Figure 5:</b> The daily brief on <a href="https://aidr.today">aidr.today</a>.</figcaption>
 </figure>
 
 <figure class="ar26-fig">

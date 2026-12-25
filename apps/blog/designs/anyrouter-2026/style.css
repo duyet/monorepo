@@ -209,22 +209,10 @@
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26-demo {
   display: grid;
   align-content: center;
-  min-height: 27.5rem;
+  min-height: 30rem;
   border-radius: 12px;
   text-align: center;
   color: var(--reader-muted);
-}
-
-@media (max-width: 639px) {
-  .post-reader[data-design="anyrouter-2026"] .typeset .ar26-demo {
-    min-height: 36.5rem;
-  }
-}
-
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26-demo[data-component="posting-app"] {
-  min-height: 30rem;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26-demo:not(:has(*)) {
