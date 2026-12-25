@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T10:14:03.053Z",
+  "generatedAt": "2026-12-17T11:24:33.514Z",
   "firstDate": "2025-08-02",
   "lastDate": "2026-12-17",
   "sources": [
@@ -19,18 +19,18 @@
     "copilot"
   ],
   "totals": {
-    "input_tokens": 9436704555,
-    "output_tokens": 1163952702,
+    "input_tokens": 9436788398,
+    "output_tokens": 1164041339,
     "cache_creation_tokens": 9804062311,
-    "cache_read_tokens": 361140828527,
-    "total_tokens": 381587859079,
-    "total_cost": 160532.77
+    "cache_read_tokens": 361171530447,
+    "total_tokens": 381618733479,
+    "total_cost": 160533.18
   },
   "source_totals": [
     {
       "source": "Claude Code",
-      "total_tokens": 282792498404,
-      "cost": 129817.53
+      "total_tokens": 282822851156,
+      "cost": 129817.87
     },
     {
       "source": "opencode",
@@ -74,8 +74,8 @@
     },
     {
       "source": "Hermes",
-      "total_tokens": 1030082101,
-      "cost": 208.67
+      "total_tokens": 1030603749,
+      "cost": 208.74
     },
     {
       "source": "devin",
@@ -101,22 +101,22 @@
   "daily": [
     {
       "date": "2026-12-17",
-      "input_tokens": 1280494,
-      "output_tokens": 1731987,
+      "input_tokens": 1364337,
+      "output_tokens": 1820624,
       "cache_creation_tokens": 0,
-      "cache_read_tokens": 717911424,
-      "total_tokens": 720923905,
-      "cost": 9.05,
+      "cache_read_tokens": 748613344,
+      "total_tokens": 751798305,
+      "cost": 9.47,
       "by_source": [
         {
           "source": "Claude Code",
-          "total_tokens": 713769241,
-          "cost": 7.96
+          "total_tokens": 744121993,
+          "cost": 8.31
         },
         {
           "source": "Hermes",
-          "total_tokens": 7154664,
-          "cost": 1.09
+          "total_tokens": 7676312,
+          "cost": 1.16
         }
       ]
     },

@@ -1,8 +1,8 @@
 {
   "name": "Aesthetic",
   "url": "https://aesthetic.duyet.net",
-  "generatedAt": "2026-12-23T15:21:58.469Z",
-  "count": 278,
+  "generatedAt": "2026-12-24T11:17:58.612Z",
+  "count": 283,
   "note": "Every image keeps its source, creator and license. Credit the creator and keep the license when reusing an image.",
   "images": [
     {
@@ -7820,6 +7820,44 @@
       "thumb": "https://aesthetic.duyet.net/p/waves-midjourney-9-3-4-acb138-thumb.webp"
     },
     {
+      "id": "unseenai-photo-2-48fba7",
+      "title": "@unseenai · photo 2",
+      "description": "Glowing spiral vortex above a red field with a tiny figure.",
+      "tags": [
+        "rose",
+        "teal",
+        "x"
+      ],
+      "palette": [
+        "#2c2f2c",
+        "#4f362c",
+        "#303946",
+        "#6e3a2f",
+        "#4a4f54"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 60,
+      "rating": {
+        "score": 60,
+        "resolution": 96,
+        "sharpness": 78,
+        "color": 37,
+        "vintage": 26,
+        "pattern": 85
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2136027157008658703",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-24T11:17:53.788Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-2-48fba7.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-2-48fba7-thumb.webp"
+    },
+    {
       "id": "https-t-co-26umiqtof8-7-7-0979c7",
       "title": "https://t.co/26UMiqtoF8 (7/7)",
       "description": "Car parked under a pink cloud between dark trees.",
@@ -8718,6 +8756,42 @@
       "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-2-770d9a-thumb.webp"
     },
     {
+      "id": "unseenai-photo-3-0996a5",
+      "title": "@unseenai · photo 3",
+      "description": "Tall dark stone columns with light pouring between them.",
+      "tags": [
+        "x"
+      ],
+      "palette": [
+        "#2d322c",
+        "#6a7476",
+        "#8a8f8f",
+        "#78858a",
+        "#495356"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 57,
+      "rating": {
+        "score": 57,
+        "resolution": 96,
+        "sharpness": 100,
+        "color": 14,
+        "vintage": 22,
+        "pattern": 76
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2136027157008658703",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-24T11:17:54.905Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-3-0996a5.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-3-0996a5-thumb.webp"
+    },
+    {
       "id": "i-am-lost-midjourney-9-3-4-c80255",
       "title": "I am lost Midjourney 9 (3/4)",
       "description": "Dreamlike floating island with a glowing city on top, surrounded by clouds and starry water.",
@@ -9322,6 +9396,43 @@
       "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-6-9300aa-thumb.webp"
     },
     {
+      "id": "unseenai-photo-1-d1e60a",
+      "title": "@unseenai · photo 1",
+      "description": "Figure on a green hill beneath a glowing iridescent cloud.",
+      "tags": [
+        "sage",
+        "x"
+      ],
+      "palette": [
+        "#303228",
+        "#1a1d1c",
+        "#25281e",
+        "#4b4c31",
+        "#1e211c"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 54,
+      "rating": {
+        "score": 54,
+        "resolution": 96,
+        "sharpness": 75,
+        "color": 17,
+        "vintage": 24,
+        "pattern": 81
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2136027157008658703",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-24T11:17:52.573Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-1-d1e60a.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-1-d1e60a-thumb.webp"
+    },
+    {
       "id": "tile-e74f9e",
       "title": "Tile",
       "description": "Square tile with a black scrollwork medallion framed by dots and a patterned border.",
@@ -9809,6 +9920,43 @@
       "thumb": "https://aesthetic.duyet.net/p/a-memory-4-4-b26da0-thumb.webp"
     },
     {
+      "id": "unseenai-photo-4-67fc75",
+      "title": "@unseenai · photo 4",
+      "description": "Tiny figure beside a tall waterfall in a dark blue canyon.",
+      "tags": [
+        "teal",
+        "x"
+      ],
+      "palette": [
+        "#112533",
+        "#0f1a26",
+        "#09131c",
+        "#1b3247",
+        "#253a4c"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 51,
+      "rating": {
+        "score": 51,
+        "resolution": 96,
+        "sharpness": 46,
+        "color": 27,
+        "vintage": 28,
+        "pattern": 75
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2136027157008658703",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-24T11:17:56.154Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-4-67fc75.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-4-67fc75-thumb.webp"
+    },
+    {
       "id": "4-4-3663d2",
       "title": "波の光は、冷たくて温かくなるよう描いています (4/4)",
       "description": "Silver water with a bright path of reflected sun.",
@@ -9994,6 +10142,44 @@
       "collectedAt": "2026-12-21T16:23:27.585Z",
       "image": "https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-1a6d3a.webp",
       "thumb": "https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-1a6d3a-thumb.webp"
+    },
+    {
+      "id": "unseenai-photo-5-54b0b3",
+      "title": "@unseenai · photo 5",
+      "description": "Dark green forest canopy lit by streaks of light and stars.",
+      "tags": [
+        "emerald",
+        "sage",
+        "x"
+      ],
+      "palette": [
+        "#2a302d",
+        "#485436",
+        "#394634",
+        "#48554b",
+        "#57674d"
+      ],
+      "width": 1146,
+      "height": 2047,
+      "score": 49,
+      "rating": {
+        "score": 49,
+        "resolution": 96,
+        "sharpness": 61,
+        "color": 19,
+        "vintage": 16,
+        "pattern": 74
+      },
+      "source": {
+        "kind": "x",
+        "name": "X · @unseenai",
+        "url": "https://x.com/unseenai/status/2136027157008658703",
+        "creator": "unseen",
+        "license": "© the author"
+      },
+      "collectedAt": "2026-12-24T11:17:57.519Z",
+      "image": "https://aesthetic.duyet.net/p/unseenai-photo-5-54b0b3.webp",
+      "thumb": "https://aesthetic.duyet.net/p/unseenai-photo-5-54b0b3-thumb.webp"
     },
     {
       "id": "paisley-fabric-7d071f",

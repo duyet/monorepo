@@ -1,6 +1,6 @@
 # Aesthetic - full catalog
 
-278 images from https://aesthetic.duyet.net. Each section has a description, tags, palette, size, score, source and download links.
+283 images from https://aesthetic.duyet.net. Each section has a description, tags, palette, size, score, source and download links.
 
 ## Intricate vintage textile pattern
 
@@ -3083,6 +3083,21 @@
 - image: https://aesthetic.duyet.net/p/waves-midjourney-9-3-4-acb138.webp
 - thumbnail: https://aesthetic.duyet.net/p/waves-midjourney-9-3-4-acb138-thumb.webp
 
+## @unseenai · photo 2
+
+- id: `unseenai-photo-2-48fba7`
+- description: Glowing spiral vortex above a red field with a tiny figure.
+- tags: rose, teal, x
+- palette: #2c2f2c, #4f362c, #303946, #6e3a2f, #4a4f54
+- size: 1146 x 2047
+- score: 60/100 (resolution 96, sharpness 78, color 37, vintage 26, pattern 85)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2136027157008658703
+- image: https://aesthetic.duyet.net/p/unseenai-photo-2-48fba7.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-2-48fba7-thumb.webp
+
 ## https://t.co/26UMiqtoF8 (7/7)
 
 - id: `https-t-co-26umiqtof8-7-7-0979c7`
@@ -3442,6 +3457,21 @@
 - image: https://aesthetic.duyet.net/p/unseenai-photo-2-770d9a.webp
 - thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-2-770d9a-thumb.webp
 
+## @unseenai · photo 3
+
+- id: `unseenai-photo-3-0996a5`
+- description: Tall dark stone columns with light pouring between them.
+- tags: x
+- palette: #2d322c, #6a7476, #8a8f8f, #78858a, #495356
+- size: 1146 x 2047
+- score: 57/100 (resolution 96, sharpness 100, color 14, vintage 22, pattern 76)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2136027157008658703
+- image: https://aesthetic.duyet.net/p/unseenai-photo-3-0996a5.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-3-0996a5-thumb.webp
+
 ## I am lost Midjourney 9 (3/4)
 
 - id: `i-am-lost-midjourney-9-3-4-c80255`
@@ -3682,6 +3712,21 @@
 - image: https://aesthetic.duyet.net/p/unseenai-photo-6-9300aa.webp
 - thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-6-9300aa-thumb.webp
 
+## @unseenai · photo 1
+
+- id: `unseenai-photo-1-d1e60a`
+- description: Figure on a green hill beneath a glowing iridescent cloud.
+- tags: sage, x
+- palette: #303228, #1a1d1c, #25281e, #4b4c31, #1e211c
+- size: 1146 x 2047
+- score: 54/100 (resolution 96, sharpness 75, color 17, vintage 24, pattern 81)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2136027157008658703
+- image: https://aesthetic.duyet.net/p/unseenai-photo-1-d1e60a.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-1-d1e60a-thumb.webp
+
 ## Tile
 
 - id: `tile-e74f9e`
@@ -3877,6 +3922,21 @@
 - image: https://aesthetic.duyet.net/p/a-memory-4-4-b26da0.webp
 - thumbnail: https://aesthetic.duyet.net/p/a-memory-4-4-b26da0-thumb.webp
 
+## @unseenai · photo 4
+
+- id: `unseenai-photo-4-67fc75`
+- description: Tiny figure beside a tall waterfall in a dark blue canyon.
+- tags: teal, x
+- palette: #112533, #0f1a26, #09131c, #1b3247, #253a4c
+- size: 1146 x 2047
+- score: 51/100 (resolution 96, sharpness 46, color 27, vintage 28, pattern 75)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2136027157008658703
+- image: https://aesthetic.duyet.net/p/unseenai-photo-4-67fc75.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-4-67fc75-thumb.webp
+
 ## 波の光は、冷たくて温かくなるよう描いています (4/4)
 
 - id: `4-4-3663d2`
@@ -3951,6 +4011,21 @@
 - source URL: https://x.com/unseenai/status/2135035970839892456
 - image: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-1a6d3a.webp
 - thumbnail: https://aesthetic.duyet.net/p/survivor-who-controls-his-negative-thoug-1a6d3a-thumb.webp
+
+## @unseenai · photo 5
+
+- id: `unseenai-photo-5-54b0b3`
+- description: Dark green forest canopy lit by streaks of light and stars.
+- tags: emerald, sage, x
+- palette: #2a302d, #485436, #394634, #48554b, #57674d
+- size: 1146 x 2047
+- score: 49/100 (resolution 96, sharpness 61, color 19, vintage 16, pattern 74)
+- source: X · @unseenai
+- creator: unseen
+- license: © the author
+- source URL: https://x.com/unseenai/status/2136027157008658703
+- image: https://aesthetic.duyet.net/p/unseenai-photo-5-54b0b3.webp
+- thumbnail: https://aesthetic.duyet.net/p/unseenai-photo-5-54b0b3-thumb.webp
 
 ## Paisley Fabric
 
