@@ -53,6 +53,14 @@ const CODE_ASPECTS = [
 
 /** One code drawing every few images, so the mixed view stays mostly photos. */
 const CODE_EVERY = 4;
+const BLUE_POST = "https://x.com/unseenai/status/2136472366972612867";
+const BLUE_PALETTE = {
+  back: "#1d4e9a",
+  colors: ["#0b1c4e", "#f08a4a", "#f6d27a"],
+  speck: "#070d18",
+};
+/** One code drawing for each photo in that post. */
+const BLUE_TAKES = 8;
 const ANTHROPIC_EVERY = 6;
 /** Distinct Anthropic mixes per pulled palette. */
 const ANTHROPIC_TAKES = 3;
@@ -87,8 +95,7 @@ interface CodeEntry {
 type Entry = { kind: "image"; pattern: Pattern; index: number } | CodeEntry;
 
 type OpenState =
-  | { kind: "photo"; index: number }
-  | { kind: "code"; entry: CodeEntry };
+  { kind: "photo"; index: number } | { kind: "code"; entry: CodeEntry };
 
 function twinOf(id: string): TwinRef | null {
   const twin = twins[id];
@@ -207,8 +214,43 @@ function anthropicEntry(item: AnthropicItem, key: string, salt = 0): CodeEntry {
   };
 }
 
+function blueEntry(index: number): CodeEntry {
+  const seed = 1100 + index * 17;
+  const layers: ArtLayer[] = [
+    {
+      family: "grain",
+      variant: "blue",
+      palette: BLUE_PALETTE,
+      seed,
+      blend: "normal",
+      opacity: 1,
+    },
+  ];
+  return withMeaning({
+    kind: "code",
+    key: `blue-${index}`,
+    id: `blue-${index}`,
+    title: "Blue",
+    label: "Blue",
+    seed,
+    aspect: "aspect-[1/2]",
+    layers,
+    animate: true,
+    colors: [...BLUE_PALETTE.colors, BLUE_PALETTE.back],
+    twin: { pattern: "grain", variant: "blue", seed },
+    sourceUrl: BLUE_POST,
+    sourceName: "unseen",
+    captionHref: BLUE_POST,
+  });
+}
+
 function buildEntries(filter: Filter, patterns: Pattern[]): Entry[] {
   const mixed: Entry[] = [];
+  if (filter !== "original") {
+    for (let index = 0; index < BLUE_TAKES; index++) {
+      mixed.push(blueEntry(index));
+    }
+  }
   if (filter === "code") {
     for (const item of anthropic) {
       for (let salt = 0; salt < ANTHROPIC_TAKES; salt++) {

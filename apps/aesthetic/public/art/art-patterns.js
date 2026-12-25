@@ -317,6 +317,54 @@ const FIELDS = {
   strata: { columns: true, make: (r, n, A) => { const E = [0]; while (E[E.length - 1] < 1.3) E.push(E[E.length - 1] + 0.09 + r() * 0.17); const o = r() * 40, T = E.map(() => [r() * 0.55, 0.35 + r() * 0.6, r() < 0.5]); return (t) => (x) => { const e = E.map((q, i) => q - 0.1 + 0.05 * n(x * 1.2 + o, i * 0.7, t * 0.05) + 0.012 * n(x * 7, i)); return (y) => { let i = 1; while (i < e.length - 1 && y > e[i]) i++; const u = clamp((y - e[i - 1]) / (e[i] - e[i - 1])), [a, d, up] = T[i]; return clamp(a + d * (up ? u : 1 - u) ** 1.6) } } } },
   bloom: { coarse: 6, make: (r, n, A) => { const B = Array.from({ length: 5 }, (_, i) => ({ x: r() * A, y: r(), q: 0.26 + r() * 0.3, v: i % 2 ? 0.9 : -0.75, p: r() * TAU })); return (t) => { const C = B.map((b) => [b.x + 0.1 * cos(t * 0.09 + b.p), b.y + 0.09 * sin(t * 0.11 + b.p), b.q * b.q, b.v]); return (x, y) => { let s = 0.52 + 0.1 * n(x * 1.6, y * 1.6, t * 0.04); for (const [u, v, q, k] of C) s += k * 0.62 * Math.exp((-(x - u) * (x - u) - (y - v) * (y - v)) / q); return s } } } },
 }
+/* A grainy blue field in the shape of the unseen gradients: a warm pool, a starred horizon, or one star over dunes. */
+function starFlare(ctx, x, y, arm, core) {
+  ctx.save(); ctx.globalCompositeOperation = "lighter";
+  const g = ctx.createRadialGradient(x, y, 0, x, y, arm);
+  g.addColorStop(0, "rgba(255,255,255,0.95)"); g.addColorStop(0.18, "rgba(210,228,255,0.35)"); g.addColorStop(1, "rgba(210,228,255,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, arm, core, 0, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(x, y, core, arm, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, core * 1.3, 0, TAU); ctx.fill(); ctx.restore();
+}
+function blueField(env) {
+  const { w, h, seed, pal } = env, r = rng(seed), kind = floor(r() * 3);
+  const deep = (pal.colors && pal.colors[0]) || "#0b1c4e", mid = pal.back || "#1d4e9a", warm = (pal.colors && pal.colors[1]) || "#f08a4a", hot = (pal.colors && pal.colors[2]) || "#f6d27a";
+  const dust = film(env, vignette(0.32, 0.5, 0.58), 1.25);
+  const stars = Array.from({ length: kind === 0 ? 0 : kind === 2 ? 1 : 7 + floor(r() * 7) }, () => ({ x: 0.08 + r() * 0.84, y: kind === 2 ? 0.16 + r() * 0.08 : r() * 0.48, s: 0.45 + r() * 1.5, bright: r() < 0.28 }));
+  const blob = { x: 0.42 + r() * 0.4, y: 0.48 + r() * 0.28 }, horizon = 0.52 + r() * 0.1;
+  return (ctx, t) => {
+    const sky = ctx.createLinearGradient(0, 0, w * 0.2, h);
+    sky.addColorStop(0, deep); sky.addColorStop(0.45, mid); sky.addColorStop(1, mix(deep, "#061018", 0.55));
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+    ctx.save(); ctx.globalCompositeOperation = "screen";
+    if (kind === 0) {
+      const u = w * blob.x, v = h * (blob.y + 0.015 * sin(t * 0.12)), R = max(w, h) * 0.62;
+      const g = ctx.createRadialGradient(u, v, R * 0.02, u, v, R);
+      g.addColorStop(0, hot); g.addColorStop(0.18, warm); g.addColorStop(0.48, mix(warm, mid, 0.55)); g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      const cool = ctx.createRadialGradient(w * 0.12, h * 0.08, 0, w * 0.2, h * 0.16, max(w, h) * 0.75);
+      cool.addColorStop(0, mix(mid, "#9fd0ff", 0.55)); cool.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = cool; ctx.fillRect(0, 0, w, h);
+    } else if (kind === 1) {
+      const y0 = h * (horizon + 0.012 * sin(t * 0.1));
+      const g = ctx.createLinearGradient(0, y0 - h * 0.16, 0, y0 + h * 0.1);
+      g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.4, mix("#7dffc3", warm, 0.35)); g.addColorStop(0.62, warm); g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-10, y0 + h * 0.05); ctx.quadraticCurveTo(w * 0.32, y0 - h * 0.2, w + 10, y0 - h * 0.02); ctx.lineTo(w + 10, y0 + h * 0.14); ctx.quadraticCurveTo(w * 0.4, y0 + h * 0.02, -10, y0 + h * 0.16); ctx.closePath(); ctx.fill();
+      ctx.globalAlpha = 0.4; ctx.translate(0, y0 + h * 0.16); ctx.scale(1, -0.55); ctx.fill();
+      ctx.globalAlpha = 1;
+      for (const s of stars) { const tw = 0.7 + 0.3 * sin(t * 0.7 + s.x * 14); starFlare(ctx, s.x * w, s.y * h, (s.bright ? 16 : 6) * s.s * tw, (s.bright ? 1.5 : 0.6) * s.s) }
+    } else {
+      for (let i = 0; i < 4; i++) {
+        const y = h * (0.46 + i * 0.11);
+        ctx.beginPath(); ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 6) { const n = sin(x * 0.004 + i * 1.7 + t * 0.04) * h * 0.028 + sin(x * 0.015 + i) * h * 0.01; ctx.lineTo(x, y + n) }
+        ctx.lineTo(w, h); ctx.closePath(); ctx.fillStyle = mix(mid, "#d7ecff", 0.12 + i * 0.1); ctx.fill();
+        if (i === 1) { ctx.strokeStyle = mix(hot, "#fff", 0.4); ctx.lineWidth = 1.6; ctx.stroke() }
+      }
+      starFlare(ctx, w * (0.42 + (seed % 17) / 80), h * 0.2, 20, 1.7);
+    }
+    ctx.restore(); dust(ctx);
+  };
+}
 const gradient = (kind) => (env) => {
   const { w, h, seed, pal } = env, F = FIELDS[kind], s = max(1, sqrt((w * h) / 4.2e5)), W = ceil(w / s), H = ceil(h / s), r = rng(seed), A = w / h, field = F.make(r, noise(seed + 1), A), c = env.canvas(W, H), x = c.getContext("2d"), d = x.createImageData(W, H), px = new Uint32Array(d.data.buffer), G = new Float32Array(W * H), V = new Float32Array(W * H), q = rng(seed + 5)
   for (let i = 0; i < G.length; i++) G[i] = q() + q() - 1
@@ -1194,13 +1242,15 @@ export const PATTERNS = {
     dunes: { name: "Dunes", make: gradient("dunes"), note: "Ridges, each lit along its crest." },
     curtain: { name: "Curtain", make: gradient("curtain"), note: "Upright folds that open and close." },
     strata: { name: "Strata", make: gradient("strata"), note: "Uneven layers, each with its own fade." },
-    bloom: { name: "Bloom", make: gradient("bloom"), note: "Soft pools of light and dark that drift past each other." } }, palettes: {
+    bloom: { name: "Bloom", make: gradient("bloom"), note: "Soft pools of light and dark that drift past each other." },
+    blue: { name: "Blue", make: blueField, note: "A grainy blue field: a warm pool, a starred horizon, or one star over dunes." } }, palettes: {
     Ember: { back: "#fdf3ec", colors: ["#b8492a", "#c65a2f", "#e9a65a"] },
     Tide: { back: "#eef3f6", colors: ["#1f4b6e", "#4c86ad", "#a9cbd8"] },
     Fern: { back: "#f3f4e8", colors: ["#2f5a3c", "#7a9a52", "#d3cf86"] },
     Dusk: { back: "#f8ede9", colors: ["#5a3358", "#a9577a", "#eaa88c"] },
     Coal: { back: "#f0c987", colors: ["#1c1412", "#5b2116", "#c4522b"] },
-    Lagoon: { back: "#f6e7c4", colors: ["#123c43", "#2f7f78", "#e38a4f"] } } },
+    Lagoon: { back: "#f6e7c4", colors: ["#123c43", "#2f7f78", "#e38a4f"] },
+    Blue: { back: "#1d4e9a", colors: ["#0b1c4e", "#f08a4a", "#f6d27a"], speck: "#070d18" } } },
   collage: { name: "Collage", still: 3, variants: {
     bench: { name: "Lab bench", make: collage("columns", ["rings", "plot", "board", "rays"]), note: "A switchboard, graph paper and two sets of ripples." },
     loom: { name: "Loom", make: collage("bands", ["weave", "warp", "punch", "spool"]), note: "Woven cloth, threads, punched cards and spools." },

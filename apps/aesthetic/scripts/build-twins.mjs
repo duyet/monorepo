@@ -28,9 +28,16 @@ const GRAPHIC = [
   "dial",
 ];
 
-const hex = (value) => [1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16));
+const hex = (value) =>
+  [1, 3, 5].map((i) => parseInt(value.slice(i, i + 2), 16));
 const toHex = (rgb) =>
-  `#${rgb.map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, "0")).join("")}`;
+  `#${rgb
+    .map((v) =>
+      Math.round(Math.min(255, Math.max(0, v)))
+        .toString(16)
+        .padStart(2, "0")
+    )
+    .join("")}`;
 const lum = (value) => {
   const [r, g, b] = hex(value);
   return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
@@ -59,7 +66,12 @@ function paletteFor(family, colors) {
   const flat = [m0, m1, m2, l0];
   switch (family) {
     case "cells":
-      return { tissue: [ink, d0, m0, m2, paper], wall: m2, stain: ink, spot: accent };
+      return {
+        tissue: [ink, d0, m0, m2, paper],
+        wall: m2,
+        stain: ink,
+        spot: accent,
+      };
     case "dial":
       return { left: paper, right: m2, ink, face: paper, accent };
     case "grain":
@@ -83,7 +95,8 @@ function paletteColors(palette) {
   const out = [];
   const walk = (value) => {
     if (typeof value === "string" && value.startsWith("#")) out.push(value);
-    else if (value && typeof value === "object") Object.values(value).forEach(walk);
+    else if (value && typeof value === "object")
+      Object.values(value).forEach(walk);
   };
   walk(palette);
   return out;
@@ -108,10 +121,21 @@ let total = 0;
 const rows = [];
 for (const pattern of patterns) {
   const h = hash(pattern.id);
+  if (String(pattern.source?.url ?? "").includes("2136472366972612867")) {
+    twins[pattern.id] = spec("grain", "blue", h % 100000, {
+      back: "#1d4e9a",
+      colors: ["#0b1c4e", "#f08a4a", "#f6d27a"],
+      speck: "#070d18",
+    });
+    families.grain = (families.grain ?? 0) + 1;
+    continue;
+  }
   const pool = pattern.rating.pattern >= 50 ? GRAPHIC : PHOTO;
   const family = pool[h % pool.length];
   const entry = PATTERNS[family];
-  const variants = Object.keys(entry.variants);
+  const variants = Object.keys(entry.variants).filter(
+    (name) => name !== "blue"
+  );
   const variant = variants[(h >>> 8) % variants.length];
   const palette = paletteFor(family, pattern.palette);
   const twin = spec(family, variant, h % 100000, palette);

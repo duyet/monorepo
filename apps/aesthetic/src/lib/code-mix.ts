@@ -245,6 +245,10 @@ const VARIANT_ABOUT: Record<string, { tag: string; about: string }> = {
     tag: "bloom",
     about: "soft pools of light drifting past each other",
   },
+  "grain/blue": {
+    tag: "blue",
+    about: "a grainy blue field, a warm pool or a starred horizon",
+  },
   "collage/bench": { tag: "bench", about: "a lab bench of graphs and ripples" },
   "collage/loom": { tag: "loom", about: "cloth, threads, and punched cards" },
   "collage/weather": {

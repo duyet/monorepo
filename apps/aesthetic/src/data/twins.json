@@ -3426,6 +3426,20 @@
       ]
     }
   },
+  "dear-subscribers-just-uploaded-these-blu-9d77a1": {
+    "pattern": "grain",
+    "variant": "blue",
+    "seed": 63637,
+    "palette": {
+      "back": "#1d4e9a",
+      "colors": [
+        "#0b1c4e",
+        "#f08a4a",
+        "#f6d27a"
+      ],
+      "speck": "#070d18"
+    }
+  },
   "vintage-wallpaper-i-free2use-tex-f80236": {
     "pattern": "curve",
     "variant": "epicycle",
@@ -3542,6 +3556,24 @@
         "#90958e",
         "#b0a996",
         "#cab394"
+      ]
+    }
+  },
+  "unseenai-photo-2-48fba7": {
+    "pattern": "tiling",
+    "variant": "truchet",
+    "seed": 24296,
+    "palette": {
+      "paper": "#acafb1",
+      "ink": "#2c2f2c",
+      "accent": "#4f362c",
+      "soft": "#6e3a2f",
+      "sea": "#4f362c",
+      "flat": [
+        "#303946",
+        "#4f362c",
+        "#6e3a2f",
+        "#4a4f54"
       ]
     }
   },
@@ -3962,6 +3994,38 @@
       ]
     }
   },
+  "unseenai-photo-3-0996a5": {
+    "pattern": "press",
+    "variant": "stipple",
+    "seed": 68475,
+    "palette": {
+      "paper": "#acb0b0",
+      "ink": "#2d322c",
+      "accent": "#6a7476",
+      "soft": "#78858a",
+      "sea": "#6a7476",
+      "flat": [
+        "#495356",
+        "#6a7476",
+        "#78858a",
+        "#8a8f8f"
+      ]
+    }
+  },
+  "dear-subscribers-just-uploaded-these-blu-70bb18": {
+    "pattern": "grain",
+    "variant": "blue",
+    "seed": 29310,
+    "palette": {
+      "back": "#1d4e9a",
+      "colors": [
+        "#0b1c4e",
+        "#f08a4a",
+        "#f6d27a"
+      ],
+      "speck": "#070d18"
+    }
+  },
   "i-am-lost-midjourney-9-3-4-c80255": {
     "pattern": "collage",
     "variant": "garden",
@@ -4046,6 +4110,20 @@
       "ink": "#162e1d",
       "face": "#dbcaba",
       "accent": "#174b2f"
+    }
+  },
+  "dear-subscribers-just-uploaded-these-blu-5c38a2": {
+    "pattern": "grain",
+    "variant": "blue",
+    "seed": 38264,
+    "palette": {
+      "back": "#1d4e9a",
+      "colors": [
+        "#0b1c4e",
+        "#f08a4a",
+        "#f6d27a"
+      ],
+      "speck": "#070d18"
     }
   },
   "tile-f00056": {
@@ -4149,6 +4227,20 @@
       ]
     }
   },
+  "dear-subscribers-just-uploaded-these-blu-9cdfc7": {
+    "pattern": "grain",
+    "variant": "blue",
+    "seed": 85728,
+    "palette": {
+      "back": "#1d4e9a",
+      "colors": [
+        "#0b1c4e",
+        "#f08a4a",
+        "#f6d27a"
+      ],
+      "speck": "#070d18"
+    }
+  },
   "with-you-2-4-77707a": {
     "pattern": "cells",
     "variant": "tissue",
@@ -4239,6 +4331,40 @@
       ]
     }
   },
+  "unseenai-photo-1-d1e60a": {
+    "pattern": "collage",
+    "variant": "bench",
+    "seed": 28004,
+    "palette": {
+      "flat": [
+        "#1e211c",
+        "#25281e",
+        "#303228",
+        "#4b4c31",
+        "#1a1d1c"
+      ],
+      "dark": "#1a1d1c",
+      "graph": "#b0b0a4",
+      "stone": "#303228",
+      "shell": "#b0b0a4",
+      "ink": "#1a1d1c",
+      "accent": "#25281e"
+    }
+  },
+  "dear-subscribers-just-uploaded-these-blu-65254f": {
+    "pattern": "grain",
+    "variant": "blue",
+    "seed": 58902,
+    "palette": {
+      "back": "#1d4e9a",
+      "colors": [
+        "#0b1c4e",
+        "#f08a4a",
+        "#f6d27a"
+      ],
+      "speck": "#070d18"
+    }
+  },
   "tile-e74f9e": {
     "pattern": "horizon",
     "variant": "moon",
@@ -4291,6 +4417,20 @@
         "#524f48",
         "#e3d9c8"
       ]
+    }
+  },
+  "dear-subscribers-just-uploaded-these-blu-7da8ed": {
+    "pattern": "grain",
+    "variant": "blue",
+    "seed": 45171,
+    "palette": {
+      "back": "#1d4e9a",
+      "colors": [
+        "#0b1c4e",
+        "#f08a4a",
+        "#f6d27a"
+      ],
+      "speck": "#070d18"
     }
   },
   "the-unaccounted-for-midjourney-v9-4-9-c89ba2": {
@@ -4410,6 +4550,20 @@
       "accent": "#1a2436"
     }
   },
+  "dear-subscribers-just-uploaded-these-blu-45bef3": {
+    "pattern": "grain",
+    "variant": "blue",
+    "seed": 51757,
+    "palette": {
+      "back": "#1d4e9a",
+      "colors": [
+        "#0b1c4e",
+        "#f08a4a",
+        "#f6d27a"
+      ],
+      "speck": "#070d18"
+    }
+  },
   "i-am-lost-midjourney-9-2-4-f2a037": {
     "pattern": "growth",
     "variant": "herbarium",
@@ -4461,6 +4615,24 @@
         "#2d261a",
         "#2f2d23",
         "#f8f6f2"
+      ]
+    }
+  },
+  "unseenai-photo-4-67fc75": {
+    "pattern": "atelier",
+    "variant": "astrolabe",
+    "seed": 6382,
+    "palette": {
+      "paper": "#afb7be",
+      "ink": "#09131c",
+      "accent": "#112533",
+      "soft": "#1b3247",
+      "sea": "#112533",
+      "flat": [
+        "#0f1a26",
+        "#112533",
+        "#1b3247",
+        "#253a4c"
       ]
     }
   },
@@ -4544,6 +4716,24 @@
       "wall": "#1b241a",
       "stain": "#171c18",
       "spot": "#162230"
+    }
+  },
+  "unseenai-photo-5-54b0b3": {
+    "pattern": "press",
+    "variant": "dither",
+    "seed": 55099,
+    "palette": {
+      "paper": "#a5aea0",
+      "ink": "#2a302d",
+      "accent": "#485436",
+      "soft": "#48554b",
+      "sea": "#485436",
+      "flat": [
+        "#394634",
+        "#485436",
+        "#48554b",
+        "#57674d"
+      ]
     }
   },
   "paisley-fabric-7d071f": {
