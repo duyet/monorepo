@@ -102,9 +102,13 @@ export const CARDS: Card[] = [
     ],
   },
   {
-    tab: "Proof",
-    title: "Ask for proof, on a feature branch",
+    tab: "Challenge",
+    title: "Challenge Claude",
     source: "https://x.com/bcherny/status/2017742752566632544",
-    prompts: ["Prove this works. Compare how main and this branch behave."],
+    prompts: [
+      "Grill me on these changes and don't make a PR until I pass your test.",
+      "Prove to me this works.",
+    ],
+    note: "For the second one, have it compare how main and your branch behave.",
   },
 ];
