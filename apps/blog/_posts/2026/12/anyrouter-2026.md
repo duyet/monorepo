@@ -90,9 +90,7 @@ People keep asking me how to build coding agents, or how to use them better. The
 
 Treat your agent like the software engineer you used to be. Give it a machine of its own, isolated but with full permissions, and every tool it needs: git, your infra like Cloudflare, a browser, email, everything. Then iterate.
 
-When it goes wrong, the problem is usually the prompt. The models are smart, but they can't read your mind, and often you are not sure what you want either. So give the agent a way to verify its work, and write what you expect into a verification skill.
-
-[`/pstack:in-your-own-words`](https://github.com/cursor/plugins/tree/main/pstack/skills/in-your-own-words) helps too. The agent tells you back what it understood instead of assuming, so you can correct it before it starts.
+When it goes wrong, the problem is usually the prompt. The models are smart, but they can't read your mind, and often you are not sure what you want either. So give the agent a way to verify its work, and write what you expect into a verification skill. [`/pstack:in-your-own-words`](https://github.com/cursor/plugins/tree/main/pstack/skills/in-your-own-words) helps too. The agent tells you back what it understood instead of assuming, so you can correct it before it starts.
 
 Agents do the long-running work: look for what is broken or missing, ship releases, write blog posts and announce them. Now AnyRouter builds itself with the `anyr` CLI and its own model.
 
