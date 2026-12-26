@@ -1223,7 +1223,7 @@
   .typeset
   .ar26-phones.is-mixed
   > :is(.ar26-shot-light, .ar26-shot-dark) {
-  width: 13rem;
+  width: 10rem;
 }
 
 /* Wide screens: every picture the same height, so each takes room by its own
