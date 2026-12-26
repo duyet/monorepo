@@ -92,11 +92,6 @@ When it goes wrong, the problem is usually the prompt. The models are smart, but
 
 Agents do the long-running work: look for what is broken or missing, ship releases, write blog posts and announce them. Now AnyRouter builds itself with the `anyr` CLI and its own model.
 
-<figure class="ar26-fig is-wide">
-<div data-component="agent-loop">A timeline of one loop.</div>
-<figcaption><b>Figure 3:</b> One turn of the loop. A support email and a new model become GitHub issues, agents pick them up, and a failed smoke test sends the work back. The timings are illustrative, not a real log.</figcaption>
-</figure>
-
 Some tips that work for me:
 
 - **One master agent.** Talk to it and let child agents do the work ([how I use Herdr](/2026/10/herdr/), now Rex). Give it a [goal and a loop](/2026/06/goal-and-loop/), not step by step instructions.
@@ -140,7 +135,7 @@ And for my own input, I email a bot, or I talk to Hermes agents, Claude Duet, Re
 <div class="ar26d-box is-auto is-runtime"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />Runtime issue tracker</b><div class="ar26d-items"><span>error spikes</span></div></div>
 </div>
 </div>
-<figcaption><b>Figure 4:</b> What comes in goes to the agents, which post, use AnyRouter MCP and the CLI, and deploy. A failed smoke test, or an error that AnyRouter catches while running, goes back to GitHub issues.</figcaption>
+<figcaption><b>Figure 3:</b> What comes in goes to the agents, which post, use AnyRouter MCP and the CLI, and deploy. A failed smoke test, or an error that AnyRouter catches while running, goes back to GitHub issues.</figcaption>
 </figure>
 
 ## Mistakes
@@ -164,7 +159,7 @@ A chat app where you can use Apple's on-device model, download open models (GGUF
   <img src="/media/2026/12/anyrouter-2026/anyrouter-ios-apps.webp" alt="AnyRouter for iOS, the apps list" width="660" height="1434" loading="lazy" />
 </div>
 <div data-component="slider-nav"></div>
-<figcaption><b>Figure 5:</b> AnyRouter for iOS: the start screen, a conversation, the local models and the apps.<span class="ar26-swipe"> Swipe for more.</span></figcaption>
+<figcaption><b>Figure 4:</b> AnyRouter for iOS: the start screen, a conversation, the local models and the apps.<span class="ar26-swipe"> Swipe for more.</span></figcaption>
 </figure>
 
 ### AI;DR
@@ -183,5 +178,5 @@ AI news, ranked and published in English and Vietnamese on [aidr.today](https://
   <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/aidr-design-settings-dark.webp" alt="AI;DR for iPhone design mockup, the AI answers page in Settings" width="720" height="1559" loading="lazy" />
 </div>
 <div data-component="slider-nav"></div>
-<figcaption><b>Figure 6:</b> <a href="https://aidr.today">aidr.today</a>: the daily brief in English and the ranked list in Vietnamese. Then AI;DR on iPhone: the lock screen with iOS summaries, reading offline, and the AI answers settings (<a href="https://anyrouter.dev/a/uieyDNakQDk6tbMY">some more design</a>).</figcaption>
+<figcaption><b>Figure 5:</b> <a href="https://aidr.today">aidr.today</a>: the daily brief in English and the ranked list in Vietnamese. Then AI;DR on iPhone: the lock screen with iOS summaries, reading offline, and the AI answers settings (<a href="https://anyrouter.dev/a/uieyDNakQDk6tbMY">some more design</a>).</figcaption>
 </figure>

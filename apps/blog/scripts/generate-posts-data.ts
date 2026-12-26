@@ -32,7 +32,6 @@ import {
   markdownToHtml,
 } from "@duyet/libs/markdownToHtml";
 import sanitizeHtml from "sanitize-html";
-import renderAgentLoop from "../components/custom/agent-loop/static";
 import renderPromptDeck from "../components/custom/prompt-deck/static";
 import {
   articleKey,
@@ -60,7 +59,6 @@ console.log("Generating posts data...");
 /** Names on real `<div data-component>` tags, not text that looks like one. */
 /** Components that are plain HTML, written into the post in place of a slot. */
 const STATIC_COMPONENTS: Record<string, () => string> = {
-  "agent-loop": renderAgentLoop,
   "prompt-deck": renderPromptDeck,
 };
 
