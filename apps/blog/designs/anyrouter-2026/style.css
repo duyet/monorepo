@@ -1182,3 +1182,14 @@
   justify-content: center;
   gap: 0.875rem;
 }
+
+/* On phones the line down the side stops at the Deploy box, not below it. */
+@media (max-width: 1080px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-outs
+    > .ar26d-out:last-child::before {
+    bottom: auto;
+    height: 1.45rem;
+  }
+}

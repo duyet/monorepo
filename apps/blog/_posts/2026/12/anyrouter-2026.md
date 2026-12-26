@@ -131,9 +131,7 @@ And for my own input, I send an email, or I talk to Hermes agents or Claude Duet
 <div class="ar26d-outs">
 <div class="ar26d-out">
 <i class="ar26d-arrow"></i>
-<div class="ar26d-box is-auto"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter Posting</b></div>
-<i class="ar26d-arrow"></i>
-<div class="ar26d-box is-auto"><b>Scheduled post</b><div class="ar26d-items is-logos"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-x.svg" alt="X" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-facebook.svg" alt="Facebook" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-linkedin.svg" alt="LinkedIn" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-youtube.svg" alt="YouTube" width="16" height="16" /></span></div></div>
+<div class="ar26d-box is-auto"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter Posting</b><div class="ar26d-items is-logos"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-x.svg" alt="X" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-facebook.svg" alt="Facebook" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-linkedin.svg" alt="LinkedIn" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-youtube.svg" alt="YouTube" width="16" height="16" /></span></div>
 </div>
 <div class="ar26d-out">
 <i class="ar26d-arrow"></i>
