@@ -1258,13 +1258,13 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem 0.875rem;
-  padding: 0.25rem 0.5rem 0;
+  gap: 0.75rem 1.25rem;
+  padding: 0.5rem 0.5rem 0.25rem;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-stack > img {
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 1.75rem;
+  height: 1.75rem;
   margin: 0 !important;
   border-radius: 0;
 }
