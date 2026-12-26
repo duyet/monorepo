@@ -1262,7 +1262,7 @@
   padding: 0.5rem 0.5rem 0.25rem;
 }
 
-.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-stack > img {
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-stack > img.ar26d-logo {
   width: 1.75rem;
   height: 1.75rem;
   margin: 0 !important;
