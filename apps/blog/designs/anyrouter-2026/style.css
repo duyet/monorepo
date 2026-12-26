@@ -675,7 +675,12 @@
   .typeset
   .ar26p-in-l:checked
   ~ .ar26c-tabs
-  [for="ar26p-l"] {
+  [for="ar26p-l"],
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26p-in-s:checked
+  ~ .ar26c-tabs
+  [for="ar26p-s"] {
   background: var(--ar-ink);
   color: var(--ar-ground);
 }
@@ -694,7 +699,12 @@
   .typeset
   .ar26p-in-l:focus-visible
   ~ .ar26c-tabs
-  [for="ar26p-l"] {
+  [for="ar26p-l"],
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26p-in-s:focus-visible
+  ~ .ar26c-tabs
+  [for="ar26p-s"] {
   outline: 2px solid var(--ar-clay);
   outline-offset: 2px;
 }
@@ -710,7 +720,11 @@
 .post-reader[data-design="anyrouter-2026"]
   .typeset
   .ar26p-in-l:not(:checked)
-  ~ .ar26p-l {
+  ~ .ar26p-l,
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26p-in-s:not(:checked)
+  ~ .ar26p-s {
   display: none;
 }
 

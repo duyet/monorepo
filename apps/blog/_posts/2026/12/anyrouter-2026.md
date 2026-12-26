@@ -101,7 +101,7 @@ Some tips that work for me:
 - **One master agent.** Talk to it and let child agents do the work ([how I use Herdr](/2026/10/herdr/), now Rex). Give it a [goal and a loop](/2026/06/goal-and-loop/), not step by step instructions.
 - **Let it check itself.** Write down how to verify, as a skill. pstack can make one with [`/pstack:create-verification-skill`](https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill).
 - **Skip the ceremony.** I get better results without CI. Let the agent run the checks on its own machine, deploy, then smoke test. Consider dropping PRs too.
-- **Make it remember.** Mistakes go into a local knowledge base, repeating jobs become skills, and the agent cleans them up every week.
+- **Make it remember.** Mistakes go into a local knowledge base.
 
 Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a/4arfAOI1OSeQZ1BN)):
 
@@ -109,10 +109,12 @@ Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a
 <input class="ar26c-in ar26p-in-p" type="radio" name="ar26p" id="ar26p-p" checked />
 <input class="ar26c-in ar26p-in-t" type="radio" name="ar26p" id="ar26p-t" />
 <input class="ar26c-in ar26p-in-l" type="radio" name="ar26p" id="ar26p-l" />
+<input class="ar26c-in ar26p-in-s" type="radio" name="ar26p" id="ar26p-s" />
 <div class="ar26c-tabs">
 <label for="ar26p-p">Parallel</label>
 <label for="ar26p-t">Testing</label>
 <label for="ar26p-l">Loop</label>
+<label for="ar26p-s">Skills</label>
 </div>
 <div class="ar26p-p">
 
@@ -135,6 +137,14 @@ Note this rule for each project, and remove UI tests which are not useful.
 ```prompt
 Plan first, then start subagents to implement it all. Keep looping: build,
 upload to TestFlight and auto fix, wait for feedback, pull it, fix it.
+```
+
+</div>
+<div class="ar26p-s">
+
+```prompt
+Based on the history of the last 100 sessions, turn repeating jobs into local
+skills. Keep reviewing them and clean them up every week.
 ```
 
 </div>
