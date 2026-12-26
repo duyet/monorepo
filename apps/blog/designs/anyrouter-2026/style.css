@@ -1063,3 +1063,30 @@
     display: inline;
   }
 }
+
+/* A thumbnail of the app while the pointer is on its link. Touch screens just follow the link. */
+.post-reader[data-design="anyrouter-2026"] .ar26-peek {
+  position: relative;
+}
+
+.post-reader[data-design="anyrouter-2026"] .ar26-peek > img {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 641px) {
+  .post-reader[data-design="anyrouter-2026"] .ar26-peek:is(:hover, :focus-visible) > img {
+    display: block;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    z-index: 20;
+    width: 300px;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    border: 1px solid rgb(127 127 127 / 0.35);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+    pointer-events: none;
+  }
+}

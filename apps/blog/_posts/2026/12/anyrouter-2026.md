@@ -59,12 +59,12 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
 ## What we did
 
 - One LLM API for 500+ models, with BYOK and a shared key pool, serving up to 14.8B tokens on the busiest days
-- One unified [AnyRouter MCP](https://anyrouter.dev/docs/mcp) for all the agents, with 32 ready connectors across code, docs, web data, files, messages, tickets, payments and more
-- [AnyRouter Artifacts](https://anyrouter.dev/artifacts) work with every coding agent, without the lock-in of Claude Artifacts
-- The [`anyr`](https://anyr.dev/cli) CLI wraps coding agents, so they run on AnyRouter models and reach all the tools of the platform
-- [AnyRouter for iOS](https://anyrouter.dev/ios)
-- Built on top of the free models: [AI;DR](https://aidr.today) and [AI;DR for iOS](https://apps.apple.com/us/app/ai-dr-daily-ai-news/id6840882766)
-- Autonomous social posting to the official accounts on [X](https://x.com/AnyRouterHQ), [LinkedIn](https://www.linkedin.com/company/anyrouter/) and Facebook, and model hunting: agents look for new model releases and pick them up
+- One unified <a class="ar26-peek" href="https://anyrouter.dev/docs/mcp">AnyRouter MCP<img src="/media/2026/12/anyrouter-2026/peek-mcp.jpg" alt="" width="600" height="375" loading="lazy" /></a> for all the agents, with 32 ready connectors across code, docs, web data, files, messages, tickets, payments and more
+- <a class="ar26-peek" href="https://anyrouter.dev/artifacts">AnyRouter Artifacts<img src="/media/2026/12/anyrouter-2026/peek-artifacts.jpg" alt="" width="600" height="375" loading="lazy" /></a> work with every coding agent, without the lock-in of Claude Artifacts
+- The <a class="ar26-peek" href="https://anyr.dev/cli"><code>anyr</code><img src="/media/2026/12/anyrouter-2026/peek-cli.jpg" alt="" width="600" height="375" loading="lazy" /></a> CLI wraps coding agents, so they run on AnyRouter models and reach all the tools of the platform
+- <a class="ar26-peek" href="https://anyrouter.dev/ios">AnyRouter for iOS<img src="/media/2026/12/anyrouter-2026/peek-ios.jpg" alt="" width="600" height="375" loading="lazy" /></a>
+- Built on top of the free models: <a class="ar26-peek" href="https://aidr.today">AI;DR<img src="/media/2026/12/anyrouter-2026/peek-aidr.jpg" alt="" width="600" height="375" loading="lazy" /></a>, <a class="ar26-peek" href="https://apps.apple.com/us/app/ai-dr-daily-ai-news/id6840882766">AI;DR for iOS<img src="/media/2026/12/anyrouter-2026/peek-aidr-ios.jpg" alt="" width="600" height="375" loading="lazy" /></a> and the <a class="ar26-peek" href="https://chmonitor.dev">chmonitor.dev<img src="/media/2026/12/anyrouter-2026/peek-chmonitor.jpg" alt="" width="600" height="375" loading="lazy" /></a> agent
+- Autonomous official accounts on [X](https://x.com/AnyRouterHQ), [LinkedIn](https://www.linkedin.com/company/anyrouter/) and Facebook, etc
 
 <figure class="ar26-fig">
 <div class="ar26-phones is-slider is-one" role="group" aria-label="anyrouter.dev, three pages" tabindex="0">
