@@ -22,20 +22,6 @@ export const CARDS: Card[] = [
     links: [{ label: "poteto-mode", href: `${PSTACK}/poteto-mode` }],
   },
   {
-    tab: "Testing",
-    title: "Test only what matters",
-    prompts: [
-      "UI changes don't need complex tests. Only run tests for API and core changes. Note this rule for each project, and remove UI tests which are not useful.",
-    ],
-  },
-  {
-    tab: "Loop",
-    title: "Plan, then keep looping",
-    prompts: [
-      "Plan first, then start subagents to implement it all. Keep looping: build, upload to TestFlight and auto fix, wait for feedback, pull it, fix it.",
-    ],
-  },
-  {
     tab: "Skills",
     title: "Turn repeating jobs into skills",
     prompts: [
