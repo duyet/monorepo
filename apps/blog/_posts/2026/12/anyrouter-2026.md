@@ -116,7 +116,7 @@ For the social accounts, the posting app drafts a post when there is a new model
 
 For things coming in, emails to support become GitHub issues. Error spikes, failed smoke tests and new model releases too. Then agents pick them up on a schedule.
 
-And for my own input, I email a bot, or I talk to Hermes agents, Claude Duet or Rex (Claude Duet took over from [Grok Bot](/2026/08/grok-bot/) for me).
+And for my own input, I email a bot, or I talk to Hermes agents, Claude Duet, Rex or Herdr (Claude Duet took over from [Grok Bot](/2026/08/grok-bot/) for me).
 
 <figure class="ar26-fig is-wide ar26-flow">
 <div class="ar26c-legend"><span class="is-comes"><i></i>Comes in</span><span><i></i>Runs by itself</span><span class="is-mine"><i></i>Where I step in</span></div>
@@ -126,30 +126,21 @@ And for my own input, I email a bot, or I talk to Hermes agents, Claude Duet or 
 <i class="ar26d-arrow is-a1"></i>
 <div class="ar26d-box is-issues"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-github.svg" alt="" width="16" height="16" />GitHub issues</b></div>
 <i class="ar26d-arrow is-a2"></i>
-<div class="ar26d-box is-me is-input"><b>My own input</b><div class="ar26d-items"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-email.svg" alt="" width="16" height="16" />bot email</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-hermes.svg" alt="" width="16" height="16" />Hermes agents</span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-claude.svg" alt="" width="16" height="16" />Claude Duet</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-rex.svg" alt="" width="16" height="16" />Rex</span></div></div>
+<div class="ar26d-box is-me is-input"><b>My own input</b><div class="ar26d-items"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-email.svg" alt="" width="16" height="16" />bot email</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-hermes.svg" alt="" width="16" height="16" />Hermes agents</span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-claude.svg" alt="" width="16" height="16" />Claude Duet</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-rex.svg" alt="" width="16" height="16" />Rex / Herdr</span></div></div>
 <i class="ar26d-arrow is-a3"></i>
-<div class="ar26d-box is-auto"><b>Agents</b><div class="ar26d-items"><span>pick up issues on a schedule</span></div></div>
-<div class="ar26d-outs">
-<div class="ar26d-out">
-<i class="ar26d-arrow"></i>
-<div class="ar26d-box is-auto"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter Posting</b><div class="ar26d-items is-logos"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-x.svg" alt="X" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-facebook.svg" alt="Facebook" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-linkedin.svg" alt="LinkedIn" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-youtube.svg" alt="YouTube" width="16" height="16" /></span></div></div>
-</div>
-<div class="ar26d-out">
-<i class="ar26d-arrow"></i>
-<div class="ar26d-box is-auto"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter MCP</b></div>
-</div>
-<div class="ar26d-out">
-<i class="ar26d-arrow"></i>
-<div class="ar26d-box is-auto"><b>Deploy</b></div>
-<i class="ar26d-arrow"></i>
+<div class="ar26d-box is-auto is-agents"><b>Agents</b><div class="ar26d-items"><span>pick up issues on a schedule</span></div><div class="ar26d-tools">
+<div class="ar26d-box is-tool"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter Posting</b><div class="ar26d-items is-logos"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-x.svg" alt="X" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-facebook.svg" alt="Facebook" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-linkedin.svg" alt="LinkedIn" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-youtube.svg" alt="YouTube" width="16" height="16" /></span></div></div>
+<div class="ar26d-box is-tool"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter MCP</b></div>
+<div class="ar26d-box is-tool"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter CLI</b></div>
+<div class="ar26d-box is-tool is-deploy"><b>Deploy</b></div>
+</div></div>
+<i class="ar26d-arrow is-a4"></i>
 <div class="ar26d-after">
 <div class="ar26d-box is-auto is-smoke"><b>Smoke test</b><div class="ar26d-items"><span>if it fails</span></div></div>
 <div class="ar26d-box is-auto is-runtime"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />Runtime issue tracker</b><div class="ar26d-items"><span>error spikes</span></div></div>
 </div>
 </div>
-</div>
-</div>
-<figcaption><b>Figure 4:</b> What comes in goes to the agents, and from there to AnyRouter Posting, AnyRouter MCP or a deploy. A failed smoke test, or an error that AnyRouter catches while running, goes back to GitHub issues.</figcaption>
+<figcaption><b>Figure 4:</b> What comes in goes to the agents, which post, use AnyRouter MCP and the CLI, and deploy. A failed smoke test, or an error that AnyRouter catches while running, goes back to GitHub issues.</figcaption>
 </figure>
 
 ## Mistakes
