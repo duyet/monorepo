@@ -134,7 +134,7 @@ Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a
 
 For the social accounts, the posting app drafts a post when there is a new model, for the daily digest, or for usage numbers. Once a post is scheduled, it sends to X, Facebook, LinkedIn or YouTube by itself at that time.
 
-For things coming in, emails to support become GitHub issues. Error spikes, failed smoke tests and new model releases too. Then agents pick them up on a schedule.
+For things coming in, emails to support become GitHub issues. Error spikes, failed smoke tests and new model releases too. Then agents pick them up on a schedule and we close the loop (see [Goal and Loop](/2026/06/goal-and-loop/)).
 
 And for my own input, I email a bot, or I talk to Hermes agents, Claude Duet, Rex or Herdr (Claude Duet took over from [Grok Bot](/2026/08/grok-bot/) for me).
 
