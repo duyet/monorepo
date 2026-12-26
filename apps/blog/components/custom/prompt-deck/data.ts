@@ -71,7 +71,7 @@ export const CARDS: Card[] = [
     ],
   },
   {
-    tab: "Agent docs",
+    tab: "Cut down AGENTS.md",
     title: "Cut down CLAUDE.md and AGENTS.md",
     source: "https://x.com/poteto/status/2128595523787431957",
     prompts: [
