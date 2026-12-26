@@ -186,13 +186,17 @@ AI news, ranked and published in English and Vietnamese on [aidr.today](https://
 
 ### chmonitor
 
-An open source dashboard and advisor for ClickHouse. It reads the system tables, shows what the cluster is doing and suggests what to change next. Its AI agent is built around AnyRouter.
+An open source dashboard and advisor for ClickHouse. It reads the system tables, shows what the cluster is doing and suggests what to change next. Its AI agent runs on AnyRouter models: you ask about your cluster, it reads it with tools and answers with the evidence.
 
-<figure class="ar26-fig is-text">
-<div class="ar26-shot">
-  <img src="/media/2026/12/anyrouter-2026/peek-chmonitor.jpg" alt="The chmonitor.dev home page" width="600" height="375" loading="lazy" />
+<figure class="ar26-fig">
+<div class="ar26-phones is-slider is-one" role="group" aria-label="The chmonitor agent, screenshots" tabindex="0">
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/chmonitor-chat-light.jpg" alt="The chmonitor agent running on anyrouter/agent, with suggested questions" width="1920" height="1134" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/chmonitor-chat-dark.jpg" alt="The chmonitor agent running on anyrouter/agent, with suggested questions" width="1920" height="1141" loading="lazy" />
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/chmonitor-answer-light.jpg" alt="The chmonitor agent answering a question about the merge queue" width="1920" height="1129" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/chmonitor-answer-dark.jpg" alt="The chmonitor agent answering a question about the merge queue" width="1920" height="1126" loading="lazy" />
 </div>
-<figcaption><b>Figure 6:</b> <a href="https://chmonitor.dev">chmonitor.dev</a>: the ops dashboard for ClickHouse.</figcaption>
+<div data-component="slider-nav"></div>
+<figcaption><b>Figure 6:</b> The agent in <a href="https://chmonitor.dev">chmonitor</a>, running on <code>anyrouter/agent</code>: it calls a tool on the cluster and answers about the merge queue.</figcaption>
 </figure>
 
 ### OMA (discontinued)
