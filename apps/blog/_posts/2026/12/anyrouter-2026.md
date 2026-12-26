@@ -205,8 +205,7 @@ I have stopped working on it. It already looks out of date: a persistent agent, 
 <div class="ar26-phones is-slider is-mixed" role="group" aria-label="The OMA landing page" tabindex="0">
   <img src="/media/2026/12/anyrouter-2026/oma-models.jpg" alt="OMA: any model, including AnyRouter, and any sandbox" width="1600" height="1245" loading="lazy" />
   <img src="/media/2026/12/anyrouter-2026/oma-configure.jpg" alt="OMA: configure, compose and run an agent" width="1600" height="1372" loading="lazy" />
-  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/oma-run-light.jpg" alt="OMA: a support agent from Slack to a reply" width="1600" height="719" loading="lazy" />
-  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/oma-run-dark.jpg" alt="OMA: a support agent from Slack to a reply" width="1600" height="715" loading="lazy" />
+  <img src="/media/2026/12/anyrouter-2026/oma-run-light.jpg" alt="OMA: a support agent from Slack to a reply" width="1600" height="719" loading="lazy" />
 </div>
 <div data-component="slider-nav"></div>
 <figcaption><b>Figure 7:</b> <a href="https://oma.duyet.net">oma.duyet.net</a>: any model and any sandbox, how an agent is put together, and one run from Slack.</figcaption>
