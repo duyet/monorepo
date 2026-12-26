@@ -12,11 +12,13 @@ export interface Card {
 
 export const CARDS: Card[] = [
   {
-    tab: "Parallel",
-    title: "Code in parallel on main",
+    tab: "pstack",
+    title: "Let /poteto-mode pick the route",
     prompts: [
-      "Code in parallel on main. PRs waste a lot of time. Keep more agents working in parallel without conflicts, commit, push, merge and deploy fast.",
+      "/poteto-mode hunt for model releases from the last 24h, add them to the catalog, deploy, test, and write the announcement post.",
     ],
+    note: "I use poteto-mode for most things.",
+    links: [{ label: "poteto-mode", href: `${PSTACK}/poteto-mode` }],
   },
   {
     tab: "Testing",
