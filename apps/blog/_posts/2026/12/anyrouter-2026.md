@@ -136,7 +136,7 @@ upload to TestFlight and auto fix, wait for feedback, pull it, fix it.
 </div>
 </div>
 
-Two people I learn a lot from are Boris Cherny, who created Claude Code, and Lauren Tan ([poteto](https://poteto.fyi)), who wrote [pstack](https://github.com/cursor/plugins/tree/main/pstack). These come from their own posts. Only the first one is word for word, the others I reworded or cut down to the command.
+More prompts, from Boris Cherny, who created Claude Code, and Lauren Tan ([poteto](https://poteto.fyi)), who wrote [pstack](https://github.com/cursor/plugins/tree/main/pstack). These come from their own posts. Only the first one is word for word, the others I reworded or cut down to the command.
 
 **Make CI faster**, if you keep CI ([Boris](https://x.com/bcherny/status/2135821801209184764), his words):
 
@@ -152,14 +152,15 @@ Use the CI history to find every flaky test, fix the root causes, and do it agai
 
 **Scan history for repeated mistakes** ([poteto](https://x.com/poteto/status/2111133080526495985)):
 
-Send these as two messages, because a pstack command only runs when it starts the message:
+Send these as two messages, one command each:
 
 ```prompt
 /pstack:recall how I steer agents in my past sessions
 ```
 
 ```prompt
-/pstack:correct look at past commits and plan how to stop the common mistakes
+/pstack:correct look at past commits and plan how to stop the common mistakes.
+Only plan, don't edit yet.
 ```
 
 **Remove code comments** ([poteto](https://x.com/poteto/status/2110149626133438732)). By default it only checks your current diff, so name the folders if you want more:
