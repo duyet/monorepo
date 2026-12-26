@@ -11,13 +11,11 @@ slug: /2026/12/anyrouter-2026
 thumbnail: /media/2026/12/anyrouter-2026/thumbnail-2026.png
 ogImage: /media/2026/12/anyrouter-2026/og-2026.png
 design: anyrouter-2026
-description: "Eight months after anyrouter.dev opened, there are 20,646 sign-ups, a few apps around it, and agents still building it."
+description: "Building anyrouter.dev, the apps around it, and the agents that keep building it."
 changelog:
   - date: "2026-12"
     note: "Original post"
 ---
-
-<p class="ar26-dek">Eight months after anyrouter.dev opened, there are 20,646 sign-ups, a few apps around it, and agents still building it.</p>
 
 Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-ups, $1,600+ revenue. Very little, but a small success for trying to make a product that runs autonomously by agents, improves itself and gains some profit. AnyRouter was my idea of a foundation: a free pool of models that unifies everything, to build more things around it. Tokens will be the new resource, and with that it can build itself and keep improving, even without me.
 
@@ -94,6 +92,11 @@ When it goes wrong, the problem is usually the prompt. The models are smart, but
 
 Agents do the long-running work: look for what is broken or missing, ship releases, write blog posts and announce them. Now AnyRouter builds itself with the `anyr` CLI and its own model.
 
+<figure class="ar26-fig is-wide">
+<div data-component="agent-loop">A timeline of one loop.</div>
+<figcaption><b>Figure 3:</b> One turn of the loop. A support email and a new model become GitHub issues, agents pick them up, and a failed smoke test sends the work back. The timings are illustrative, not a real log.</figcaption>
+</figure>
+
 Some tips that work for me:
 
 - **One master agent.** Talk to it and let child agents do the work ([how I use Herdr](/2026/10/herdr/), now Rex). Give it a [goal and a loop](/2026/06/goal-and-loop/), not step by step instructions.
@@ -105,16 +108,11 @@ Some tips that work for me:
 
 Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a/4arfAOI1OSeQZ1BN)), and some adapted from Boris Cherny and [poteto](https://poteto.fyi), who wrote [pstack](https://github.com/cursor/plugins/tree/main/pstack):
 
-<div data-component="prompt-deck">The prompts show as cards with JavaScript.</div>
+<div data-component="prompt-deck">Prompt cards.</div>
 
 ### Automation around it
 
 For the social accounts, the posting app drafts a post when there is a new model, for the daily digest, or for usage numbers, and those drafts wait for my OK. Once a post is scheduled, it sends to X, Facebook, LinkedIn or YouTube by itself at that time.
-
-<figure class="ar26-fig is-wide">
-<div class="ar26-demo" data-component="posting-app">A clickable demo of the posting app, which needs JavaScript.</div>
-<figcaption><b>Figure 3:</b> A demo of the posting app, with made-up data.</figcaption>
-</figure>
 
 For things coming in, emails to support become GitHub issues. Error spikes, failed smoke tests and new model releases too. Then agents pick them up on a schedule.
 

@@ -1337,9 +1337,7 @@
 }
 
 /* The prompt cards are wider than the text, like the wide figures. */
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  > [data-component="prompt-deck"] {
+.post-reader[data-design="anyrouter-2026"] .typeset > .pd {
   width: var(--post-wide);
   max-width: none;
   margin-inline: calc(50% - var(--post-wide) / 2);

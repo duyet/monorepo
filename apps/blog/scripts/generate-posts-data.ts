@@ -32,6 +32,8 @@ import {
   markdownToHtml,
 } from "@duyet/libs/markdownToHtml";
 import sanitizeHtml from "sanitize-html";
+import renderAgentLoop from "../components/custom/agent-loop/static";
+import renderPromptDeck from "../components/custom/prompt-deck/static";
 import {
   articleKey,
   parseTranslation,
@@ -56,6 +58,19 @@ console.log("Generating posts data...");
 
 // ── Components made for one post ────────────────────────────────────────────────
 /** Names on real `<div data-component>` tags, not text that looks like one. */
+/** Components that are plain HTML, written into the post in place of a slot. */
+const STATIC_COMPONENTS: Record<string, () => string> = {
+  "agent-loop": renderAgentLoop,
+  "prompt-deck": renderPromptDeck,
+};
+
+function fillStaticSlots(html: string): string {
+  return html.replace(
+    /<div data-component="([a-z0-9-]+)">[^<]*<\/div>/g,
+    (slot, name) => STATIC_COMPONENTS[name]?.() ?? slot
+  );
+}
+
 function componentSlots(html: string): string[] {
   const names: string[] = [];
   sanitizeHtml(html, {
@@ -270,7 +285,9 @@ for (const post of allPostsWithContent) {
   // the static HTML is the hydrate fallback so the post cannot go blank.
   if (processedMarkdown) {
     try {
-      payload.html = embedXPosts(await markdownToHtml(processedMarkdown));
+      payload.html = fillStaticSlots(
+        embedXPosts(await markdownToHtml(processedMarkdown))
+      );
       if (!payload.html?.trim()) {
         if (!payload.isMDX)
           conversionFailures.push(`${key}: empty HTML output`);
@@ -344,8 +361,8 @@ await writeEnglishTranslations(
     allPosts.map((post) => [
       post.slug.replace(/\.html$/, ""),
       post.date instanceof Date ? post.date.toISOString() : String(post.date),
-    ]),
-  ),
+    ])
+  )
 );
 
 console.log("Posts data generation complete.");
@@ -368,7 +385,7 @@ function walkMarkdown(dir: string): string[] {
  */
 async function writeEnglishTranslations(
   knownSlugs: Set<string>,
-  dates: Map<string, string>,
+  dates: Map<string, string>
 ) {
   const sourceDir = join(import.meta.dirname!, "..", "_translations");
   const jsonDir = join(PUBLIC_DIR, "posts-en");
@@ -405,7 +422,7 @@ async function writeEnglishTranslations(
         content: parsed.body,
         html,
         readingTime: readingMinutes(parsed.body),
-      }),
+      })
     );
     const rel = slug.replace(/^\//, "");
     mkdirSync(join(markdownDir, dirname(rel)), { recursive: true });
@@ -422,7 +439,7 @@ async function writeEnglishTranslations(
         "",
         parsed.body,
         "",
-      ].join("\n"),
+      ].join("\n")
     );
     index.push(slug);
   }
@@ -431,7 +448,7 @@ async function writeEnglishTranslations(
   writeFileSync(
     join(PUBLIC_DIR, "posts-en.json"),
     JSON.stringify(index),
-    "utf-8",
+    "utf-8"
   );
   console.log(`  ✓ posts-en.json (${index.length} translations)`);
 }

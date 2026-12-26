@@ -21,7 +21,13 @@
   border-bottom: 1px solid var(--ar-grid);
 }
 
-.post-reader .typeset .pd-tabs button {
+.post-reader .typeset .pd-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.post-reader .typeset .pd-tabs label {
   flex: none;
   cursor: pointer;
   padding: 0.55rem 0.75rem;
@@ -34,24 +40,16 @@
   white-space: nowrap;
 }
 
-.post-reader .typeset .pd-tabs button:hover {
+.post-reader .typeset .pd-tabs label:hover {
   color: var(--ar-ink);
 }
 
-.post-reader .typeset .pd-tabs button[aria-selected="true"] {
-  border-color: var(--ar-grid);
-  background: var(--rd-bg);
-  color: var(--ar-ink);
-  font-weight: 600;
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--rd-text) 8%, transparent);
-}
-
-.post-reader .typeset .pd button:focus-visible {
-  outline: 2px solid var(--ar-clay);
-  outline-offset: -2px;
+.post-reader .typeset .pd-frame {
+  position: relative;
 }
 
 .post-reader .typeset .pd-card {
+  display: none;
   min-width: 0;
   padding: 0.875rem 1rem;
 }
@@ -62,7 +60,7 @@
     grid-template-columns: 16rem minmax(0, 1fr);
   }
 
-  .post-reader .typeset .pd-tabs button {
+  .post-reader .typeset .pd-tabs label {
     white-space: normal;
   }
 
@@ -106,9 +104,8 @@
 .post-reader .typeset .pd-prompt {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
   margin: 0.5rem 0;
-  padding: 1rem 1.125rem 0.75rem;
+  padding: 1rem 3rem 1rem 1.125rem;
   border-radius: 8px;
   background: color-mix(in srgb, var(--rd-text) 4%, var(--rd-bg));
 }
@@ -140,19 +137,17 @@
   font-weight: 600;
 }
 
-.post-reader .typeset .pd-prompt button {
-  cursor: pointer;
-  margin-top: 0.375rem;
-  padding: 0.15rem 0.625rem;
-  border: 1px solid var(--ar-grid);
-  border-radius: 999px;
-  color: var(--ar-soft);
-  font-size: 0.75rem;
+/* The post's own copy button, kept in view. Without JavaScript there is none. */
+.post-reader .typeset .pd-prompt pre {
+  position: static;
 }
 
-.post-reader .typeset .pd-prompt button:hover {
-  border-color: var(--ar-ink);
-  color: var(--ar-ink);
+.post-reader .typeset .pd-prompt {
+  position: relative;
+}
+
+.post-reader .typeset .pd-prompt pre .code-copy {
+  opacity: 1;
 }
 
 .post-reader .typeset .pd-card .pd-note {

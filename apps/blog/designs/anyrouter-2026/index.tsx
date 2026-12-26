@@ -3,6 +3,8 @@ import {
   PostMeta,
 } from "@/src/routes/$year/$month/-post-meta";
 import type { PostCoverProps } from "../index";
+import "../../components/custom/agent-loop/style.css";
+import "../../components/custom/prompt-deck/style.css";
 import "./style.css";
 
 /** The title as set over the picture. The last word, the year, is large. */
