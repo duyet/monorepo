@@ -84,11 +84,15 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
 
 ## An attempt at building autonomous products
 
-I was an experienced Software Engineer and spent almost a decade learning how to write good code. But we are really cooked now. I would say we need to move on, change your mindset and find more things to do. Stop writing code, remove the programming languages from your CV...
+I was an experienced Software Engineer and spent almost a decade learning how to write good code. But we are really cooked now. I would say we need to move on, change your mindset and find more things to do. Stop writing code, and [stop reading it](/2026/09/i-dont-read-code-anymore/). Remove the programming languages from your CV...
 
 People keep asking me how to build or use coding agents better. Well, the models are so smart now and keep getting better every day, so it all comes back to something much simpler than you think. I did nothing, just gave them a bunch of ideas, but with the right setup.
 
-One principle I keep: AnyRouter and all the apps I built around it are 100% built by agents and keep improving themselves, with very little babysitting from me. That is how I can scale more. But it is actually more annoying than I expected from something that should free me. You will know why. I still never open the codebase ([I don't read code anymore](/2026/09/i-dont-read-code-anymore/)).
+Now treat your agent like the software engineer you were before. Give it access to all the tools and iterate. Give it a machine with full permissions but isolated, with access to git, to your infra like Cloudflare, a browser, email, everything.
+
+The problem is your prompt. Models are smart, but they don't really understand what you want, or you are not clear about what you want either. Give it a way to verify its work, and manage your expectations through verification skills.
+
+`/pstack:in-your-own-words` is also a good one: it makes the agent tell you back what it understood instead of assuming, so you know it understands you.
 
 Agents do the long-running work: look for what is broken or missing, ship releases, write blog posts and announce them. Now AnyRouter builds itself with the `anyr` CLI and its own model.
 
