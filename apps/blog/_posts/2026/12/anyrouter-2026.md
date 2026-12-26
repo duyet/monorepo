@@ -101,54 +101,9 @@ Some tips that work for me:
 - **Skip the ceremony.** I get better results without CI. Let the agent run the checks on its own machine, deploy, then smoke test. Consider dropping PRs too.
 - **Make it remember.** Mistakes go into a local knowledge base.
 
-Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a/4arfAOI1OSeQZ1BN)):
+Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a/4arfAOI1OSeQZ1BN)), and some from Boris Cherny and [poteto](https://poteto.fyi), who wrote [pstack](https://github.com/cursor/plugins/tree/main/pstack):
 
-<div class="ar26p">
-<input class="ar26c-in ar26p-in-p" type="radio" name="ar26p" id="ar26p-p" checked />
-<input class="ar26c-in ar26p-in-t" type="radio" name="ar26p" id="ar26p-t" />
-<input class="ar26c-in ar26p-in-l" type="radio" name="ar26p" id="ar26p-l" />
-<input class="ar26c-in ar26p-in-s" type="radio" name="ar26p" id="ar26p-s" />
-<div class="ar26c-tabs">
-<label for="ar26p-p">Parallel</label>
-<label for="ar26p-t">Testing</label>
-<label for="ar26p-l">Loop</label>
-<label for="ar26p-s">Skills</label>
-</div>
-<div class="ar26p-p">
-
-```prompt
-Code in parallel on main. PRs waste a lot of time. Keep more agents working
-in parallel without conflicts, commit, push, merge and deploy fast.
-```
-
-</div>
-<div class="ar26p-t">
-
-```prompt
-UI changes don't need complex tests. Only run tests for API and core changes.
-Note this rule for each project, and remove UI tests which are not useful.
-```
-
-</div>
-<div class="ar26p-l">
-
-```prompt
-Plan first, then start subagents to implement it all. Keep looping: build,
-upload to TestFlight and auto fix, wait for feedback, pull it, fix it.
-```
-
-</div>
-<div class="ar26p-s">
-
-```prompt
-Based on the history of the last 100 sessions, turn repeating jobs into local
-skills. Keep reviewing them and clean them up every week.
-```
-
-</div>
-</div>
-
-<div data-component="prompt-deck">More prompts from <a href="https://x.com/bcherny">Boris Cherny</a> and <a href="https://x.com/poteto">poteto</a>, shown as cards with JavaScript.</div>
+<div data-component="prompt-deck">The prompts show as cards with JavaScript.</div>
 
 ### Automation around it
 

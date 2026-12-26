@@ -100,15 +100,6 @@
   color: var(--reader-ink);
 }
 
-.post-reader[data-design="anyrouter-2026"] .typeset .ar26p pre {
-  margin: 0;
-  border-radius: 8px;
-}
-
-.post-reader[data-design="anyrouter-2026"] .typeset .ar26p pre code {
-  color: var(--ar-text);
-}
-
 .post-reader[data-design="anyrouter-2026"] .typeset > :is(p, ul) code {
   border-radius: 4px;
 }
@@ -650,83 +641,6 @@
 
 /* ----- Prompts: three tabs ---------------------------------------- */
 
-/* Same hidden radios and pills as Figure 1, one prompt at a time. */
-.post-reader[data-design="anyrouter-2026"] .typeset .ar26p {
-  position: relative;
-  margin: 0 0 0.75rem;
-}
-
-.post-reader[data-design="anyrouter-2026"] .typeset .ar26p > .ar26c-tabs {
-  margin: 0 0 0.625rem;
-  color: var(--reader-ink);
-}
-
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26p-in-p:checked
-  ~ .ar26c-tabs
-  [for="ar26p-p"],
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26p-in-t:checked
-  ~ .ar26c-tabs
-  [for="ar26p-t"],
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26p-in-l:checked
-  ~ .ar26c-tabs
-  [for="ar26p-l"],
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26p-in-s:checked
-  ~ .ar26c-tabs
-  [for="ar26p-s"] {
-  background: var(--ar-ink);
-  color: var(--ar-ground);
-}
-
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26p-in-p:focus-visible
-  ~ .ar26c-tabs
-  [for="ar26p-p"],
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26p-in-t:focus-visible
-  ~ .ar26c-tabs
-  [for="ar26p-t"],
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26p-in-l:focus-visible
-  ~ .ar26c-tabs
-  [for="ar26p-l"],
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26p-in-s:focus-visible
-  ~ .ar26c-tabs
-  [for="ar26p-s"] {
-  outline: 2px solid var(--ar-clay);
-  outline-offset: 2px;
-}
-
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26p-in-p:not(:checked)
-  ~ .ar26p-p,
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26p-in-t:not(:checked)
-  ~ .ar26p-t,
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26p-in-l:not(:checked)
-  ~ .ar26p-l,
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26p-in-s:not(:checked)
-  ~ .ar26p-s {
-  display: none;
-}
 
 /* ----- Figure 3: automation flow ---------------------------------- */
 

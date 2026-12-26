@@ -13,7 +13,9 @@ function Prompt({ text }: { text: string }) {
 
   return (
     <div className="pd-prompt">
-      <code>{text}</code>
+      <pre>
+        <code className="hljs language-prompt">{text}</code>
+      </pre>
       <button type="button" onClick={copy} aria-live="polite">
         {copied ? "Copied" : "Copy"}
       </button>
@@ -65,9 +67,15 @@ export default function PromptDeck() {
         id={`${id}-panel`}
         aria-labelledby={`${id}-tab-${picked}`}
       >
-        <p className="pd-title">{card.title}</p>
-        <p className="pd-by">
-          {card.by} · <a href={card.source}>{card.from}</a>
+        <p className="pd-title">
+          {card.title}
+          {card.source && (
+            <span>
+              {" ("}
+              <a href={card.source}>source</a>
+              {")"}
+            </span>
+          )}
         </p>
         {card.prompts.map((text) => (
           <Prompt key={text} text={text} />

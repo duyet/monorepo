@@ -32,60 +32,48 @@
   outline-offset: 2px;
 }
 
-.post-reader .typeset .pd-card {
-  border: 1px solid var(--ar-grid);
-  border-radius: 12px;
-  padding: 1.25rem;
-}
-
 .post-reader .typeset .pd-card p {
-  margin: 0;
+  margin: 0 0 0.5rem;
 }
 
 .post-reader .typeset .pd-title {
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
-.post-reader .typeset .pd-by,
+.post-reader .typeset .pd-title span,
 .post-reader .typeset .pd-note {
   color: var(--ar-soft);
-  font-size: 0.875rem;
+  font-weight: 400;
 }
 
-.post-reader .typeset .pd-note {
-  margin-top: 0.75rem;
+.post-reader .typeset .pd-card .pd-note {
+  font-size: 0.875rem;
 }
 
 .post-reader .typeset .pd-note a {
   margin-left: 0.5rem;
 }
 
+/* The same code block as the rest of the post, with "Copy" in its corner. */
 .post-reader .typeset .pd-prompt {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  margin-top: 0.75rem;
-  border-radius: 8px;
-  background: var(--ar-neutral);
-  padding: 0.875rem 1rem;
+  position: relative;
+  margin: 0 0 0.5rem;
 }
 
-.post-reader .typeset .pd-prompt code {
-  flex: 1;
-  min-width: 0;
-  background: none;
-  padding: 0;
-  font-size: 0.875rem;
-  line-height: 1.6;
+.post-reader .typeset .pd-prompt pre {
+  margin: 0;
+  border-radius: 8px;
+  padding-right: 4.5rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
 .post-reader .typeset .pd-prompt button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.875rem;
   cursor: pointer;
-  flex: none;
   color: var(--ar-soft);
-  font-size: 0.8125rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-size: 0.75rem;
 }
