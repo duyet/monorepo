@@ -57,8 +57,8 @@ export const CARDS: Card[] = [
     ],
   },
   {
-    tab: "Repeat mistakes",
-    title: "Scan history for repeated mistakes",
+    tab: "Stop repeated mistakes",
+    title: "Stop repeated mistakes",
     source: "https://x.com/poteto/status/2111133080526495985",
     prompts: [
       "/pstack:recall how I steer agents in my past sessions",
