@@ -1,4 +1,4 @@
-import type { PointerEvent } from "react";
+import { isValidElement, type PointerEvent } from "react";
 import {
   type PostHeaderProps,
   PostMeta,
@@ -18,18 +18,6 @@ function Title({ title }: { title: string }) {
   );
 }
 
-/** In lists. The list already names the post, so this title is decoration. */
-export function Cover({ title, className, children }: PostCoverProps) {
-  return (
-    <div className={`ar26-cover ${className ?? ""}`}>
-      {children}
-      <div className="ar26-cover-title" aria-hidden="true">
-        <Title title={title} />
-      </div>
-    </div>
-  );
-}
-
 /** Where the pointer is over the picture, for the styles to follow. */
 function follow(event: PointerEvent<HTMLDivElement>) {
   const box = event.currentTarget.getBoundingClientRect();
@@ -46,6 +34,30 @@ function follow(event: PointerEvent<HTMLDivElement>) {
 function rest(event: PointerEvent<HTMLDivElement>) {
   event.currentTarget.style.removeProperty("--px");
   event.currentTarget.style.removeProperty("--py");
+}
+
+/** In lists. The list already names the post, so this title is decoration. */
+export function Cover({ title, className, children }: PostCoverProps) {
+  return (
+    <div
+      className={`ar26-cover ${className ?? ""}`}
+      onPointerMove={follow}
+      onPointerLeave={rest}
+    >
+      {children}
+      {isValidElement<{ src: string }>(children) ? (
+        <img
+          className="ar26-lens"
+          src={children.props.src}
+          alt=""
+          loading="lazy"
+        />
+      ) : null}
+      <div className="ar26-cover-title" aria-hidden="true">
+        <Title title={title} />
+      </div>
+    </div>
+  );
 }
 
 export function Header({ post, lang, hasEnglish }: PostHeaderProps) {

@@ -52,9 +52,9 @@
   object-fit: cover;
 }
 
-/* The header picture drifts slowly, leans away from the pointer, and lights
+/* The picture drifts slowly, leans away from the pointer, and lights
  * up under it through a second, larger copy of itself. */
-.ar26-cover.is-header > img {
+.ar26-cover > img {
   scale: 1.08;
   translate: calc(var(--px, 0) * -2%) calc(var(--py, 0) * -3%);
   transition:
@@ -63,7 +63,7 @@
   animation: ar26-drift 14s ease-in-out infinite alternate;
 }
 
-.ar26-cover.is-header > .ar26-lens {
+.ar26-cover > .ar26-lens {
   position: absolute;
   inset: 0;
   filter: brightness(1.5) saturate(1.6);
@@ -76,7 +76,7 @@
   animation-name: ar26-drift-lens;
 }
 
-.ar26-cover.is-header:hover > .ar26-lens {
+.ar26-cover:hover > .ar26-lens {
   opacity: 1;
 }
 
@@ -96,7 +96,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ar26-cover.is-header > img {
+  .ar26-cover > img {
     translate: none;
     animation: none;
   }
@@ -961,6 +961,15 @@
     border-radius: 8px;
     box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
     pointer-events: none;
+  }
+}
+
+/* The large screenshots get a larger card, still inside a narrow window. */
+@media (hover: hover) and (min-width: 641px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .ar26-peek:is(:hover, :focus-visible)
+    > img[width="1600"] {
+    width: min(560px, 44vw);
   }
 }
 
