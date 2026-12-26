@@ -64,7 +64,7 @@
 .post-reader[data-design] .typeset .pd .pd-prompt pre {
   margin: 0;
   border-radius: 8px;
-  padding-right: 4.5rem;
+  padding-right: 4.5rem !important;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
