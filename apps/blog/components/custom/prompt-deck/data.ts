@@ -97,7 +97,7 @@ export const CARDS: Card[] = [
     ],
   },
   {
-    tab: "Challenge",
+    tab: "Challenge Claude",
     title: "Challenge Claude",
     source: "https://x.com/bcherny/status/2017742752566632544",
     prompts: [
