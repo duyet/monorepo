@@ -59,6 +59,10 @@
     grid-template-columns: 10rem minmax(0, 1fr);
   }
 
+  .post-reader .typeset .pd-tabs button {
+    white-space: normal;
+  }
+
   .post-reader .typeset .pd-tabs {
     flex-direction: column;
     border-bottom: 0;
