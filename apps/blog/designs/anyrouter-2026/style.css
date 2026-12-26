@@ -1201,6 +1201,11 @@
   margin-inline: calc(50% - 49vw);
 }
 
+.post-reader[data-design="anyrouter-2026"] .typeset > figure.is-full > figcaption {
+  box-sizing: border-box;
+  max-width: min(100% - 2rem, 40rem);
+}
+
 .post-reader[data-design="anyrouter-2026"]
   .typeset
   .ar26-phones.is-slider.is-mixed {
@@ -1211,7 +1216,7 @@
 /* Smaller screens: one row that scrolls. */
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26-phones.is-mixed > img {
   flex: none;
-  width: min(100%, 40rem);
+  width: min(85vw, 40rem);
 }
 
 .post-reader[data-design="anyrouter-2026"]

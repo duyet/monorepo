@@ -154,7 +154,7 @@ And for my own input, I email a bot, or I talk to Hermes agents, Claude Duet, Re
 
 ### AnyRouter for iOS
 
-A chat app where you can use Apple's on-device model, download open models (GGUF or MLX), or use cloud models with your AnyRouter account, all from the same model picker. It asks you before the first cloud chat. The code is [open source](https://github.com/AnyRouterHQ/AnyRouterApp) (Apache 2.0). It is not on the App Store yet.
+A chat app where you can use Apple's on-device model, download open models (GGUF or MLX), or use cloud models with your AnyRouter account, all from the same model picker. It asks you before the first cloud chat.
 
 <figure class="ar26-fig is-wide">
 <div class="ar26-phones is-slider is-four" role="group" aria-label="AnyRouter for iOS, four screenshots" tabindex="0">
