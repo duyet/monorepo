@@ -139,7 +139,7 @@ And for my own input, I email a bot, or I talk to Hermes agents, Claude Duet, Re
 
 ## Mistakes
 
-- **Cloudflare billing:** I made a lot of mistakes with Cloudflare that cost me money, and the billing kept surprising me. I posted about it [when I started paying](https://x.com/i/web/status/2119357604401217618), [when I thought about moving away](https://x.com/i/web/status/2120062868003705013), and [with four months of cost](https://x.com/i/web/status/2123139731219419647). I want to move off, but I have not had the time yet
+- **Cloudflare billing:** I made a lot of mistakes with Cloudflare that cost me money, and the billing kept surprising me ([when I started paying](https://x.com/i/web/status/2119357604401217618), [when I thought about moving away](https://x.com/i/web/status/2120062868003705013), and [with four months of cost](https://x.com/i/web/status/2123139731219419647)). I need to take the time to seriously look at that.
 - **Lost focus:** My ADHD keeps me building too many things at once: API, MCP, dashboard, playground, apps, and all of them need to keep working. I know the secret to a good product is... anyway, here is one more thing, and a new UI, honestly without much taste
 - **Spam attack:** In the beginning I gave $2 free credit to every new signup, and thousands of spam accounts showed up
 - **Marketing:** I am really bad at marketing. People still found it somehow, and I have no idea how to tell the next person
