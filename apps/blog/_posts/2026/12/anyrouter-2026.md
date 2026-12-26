@@ -146,6 +146,8 @@ And for my own input, I email a bot, or I talk to Hermes agents, Claude Duet, Re
 
 ## AnyRouter is the foundation
 
+AnyRouter is my foundation. I put a free pool of models behind one API, so when I have a new idea, the model part is already there. I build the other things on top of it, and they are also how I find what is broken in AnyRouter itself.
+
 ### AnyRouter for iOS
 
 A chat app where you can use Apple's on-device model, download open models (GGUF or MLX), or use cloud models with your AnyRouter account, all from the same model picker. It asks you before the first cloud chat.
