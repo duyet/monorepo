@@ -40,7 +40,7 @@
 
 .post-reader[data-design="anyrouter-2026"] .ar26-cover.is-header {
   width: min(var(--post-wide), 1200px);
-  aspect-ratio: 1200 / 630;
+  aspect-ratio: 1200 / 400;
   margin: 0 auto;
   border-radius: 12px;
 }
@@ -52,28 +52,25 @@
   object-fit: cover;
 }
 
-/* The art fills the foot of the picture, the title sits above it. The :is()
+/* The title sits on one row in the middle of the art. The :is()
  * lets this beat the heading styles of the post page too. */
 :is(.post-reader, :root) .ar26-cover > .ar26-cover-title {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+  white-space: nowrap;
   margin: 0;
   font-family: var(--reader-sans, var(--font-sans, sans-serif));
-  font-size: 6cqw;
+  font-size: 5cqw;
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.04em;
   text-align: center;
   color: #fff;
   text-shadow: 0 0.2cqw 1.6cqw rgb(8 20 32 / 75%);
-}
-
-:is(.post-reader, :root) .ar26-cover > .ar26-cover-title > span {
-  font-size: 11cqw;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
 }
 
 /* ----- Text ------------------------------------------------------- */
