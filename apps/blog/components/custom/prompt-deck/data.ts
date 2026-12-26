@@ -16,6 +16,7 @@ export const CARDS: Card[] = [
     title: "Let /poteto-mode pick the route",
     prompts: [
       "/poteto-mode hunt for model releases from the last 24h, add them to the catalog, deploy, test, and write the announcement post.",
+      "/poteto-mode delete half the codebase without breaking anything, turn every bug we've ever fixed into a property test.",
     ],
     note: "I use poteto-mode for most things.",
     links: [{ label: "poteto-mode", href: `${PSTACK}/poteto-mode` }],
