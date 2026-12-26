@@ -84,15 +84,15 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
 
 ## An attempt at building autonomous products
 
-I was an experienced Software Engineer and spent almost a decade learning how to write good code. But we are really cooked now. I would say we need to move on, change your mindset and find more things to do. Stop writing code, and [stop reading it](/2026/09/i-dont-read-code-anymore/). Remove the programming languages from your CV...
+I was an experienced software engineer and spent almost a decade learning how to write good code. Now we are really cooked. We need to move on, change our mindset and find more things to do. Stop writing code, and [stop reading it](/2026/09/i-dont-read-code-anymore/). Take the programming languages off your CV...
 
-People keep asking me how to build or use coding agents better. Well, the models are so smart now and keep getting better every day, so it all comes back to something much simpler than you think. I did nothing, just gave them a bunch of ideas, but with the right setup.
+People keep asking me how to build coding agents, or how to use them better. The models are so smart now, and better every day, that it comes down to something much simpler than you think. I did nothing special. I just gave them a bunch of ideas, with the right setup.
 
-Now treat your agent like the software engineer you were before. Give it access to all the tools and iterate. Give it a machine with full permissions but isolated, with access to git, to your infra like Cloudflare, a browser, email, everything.
+Treat your agent like the software engineer you used to be. Give it a machine of its own, isolated but with full permissions, and every tool it needs: git, your infra like Cloudflare, a browser, email, everything. Then iterate.
 
-The problem is your prompt. Models are smart, but they don't really understand what you want, or you are not clear about what you want either. Give it a way to verify its work, and manage your expectations through verification skills.
+When it goes wrong, the problem is usually the prompt. The models are smart, but they can't read your mind, and often you are not sure what you want either. So give the agent a way to verify its work, and write what you expect into a verification skill.
 
-`/pstack:in-your-own-words` is also a good one: it makes the agent tell you back what it understood instead of assuming, so you know it understands you.
+`/pstack:in-your-own-words` helps too. The agent tells you back what it understood instead of assuming, so you can correct it before it starts.
 
 Agents do the long-running work: look for what is broken or missing, ship releases, write blog posts and announce them. Now AnyRouter builds itself with the `anyr` CLI and its own model.
 
