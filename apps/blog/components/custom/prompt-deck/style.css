@@ -154,6 +154,12 @@
   font-size: 0.8125rem;
 }
 
-.post-reader .typeset .pd-note a {
-  margin-left: 0.5rem;
+.post-reader .typeset .pd-card .pd-links {
+  margin: 0.375rem 0 0;
+  padding-left: 1.125rem;
+  font-size: 0.8125rem;
+}
+
+.post-reader .typeset .pd-card .pd-links li {
+  margin: 0.125rem 0;
 }

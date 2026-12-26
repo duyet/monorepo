@@ -80,10 +80,21 @@ export const CARDS: Card[] = [
   },
   {
     tab: "Deleting your CLAUDE.md",
-    title: "Deleting your CLAUDE.md",
-    source: "https://www.youtube.com/watch?v=qyPCVqFUyDo",
-    prompts: [],
-    note: "Boris Cherny suggests deleting your CLAUDE.md, skills and hooks every six months, to see what the model still needs.",
+    title: "Remove unnecessary instructions",
+    prompts: [
+      "I want to enforce my hard rules. Go through my CLAUDE.md files, rules, skills and subagents, and list every hard rule, like the lines that say never, always, must or don't.\nFor each one, tell me if it could be a deny rule, a hook or a CI check, or if it needs judgment and should stay. If it only counts for one skill or subagent, say so, because a deny rule counts all the time. Keep one plain sentence in CLAUDE.md too, because auto mode and Project threads read it. Just give me the list for now.",
+    ],
+    note: "Boris suggests deleting your CLAUDE.md, skills and hooks every six months to see what the model still needs, then adding back your rules.",
+    links: [
+      {
+        label: "The talk (YouTube)",
+        href: "https://www.youtube.com/watch?v=qyPCVqFUyDo",
+      },
+      {
+        label: "Rethinking Claude Code best practices (claude.dev)",
+        href: "https://claude.dev/blog/rethinking-claude-code-best-practices/",
+      },
+    ],
   },
   {
     tab: "Challenge",

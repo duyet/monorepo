@@ -82,15 +82,15 @@ export default function PromptDeck() {
           {card.prompts.map((text) => (
             <Prompt key={text} text={text} />
           ))}
-          {card.note && (
-            <p className="pd-note">
-              {card.note}
-              {card.links?.map(({ label, href }) => (
-                <a key={href} href={href}>
-                  {label}
-                </a>
+          {card.note && <p className="pd-note">{card.note}</p>}
+          {card.links && (
+            <ul className="pd-links">
+              {card.links.map(({ label, href }) => (
+                <li key={href}>
+                  <a href={href}>{label}</a>
+                </li>
               ))}
-            </p>
+            </ul>
           )}
         </div>
       </div>
