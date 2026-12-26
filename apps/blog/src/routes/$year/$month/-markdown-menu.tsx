@@ -137,8 +137,9 @@ export function MarkdownMenu({
           ref={panelRef}
           className={cn(
             "absolute left-0 z-[9999] w-[min(18rem,calc(100vw-2.5rem))]",
-            "rounded-md border border-border",
-            "bg-background",
+            // --rd-border is transparent; menus take the edge of --rd-border-2.
+            "rounded-md border border-[var(--rd-border-2)]",
+            "bg-[var(--rd-bg)] dark:bg-[var(--rd-surface)]",
             "overflow-hidden",
             "py-1",
             dropUp ? "bottom-full mb-2" : "top-full mt-2"
