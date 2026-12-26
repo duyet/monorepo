@@ -22,6 +22,17 @@ export const CARDS: Card[] = [
     links: [{ label: "poteto-mode", href: `${PSTACK}/poteto-mode` }],
   },
   {
+    tab: "Ban and delete code comments",
+    title: "Ban and delete code comments",
+    source: "https://x.com/poteto/status/2110149626133438732",
+    prompts: [
+      "/pstack:no-comments",
+      "create a project agent that uses /poteto-mode to spawn a /swarm to use /no-comments and identify useless code comments we can prune in my repo. come back with a high level plan of which of these workarounds would be best solved by refactoring and which we can straight up delete",
+    ],
+    note: "I ban and delete most code comments, if not all. no-comments only checks your current diff by default, so name the folders if you want more.",
+    links: [{ label: "no-comments", href: `${PSTACK}/no-comments` }],
+  },
+  {
     tab: "Skills",
     title: "Turn repeating jobs into skills",
     prompts: [
@@ -58,17 +69,6 @@ export const CARDS: Card[] = [
       { label: "recall", href: `${PSTACK}/recall` },
       { label: "correct", href: `${PSTACK}/correct` },
     ],
-  },
-  {
-    tab: "Ban and delete code comments",
-    title: "Ban and delete code comments",
-    source: "https://x.com/poteto/status/2110149626133438732",
-    prompts: [
-      "/pstack:no-comments",
-      "create a project agent that uses /poteto-mode to spawn a /swarm to use /no-comments and identify useless code comments we can prune in my repo. come back with a high level plan of which of these workarounds would be best solved by refactoring and which we can straight up delete",
-    ],
-    note: "I ban and delete most code comments, if not all. no-comments only checks your current diff by default, so name the folders if you want more.",
-    links: [{ label: "no-comments", href: `${PSTACK}/no-comments` }],
   },
   {
     tab: "Agent docs",
