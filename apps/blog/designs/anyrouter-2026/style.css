@@ -1118,13 +1118,14 @@
   }
 }
 
-/* "Prev" and "Next" under a row of screenshots, as text links. */
+/* "Prev" and "Next" under a row of screenshots, small and to the right. */
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav {
   display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  margin: 0.75rem 0 0;
-  font-size: 0.875rem;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin: 0.25rem 0 0;
+  color: var(--ar-soft);
+  font-size: 0.75rem;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav[hidden] {
@@ -1133,9 +1134,11 @@
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav > button {
   cursor: pointer;
-  padding: 0.25rem 0.5rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  padding: 0.25rem 0;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav > button:hover {
+  color: var(--ar-ink);
 }
 
 /* The command in the list: the agent and the model take turns. */
