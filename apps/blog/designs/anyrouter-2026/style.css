@@ -262,10 +262,7 @@
   --show: 1;
 }
 
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26-phones.is-one
-  > img {
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-phones.is-one > img {
   max-width: none;
   border-radius: 6px;
 }
@@ -378,11 +375,7 @@
   background: var(--ar-sage);
 }
 
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26c-legend
-  .is-mine
-  i {
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-legend .is-mine i {
   background: var(--ar-clay);
 }
 
@@ -638,15 +631,16 @@
 
 /* ----- Prompts: three tabs ---------------------------------------- */
 
-
 /* ----- Figure 3: automation flow ---------------------------------- */
 
 /* Two rows meet at Agents: what comes in, through GitHub, and my own input.
  * After Agents the flow splits in three. */
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26d {
   display: grid;
-  grid-template-columns:
-    minmax(0, 1.2fr) 1.25rem minmax(0, 2.6fr) 1.25rem minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1.2fr) 1.25rem minmax(0, 2.6fr) 1.25rem minmax(
+      0,
+      1.2fr
+    );
   grid-template-rows: 1fr auto;
   row-gap: 0.75rem;
 }
@@ -904,7 +898,9 @@
 }
 
 @media (hover: hover) and (min-width: 641px) {
-  .post-reader[data-design="anyrouter-2026"] .ar26-peek:is(:hover, :focus-visible) > img {
+  .post-reader[data-design="anyrouter-2026"]
+    .ar26-peek:is(:hover, :focus-visible)
+    > img {
     display: block;
     position: absolute;
     bottom: calc(100% + 8px);
@@ -923,11 +919,15 @@
 
 /* The iPhone preview holds three screens, so it is wider. */
 @media (hover: hover) and (min-width: 641px) {
-  .post-reader[data-design="anyrouter-2026"] .ar26-peek.is-wide:is(:hover, :focus-visible) > img {
+  .post-reader[data-design="anyrouter-2026"]
+    .ar26-peek.is-wide:is(:hover, :focus-visible)
+    > img {
     width: min(600px, 80vw);
   }
 
-  .post-reader[data-design="anyrouter-2026"] .ar26-peek.is-end:is(:hover, :focus-visible) > img {
+  .post-reader[data-design="anyrouter-2026"]
+    .ar26-peek.is-end:is(:hover, :focus-visible)
+    > img {
     right: 0;
     left: auto;
   }
@@ -1028,7 +1028,9 @@
 }
 
 @media (hover: hover) and (min-width: 641px) {
-  .post-reader[data-design="anyrouter-2026"] .ar26-peek:is(:hover, :focus-visible) > .ar26-term {
+  .post-reader[data-design="anyrouter-2026"]
+    .ar26-peek:is(:hover, :focus-visible)
+    > .ar26-term {
     display: block;
     position: absolute;
     bottom: calc(100% + 8px);
@@ -1110,7 +1112,6 @@
   stroke-dasharray: 4 3;
 }
 
-
 /* The two checks after a deploy, one above the other. */
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-after {
   display: grid;
@@ -1139,7 +1140,6 @@
     display: grid;
   }
 }
-
 
 /* Agents hold what they work with. The arrow leaves level with "Deploy". */
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-tools {
@@ -1201,7 +1201,10 @@
   margin-inline: calc(50% - 49vw);
 }
 
-.post-reader[data-design="anyrouter-2026"] .typeset > figure.is-full > figcaption {
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  > figure.is-full
+  > figcaption {
   box-sizing: border-box;
   max-width: min(100% - 2rem, 40rem);
 }
@@ -1214,7 +1217,10 @@
 }
 
 /* Smaller screens: one row that scrolls. */
-.post-reader[data-design="anyrouter-2026"] .typeset .ar26-phones.is-mixed > img {
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26-phones.is-mixed
+  > img {
   flex: none;
   width: min(85vw, 40rem);
 }
@@ -1262,7 +1268,10 @@
   padding: 0.5rem 0.5rem 0.25rem;
 }
 
-.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-stack > img.ar26d-logo {
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26d-stack
+  > img.ar26d-logo {
   width: 1.75rem;
   height: 1.75rem;
   margin: 0 !important;
