@@ -1121,7 +1121,7 @@
 /* My own input is as narrow as the issues box above it, one source per row. */
 @media (min-width: 1081px) {
   .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-in {
-    grid-row: 1 / span 2;
+    align-self: center;
   }
 
   .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-input {
@@ -1145,6 +1145,7 @@
 /* Agents hold what they work with. The arrow leaves level with "Deploy". */
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-tools {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
   align-self: stretch;
   padding: 0 0.25rem;

@@ -132,7 +132,7 @@ And for my own input, I email a bot, or I talk to Hermes agents, Claude Duet, Re
 <div class="ar26d-box is-tool"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter Posting</b><div class="ar26d-items is-logos"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-x.svg" alt="X" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-facebook.svg" alt="Facebook" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-linkedin.svg" alt="LinkedIn" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-youtube.svg" alt="YouTube" width="16" height="16" /></span></div></div>
 <div class="ar26d-box is-tool"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter MCP</b></div>
 <div class="ar26d-box is-tool"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter CLI</b></div>
-<div class="ar26d-box is-tool is-deploy"><b>Deploy</b></div>
+<div class="ar26d-box is-tool is-deploy"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-computer.svg" alt="" width="16" height="16" />Deploy</b></div>
 </div></div>
 <i class="ar26d-arrow is-a4"></i>
 <div class="ar26d-after">
