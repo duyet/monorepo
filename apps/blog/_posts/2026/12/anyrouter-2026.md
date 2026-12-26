@@ -189,11 +189,14 @@ AI news, ranked and published in English and Vietnamese on [aidr.today](https://
 An open source dashboard and advisor for ClickHouse. It reads the system tables, shows what the cluster is doing and suggests what to change next. Its AI agent runs on AnyRouter models: you ask about your cluster, it reads it with tools and answers with the evidence.
 
 <figure class="ar26-fig">
-<div class="ar26-phones is-one" role="group" aria-label="The chmonitor agent">
-  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/chmonitor-answer-light.jpg" alt="The chmonitor agent answering a question about the merge queue" width="1920" height="1129" loading="lazy" />
-  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/chmonitor-answer-dark.jpg" alt="The chmonitor agent answering a question about the merge queue" width="1920" height="1126" loading="lazy" />
+<div class="ar26-phones is-slider is-one" role="group" aria-label="The chmonitor agent, screenshots" tabindex="0">
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/chmonitor-answer-light.jpg" alt="The chmonitor agent, on anyrouter/agent, checking replication status with a tool" width="1600" height="1140" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/chmonitor-answer-dark.jpg" alt="The chmonitor agent, on anyrouter/agent, checking replication status with a tool" width="1600" height="1140" loading="lazy" />
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/chmonitor-prompt-light.jpg" alt="A chmonitor finding with a prompt to paste into your coding agent" width="1600" height="1140" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/chmonitor-prompt-dark.jpg" alt="A chmonitor finding with a prompt to paste into your coding agent" width="1600" height="1140" loading="lazy" />
 </div>
-<figcaption><b>Figure 6:</b> The agent in <a href="https://chmonitor.dev">chmonitor</a>, running on <code>anyrouter/agent</code>: it calls a tool on the cluster and answers about the merge queue.</figcaption>
+<div data-component="slider-nav"></div>
+<figcaption><b>Figure 6:</b> <a href="https://chmonitor.dev">chmonitor</a>: the agent, running on <code>anyrouter/agent</code>, checks replication with a tool; a finding comes with a prompt for your coding agent.</figcaption>
 </figure>
 
 ### OMA
@@ -204,10 +207,10 @@ I have stopped working on it. It already looks out of date: a persistent agent, 
 
 <figure class="ar26-fig">
 <div class="ar26-phones is-slider is-one" role="group" aria-label="The OMA landing page, screenshots" tabindex="0">
-  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/oma-models-light.jpg" alt="OMA: any model, including AnyRouter, and any sandbox" width="1600" height="1240" loading="lazy" />
-  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/oma-models-dark.jpg" alt="OMA: any model, including AnyRouter, and any sandbox" width="1600" height="1240" loading="lazy" />
-  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/oma-configure-light.jpg" alt="OMA: configure, compose and run an agent" width="1600" height="1240" loading="lazy" />
-  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/oma-configure-dark.jpg" alt="OMA: configure, compose and run an agent" width="1600" height="1240" loading="lazy" />
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/oma-models-light.jpg" alt="OMA: any model, including AnyRouter, and any sandbox" width="1600" height="1000" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/oma-models-dark.jpg" alt="OMA: any model, including AnyRouter, and any sandbox" width="1600" height="1000" loading="lazy" />
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/oma-configure-light.jpg" alt="OMA: configure, compose and run an agent" width="1600" height="1000" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/oma-configure-dark.jpg" alt="OMA: configure, compose and run an agent" width="1600" height="1000" loading="lazy" />
 </div>
 <div data-component="slider-nav"></div>
 <figcaption><b>Figure 7:</b> <a href="https://oma.duyet.net">oma.duyet.net</a>: any model and any sandbox, and how an agent is put together.</figcaption>
