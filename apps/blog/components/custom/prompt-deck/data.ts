@@ -40,8 +40,8 @@ export const CARDS: Card[] = [
     ],
   },
   {
-    tab: "Faster CI",
-    title: "Make CI faster, if you keep CI",
+    tab: "Audit and make CI faster",
+    title: "Audit and make CI faster",
     source: "https://x.com/bcherny/status/2135821801209184764",
     prompts: [
       "optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly",
