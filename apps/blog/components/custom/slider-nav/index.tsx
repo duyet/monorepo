@@ -4,7 +4,7 @@ import { type MouseEvent, useEffect, useRef, useState } from "react";
 const rowOf = (element: Element) =>
   element.closest("figure")?.querySelector<HTMLElement>(".ar26-phones");
 
-/** "Prev" and "Next" under a row of screenshots that scrolls sideways. */
+/** Two arrows under a row of screenshots that scrolls sideways. */
 export default function SliderNav() {
   const nav = useRef<HTMLParagraphElement>(null);
   const [scrolls, setScrolls] = useState(false);
@@ -38,11 +38,15 @@ export default function SliderNav() {
 
   return (
     <p ref={nav} className="ar26-nav" hidden={!scrolls}>
-      <button type="button" onClick={(event) => go(-1, event)}>
-        ← Prev
+      <button
+        type="button"
+        aria-label="Previous"
+        onClick={(event) => go(-1, event)}
+      >
+        ←
       </button>
-      <button type="button" onClick={(event) => go(1, event)}>
-        Next →
+      <button type="button" aria-label="Next" onClick={(event) => go(1, event)}>
+        →
       </button>
     </p>
   );

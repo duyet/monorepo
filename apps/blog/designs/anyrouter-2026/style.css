@@ -1118,14 +1118,14 @@
   }
 }
 
-/* "Prev" and "Next" under a row of screenshots, small and to the right. */
+/* Two arrows under a row of screenshots, on the right. */
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav {
   display: flex;
   justify-content: flex-end;
-  gap: 0.75rem;
-  margin: 0.25rem 0 0;
+  gap: 0.25rem;
+  margin: 0.125rem 0 0;
   color: var(--ar-soft);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav[hidden] {
@@ -1134,7 +1134,7 @@
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav > button {
   cursor: pointer;
-  padding: 0.25rem 0;
+  padding: 0.25rem 0.375rem;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav > button:hover {
