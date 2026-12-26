@@ -26,7 +26,7 @@ function panel(card: Card) {
         )
         .join("")}</ul>`
     : "";
-  return `<div class="pd-card"><div class="pd-head"><p class="pd-title">${escapeHtml(card.title)}</p>${source}</div>${card.prompts.map(prompt).join("")}${note}${links}</div>`;
+  return `<div class="pd-card"><div class="pd-head"><p class="pd-title">${escapeHtml(card.title)}</p>${source}</div><p class="pd-about">${escapeHtml(card.about)}</p>${card.prompts.map(prompt).join("")}${note}${links}</div>`;
 }
 
 /** The rules that tie each radio to its tab and its card. */

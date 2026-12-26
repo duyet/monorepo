@@ -150,6 +150,12 @@
   opacity: 1;
 }
 
+.post-reader .typeset .pd-card .pd-about {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
 .post-reader .typeset .pd-card .pd-note {
   margin: 0.25rem 0 0;
   color: var(--ar-soft);
