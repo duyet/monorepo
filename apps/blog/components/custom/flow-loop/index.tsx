@@ -1,5 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 
+type Point = [number, number];
+
+/** A line through the points with its corners rounded. */
+function rounded(points: Point[], radius = 8): string {
+  const toward = ([ax, ay]: Point, [bx, by]: Point) => {
+    const length = Math.hypot(bx - ax, by - ay) || 1;
+    const step = Math.min(radius, length / 2) / length;
+    return `${ax + (bx - ax) * step} ${ay + (by - ay) * step}`;
+  };
+  const corners = points.slice(1, -1).map((corner, index) => {
+    const before = points[index] as Point;
+    const after = points[index + 2] as Point;
+    return `L ${toward(corner, before)} Q ${corner.join(" ")} ${toward(corner, after)}`;
+  });
+  return `M ${points[0]?.join(" ")} ${corners.join(" ")} L ${points.at(-1)?.join(" ")}`;
+}
+
 /**
  * The lines in Figure 4 that lead back to the issues. Their ends move with the
  * layout, so they are drawn from where the boxes are.
@@ -26,18 +43,42 @@ export default function FlowLoop() {
       const midX = x(to.left + to.width / 2);
       const midY = y(to.top + to.height / 2);
       const stacked = test.top > to.bottom && test.left < to.right;
+      const testMid = y(test.top + test.height / 2);
+      const trackerMid = y(tracker.top + tracker.height / 2);
       // The tracker's line runs outside the smoke test's, so they never cross.
+      // Each stops just short of its box, so the arrow head stays clear.
       setPaths(
         stacked
           ? // Phones: out to the left, up, and back in.
             [
-              `M ${x(test.left)} ${y(test.top + test.height / 2)} H ${x(test.left) - 8} V ${midY + 12} H ${x(to.left)}`,
-              `M ${x(tracker.left)} ${y(tracker.top + tracker.height / 2)} H ${x(tracker.left) - 20} V ${midY - 12} H ${x(to.left)}`,
+              rounded([
+                [x(test.left), testMid],
+                [x(test.left) - 14, testMid],
+                [x(test.left) - 14, midY + 14],
+                [x(to.left) - 2, midY + 14],
+              ]),
+              rounded([
+                [x(tracker.left), trackerMid],
+                [x(tracker.left) - 28, trackerMid],
+                [x(tracker.left) - 28, midY - 14],
+                [x(to.left) - 2, midY - 14],
+              ]),
             ]
           : // Wide: up past the empty column, across the top, and down.
             [
-              `M ${x(test.left + test.width / 2)} ${y(test.top)} V -8 H ${midX + 16} V ${y(to.top)}`,
-              `M ${x(tracker.right)} ${y(tracker.top + tracker.height / 2)} h 10 V -20 H ${midX - 16} V ${y(to.top)}`,
+              rounded([
+                [x(test.left + test.width / 2), y(test.top)],
+                [x(test.left + test.width / 2), -8],
+                [midX + 16, -8],
+                [midX + 16, y(to.top) - 2],
+              ]),
+              rounded([
+                [x(tracker.right), trackerMid],
+                [x(tracker.right) + 10, trackerMid],
+                [x(tracker.right) + 10, -20],
+                [midX - 16, -20],
+                [midX - 16, y(to.top) - 2],
+              ]),
             ]
       );
     }
@@ -55,11 +96,12 @@ export default function FlowLoop() {
           viewBox="0 0 8 8"
           refX="7"
           refY="4"
-          markerWidth="8"
-          markerHeight="8"
+          markerWidth="9"
+          markerHeight="9"
+          markerUnits="userSpaceOnUse"
           orient="auto"
         >
-          <path d="M1 1 L7 4 L1 7" fill="none" />
+          <path d="M0 0.5 L8 4 L0 7.5 Z" />
         </marker>
       </defs>
       {paths.map((path) => (

@@ -1660,7 +1660,7 @@
   /* The gutter on the left holds the two lines that lead back. */
   .post-reader[data-design="anyrouter-2026"] .typeset .ar26d {
     column-gap: 0.5rem;
-    padding-left: 1.75rem;
+    padding-left: 2.25rem;
     font-size: 0.8125rem;
     line-height: 1.35;
   }
@@ -1839,4 +1839,53 @@
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
+}
+
+/* One arrow head for every line of the diagram: small and filled. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-loop svg {
+  stroke-linecap: round;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-loop marker path {
+  fill: var(--ar-soft);
+  stroke: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-arrow::after {
+  top: calc(50% - 4.5px);
+  right: 2px;
+  width: 8px;
+  height: 9px;
+  border: 0;
+  background: var(--ar-soft);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-arrow::before {
+  background: var(--ar-soft);
+}
+
+@media (max-width: 1080px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-arrow:not(:first-child)::before {
+    bottom: 0.625rem;
+    width: 1.5px;
+    margin-left: -0.75px;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-arrow:not(:first-child)::after {
+    top: auto;
+    right: auto;
+    bottom: 0.25rem;
+    left: calc(50% - 4.5px);
+    width: 9px;
+    height: 8px;
+    border: 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform: none;
+  }
 }
