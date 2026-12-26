@@ -153,9 +153,14 @@ again every week.
 
 **Scan history for repeated mistakes** ([poteto](https://x.com/poteto/status/2111133080526495985)):
 
+Send these as two messages, because a pstack command only runs when it starts the message:
+
 ```prompt
-Use /pstack:recall on my past sessions to learn how I steer agents. Then use
-/pstack:correct on past commits, and plan how to stop the common mistakes.
+/pstack:recall how I steer agents in my past sessions
+```
+
+```prompt
+/pstack:correct look at past commits and plan how to stop the common mistakes
 ```
 
 **Remove code comments** ([poteto](https://x.com/poteto/status/2110149626133438732)). By default it only checks your current diff, so name the folders if you want more:
@@ -171,13 +176,15 @@ Audit every agent doc in this repo. Delete what only repeats the code. Turn what
 can be checked into lints or tests. Keep the rest only if a test shows it helps.
 ```
 
-**Keep CLAUDE.md honest** ([Boris](https://x.com/bcherny/status/2017742747067945390)). He also [suggests deleting your CLAUDE.md, skills and hooks every six months](https://www.youtube.com/watch?v=qyPCVqFUyDo), to see what the model still needs. After a correction:
+**Keep CLAUDE.md honest**, after a correction ([Boris](https://x.com/bcherny/status/2017742747067945390)):
 
 ```prompt
 Add a rule to CLAUDE.md so you don't repeat this mistake.
 ```
 
-**Ask for proof** ([Boris](https://x.com/bcherny/status/2017742752566632544)):
+He also [suggests deleting your CLAUDE.md, skills and hooks every six months](https://www.youtube.com/watch?v=qyPCVqFUyDo), to see what the model still needs.
+
+**Ask for proof**, on a feature branch ([Boris](https://x.com/bcherny/status/2017742752566632544)):
 
 ```prompt
 Prove this works. Compare how main and this branch behave.
