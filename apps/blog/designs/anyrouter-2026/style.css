@@ -30,12 +30,12 @@
 /* ----- Cover ------------------------------------------------------ */
 
 /* The title is sized by the picture (cqw), so it fits it at every width. The
- * picture is light in both themes, so the colors here do not change. */
+ * picture is dark, so the title stays white in both themes. */
 .ar26-cover {
   container-type: inline-size;
   position: relative;
   overflow: hidden;
-  background: #f8f3e7;
+  background: #2e4955;
 }
 
 .post-reader[data-design="anyrouter-2026"] .ar26-cover.is-header {
@@ -56,24 +56,24 @@
  * lets this beat the heading styles of the post page too. */
 :is(.post-reader, :root) .ar26-cover > .ar26-cover-title {
   position: absolute;
-  inset: 0 0 11cqw;
+  inset: 0;
   display: grid;
   place-content: center;
   margin: 0;
   font-family: var(--reader-sans, var(--font-sans, sans-serif));
-  font-size: 9cqw;
+  font-size: 6cqw;
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.04em;
   text-align: center;
-  color: #25231e;
+  color: #fff;
+  text-shadow: 0 0.2cqw 1.6cqw rgb(8 20 32 / 75%);
 }
 
 :is(.post-reader, :root) .ar26-cover > .ar26-cover-title > span {
-  font-size: 20cqw;
-  line-height: 0.9;
-  letter-spacing: -0.055em;
-  color: #a8452c;
+  font-size: 11cqw;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
 }
 
 /* ----- Text ------------------------------------------------------- */

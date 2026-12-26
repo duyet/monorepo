@@ -8,8 +8,8 @@ tags:
   - LLM
   - Agents
 slug: /2026/12/anyrouter-2026
-thumbnail: /media/2026/12/anyrouter-2026/thumbnail-2026-plate.png
-ogImage: /media/2026/12/anyrouter-2026/og-2026-plate.png
+thumbnail: /media/2026/12/anyrouter-2026/thumbnail-2026-stem.jpg
+ogImage: /media/2026/12/anyrouter-2026/og-2026-stem.jpg
 design: anyrouter-2026
 description: "Building anyrouter.dev, the apps around it, and the agents that keep building it."
 changelog:
