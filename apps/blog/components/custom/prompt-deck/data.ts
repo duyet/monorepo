@@ -85,9 +85,8 @@ export const CARDS: Card[] = [
     title: "Cut down CLAUDE.md and AGENTS.md",
     source: "https://x.com/poteto/status/2128595523787431957",
     prompts: [
-      "Audit every agent doc in this repo. Delete what only repeats the code. Turn what can be checked into lints or tests. Keep the rest only if a test shows it helps.",
+      "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.",
     ],
-    note: "The full prompt also asks for a blind test.",
   },
   {
     tab: "Add a rule",
