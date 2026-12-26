@@ -41,7 +41,7 @@ import {
   rm,
   writeFile,
 } from "node:fs/promises";
-import { join } from "node:path";
+import { join, sep } from "node:path";
 import {
   type CardInput,
   LIGHT_THEME,
@@ -206,6 +206,15 @@ function resolveThumbnail(thumbnail: string | undefined): string | undefined {
   return undefined;
 }
 
+/** `ogImage` is copied to a `.png` URL, so it must be a PNG inside `public/`. */
+function resolveOgImage(ogImage: string): string {
+  const file = join(PUBLIC_DIR, ogImage);
+  if (!file.startsWith(PUBLIC_DIR + sep) || !file.endsWith(".png")) {
+    throw new Error(`ogImage must be a .png under public/: ${ogImage}`);
+  }
+  return file;
+}
+
 function postCard(post: RawPost): Card {
   return {
     out: join(PUBLIC_DIR, ogCardPath(post.slug).replace(/^\/+/, "")),
@@ -218,7 +227,7 @@ function postCard(post: RawPost): Card {
       siteName: OG_SITE_NAME,
       image: resolveThumbnail(post.thumbnail),
     },
-    source: post.ogImage && join(PUBLIC_DIR, post.ogImage),
+    source: post.ogImage ? resolveOgImage(post.ogImage) : undefined,
   };
 }
 
@@ -455,7 +464,7 @@ async function main(): Promise<void> {
   }
   const plates: string[] = [];
   for (const post of selectPosts(posts, flags)) {
-    if (post.thumbnail?.trim()) cards.push(postCard(post));
+    if (post.thumbnail?.trim() || post.ogImage) cards.push(postCard(post));
     else plates.push(post.slug);
   }
   if (plates.length > 0 && (!unrestricted || flags.force)) {
@@ -482,7 +491,9 @@ async function main(): Promise<void> {
 
   // `generate-covers.ts` writes over the card of a post without a thumbnail.
   for (const post of posts) {
-    if (!post.thumbnail?.trim()) delete cache[ogCardPath(post.slug)];
+    if (!post.thumbnail?.trim() && !post.ogImage) {
+      delete cache[ogCardPath(post.slug)];
+    }
   }
 
   await mkdir(OG_DIR, { recursive: true });

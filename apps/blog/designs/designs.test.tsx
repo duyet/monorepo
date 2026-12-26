@@ -8,7 +8,7 @@ import { postDesign } from "./index";
 const post: LoadedPost = {
   slug: "2026/12/design-test",
   title: "Design test",
-  date: new Date("2026-12-25"),
+  date: new Date(2026, 11, 25, 12),
   category: "AI",
   category_slug: "ai",
   tags: [],
