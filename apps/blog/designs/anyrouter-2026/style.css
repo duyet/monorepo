@@ -52,6 +52,56 @@
   object-fit: cover;
 }
 
+/* The header picture drifts slowly, leans away from the pointer, and lights
+ * up under it through a second, larger copy of itself. */
+.ar26-cover.is-header > img {
+  scale: 1.08;
+  translate: calc(var(--px, 0) * -2%) calc(var(--py, 0) * -3%);
+  transition:
+    translate 0.5s ease-out,
+    opacity 0.4s;
+  animation: ar26-drift 14s ease-in-out infinite alternate;
+}
+
+.ar26-cover.is-header > .ar26-lens {
+  position: absolute;
+  inset: 0;
+  filter: brightness(1.5) saturate(1.6);
+  opacity: 0;
+  mask-image: radial-gradient(
+    circle 16cqw at var(--mx, 50%) var(--my, 50%),
+    #000 25%,
+    transparent 100%
+  );
+  animation-name: ar26-drift-lens;
+}
+
+.ar26-cover.is-header:hover > .ar26-lens {
+  opacity: 1;
+}
+
+@keyframes ar26-drift {
+  to {
+    scale: 1.16;
+  }
+}
+
+@keyframes ar26-drift-lens {
+  from {
+    scale: 1.16;
+  }
+  to {
+    scale: 1.26;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar26-cover.is-header > img {
+    translate: none;
+    animation: none;
+  }
+}
+
 /* The title sits on one row in the middle of the art. The :is()
  * lets this beat the heading styles of the post page too. */
 :is(.post-reader, :root) .ar26-cover > .ar26-cover-title {

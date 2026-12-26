@@ -1,3 +1,4 @@
+import type { PointerEvent } from "react";
 import {
   type PostHeaderProps,
   PostMeta,
@@ -29,11 +30,33 @@ export function Cover({ title, className, children }: PostCoverProps) {
   );
 }
 
+/** Where the pointer is over the picture, for the styles to follow. */
+function follow(event: PointerEvent<HTMLDivElement>) {
+  const box = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - box.left) / box.width;
+  const y = (event.clientY - box.top) / box.height;
+  const { style } = event.currentTarget;
+  style.setProperty("--mx", `${x * 100}%`);
+  style.setProperty("--my", `${y * 100}%`);
+  style.setProperty("--px", String(x * 2 - 1));
+  style.setProperty("--py", String(y * 2 - 1));
+}
+
+/** The picture goes back to rest; the light fades where it was. */
+function rest(event: PointerEvent<HTMLDivElement>) {
+  event.currentTarget.style.removeProperty("--px");
+  event.currentTarget.style.removeProperty("--py");
+}
+
 export function Header({ post, lang, hasEnglish }: PostHeaderProps) {
   return (
     <header className="pt-8">
       <div className="px-[var(--rd-pad)]">
-        <div className="ar26-cover is-header">
+        <div
+          className="ar26-cover is-header"
+          onPointerMove={follow}
+          onPointerLeave={rest}
+        >
           <img
             src={post.thumbnail}
             alt=""
@@ -42,6 +65,7 @@ export function Header({ post, lang, hasEnglish }: PostHeaderProps) {
             loading="eager"
             fetchPriority="high"
           />
+          <img className="ar26-lens" src={post.thumbnail} alt="" />
           <h1 className="ar26-cover-title">
             <Title title={post.title} />
           </h1>
