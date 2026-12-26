@@ -100,6 +100,8 @@ Some tips that work for me:
 - **Let it check itself.** Write down how to verify, as a skill. pstack can make one with [`/pstack:create-verification-skill`](https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill).
 - **Skip the ceremony.** I get better results without CI. Let the agent run the checks on its own machine, deploy, then smoke test. Consider dropping PRs too.
 - **Make it remember.** Mistakes go into a local knowledge base.
+- **Put your principles in `./docs`.** Product principles, design principles and threat models, so your team and Claude work from the same ones.
+- **No comments in code.** Tell your agent not to add them. The next agent trusts the comment, gets biased, and things get worse over time.
 
 Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a/4arfAOI1OSeQZ1BN)), and some adapted from Boris Cherny and [poteto](https://poteto.fyi), who wrote [pstack](https://github.com/cursor/plugins/tree/main/pstack):
 
