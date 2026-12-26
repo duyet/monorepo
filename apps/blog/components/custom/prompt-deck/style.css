@@ -61,7 +61,7 @@
   margin: 0 0 0.5rem;
 }
 
-.post-reader .typeset .pd-prompt pre {
+.post-reader[data-design] .typeset .pd .pd-prompt pre {
   margin: 0;
   border-radius: 8px;
   padding-right: 4.5rem;
