@@ -61,7 +61,7 @@ export const CARDS: Card[] = [
     ],
   },
   {
-    tab: "Comments",
+    tab: "No Comment",
     title: "Remove code comments",
     source: "https://x.com/poteto/status/2110149626133438732",
     prompts: ["/pstack:no-comments"],
