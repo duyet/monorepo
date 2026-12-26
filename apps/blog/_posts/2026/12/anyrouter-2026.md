@@ -100,7 +100,7 @@ Some tips that work for me:
 
 - **One master agent.** Talk to it and let child agents do the work ([how I use Herdr](/2026/10/herdr/), now Rex). Give it a [goal and a loop](/2026/06/goal-and-loop/), not step by step instructions.
 - **Let it check itself.** Write down how to verify, as a skill. pstack can make one with [`/pstack:create-verification-skill`](https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill).
-- **Skip the ceremony.** I get better results without CI. Let the agent run the checks on its own machine, deploy, then smoke test. I am also trying to drop PRs and worktrees.
+- **Skip the ceremony.** I get better results without CI. Let the agent run the checks on its own machine, deploy, then smoke test. Consider dropping PRs too.
 - **Make it remember.** Mistakes go into a local knowledge base, repeating jobs become skills, and the agent cleans them up every week.
 
 Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a/4arfAOI1OSeQZ1BN)):
