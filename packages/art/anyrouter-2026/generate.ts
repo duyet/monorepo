@@ -24,15 +24,8 @@ const MEDIA = join(
   import.meta.dirname,
   "../../../apps/blog/public/media/2026/12/anyrouter-2026"
 );
-const engine = import.meta.resolve("@duyet/art-engine");
-
 const options = { scale: 2 };
-const page = `<!doctype html><script type="importmap">${JSON.stringify({
-  imports: {
-    "@duyet/art-engine": engine,
-    "@duyet/art-engine/src/": new URL("./", engine).href,
-  },
-})}</script><body><script type="module">
+const page = `<!doctype html><body><script type="module">
 import { paint } from "${pathToFileURL(join(import.meta.dirname, "art.js")).href}";
 const canvas = paint(${JSON.stringify(options)});
 document.body.textContent = "ART" + canvas.toDataURL("image/png") + "END";
