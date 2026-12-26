@@ -28,8 +28,8 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
 <div class="ar26c-tabs">
 <label for="ar26c-s">Sign-ups</label>
 <label for="ar26c-t">Tokens</label>
-<label for="ar26c-m">Models added</label>
-<label class="ar26c-switch" for="ar26c-cum">Running total<i aria-hidden="true"></i></label>
+<label for="ar26c-m">Models<span class="ar26c-long"> added</span></label>
+<label class="ar26c-switch" for="ar26c-cum"><span class="ar26c-long">Running total</span><span class="ar26c-short">Total</span><i aria-hidden="true"></i></label>
 </div>
 <div class="ar26c-panels">
 <div class="ar26c-panel">
@@ -103,6 +103,7 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
   <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/anyrouter-web-models-list-dark.jpg" alt="The free models on anyrouter.dev" width="1920" height="1290" loading="lazy" />
 </div>
 <div data-component="slider-nav"></div>
+<div data-component="shot-zoom"></div>
 <figcaption><b>Figure 2:</b> anyrouter.dev: the home page, Claude Code on free models, the shared key pool, and the models page.</figcaption>
 </figure>
 

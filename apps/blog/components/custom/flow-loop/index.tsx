@@ -31,8 +31,8 @@ export default function FlowLoop() {
         stacked
           ? // Phones: out to the left, up, and back in.
             [
-              `M ${x(test.left)} ${y(test.top + test.height / 2)} H -5 V ${midY + 8} H ${x(to.left)}`,
-              `M ${x(tracker.left)} ${y(tracker.top + tracker.height / 2)} H -12 V ${midY - 8} H ${x(to.left)}`,
+              `M ${x(test.left)} ${y(test.top + test.height / 2)} H ${x(test.left) - 8} V ${midY + 12} H ${x(to.left)}`,
+              `M ${x(tracker.left)} ${y(tracker.top + tracker.height / 2)} H ${x(tracker.left) - 20} V ${midY - 12} H ${x(to.left)}`,
             ]
           : // Wide: up past the empty column, across the top, and down.
             [

@@ -1611,3 +1611,225 @@
   + .ar26c-panel {
   display: none;
 }
+
+/* ----- The diagram and the chart on a phone ----------------------- */
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-short {
+  display: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-loop svg {
+  stroke: var(--ar-soft);
+  stroke-width: 1.5;
+}
+
+@media (max-width: 1080px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-arrow:not(:first-child) {
+    height: 2.25rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-arrow:not(:first-child)::before {
+    top: 0.375rem;
+    bottom: 0.375rem;
+    width: 2px;
+    margin-left: -0.5px;
+    background: var(--ar-soft);
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-arrow:not(:first-child)::after {
+    bottom: 0.375rem;
+    border-width: 2px 2px 0 0;
+    border-color: var(--ar-soft);
+  }
+}
+
+@media (max-width: 640px) {
+  /* The gutter on the left holds the two lines that lead back. */
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d {
+    column-gap: 0.5rem;
+    padding-left: 1.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box {
+    gap: 0.25rem;
+    padding: 0.625rem 0.375rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box :is(b, span) {
+    gap: 0.3rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box b {
+    flex-wrap: nowrap;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-items {
+    gap: 0.2rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-items > span {
+    white-space: nowrap;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-box
+    img.ar26d-logo {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-tools {
+    gap: 0.375rem;
+    padding: 0;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box.is-tool {
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d
+    .ar26d-box
+    > .ar26d-items.is-logos {
+    gap: 0.625rem;
+  }
+
+  /* One row of logos, swiped sideways. The fade says there are more. */
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-stack {
+    align-self: stretch;
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    min-width: 0;
+    margin-block-start: 0.25rem;
+    padding: 0.375rem 1.5rem 0.25rem 0.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-stack
+    > img.ar26d-logo {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-tabs {
+    flex-wrap: nowrap;
+    gap: 0.125rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-tabs label {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26c-tabs
+    label.ar26c-switch {
+    gap: 0.3rem;
+    padding-inline: 0;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-long {
+    display: none;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-short {
+    display: inline;
+  }
+}
+
+/* The narrowest phones: one tool per row, so a name stays beside its logo. */
+@media (max-width: 359px) {
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-tabs label {
+    padding-inline: 0.3rem;
+    font-size: 0.6875rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ----- A screenshot opened large ---------------------------------- */
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  figure.ar26-fig
+  :is(.ar26-phones, .ar26-mock)
+  img {
+  cursor: zoom-in;
+}
+
+.ar26-zoom {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0d0d0c;
+}
+
+.ar26-zoom::backdrop {
+  background: #0d0d0c;
+}
+
+/* The picture fits the screen; a tap on it shows it large, to pan around. */
+.ar26-zoom > div {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.ar26-zoom img {
+  display: block;
+  place-self: center;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  cursor: zoom-in;
+}
+
+.ar26-zoom.is-large img {
+  place-self: safe center;
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+.ar26-zoom > button {
+  /* dark, so it also shows over a white screenshot */
+  position: fixed;
+  z-index: 1;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: 0.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.65);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
