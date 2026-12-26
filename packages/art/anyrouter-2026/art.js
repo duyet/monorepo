@@ -115,7 +115,10 @@ export function paint({ scale }) {
 
   // Print grain: speckle only what is drawn, not the paper in the mark.
   let seed = 9;
-  const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  const random = () => {
+    seed = (seed * 48271) % 2147483647;
+    return seed / 2147483647;
+  };
   const image = on.getImageData(0, 0, art.width, art.height);
   const data = image.data;
   for (let i = 0; i < data.length; i += 4) {
