@@ -18,7 +18,7 @@ changelog:
     note: "Original post"
 ---
 
-Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-ups, $1,600+ revenue. Very little, but a small success for trying to make a product that runs autonomously by agents, improves itself and gains some profit. AnyRouter was my idea of a foundation: a free pool of models that unifies everything, to build more things around it. Tokens will be the new resource, and with that it can build itself and keep improving, even without me.
+Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-ups, $1,600+ revenue. Very little, but a small success for trying to make a product that runs autonomously by agents, improves itself and gains some profit. AnyRouter was my idea of a foundation: a free pool of tokens from any model, to build more things around it. Tokens are now like gas or electricity, and with them it can build itself and keep improving, even without me.
 
 <figure class="ar26-fig ar26-post">
 <input class="ar26c-in ar26c-in-s" type="radio" name="ar26c" id="ar26c-s" checked />
