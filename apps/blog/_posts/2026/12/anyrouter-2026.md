@@ -190,5 +190,5 @@ AI news, ranked and published in English and Vietnamese on [aidr.today](https://
   <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/aidr-design-settings-dark.webp" alt="AI;DR for iPhone design mockup, the AI answers page in Settings" width="720" height="1559" loading="lazy" />
 </div>
 <div data-component="slider-nav"></div>
-<figcaption><b>Figure 7:</b> Design mockups for AI;DR on iPhone: the lock screen with iOS summaries, reading offline, and the AI answers settings. They are drawings, not screenshots of the shipped app. All twelve are in the <a href="https://anyrouter.dev/a/uieyDNakQDk6tbMY">design concept</a>.<span class="ar26-swipe"> Swipe for more.</span></figcaption>
+<figcaption><b>Figure 7:</b> AI;DR on iPhone: the lock screen with iOS summaries, reading offline, and the AI answers settings (<a href="https://anyrouter.dev/a/uieyDNakQDk6tbMY">some more design</a>).</figcaption>
 </figure>
