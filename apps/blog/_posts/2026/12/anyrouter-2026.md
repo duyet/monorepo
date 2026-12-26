@@ -98,13 +98,10 @@ Agents do the long-running work: look for what is broken or missing, ship releas
 
 Some tips that work for me:
 
-- Work through one master agent most of the time, and let it manage and do the work through child agents ([how I use Herdr](/2026/10/herdr/), now Rex). Give it access to every tool it needs: Cloudflare, mail, everything
-- Give the agent a [goal and a loop](/2026/06/goal-and-loop/), not step by step instructions
-- CI was the bottleneck, and I get better results without it. So consider removing your CI and stopping PRs. Give your master agent a dedicated machine that runs the checks and everything else locally, then deploys and smoke tests to verify that it works
-- Tell the master agent clearly what you want and how to verify it. A verification skill is a must, so agents can check their own work: write one, or let pstack make it with [`/pstack:create-verification-skill`](https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill). Give it every check you can think of
-- Ask your agents to learn from mistakes and write notes to a local knowledge base over time
-- Turn repeating jobs into local skills, and ask the agent to review and clean them up every week
-- Drop worktrees. I am still trying to do this one
+- **One master agent.** Talk to it and let child agents do the work ([how I use Herdr](/2026/10/herdr/), now Rex). Give it a [goal and a loop](/2026/06/goal-and-loop/), not step by step instructions.
+- **Let it check itself.** Write down how to verify, as a skill. pstack can make one with [`/pstack:create-verification-skill`](https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill).
+- **Skip the ceremony.** I get better results without CI. Let the agent run the checks on its own machine, deploy, then smoke test. I am also trying to drop PRs and worktrees.
+- **Make it remember.** Mistakes go into a local knowledge base, repeating jobs become skills, and the agent cleans them up every week.
 
 Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a/4arfAOI1OSeQZ1BN)):
 
