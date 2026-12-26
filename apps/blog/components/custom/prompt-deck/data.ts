@@ -63,8 +63,11 @@ export const CARDS: Card[] = [
     tab: "No Comment",
     title: "Remove code comments",
     source: "https://x.com/poteto/status/2110149626133438732",
-    prompts: ["/pstack:no-comments"],
-    note: "By default it only checks your current diff, so name the folders if you want more.",
+    prompts: [
+      "/pstack:no-comments",
+      "create a project agent that uses /poteto-mode to spawn a /swarm to use /no-comments and identify useless code comments we can prune in my repo. come back with a high level plan of which of these workarounds would be best solved by refactoring and which we can straight up delete",
+    ],
+    note: "I ban and delete most code comments, if not all. no-comments only checks your current diff by default, so name the folders if you want more.",
     links: [{ label: "no-comments", href: `${PSTACK}/no-comments` }],
   },
   {
