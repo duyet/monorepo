@@ -19,7 +19,7 @@ changelog:
 
 <p class="ar26-dek">Eight months after anyrouter.dev opened, there are 20,646 sign-ups, a few apps around it, and agents still building it.</p>
 
-Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-ups, $1,600+ revenue. I think this is a small success for trying to make a product that actually runs mostly autonomously and gains some profit. AnyRouter is still my foundation of a free pool of models, to build more things around it, and it is able to build itself and keep improving.
+Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-ups, $1,600+ revenue. Very little, but a small success for trying to make a product that runs autonomously by agents, improves itself and gains some profit. AnyRouter was my idea of a foundation: a free pool of models that unifies everything, to build more things around it. Tokens will be the new resource, and with that it can build itself and keep improving, even without me.
 
 <figure class="ar26-fig ar26-post">
 <input class="ar26c-in ar26c-in-s" type="radio" name="ar26c" id="ar26c-s" checked />
@@ -32,7 +32,6 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
 </div>
 <div class="ar26c-panels">
 <div class="ar26c-panel">
-<p class="ar26c-title"><span class="ar26c-s">Sign-ups</span><span class="ar26c-t">Tokens</span><span class="ar26c-m">Models added</span></p>
 <p class="ar26c-sub">Per month</p>
 <div class="ar26c-plot">
 <div class="ar26c-y"><span><span class="ar26c-s">15k</span><span class="ar26c-t">120B</span><span class="ar26c-m">180</span></span></div>
@@ -56,33 +55,38 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
 <figcaption><b>Figure 1:</b> Sign-ups, tokens and models added by month. <span class="ar26c-s">April starts at launch (16th), December runs to the 25th.</span><span class="ar26c-t">The daily token counter starts on Sep 29, so there is nothing before that.</span><span class="ar26c-m">Models listed today, by the month they were added. 41 aliases are not counted.</span></figcaption>
 </figure>
 
-## What we did
+## What we have today
 
-- One LLM API for 500+ models, with BYOK and a shared key pool, serving up to 14.8B tokens on the busiest days
-- One unified <a class="ar26-peek" href="https://anyrouter.dev/docs/mcp">AnyRouter MCP<img src="/media/2026/12/anyrouter-2026/peek-mcp.jpg" alt="" width="600" height="375" loading="lazy" /></a> for all the agents, with 32 ready connectors across code, docs, web data, files, messages, tickets, payments and more
+- Unified LLM API for 500+ models, with BYOK and a shared key pool, serving up to 14.8B tokens on the busiest days
+- Unified <a class="ar26-peek" href="https://anyrouter.dev/docs/mcp">AnyRouter MCP<img src="/media/2026/12/anyrouter-2026/peek-mcp.jpg" alt="" width="600" height="375" loading="lazy" /></a> for all the agents, with 32 ready connectors across code, docs, web data, files, messages, tickets, payments and more
 - <a class="ar26-peek" href="https://anyrouter.dev/artifacts">AnyRouter Artifacts<img src="/media/2026/12/anyrouter-2026/peek-artifacts.jpg" alt="" width="600" height="375" loading="lazy" /></a> work with every coding agent, without the lock-in of Claude Artifacts
-- The <a class="ar26-peek" href="https://anyr.dev/cli"><code>anyr</code><img src="/media/2026/12/anyrouter-2026/peek-cli.jpg" alt="" width="600" height="375" loading="lazy" /></a> CLI wraps coding agents, so they run on AnyRouter models and reach all the tools of the platform
-- <a class="ar26-peek" href="https://anyrouter.dev/ios">AnyRouter for iOS<img src="/media/2026/12/anyrouter-2026/peek-ios.jpg" alt="" width="600" height="375" loading="lazy" /></a>
-- Built on top of the free models: <a class="ar26-peek" href="https://aidr.today">AI;DR<img src="/media/2026/12/anyrouter-2026/peek-aidr.jpg" alt="" width="600" height="375" loading="lazy" /></a>, <a class="ar26-peek" href="https://apps.apple.com/us/app/ai-dr-daily-ai-news/id6840882766">AI;DR for iOS<img src="/media/2026/12/anyrouter-2026/peek-aidr-ios.jpg" alt="" width="600" height="375" loading="lazy" /></a> and the <a class="ar26-peek" href="https://chmonitor.dev">chmonitor.dev<img src="/media/2026/12/anyrouter-2026/peek-chmonitor.jpg" alt="" width="600" height="375" loading="lazy" /></a> agent
+- The <a class="ar26-peek" href="https://anyr.dev/cli"><code>anyr</code> CLI<span class="ar26-term" aria-hidden="true"><span>$ anyr claude --model anyrouter/free</span><span>$ anyr pi --model openai/gpt-oss-20b</span><span>$ anyr fx --model z-ai/glm-5.4</span></span></a> wraps coding agents (<code class="ar26-cmd">$ anyr <span class="ar26-swap"><i>claude</i><i>codex</i><i>pi</i><i>fx</i></span> --model <span class="ar26-swap"><i>anyrouter/free</i><i>anyrouter/auto</i><i>z-ai/glm-5.4</i><i>moonshotai/kimi-k3.2-flash</i></span></code>), so they run on AnyRouter models and reach all the tools of the platform
+- <a class="ar26-peek is-wide" href="https://anyrouter.dev/ios">AnyRouter for iOS<img src="/media/2026/12/anyrouter-2026/peek-ios.jpg" alt="" width="1368" height="1004" loading="lazy" /></a>
+- Built on top of and around this: <a class="ar26-peek" href="https://aidr.today">AI;DR<img src="/media/2026/12/anyrouter-2026/peek-aidr.jpg" alt="" width="600" height="375" loading="lazy" /></a>, <a class="ar26-peek" href="https://apps.apple.com/us/app/ai-dr-daily-ai-news/id6840882766">AI;DR for iOS<img src="/media/2026/12/anyrouter-2026/peek-aidr-ios.jpg" alt="" width="600" height="375" loading="lazy" /></a>, <a class="ar26-peek is-end" href="https://chmonitor.dev">chmonitor.dev<img src="/media/2026/12/anyrouter-2026/peek-chmonitor.jpg" alt="" width="600" height="375" loading="lazy" /></a> agent, <a class="ar26-peek is-end" href="https://oma.duyet.net">OMA<img src="/media/2026/12/anyrouter-2026/peek-oma.jpg" alt="" width="600" height="375" loading="lazy" /></a> and more
 - Autonomous official accounts on [X](https://x.com/AnyRouterHQ), [LinkedIn](https://www.linkedin.com/company/anyrouter/) and Facebook, etc
 
 <figure class="ar26-fig">
-<div class="ar26-phones is-slider is-one" role="group" aria-label="anyrouter.dev, three pages" tabindex="0">
+<div class="ar26-phones is-slider is-one" role="group" aria-label="anyrouter.dev, screenshots" tabindex="0">
   <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/anyrouter-web-home-light.jpg" alt="The anyrouter.dev home page" width="1920" height="1290" loading="lazy" />
   <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/anyrouter-web-home-dark.jpg" alt="The anyrouter.dev home page" width="1920" height="1290" loading="lazy" />
   <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/anyrouter-web-claude-code-light.jpg" alt="The page about running Claude Code on free models" width="1920" height="1290" loading="lazy" />
   <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/anyrouter-web-claude-code-dark.jpg" alt="The page about running Claude Code on free models" width="1920" height="1290" loading="lazy" />
   <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/anyrouter-web-pool-light.jpg" alt="The shared key pool page" width="1920" height="1290" loading="lazy" />
   <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/anyrouter-web-pool-dark.jpg" alt="The shared key pool page" width="1920" height="1290" loading="lazy" />
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/anyrouter-web-models-light.jpg" alt="The anyrouter.dev models page" width="1920" height="1290" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/anyrouter-web-models-dark.jpg" alt="The anyrouter.dev models page" width="1920" height="1290" loading="lazy" />
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/anyrouter-web-models-list-light.jpg" alt="The free models on anyrouter.dev" width="1920" height="1290" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/anyrouter-web-models-list-dark.jpg" alt="The free models on anyrouter.dev" width="1920" height="1290" loading="lazy" />
 </div>
-<figcaption><b>Figure 2:</b> anyrouter.dev: the home page, Claude Code on free models, and the shared key pool. Swipe or scroll for more.</figcaption>
+<div data-component="slider-nav"></div>
+<figcaption><b>Figure 2:</b> anyrouter.dev: the home page, Claude Code on free models, the shared key pool, and the models page.</figcaption>
 </figure>
 
 ## An attempt at building autonomous products
 
-People keep asking me how to use coding agents, or how to build a good agent. Well, the models are so smart now and keep getting better every day, so it all comes back to something much simpler than you think. I did nothing, just giving them a bunch of ideas.
+I was an experienced Software Engineer and spent almost a decade learning how to write good code. But we are really cooked now. I would say we need to move on, change your mindset and find more things to do. Stop writing code, remove the programming languages from your CV...
 
-I am an experienced software engineer and spent a decade trying to learn how to write good code. We are really cooked. We need to move on to building products, not writing code.
+People keep asking me how to build or use coding agents better. Well, the models are so smart now and keep getting better every day, so it all comes back to something much simpler than you think. I did nothing, just gave them a bunch of ideas, but with the right setup.
 
 One principle I keep: AnyRouter and all the apps I built around it are 100% built by agents and keep improving themselves, with very little babysitting from me. That is how I can scale more. But it is actually more annoying than I expected from something that should free me. You will know why. I still never open the codebase ([I don't read code anymore](/2026/09/i-dont-read-code-anymore/)).
 
@@ -252,6 +256,7 @@ A chat app where you can use Apple's on-device model, download open models (GGUF
   <img src="/media/2026/12/anyrouter-2026/anyrouter-ios-models.webp" alt="AnyRouter for iOS, the local models list" width="660" height="1434" loading="lazy" />
   <img src="/media/2026/12/anyrouter-2026/anyrouter-ios-apps.webp" alt="AnyRouter for iOS, the apps list" width="660" height="1434" loading="lazy" />
 </div>
+<div data-component="slider-nav"></div>
 <figcaption><b>Figure 5:</b> AnyRouter for iOS: the start screen, a conversation, the local models and the apps.<span class="ar26-swipe"> Swipe for more.</span></figcaption>
 </figure>
 
@@ -276,5 +281,6 @@ AI news, ranked and published in English and Vietnamese on [aidr.today](https://
   <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/aidr-design-settings-light.webp" alt="AI;DR for iPhone design mockup, the AI answers page in Settings" width="720" height="1559" loading="lazy" />
   <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/aidr-design-settings-dark.webp" alt="AI;DR for iPhone design mockup, the AI answers page in Settings" width="720" height="1559" loading="lazy" />
 </div>
+<div data-component="slider-nav"></div>
 <figcaption><b>Figure 7:</b> Design mockups for AI;DR on iPhone: the lock screen with iOS summaries, reading offline, and the AI answers settings. They are drawings, not screenshots of the shipped app. All twelve are in the <a href="https://anyrouter.dev/a/uieyDNakQDk6tbMY">design concept</a>.<span class="ar26-swipe"> Swipe for more.</span></figcaption>
 </figure>

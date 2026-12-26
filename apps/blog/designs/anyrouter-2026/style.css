@@ -422,6 +422,7 @@
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-sub {
+  grid-column: 2;
   color: var(--ar-soft);
 }
 
@@ -1080,7 +1081,7 @@
     bottom: calc(100% + 8px);
     left: 0;
     z-index: 20;
-    width: 300px;
+    width: min(400px, 80vw);
     max-width: none;
     height: auto;
     margin: 0;
@@ -1088,5 +1089,142 @@
     border-radius: 8px;
     box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
     pointer-events: none;
+  }
+}
+
+/* The iPhone preview holds three screens, so it is wider. */
+@media (hover: hover) and (min-width: 641px) {
+  .post-reader[data-design="anyrouter-2026"] .ar26-peek.is-wide:is(:hover, :focus-visible) > img {
+    width: min(600px, 80vw);
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .ar26-peek.is-end:is(:hover, :focus-visible) > img {
+    right: 0;
+    left: auto;
+  }
+}
+
+/* "Prev" and "Next" under a row of screenshots, as text links. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav[hidden] {
+  display: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav > button {
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The command in the list: the agent and the model take turns. */
+.post-reader[data-design="anyrouter-2026"] .ar26-swap {
+  display: inline-grid;
+  white-space: nowrap;
+  color: var(--ar-clay);
+}
+
+.post-reader[data-design="anyrouter-2026"] .ar26-swap > i {
+  grid-area: 1 / 1;
+  font-style: normal;
+  opacity: 0;
+  animation: ar26-swap 8s infinite;
+}
+
+.post-reader[data-design="anyrouter-2026"] .ar26-swap > i:nth-child(2) {
+  animation-delay: 2s;
+}
+
+.post-reader[data-design="anyrouter-2026"] .ar26-swap > i:nth-child(3) {
+  animation-delay: 4s;
+}
+
+.post-reader[data-design="anyrouter-2026"] .ar26-swap > i:nth-child(4) {
+  animation-delay: 6s;
+}
+
+@keyframes ar26-swap {
+  0% {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+
+  4%,
+  23% {
+    opacity: 1;
+    transform: none;
+  }
+
+  26%,
+  100% {
+    opacity: 0;
+    transform: translateY(-0.35em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-reader[data-design="anyrouter-2026"] .ar26-swap > i {
+    animation: none;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .ar26-swap > i:first-child {
+    opacity: 1;
+  }
+}
+
+/* A terminal over the `anyr` link that types three commands. */
+.post-reader[data-design="anyrouter-2026"] .ar26-term {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 641px) {
+  .post-reader[data-design="anyrouter-2026"] .ar26-peek:is(:hover, :focus-visible) > .ar26-term {
+    display: block;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    z-index: 20;
+    width: max-content;
+    padding: 0.875rem 1rem;
+    border-radius: 8px;
+    background: #16212b;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+    color: #f8f3e7;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.7;
+    text-align: left;
+    pointer-events: none;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .ar26-term > span {
+    display: block;
+    width: 38ch;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(0 100% 0 0);
+    animation: ar26-type 1.2s steps(36) forwards;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .ar26-term > span:nth-child(2) {
+    animation-delay: 1.5s;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .ar26-term > span:nth-child(3) {
+    animation-delay: 3s;
+  }
+}
+
+@keyframes ar26-type {
+  to {
+    clip-path: inset(0);
   }
 }
