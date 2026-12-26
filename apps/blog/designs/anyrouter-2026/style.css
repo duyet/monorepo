@@ -1243,3 +1243,22 @@
   display: grid;
   gap: var(--gap);
 }
+
+/* My own input is as narrow as the issues box above it, one source per row. */
+@media (min-width: 1081px) {
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-in {
+    grid-row: 1 / span 2;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-input {
+    grid-column: 3;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d
+    > .is-input
+    > .ar26d-items {
+    display: grid;
+  }
+}
