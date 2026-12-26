@@ -101,7 +101,7 @@ Some tips that work for me:
 - **Skip the ceremony.** I get better results without CI. Let the agent run the checks on its own machine, deploy, then smoke test. Consider dropping PRs too.
 - **Make it remember.** Mistakes go into a local knowledge base.
 
-Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a/4arfAOI1OSeQZ1BN)), and some from Boris Cherny and [poteto](https://poteto.fyi), who wrote [pstack](https://github.com/cursor/plugins/tree/main/pstack):
+Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a/4arfAOI1OSeQZ1BN)), and some adapted from Boris Cherny and [poteto](https://poteto.fyi), who wrote [pstack](https://github.com/cursor/plugins/tree/main/pstack):
 
 <div data-component="prompt-deck">The prompts show as cards with JavaScript.</div>
 
@@ -122,7 +122,7 @@ And for my own input, I email a bot, or I talk to Hermes agents, Claude Duet or 
 <div class="ar26c-legend"><span class="is-comes"><i></i>Comes in</span><span><i></i>Runs by itself</span><span class="is-mine"><i></i>Where I step in</span></div>
 <div class="ar26d">
 <div class="ar26d-loop" data-component="flow-loop"></div>
-<div class="ar26d-box is-in"><b>Things coming in</b><div class="ar26d-items"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-email.svg" alt="" width="16" height="16" />support emails</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-spike.svg" alt="" width="16" height="16" />error spikes</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-failed.svg" alt="" width="16" height="16" />failed smoke tests</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-new.svg" alt="" width="16" height="16" />new models</span></div></div>
+<div class="ar26d-box is-in"><b>Things coming in</b><div class="ar26d-items"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-email.svg" alt="" width="16" height="16" />support emails</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-new.svg" alt="" width="16" height="16" />new models</span></div></div>
 <i class="ar26d-arrow is-a1"></i>
 <div class="ar26d-box is-issues"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-github.svg" alt="" width="16" height="16" />GitHub issues</b></div>
 <i class="ar26d-arrow is-a2"></i>

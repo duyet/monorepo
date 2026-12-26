@@ -1245,6 +1245,10 @@
     grid-column: 3;
   }
 
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a3 {
+    grid-column: 4;
+  }
+
   .post-reader[data-design="anyrouter-2026"]
     .typeset
     .ar26d
@@ -1252,4 +1256,12 @@
     > .ar26d-items {
     display: grid;
   }
+}
+
+/* The iPhone screens are white, so their row sits on a grey panel. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-phones.is-four {
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: var(--ar-neutral);
+  scroll-padding-inline: 1.25rem;
 }
