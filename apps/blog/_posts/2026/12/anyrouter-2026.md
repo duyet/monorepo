@@ -132,7 +132,7 @@ Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a
 
 ### Automation around it
 
-For the social accounts, the posting app drafts a post when there is a new model, for the daily digest, or for usage numbers, and those drafts wait for my OK. Once a post is scheduled, it sends to X, Facebook, LinkedIn or YouTube by itself at that time.
+For the social accounts, the posting app drafts a post when there is a new model, for the daily digest, or for usage numbers. Once a post is scheduled, it sends to X, Facebook, LinkedIn or YouTube by itself at that time.
 
 For things coming in, emails to support become GitHub issues. Error spikes, failed smoke tests and new model releases too. Then agents pick them up on a schedule.
 
