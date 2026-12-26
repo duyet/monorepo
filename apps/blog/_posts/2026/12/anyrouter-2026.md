@@ -98,6 +98,7 @@ Some tips that work for me:
 - **Describe your outcome.** Write down what you want, the constraints, how you know you've achieved it, and how to verify it. [`/pstack:create-verification-skill`](https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill) can make a verification skill, or create one as a native Claude Code skill. For example, "I want API latency down 50%": just say that, and how to measure the 50%. Claude analyzes it, finds the bottlenecks and optimizes them for you.
 - **Skip the ceremony.** I get better results without CI. Let the agent run the checks on its own machine, deploy, then smoke test. Use a Stop hook to trigger the tests. Consider dropping PRs too.
 - **Put your principles in `./docs` or local skills.** Product principles, design principles and threat models, so your team and Claude work from the same ones. If you have to correct Claude twice, make it a rule.
+- **Keep docs and rules small.** Remove what goes stale over time. `/doctor prompt-audit CLAUDE.md` shows which lines it would delete or rewrite, and why. Tell the agent what is outdated, and let it keep adjusting and fix itself.
 - **No comments in code.** Tell your agent not to add them. The next agent trusts the comment, gets biased, and things get worse over time.
 
 Some prompts I actually use ([all on one AnyRouter page](https://anyrouter.dev/a/4arfAOI1OSeQZ1BN)), and some adapted from Boris Cherny and [poteto](https://poteto.fyi), who wrote [pstack](https://github.com/cursor/plugins/tree/main/pstack):
