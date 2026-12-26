@@ -188,7 +188,7 @@ AI news, ranked and published in English and Vietnamese on [aidr.today](https://
 
 An open source dashboard and advisor for ClickHouse. It reads the system tables, shows what the cluster is doing and suggests what to change next. Its AI agent runs on AnyRouter models: you ask about your cluster, it reads it with tools and answers with the evidence.
 
-<figure class="ar26-fig">
+<figure class="ar26-fig is-text">
 <div class="ar26-phones is-slider is-one" role="group" aria-label="The chmonitor agent, screenshots" tabindex="0">
   <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/chmonitor-answer-light.jpg" alt="The chmonitor agent, on anyrouter/agent, checking replication status with a tool" width="1600" height="1118" loading="lazy" />
   <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/chmonitor-answer-dark.jpg" alt="The chmonitor agent, on anyrouter/agent, checking replication status with a tool" width="1600" height="1118" loading="lazy" />
@@ -205,7 +205,7 @@ Open Managed Agents was my open source, self-hosted take on the Claude Managed A
 
 I have stopped working on it. It already looks out of date: a persistent agent, like Grok Bot, Claude Duet or Muse Bot, is a better design.
 
-<figure class="ar26-fig">
+<figure class="ar26-fig is-text">
 <div class="ar26-phones is-slider is-one" role="group" aria-label="The OMA landing page, screenshots" tabindex="0">
   <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/oma-models-light.jpg" alt="OMA: any model, including AnyRouter, and any sandbox" width="1600" height="1000" loading="lazy" />
   <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/oma-models-dark.jpg" alt="OMA: any model, including AnyRouter, and any sandbox" width="1600" height="1000" loading="lazy" />
