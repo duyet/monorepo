@@ -132,4 +132,19 @@ export const CARDS: Card[] = [
     ],
     note: "For the second one, have it compare how main and your branch behave.",
   },
+  {
+    tab: "Recurring chores",
+    title: "Automate recurring chores",
+    about:
+      "Some chores never end: tests break, docs go out of date, and there is always more dead code to remove. If you have asked for the same chore twice, set it up as a weekly task in the cloud, so it runs while your laptop is closed.",
+    prompts: [
+      "Go through our recent CI runs and pick the flakiest test that doesn't have an open pull request yet. Fix its root cause. Then open a draft pull request showing that it failed before, and passes 20 times in a row now. If you can't find one, or can't reproduce it, skip the pull request and tell me what you checked.",
+    ],
+    links: [
+      {
+        label: "Scheduled tasks in Claude Code (docs)",
+        href: "https://code.claude.com/docs/en/routines",
+      },
+    ],
+  },
 ];
