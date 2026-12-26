@@ -33,8 +33,15 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
-import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import {
+  copyFile,
+  mkdir,
+  readdir,
+  readFile,
+  rm,
+  writeFile,
+} from "node:fs/promises";
+import { join, sep } from "node:path";
 import {
   type CardInput,
   LIGHT_THEME,
@@ -128,6 +135,7 @@ type RawPost = {
   description?: string;
   readingTime?: number;
   thumbnail?: string;
+  ogImage?: string;
   parent?: string;
 };
 
@@ -137,6 +145,8 @@ type Card = {
   /** Public URL path, e.g. `/og/2026-09-foo.png`. */
   path: string;
   input: CardInput;
+  /** A finished card on disk (`ogImage`), copied to `out` instead of drawn. */
+  source?: string;
 };
 
 // ── Card content helpers ──────────────────────────────────────────────────────
@@ -196,6 +206,15 @@ function resolveThumbnail(thumbnail: string | undefined): string | undefined {
   return undefined;
 }
 
+/** `ogImage` is copied to a `.png` URL, so it must be a PNG inside `public/`. */
+function resolveOgImage(ogImage: string): string {
+  const file = join(PUBLIC_DIR, ogImage);
+  if (!file.startsWith(PUBLIC_DIR + sep) || !file.endsWith(".png")) {
+    throw new Error(`ogImage must be a .png under public/: ${ogImage}`);
+  }
+  return file;
+}
+
 function postCard(post: RawPost): Card {
   return {
     out: join(PUBLIC_DIR, ogCardPath(post.slug).replace(/^\/+/, "")),
@@ -208,6 +227,7 @@ function postCard(post: RawPost): Card {
       siteName: OG_SITE_NAME,
       image: resolveThumbnail(post.thumbnail),
     },
+    source: post.ogImage ? resolveOgImage(post.ogImage) : undefined,
   };
 }
 
@@ -309,6 +329,7 @@ function cardHash(card: Card): string {
     .update(JSON.stringify(card.input))
     .update("\0")
     .update(JSON.stringify(LIGHT_THEME))
+    .update(card.source ?? "")
     .digest("hex")
     .slice(0, 32);
 }
@@ -318,6 +339,11 @@ async function render(
   cache: Cache,
   force: boolean
 ): Promise<Outcome> {
+  if (card.source) {
+    await copyFile(card.source, card.out);
+    return { card, status: "written", usedImage: false };
+  }
+
   const hash = cardHash(card);
   const hit = cache[card.path];
   if (!force && hit?.hash === hash && existsSync(card.out)) {
@@ -438,7 +464,7 @@ async function main(): Promise<void> {
   }
   const plates: string[] = [];
   for (const post of selectPosts(posts, flags)) {
-    if (post.thumbnail?.trim()) cards.push(postCard(post));
+    if (post.thumbnail?.trim() || post.ogImage) cards.push(postCard(post));
     else plates.push(post.slug);
   }
   if (plates.length > 0 && (!unrestricted || flags.force)) {
@@ -465,7 +491,9 @@ async function main(): Promise<void> {
 
   // `generate-covers.ts` writes over the card of a post without a thumbnail.
   for (const post of posts) {
-    if (!post.thumbnail?.trim()) delete cache[ogCardPath(post.slug)];
+    if (!post.thumbnail?.trim() && !post.ogImage) {
+      delete cache[ogCardPath(post.slug)];
+    }
   }
 
   await mkdir(OG_DIR, { recursive: true });

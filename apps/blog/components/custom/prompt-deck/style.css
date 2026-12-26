@@ -1,0 +1,173 @@
+/* The colours come from the post's design. */
+.post-reader .typeset .pd {
+  margin: 1.25rem 0 2rem;
+  container-type: inline-size;
+}
+
+.post-reader .typeset .pd-frame {
+  border: 1px solid var(--ar-grid);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* A strip that scrolls when narrow, a list beside the card when wide. */
+.post-reader .typeset .pd-tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0.5rem;
+  background: color-mix(in srgb, var(--rd-text) 7%, var(--rd-bg));
+  border-bottom: 1px solid var(--ar-grid);
+}
+
+.post-reader .typeset .pd-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.post-reader .typeset .pd-tabs label {
+  flex: none;
+  cursor: pointer;
+  padding: 0.35rem 0.625rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--ar-soft);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.post-reader .typeset .pd-tabs label:hover {
+  color: var(--ar-ink);
+}
+
+.post-reader .typeset .pd-frame {
+  position: relative;
+}
+
+.post-reader .typeset .pd-card {
+  display: none;
+  min-width: 0;
+  padding: 0.75rem 0.875rem;
+}
+
+@container (min-width: 34rem) {
+  .post-reader .typeset .pd-frame {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+  }
+
+  .post-reader .typeset .pd-tabs label {
+    white-space: normal;
+  }
+
+  .post-reader .typeset .pd-tabs {
+    flex-direction: column;
+    padding: 0.5rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--ar-grid);
+  }
+
+  .post-reader .typeset .pd-card {
+    padding: 0.875rem 1.125rem;
+  }
+}
+
+.post-reader .typeset .pd-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.25rem;
+}
+
+.post-reader .typeset .pd-head p {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.post-reader .typeset .pd-head a {
+  flex: none;
+  color: var(--ar-soft);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.post-reader .typeset .pd-head a:hover {
+  color: var(--ar-ink);
+}
+
+.post-reader .typeset .pd-prompt {
+  display: flex;
+  flex-direction: column;
+  margin: 0.5rem 0;
+  padding: 0.625rem 2.75rem 0.625rem 0.75rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--rd-text) 4%, var(--rd-bg));
+}
+
+.post-reader[data-design] .typeset .pd .pd-prompt pre {
+  align-self: stretch;
+  margin: 0;
+  padding: 0 !important;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.post-reader[data-design] .typeset .pd .pd-prompt code {
+  padding: 0;
+  background: transparent;
+  color: var(--ar-ink);
+  font-family: var(--reader-sans, var(--font-sans, sans-serif));
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.post-reader[data-design] .typeset .pd .pd-prompt code b {
+  color: var(--ar-clay);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* The post's own copy button, kept in view. Without JavaScript there is none. */
+.post-reader .typeset .pd-prompt pre {
+  position: static;
+}
+
+.post-reader .typeset .pd-prompt {
+  position: relative;
+}
+
+.post-reader .typeset .pd-prompt pre .code-copy {
+  opacity: 1;
+}
+
+.post-reader .typeset .pd-card .pd-about {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.post-reader .typeset .pd-card .pd-note {
+  margin: 0.25rem 0 0;
+  color: var(--ar-soft);
+  font-size: 0.75rem;
+}
+
+.post-reader .typeset .pd-card .pd-links {
+  margin: 0.375rem 0 0;
+  padding-left: 1.125rem;
+  font-size: 0.75rem;
+}
+
+.post-reader .typeset .pd-card .pd-links li {
+  margin: 0.125rem 0;
+}

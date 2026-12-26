@@ -76,7 +76,11 @@ export function PostQuote({
       data-slot="post-quote"
       to="/$year/$month/$slug/"
       params={postParams(post)}
-      className={cn(CARD, small ? `flex gap-3 ${tw.cardPadSm}` : tw.cardPad, className)}
+      className={cn(
+        CARD,
+        small ? `flex gap-3 ${tw.cardPadSm}` : tw.cardPad,
+        className
+      )}
     >
       <QuoteMark slug={post.slug} small={small} />
       <span className="block min-w-0">
@@ -87,7 +91,7 @@ export function PostQuote({
               "text-[var(--rd-text)] [quotes:none]",
               small
                 ? "line-clamp-2 text-[0.875rem] leading-[1.5] text-[var(--rd-text-2)]"
-                : "mt-4 line-clamp-6 text-[1.1875rem] leading-[1.45] tracking-[-0.01em] text-pretty"
+                : "mt-4 line-clamp-6 text-[0.9375rem] leading-[1.55] text-pretty"
             )}
           >
             {post.excerpt}

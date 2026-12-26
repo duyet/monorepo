@@ -32,16 +32,20 @@ import {
   markdownToHtml,
 } from "@duyet/libs/markdownToHtml";
 import sanitizeHtml from "sanitize-html";
+import renderPromptDeck from "../components/custom/prompt-deck/static";
 import {
   articleKey,
   parseTranslation,
   readingMinutes,
 } from "../lib/translation";
 import { embedXPosts } from "../lib/x-embed";
+import { hasPostFolder } from "./post-folder";
 
 const PUBLIC_DIR = join(import.meta.dirname!, "..", "public");
 const CONTENT_DIR = join(PUBLIC_DIR, "posts-content");
 const WIDGETS_DIR = join(import.meta.dirname!, "..", "public", "widgets");
+const CUSTOM_DIR = join(import.meta.dirname!, "..", "components", "custom");
+const DESIGNS_DIR = join(import.meta.dirname!, "..", "designs");
 
 mkdirSync(PUBLIC_DIR, { recursive: true });
 // Wipe stale content files (e.g. *.html.json from older slug formats) so the
@@ -50,6 +54,35 @@ rmSync(CONTENT_DIR, { recursive: true, force: true });
 mkdirSync(CONTENT_DIR, { recursive: true });
 
 console.log("Generating posts data...");
+
+// ── Components made for one post ────────────────────────────────────────────────
+/** Names on real `<div data-component>` tags, not text that looks like one. */
+/** Components that are plain HTML, written into the post in place of a slot. */
+const STATIC_COMPONENTS: Record<string, () => string> = {
+  "prompt-deck": renderPromptDeck,
+};
+
+function fillStaticSlots(html: string): string {
+  return html.replace(
+    /<div data-component="([a-z0-9-]+)">[^<]*<\/div>/g,
+    (slot, name) => STATIC_COMPONENTS[name]?.() ?? slot
+  );
+}
+
+function componentSlots(html: string): string[] {
+  const names: string[] = [];
+  sanitizeHtml(html, {
+    allowedTags: ["div"],
+    transformTags: {
+      div: (tagName, attribs) => {
+        const name = attribs["data-component"];
+        if (name !== undefined) names.push(name);
+        return { tagName, attribs };
+      },
+    },
+  });
+  return names;
+}
 
 // ── Widget HTML sanitization config ─────────────────────────────────────────────
 // Reuse the same config from markdownToHtml.ts for consistency
@@ -149,6 +182,8 @@ const metaFields = [
   "readingTime",
   "snippet",
   "thumbnail",
+  "ogImage",
+  "design",
   "video",
   "author",
   "x",
@@ -167,6 +202,9 @@ const slugs = new Set(allPosts.map((p) => p.slug.replace(/\.html$/, "")));
 for (const post of allPosts) {
   if (post.quote && !slugs.has(post.quote)) {
     throw new Error(`${post.slug} quotes an unknown post: ${post.quote}`);
+  }
+  if (post.design && !hasPostFolder(DESIGNS_DIR, post.design)) {
+    throw new Error(`${post.slug} uses an unknown design: ${post.design}`);
   }
 }
 
@@ -245,12 +283,19 @@ for (const post of allPostsWithContent) {
   // the static HTML is the hydrate fallback so the post cannot go blank.
   if (processedMarkdown) {
     try {
-      payload.html = embedXPosts(await markdownToHtml(processedMarkdown));
+      payload.html = fillStaticSlots(
+        embedXPosts(await markdownToHtml(processedMarkdown))
+      );
       if (!payload.html?.trim()) {
         if (!payload.isMDX)
           conversionFailures.push(`${key}: empty HTML output`);
       } else {
         htmlConverted++;
+      }
+      for (const name of componentSlots(payload.html)) {
+        if (!hasPostFolder(CUSTOM_DIR, name)) {
+          conversionFailures.push(`${key}: no components/custom/${name}`);
+        }
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -314,8 +359,8 @@ await writeEnglishTranslations(
     allPosts.map((post) => [
       post.slug.replace(/\.html$/, ""),
       post.date instanceof Date ? post.date.toISOString() : String(post.date),
-    ]),
-  ),
+    ])
+  )
 );
 
 console.log("Posts data generation complete.");
@@ -338,7 +383,7 @@ function walkMarkdown(dir: string): string[] {
  */
 async function writeEnglishTranslations(
   knownSlugs: Set<string>,
-  dates: Map<string, string>,
+  dates: Map<string, string>
 ) {
   const sourceDir = join(import.meta.dirname!, "..", "_translations");
   const jsonDir = join(PUBLIC_DIR, "posts-en");
@@ -375,7 +420,7 @@ async function writeEnglishTranslations(
         content: parsed.body,
         html,
         readingTime: readingMinutes(parsed.body),
-      }),
+      })
     );
     const rel = slug.replace(/^\//, "");
     mkdirSync(join(markdownDir, dirname(rel)), { recursive: true });
@@ -392,7 +437,7 @@ async function writeEnglishTranslations(
         "",
         parsed.body,
         "",
-      ].join("\n"),
+      ].join("\n")
     );
     index.push(slug);
   }
@@ -401,7 +446,7 @@ async function writeEnglishTranslations(
   writeFileSync(
     join(PUBLIC_DIR, "posts-en.json"),
     JSON.stringify(index),
-    "utf-8",
+    "utf-8"
   );
   console.log(`  ✓ posts-en.json (${index.length} translations)`);
 }

@@ -492,11 +492,7 @@
   .post-reader .typeset .post-table:has(tr > :nth-child(5)) :is(th, td) {
     min-width: 6.75rem;
   }
-  .post-reader
-    .typeset
-    .post-table:has(tr > :nth-child(4))
-    tr
-    > :first-child {
+  .post-reader .typeset .post-table:has(tr > :nth-child(4)) tr > :first-child {
     position: sticky;
     left: 0;
     min-width: 0;
@@ -933,110 +929,4 @@
 .series-block li.is-current {
   color: var(--reader-ink);
   font-weight: 600;
-}
-
-/* AnyRouter 2026. Two radios, one chart. The week bar stays on the
- * real scale (36 / 20,638). Picking a figure only changes the note. */
-.post-reader .typeset .ar26 {
-  margin: 2rem 0;
-  padding: 1.25rem 0 0.25rem;
-  border-top: 1px solid var(--reader-line);
-  border-bottom: 1px solid var(--reader-line);
-}
-
-.post-reader .typeset .ar26 > input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.post-reader .typeset .ar26-picks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.25rem 1.75rem;
-  margin: 0 0 1.25rem;
-}
-
-.post-reader .typeset .ar26-picks label {
-  display: grid;
-  gap: 0.15rem;
-  margin: 0;
-  cursor: pointer;
-  font-family: var(--reader-mono);
-  font-size: 0.75rem;
-  color: var(--reader-muted);
-}
-
-.post-reader .typeset .ar26-picks b {
-  font-family: var(--reader-sans);
-  font-size: 1.65rem;
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: inherit;
-}
-
-.post-reader .typeset .ar26-sign:checked ~ .ar26-picks label[for="ar26-sign"],
-.post-reader .typeset .ar26-world:checked ~ .ar26-picks label[for="ar26-world"],
-.post-reader .typeset .ar26-money:checked ~ .ar26-picks label[for="ar26-money"] {
-  color: var(--reader-ink);
-}
-
-.post-reader .typeset .ar26-chart {
-  display: grid;
-  gap: 0.55rem;
-  margin: 0;
-}
-
-.post-reader .typeset .ar26-row {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
-  gap: 0.75rem;
-  align-items: center;
-  margin: 0;
-  font-family: var(--reader-mono);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--reader-muted);
-}
-
-.post-reader .typeset .ar26-track {
-  height: 0.55rem;
-  background: color-mix(in srgb, var(--reader-ink) 8%, transparent);
-}
-
-.post-reader .typeset .ar26-track i {
-  display: block;
-  height: 100%;
-  background: var(--reader-ink);
-}
-
-.post-reader .typeset .ar26-track .is-week {
-  width: 0.174%;
-  min-width: 2px;
-  background: var(--reader-muted);
-}
-
-.post-reader .typeset .ar26-track .is-now {
-  width: 100%;
-}
-
-.post-reader .typeset .ar26-note {
-  display: none;
-  margin: 0.9rem 0 0.85rem;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--reader-muted);
-}
-
-.post-reader .typeset .ar26-sign:checked ~ .ar26-note-sign,
-.post-reader .typeset .ar26-world:checked ~ .ar26-note-world,
-.post-reader .typeset .ar26-money:checked ~ .ar26-note-money {
-  display: block;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .post-reader .typeset .ar26-track i {
-    transition: width 180ms ease-out;
-  }
 }

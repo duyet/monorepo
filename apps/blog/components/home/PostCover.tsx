@@ -2,6 +2,7 @@ import { ArtCanvas } from "@duyet/components/art/ArtCanvas";
 import { artFor } from "@duyet/components/art/arts";
 import type { Post } from "@duyet/interfaces";
 import { cn } from "@duyet/libs/utils";
+import { postDesign } from "@/designs";
 import { type CoverSize, coverUrl, plateUrl } from "@/lib/covers";
 import { useBrokenImage } from "@/lib/hooks/use-broken-image";
 
@@ -15,7 +16,7 @@ export function PostCover({
   loading = size === "row" ? "lazy" : "eager",
   className,
 }: {
-  post: Pick<Post, "slug" | "thumbnail">;
+  post: Pick<Post, "slug" | "thumbnail" | "title" | "design">;
   size: CoverSize;
   loading?: "lazy" | "eager";
   className?: string;
@@ -23,6 +24,7 @@ export function PostCover({
   const thumbnail = post.thumbnail?.trim();
   const src = thumbnail ? coverUrl(thumbnail, size) : plateUrl(post.slug, size);
   const { broken, image } = useBrokenImage(src);
+  const Cover = postDesign(post.design)?.Cover;
 
   if (broken) {
     return (
@@ -34,13 +36,22 @@ export function PostCover({
       />
     );
   }
-  return (
+  const picture = (
     <img
       {...image}
       src={src}
       alt=""
       loading={loading}
-      className={cn("block bg-[var(--rd-surface)] object-cover", className)}
+      className={cn(
+        "block bg-[var(--rd-surface)] object-cover",
+        !Cover && className
+      )}
     />
+  );
+  if (!Cover) return picture;
+  return (
+    <Cover title={post.title} className={className}>
+      {picture}
+    </Cover>
   );
 }

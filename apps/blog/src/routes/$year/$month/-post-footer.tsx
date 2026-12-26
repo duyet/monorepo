@@ -21,7 +21,8 @@ export function PostFooter({
   series: Series | null;
   related: Post[];
 }) {
-  const hasChangelog = Boolean(post.changelog && post.changelog.length > 0);
+  // One entry is only the first publish, which the date already says.
+  const hasChangelog = (post.changelog?.length ?? 0) > 1;
   const otherCount =
     (series ? 1 : 0) + (related.length > 0 ? 1 : 0) + (hasChangelog ? 1 : 0);
   const [subscribed, setSubscribed] = useState(false);

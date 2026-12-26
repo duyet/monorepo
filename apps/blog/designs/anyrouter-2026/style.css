@@ -1,0 +1,1891 @@
+/* AnyRouter 2026. Every rule starts with this design's root, so nothing here
+ * reaches another post. */
+.post-reader[data-design="anyrouter-2026"] {
+  --ar-text: color-mix(in srgb, var(--rd-text) 86%, var(--rd-bg));
+  --ar-ground: #faf9f5;
+  --ar-ink: #1a1915;
+  --ar-soft: #6b6962;
+  --ar-grid: #dedcd1;
+  --ar-stone: #8a8880;
+  --ar-neutral: #ebe8dd;
+  --ar-sage: #6f9686;
+  --ar-sage-pale: #c0d1cb;
+  --ar-clay: #d97041;
+  --ar-clay-pale: #f2cdb9;
+}
+
+.dark .post-reader[data-design="anyrouter-2026"] {
+  --ar-ground: #1c1b19;
+  --ar-ink: #f3f1ea;
+  --ar-soft: #aaa79d;
+  --ar-grid: #38362f;
+  --ar-stone: #8f8d85;
+  --ar-neutral: #302e29;
+  --ar-sage: #7fa695;
+  --ar-sage-pale: #3f574e;
+  --ar-clay: #de7c50;
+  --ar-clay-pale: #6b3d28;
+}
+
+/* ----- Cover ------------------------------------------------------ */
+
+/* The title is sized by the picture (cqw), so it fits it at every width. The
+ * picture is dark, so the title stays white in both themes. */
+.ar26-cover {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: #2e4955;
+}
+
+.post-reader[data-design="anyrouter-2026"] .ar26-cover.is-header {
+  width: min(var(--post-wide), 1200px);
+  aspect-ratio: 1200 / 400;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+.ar26-cover > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The picture drifts slowly, leans away from the pointer, and lights
+ * up under it through a second, larger copy of itself. */
+.ar26-cover > img {
+  scale: 1.08;
+  translate: calc(var(--px, 0) * -2%) calc(var(--py, 0) * -3%);
+  transition:
+    translate 0.5s ease-out,
+    opacity 0.4s;
+  animation: ar26-drift 14s ease-in-out infinite alternate;
+}
+
+.ar26-cover > .ar26-lens {
+  position: absolute;
+  inset: 0;
+  filter: brightness(1.5) saturate(1.6);
+  opacity: 0;
+  mask-image: radial-gradient(
+    circle 16cqw at var(--mx, 50%) var(--my, 50%),
+    #000 25%,
+    transparent 100%
+  );
+  animation-name: ar26-drift-lens;
+}
+
+.ar26-cover:hover > .ar26-lens {
+  opacity: 1;
+}
+
+@keyframes ar26-drift {
+  to {
+    scale: 1.16;
+  }
+}
+
+@keyframes ar26-drift-lens {
+  from {
+    scale: 1.16;
+  }
+  to {
+    scale: 1.26;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar26-cover > img {
+    translate: none;
+    animation: none;
+  }
+}
+
+/* The title sits on one row in the middle of the art. The :is()
+ * lets this beat the heading styles of the post page too. */
+:is(.post-reader, :root) .ar26-cover > .ar26-cover-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+  white-space: nowrap;
+  margin: 0;
+  font-family: var(--reader-sans, var(--font-sans, sans-serif));
+  font-size: 7cqw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 0.2cqw 1.6cqw rgb(8 20 32 / 75%);
+}
+
+/* A small picture (a phone, the home page) needs a larger share for the title. */
+@container (max-width: 700px) {
+  :is(.post-reader, :root) .ar26-cover > .ar26-cover-title {
+    font-size: 10cqw;
+  }
+}
+
+/* ----- Text ------------------------------------------------------- */
+
+/* Text size, line height and spacing are the ones of every other post. */
+.post-reader[data-design="anyrouter-2026"] .typeset {
+  --rd-surface: var(--rd-bg-sub);
+  color: var(--ar-text);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset > .ar26-dek {
+  margin: -1.75rem 0 3.5rem;
+  text-align: center;
+  color: var(--reader-muted);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset > :is(p, ul) a {
+  color: var(--reader-muted);
+  text-decoration-color: color-mix(in srgb, var(--rd-text) 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset > :is(p, ul) a:hover {
+  color: var(--reader-ink);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset > :is(p, ul) code {
+  border-radius: 4px;
+}
+
+/* ----- Figures ---------------------------------------------------- */
+
+/* Wider than the text, with the caption back on the text column. */
+.post-reader[data-design="anyrouter-2026"] .typeset > figure.ar26-fig {
+  position: relative;
+  justify-self: center;
+  width: min(55rem, var(--post-wide));
+  margin: 2rem 0;
+  font-family: var(--reader-sans);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--reader-ink);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-fig p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-fig > figcaption {
+  max-width: 40rem;
+  margin: 1.25rem auto 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--reader-muted);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-fig > figcaption b {
+  font-weight: 600;
+}
+
+/* The widest the page allows. */
+.post-reader[data-design="anyrouter-2026"] .typeset > figure.ar26-fig.is-wide {
+  width: var(--post-wide);
+}
+
+/* No wider than the text. */
+.post-reader[data-design="anyrouter-2026"] .typeset > figure.ar26-fig.is-text {
+  width: 100%;
+}
+
+/* Screenshots sit on a tinted panel. */
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  :is(.ar26-shot, .ar26-phones) {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-shot {
+  display: grid;
+  gap: 1rem;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-shot > img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 6px;
+}
+
+/* One image per theme. The theme toggle puts .dark on <html> (light is the
+ * default), so only one image of a pair is shown. */
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  :is(.ar26-shot, .ar26-phones)
+  > .ar26-shot-dark,
+.dark
+  .post-reader[data-design="anyrouter-2026"]
+  .typeset
+  :is(.ar26-shot, .ar26-phones)
+  > .ar26-shot-light {
+  display: none;
+}
+
+.dark
+  .post-reader[data-design="anyrouter-2026"]
+  .typeset
+  :is(.ar26-shot, .ar26-phones)
+  > .ar26-shot-dark {
+  display: block;
+}
+
+/* The charts sit on one warm panel. */
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  > figure:is(.ar26-post, .ar26-flow) {
+  box-sizing: border-box;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: var(--ar-ground);
+  color: var(--ar-ink);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  :is(.ar26-post, .ar26-flow)
+  > figcaption {
+  color: var(--ar-soft);
+}
+
+/* The demo fills this box after the page loads. The height it needs is held
+ * from the start, so the text below does not jump. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-demo {
+  display: grid;
+  align-content: center;
+  min-height: 30rem;
+  border-radius: 12px;
+  text-align: center;
+  color: var(--reader-muted);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-demo:not(:has(*)) {
+  padding: 1.25rem;
+  background: var(--ar-neutral);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-demo > * {
+  text-align: left;
+}
+
+/* Phones in a row that scrolls sideways and snaps, no script. --show is how
+ * many fit: fewer on a smaller screen, one on a phone. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-phones {
+  --show: 5;
+  --gap: 1.25rem;
+  box-sizing: border-box;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(
+    (100% - (var(--show) - 1) * var(--gap)) /
+    var(--show)
+  );
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ar-stone) transparent;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-phones.is-three {
+  --show: 3;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-phones.is-four {
+  --show: 4;
+}
+
+/* Wide screenshots, one at a time at every width. */
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26-phones.is-slider.is-one {
+  --show: 1;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-phones.is-one > img {
+  max-width: none;
+  border-radius: 6px;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-phones:focus-visible {
+  outline: 2px solid var(--ar-clay);
+  outline-offset: 2px;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-phones > img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 14px;
+  scroll-snap-align: start;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-swipe {
+  display: none;
+}
+
+/* ----- Figure 1: monthly bars and running total ------------------- */
+
+/* Three radios, no script. --s sign-ups, --t tokens, --m models: bar heights
+ * against 15k, 120B, 180. --sc, --tc, --mc: totals against 24k, 210B, 600. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-in {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-tabs {
+  display: flex;
+  gap: 0.375rem;
+  margin: 0 0 1.25rem;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-tabs label {
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-tabs label:hover {
+  background: var(--ar-neutral);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-s:checked
+  ~ .ar26c-tabs
+  [for="ar26c-s"],
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-t:checked
+  ~ .ar26c-tabs
+  [for="ar26c-t"],
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-m:checked
+  ~ .ar26c-tabs
+  [for="ar26c-m"] {
+  background: var(--ar-ink);
+  color: var(--ar-ground);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-s:focus-visible
+  ~ .ar26c-tabs
+  [for="ar26c-s"],
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-t:focus-visible
+  ~ .ar26c-tabs
+  [for="ar26c-t"],
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-m:focus-visible
+  ~ .ar26c-tabs
+  [for="ar26c-m"] {
+  outline: 2px solid var(--ar-clay);
+  outline-offset: 2px;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 0 0 1.25rem;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-legend i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ar-sage);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-legend .is-mine i {
+  background: var(--ar-clay);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-legend .is-comes i {
+  background: var(--ar-stone);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Title on the left, what it counts on the right. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 1rem;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-sub {
+  grid-column: 2;
+  color: var(--ar-soft);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-sub b {
+  font-weight: 600;
+  color: var(--ar-ink);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-plot {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 14rem;
+  margin: 1.75rem 0 1.75rem 2.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-y {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px solid var(--ar-grid);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-y:nth-child(1) {
+  bottom: 100%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-y:nth-child(2) {
+  bottom: 66.667%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-y:nth-child(3) {
+  bottom: 33.333%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-y:nth-child(4) {
+  bottom: 0;
+  z-index: 1;
+  border-top-color: var(--ar-stone);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-y > span {
+  position: absolute;
+  top: -0.5rem;
+  left: -2.25rem;
+  width: 1.85rem;
+  text-align: right;
+  color: var(--ar-soft);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-cols {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col {
+  position: relative;
+  height: 100%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-bar {
+  position: absolute;
+  right: 14%;
+  bottom: 0;
+  left: 14%;
+  height: var(--h);
+  background: var(--ar-sage);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-val {
+  position: absolute;
+  right: -0.5rem;
+  bottom: calc(var(--h) + 0.2rem);
+  left: -0.5rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-val.is-none {
+  font-weight: 400;
+  color: var(--ar-soft);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-month {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  padding-top: 0.4rem;
+  text-align: center;
+}
+
+/* Hatched: the first and last month are not whole. Tokens start on Sep 29. */
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-col:nth-child(9)
+  .ar26c-bar,
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-col:nth-child(1)
+  .ar26c-bar,
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-t:checked
+  ~ .ar26c-panels
+  .ar26c-col:nth-child(6)
+  .ar26c-bar {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--ar-stone) 0 1px,
+    transparent 1px 4px
+  );
+  box-shadow: inset 0 0 0 1px var(--ar-stone);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-s:checked
+  ~ .ar26c-panels
+  .ar26c-col {
+  --h: var(--s);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-t:checked
+  ~ .ar26c-panels
+  .ar26c-col {
+  --h: var(--t);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-m:checked
+  ~ .ar26c-panels
+  .ar26c-col {
+  --h: var(--m);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(1) {
+  --s: max(2px, 0.27%);
+  --t: 0%;
+  --m: max(2px, 17.22%);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(2) {
+  --s: max(2px, 0.79%);
+  --t: 0%;
+  --m: max(2px, 18.33%);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(3) {
+  --s: max(2px, 5.81%);
+  --t: 0%;
+  --m: max(2px, 15.00%);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(4) {
+  --s: max(2px, 6.05%);
+  --t: 0%;
+  --m: max(2px, 18.89%);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(5) {
+  --s: max(2px, 5.84%);
+  --t: 0%;
+  --m: max(2px, 12.22%);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(6) {
+  --s: max(2px, 3.24%);
+  --t: max(2px, 0.01%);
+  --m: max(2px, 25.00%);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(7) {
+  --s: max(2px, 75.71%);
+  --t: max(2px, 45.30%);
+  --m: max(2px, 64.44%);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(8) {
+  --s: max(2px, 24.89%);
+  --t: max(2px, 68.75%);
+  --m: max(2px, 86.67%);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(9) {
+  --s: max(2px, 15.05%);
+  --t: max(2px, 40.42%);
+  --m: max(2px, 38.33%);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-s:checked
+  ~ *
+  :is(.ar26c-t, .ar26c-m),
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-t:checked
+  ~ *
+  :is(.ar26c-s, .ar26c-m),
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-m:checked
+  ~ *
+  :is(.ar26c-s, .ar26c-t) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-bar {
+    transition: height 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+/* ----- Prompts: three tabs ---------------------------------------- */
+
+/* ----- Figure 3: automation flow ---------------------------------- */
+
+/* Two rows meet at Agents: what comes in, through GitHub, and my own input.
+ * After Agents the flow splits in three. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) 1.25rem minmax(0, 2.6fr) 1.25rem minmax(
+      0,
+      1.2fr
+    );
+  grid-template-rows: 1fr auto;
+  row-gap: 0.75rem;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d > * {
+  grid-row: 1 / span 2;
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26d
+  > :is(.is-in, .is-a1, .is-issues, .is-a2) {
+  grid-row: 1;
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26d
+  > :is(.is-input, .is-a3) {
+  grid-row: 2;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-input {
+  grid-column: 1 / span 3;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.875rem 0.5rem;
+  border-radius: 8px;
+  background: var(--ar-neutral);
+  text-align: center;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box :is(b, span) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box b {
+  flex-wrap: wrap;
+  row-gap: 0.1rem;
+  font-weight: 600;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-items {
+  display: grid;
+  gap: 0.35rem;
+}
+
+/* Rows with a logo line up on the logo. */
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26d-items
+  > span:has(img) {
+  justify-content: flex-start;
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26d
+  > .is-input
+  > .ar26d-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1rem;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box img.ar26d-logo {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0 !important;
+  border-radius: 0;
+}
+
+.dark .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-logo.is-mono {
+  filter: invert(1);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box.is-auto {
+  background: var(--ar-sage-pale);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box.is-me {
+  background: var(--ar-clay-pale);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-arrow {
+  position: relative;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-arrow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  left: 4px;
+  height: 1px;
+  background: var(--ar-stone);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-arrow::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 3px);
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--ar-stone);
+  border-right: 1px solid var(--ar-stone);
+  transform: rotate(45deg);
+}
+
+/* ----- Phones ----------------------------------------------------- */
+
+/* Too narrow for one row: the two inputs sit side by side on top, both go
+ * down into Agents, and the rest stacks below. */
+@media (max-width: 1080px) {
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: 0 0.75rem;
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > * {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d
+    > :is(.is-in, .is-a1, .is-issues, .is-a2) {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-input {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a3 {
+    grid-row: 4;
+    grid-column: 2;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d
+    > .is-input
+    > .ar26d-items {
+    display: grid;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-arrow:not(:first-child) {
+    height: 1.75rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-arrow:not(:first-child)::before {
+    top: 4px;
+    right: auto;
+    bottom: 4px;
+    left: 50%;
+    width: 1px;
+    height: auto;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-arrow:not(:first-child)::after {
+    top: auto;
+    right: auto;
+    bottom: 4px;
+    left: calc(50% - 3px);
+    transform: rotate(135deg);
+  }
+}
+
+@media (max-width: 1200px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26-phones:not(.is-three) {
+    --show: 4;
+  }
+}
+
+@media (max-width: 900px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26-phones:not(.is-three) {
+    --show: 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    > figure:is(.ar26-post, .ar26-flow) {
+    padding: 1rem 0.875rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-plot {
+    font-size: 0.6875rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    :is(.ar26-shot, .ar26-phones) {
+    padding: 0.625rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26-phones:is(.is-slider, .is-three) {
+    --show: 1;
+    --gap: 0.625rem;
+    scroll-padding-inline: 0.625rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26-phones > img {
+    justify-self: center;
+    max-width: 17rem;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26-swipe {
+    display: inline;
+  }
+}
+
+/* A thumbnail of the app while the pointer is on its link. Touch screens just follow the link. */
+.post-reader[data-design="anyrouter-2026"] .ar26-peek {
+  position: relative;
+}
+
+.post-reader[data-design="anyrouter-2026"] .ar26-peek > img {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 641px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .ar26-peek:is(:hover, :focus-visible)
+    > img {
+    display: block;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    z-index: 20;
+    width: min(400px, 80vw);
+    max-width: none;
+    height: auto;
+    margin: 0;
+    border: 1px solid rgb(127 127 127 / 0.35);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+    pointer-events: none;
+  }
+}
+
+/* The large screenshots get a larger card, still inside a narrow window. */
+@media (hover: hover) and (min-width: 641px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .ar26-peek:is(:hover, :focus-visible)
+    > img[width="1600"] {
+    width: min(560px, 44vw);
+  }
+}
+
+/* The iPhone preview holds three screens, so it is wider. */
+@media (hover: hover) and (min-width: 641px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .ar26-peek.is-wide:is(:hover, :focus-visible)
+    > img {
+    width: min(600px, 80vw);
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .ar26-peek.is-end:is(:hover, :focus-visible)
+    > img {
+    right: 0;
+    left: auto;
+  }
+}
+
+/* Two arrows under a row of screenshots, on the right. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  margin: 0.125rem 0 0;
+  color: var(--ar-soft);
+  font-size: 0.875rem;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav[hidden] {
+  display: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav > button {
+  cursor: pointer;
+  padding: 0.25rem 0.375rem;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-nav > button:hover {
+  color: var(--ar-ink);
+}
+
+/* The command in the list: the agent and the model take turns. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-cmd {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.375rem;
+}
+
+/* Whole commands take turns, so a short name leaves no gap in the line. */
+.post-reader[data-design="anyrouter-2026"] .ar26-swap {
+  display: grid;
+  align-items: center; /* a long command wraps on a phone; keep short ones centered */
+}
+
+.post-reader[data-design="anyrouter-2026"] .ar26-swap b {
+  color: var(--ar-clay);
+  font-weight: inherit;
+}
+
+.post-reader[data-design="anyrouter-2026"] .ar26-swap > i {
+  grid-area: 1 / 1;
+  font-style: normal;
+  opacity: 0;
+  animation: ar26-swap 8s infinite;
+}
+
+.post-reader[data-design="anyrouter-2026"] .ar26-swap > i:nth-child(2) {
+  animation-delay: 2s;
+}
+
+.post-reader[data-design="anyrouter-2026"] .ar26-swap > i:nth-child(3) {
+  animation-delay: 4s;
+}
+
+.post-reader[data-design="anyrouter-2026"] .ar26-swap > i:nth-child(4) {
+  animation-delay: 6s;
+}
+
+@keyframes ar26-swap {
+  0% {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+
+  4%,
+  23% {
+    opacity: 1;
+    transform: none;
+  }
+
+  26%,
+  100% {
+    opacity: 0;
+    transform: translateY(-0.35em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-reader[data-design="anyrouter-2026"] .ar26-swap > i {
+    animation: none;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .ar26-swap > i:first-child {
+    opacity: 1;
+  }
+}
+
+/* A terminal over the `anyr` link that types three commands. */
+.post-reader[data-design="anyrouter-2026"] .ar26-term {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 641px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .ar26-peek:is(:hover, :focus-visible)
+    > .ar26-term {
+    display: block;
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    z-index: 20;
+    width: max-content;
+    padding: 0.875rem 1rem;
+    border-radius: 8px;
+    background: #16212b;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+    color: #f8f3e7;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.7;
+    text-align: left;
+    pointer-events: none;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .ar26-term > span {
+    display: block;
+    width: 38ch;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(0 100% 0 0);
+    animation: ar26-type 1.2s steps(36) forwards;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .ar26-term > span:nth-child(2) {
+    animation-delay: 1.5s;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .ar26-term > span:nth-child(3) {
+    animation-delay: 3s;
+  }
+}
+
+@keyframes ar26-type {
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The networks as a row of logos. */
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26d
+  .ar26d-box
+  > .ar26d-items.is-logos {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 0.875rem;
+}
+
+/* On phones the line down the side stops at the Deploy box, not below it. */
+@media (max-width: 1080px) {
+}
+
+/* The line from "Smoke test" back to the issues lies over the whole diagram. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d {
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .ar26d-loop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-loop svg {
+  overflow: visible;
+  stroke: var(--ar-stone);
+  stroke-width: 1;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-loop svg > path {
+  stroke-dasharray: 4 3;
+}
+
+/* The two checks after a deploy, one above the other. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-after {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* My own input is as narrow as the issues box above it, one source per row. */
+@media (min-width: 1081px) {
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-in {
+    align-self: center;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-input {
+    grid-column: 3;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a3 {
+    grid-column: 4;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d
+    > .is-input
+    > .ar26d-items {
+    display: grid;
+  }
+}
+
+/* Agents hold what they work with. The arrow leaves level with "Deploy". */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-tools {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-self: stretch;
+  padding: 0 0.25rem;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box.is-tool {
+  background: var(--ar-ground);
+}
+
+@media (min-width: 1081px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d
+    > :is(.is-agents, .is-a4, .ar26d-after) {
+    grid-row: 1 / span 2;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-agents {
+    grid-column: 5;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a4 {
+    grid-column: 6;
+    align-self: end;
+    height: 4rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .ar26d-after {
+    grid-column: 7;
+    align-self: end;
+  }
+}
+
+@media (max-width: 1080px) {
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a4 {
+    height: 1.75rem;
+  }
+}
+
+/* White screens on a white page need an edge. The mockups have their own. */
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26-phones:is(.is-mixed, .is-four)
+  > img:not(.ar26-shot-light, .ar26-shot-dark) {
+  box-sizing: border-box;
+  border: 1px solid var(--ar-grid);
+}
+
+/* The website and the iPhone in one row, as wide as the screen. */
+.post-reader[data-design="anyrouter-2026"] .typeset > figure.ar26-fig.is-full {
+  box-sizing: border-box;
+  width: 98vw;
+  max-width: none;
+  margin-inline: calc(50% - 49vw);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  > figure.is-full
+  > figcaption {
+  box-sizing: border-box;
+  max-width: min(100% - 2rem, 40rem);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26-phones.is-slider.is-mixed {
+  display: flex;
+  align-items: center;
+}
+
+/* Smaller screens: one row that scrolls. */
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26-phones.is-mixed
+  > img {
+  flex: none;
+  width: min(85vw, 40rem);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26-phones.is-mixed
+  > :is(.ar26-shot-light, .ar26-shot-dark) {
+  width: 10rem;
+}
+
+/* Wide screens: every picture the same height, so each takes room by its own
+ * shape. */
+@media (min-width: 1081px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26-phones.is-mixed
+    > img {
+    flex: 1.6 1 0;
+    min-width: 0;
+    width: 0;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26-phones.is-mixed
+    > :is(.ar26-shot-light, .ar26-shot-dark) {
+    flex-grow: 0.462;
+    width: 0;
+  }
+}
+
+/* What comes in is one card, and my own input sits under it. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box .ar26d-down {
+  color: var(--ar-stone);
+}
+
+/* What the agents can reach, as a row of logos under their cards. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+  margin-block-start: 1rem;
+  padding: 0.5rem 0.5rem 0.25rem;
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26d-stack
+  > img.ar26d-logo {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0 !important;
+  border-radius: 0;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-stack > span {
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 1081px) {
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-issues {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-input {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a2 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a3 {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-agents {
+    grid-column: 3;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a4 {
+    grid-column: 4;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .ar26d-after {
+    grid-column: 5;
+  }
+}
+
+@media (max-width: 1080px) {
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-input {
+    grid-row: 1;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-issues {
+    grid-row: 1;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a2 {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a3 {
+    grid-row: 2;
+    grid-column: 2;
+  }
+}
+
+/* The prompt cards are wider than the text, like the wide figures. */
+.post-reader[data-design="anyrouter-2026"] .typeset > .pd {
+  width: var(--post-wide);
+  max-width: none;
+  margin-inline: calc(50% - var(--post-wide) / 2);
+}
+
+/* Figure 1: the switch from bars to the running total. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-area {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--ar-clay);
+  -webkit-mask: var(--line) 0 0 / 100% 100% no-repeat;
+  mask: var(--line) 0 0 / 100% 100% no-repeat;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-dot {
+  position: absolute;
+  bottom: calc(var(--c) - 4px);
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ar-clay);
+  box-shadow: 0 0 0 2px var(--ar-ground);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-s:checked
+  ~ .ar26c-panels
+  .ar26c-area {
+  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M5.56 99.83L16.67 99.34L27.78 95.71L38.89 91.93L50 88.28L61.11 86.25L72.22 38.94L83.33 23.38L94.44 13.98' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-t:checked
+  ~ .ar26c-panels
+  .ar26c-area {
+  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M61.11 100L72.22 74.11L83.33 34.82L94.44 11.73' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-m:checked
+  ~ .ar26c-panels
+  .ar26c-area {
+  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M5.56 94.83L16.67 89.33L27.78 84.83L38.89 79.17L50 75.5L61.11 68L72.22 48.67L83.33 22.67L94.44 11.17' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(1) {
+  --sc: 0.17%;
+  --tc: 0.00%;
+  --mc: 5.17%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(2) {
+  --sc: 0.66%;
+  --tc: 0.00%;
+  --mc: 10.67%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(3) {
+  --sc: 4.29%;
+  --tc: 0.00%;
+  --mc: 15.17%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(4) {
+  --sc: 8.07%;
+  --tc: 0.00%;
+  --mc: 20.83%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(5) {
+  --sc: 11.72%;
+  --tc: 0.00%;
+  --mc: 24.50%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(6) {
+  --sc: 13.75%;
+  --tc: 0.00%;
+  --mc: 32.00%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(7) {
+  --sc: 61.06%;
+  --tc: 25.89%;
+  --mc: 51.33%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(8) {
+  --sc: 76.62%;
+  --tc: 65.18%;
+  --mc: 77.33%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(9) {
+  --sc: 86.02%;
+  --tc: 88.27%;
+  --mc: 88.83%;
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-s:checked
+  ~ .ar26c-panels
+  .ar26c-col {
+  --c: var(--sc);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-t:checked
+  ~ .ar26c-panels
+  .ar26c-col {
+  --c: var(--tc);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-m:checked
+  ~ .ar26c-panels
+  .ar26c-col {
+  --c: var(--mc);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-cum {
+  position: absolute;
+  top: 0;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-tabs {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-tabs
+  label.ar26c-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  padding-inline: 0;
+  background: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-switch i {
+  position: relative;
+  width: 2rem;
+  height: 1.125rem;
+  border-radius: 1rem;
+  background: var(--ar-stone);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-switch i::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(1.125rem - 4px);
+  height: calc(1.125rem - 4px);
+  border-radius: 50%;
+  background: var(--ar-ground);
+  content: "";
+  transition: translate 0.15s;
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-cum:checked
+  ~ .ar26c-tabs
+  .ar26c-switch
+  i {
+  background: var(--ar-clay);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-cum:checked
+  ~ .ar26c-tabs
+  .ar26c-switch
+  i::after {
+  translate: 0.875rem 0;
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-cum:focus-visible
+  ~ .ar26c-tabs
+  .ar26c-switch {
+  outline: 2px solid var(--ar-clay);
+  outline-offset: 2px;
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-cum:checked
+  ~ .ar26c-panels
+  > .ar26c-panel:first-child,
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-cum:not(:checked)
+  ~ .ar26c-panels
+  > .ar26c-panel
+  + .ar26c-panel {
+  display: none;
+}
+
+/* ----- The diagram and the chart on a phone ----------------------- */
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-short {
+  display: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-loop svg {
+  stroke: var(--ar-soft);
+  stroke-width: 1.5;
+}
+
+@media (max-width: 1080px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-arrow:not(:first-child) {
+    height: 2.25rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-arrow:not(:first-child)::before {
+    top: 0.375rem;
+    bottom: 0.375rem;
+    width: 2px;
+    margin-left: -0.5px;
+    background: var(--ar-soft);
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-arrow:not(:first-child)::after {
+    bottom: 0.375rem;
+    border-width: 2px 2px 0 0;
+    border-color: var(--ar-soft);
+  }
+}
+
+@media (max-width: 640px) {
+  /* The gutter on the left holds the two lines that lead back. */
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d {
+    column-gap: 0.5rem;
+    padding-left: 2.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box {
+    gap: 0.25rem;
+    padding: 0.625rem 0.375rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box :is(b, span) {
+    gap: 0.3rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box b {
+    flex-wrap: nowrap;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-items {
+    gap: 0.2rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-items > span {
+    white-space: nowrap;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-box
+    img.ar26d-logo {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-tools {
+    gap: 0.375rem;
+    padding: 0;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box.is-tool {
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d
+    .ar26d-box
+    > .ar26d-items.is-logos {
+    gap: 0.625rem;
+  }
+
+  /* One row of logos, swiped sideways. The fade says there are more. */
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-stack {
+    align-self: stretch;
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    min-width: 0;
+    margin-block-start: 0.25rem;
+    padding: 0.375rem 1.5rem 0.25rem 0.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-stack
+    > img.ar26d-logo {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-tabs {
+    flex-wrap: nowrap;
+    gap: 0.125rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-tabs label {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26c-tabs
+    label.ar26c-switch {
+    gap: 0.3rem;
+    padding-inline: 0;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-long {
+    display: none;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-short {
+    display: inline;
+  }
+}
+
+/* The narrowest phones: one tool per row, so a name stays beside its logo. */
+@media (max-width: 359px) {
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26c-tabs label {
+    padding-inline: 0.3rem;
+    font-size: 0.6875rem;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-tools {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ----- A screenshot opened large ---------------------------------- */
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  figure.ar26-fig
+  :is(.ar26-phones, .ar26-mock)
+  img {
+  cursor: zoom-in;
+}
+
+.ar26-zoom {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0d0d0c;
+}
+
+.ar26-zoom::backdrop {
+  background: #0d0d0c;
+}
+
+/* The picture fits the screen; a tap on it shows it large, to pan around. */
+.ar26-zoom > div {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.ar26-zoom img {
+  display: block;
+  place-self: center;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  cursor: zoom-in;
+}
+
+.ar26-zoom.is-large img {
+  place-self: safe center;
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+.ar26-zoom > button {
+  /* dark, so it also shows over a white screenshot */
+  position: fixed;
+  z-index: 1;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: 0.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.65);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* One arrow head for every line of the diagram: small and filled. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-loop svg {
+  stroke-linecap: round;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-loop marker path {
+  fill: var(--ar-soft);
+  stroke: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-arrow::after {
+  top: calc(50% - 4.5px);
+  right: 2px;
+  width: 8px;
+  height: 9px;
+  border: 0;
+  background: var(--ar-soft);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transform: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-arrow::before {
+  background: var(--ar-soft);
+}
+
+@media (max-width: 1080px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-arrow:not(:first-child)::before {
+    bottom: 0.625rem;
+    width: 1.5px;
+    margin-left: -0.75px;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26d-arrow:not(:first-child)::after {
+    top: auto;
+    right: auto;
+    bottom: 0.25rem;
+    left: calc(50% - 4.5px);
+    width: 9px;
+    height: 8px;
+    border: 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform: none;
+  }
+}

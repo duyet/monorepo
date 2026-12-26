@@ -79,11 +79,14 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
       }
     };
 
-    // Wide tables and pictures reach under the sidebar. It steps aside only
-    // while one of them passes.
+    // Wide tables and pictures reach under the sidebar, and so can the picture
+    // of a post with its own header. It steps aside only while one passes.
     const checkOverlap = (tocBottom: number) => {
       const prose = document.querySelector(".typeset");
       if (!prose) return;
+
+      const cover = document.querySelector(".post-reader > header img");
+      const blocks = [...(cover ? [cover] : []), ...prose.children];
 
       const sidebarWidth = 220;
       const sidebarMargin = 24;
@@ -91,7 +94,7 @@ export function TableOfContents({ headings }: { headings: TOCItem[] }) {
 
       setIsOverlapping(
         window.innerWidth < 1280 ||
-          Array.from(prose.children).some((child) => {
+          blocks.some((child) => {
             // The box round one picture is wide even when the picture is not.
             const content = child.matches(".post-media")
               ? child.querySelector("img")

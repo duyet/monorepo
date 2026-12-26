@@ -4,11 +4,14 @@ import { cn } from "@duyet/libs/utils";
 import {
   Fragment,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ComponentType,
+  type ReactNode,
 } from "react";
 import * as runtime from "react/jsx-runtime";
+import { useCustomComponents } from "@/components/custom/use-custom-components";
 import { mdxComponents } from "@/components/MdxComponents";
 import { embedXPosts, TWITTER_WIDGETS_SRC } from "@/lib/x-embed";
 import { LiveWidget } from "../../../components/LiveWidget";
@@ -201,11 +204,35 @@ function useKatexStyles(html: string) {
 }
 
 function StaticArticle({ html }: { html: string }) {
+  const ref = useRef<HTMLElement>(null);
+  const customComponents = useCustomComponents(ref, html);
+  // React writes innerHTML again when this object changes, and that would
+  // wipe the mounted components.
+  const inner = useMemo(() => ({ __html: html }), [html]);
+
   return (
-    <article
-      className={typesetClassName}
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <>
+      <article
+        ref={ref}
+        className={typesetClassName}
+        dangerouslySetInnerHTML={inner}
+      />
+      {customComponents}
+    </>
+  );
+}
+
+function MDXArticle({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLElement>(null);
+  const customComponents = useCustomComponents(ref, null);
+
+  return (
+    <>
+      <article ref={ref} className={typesetClassName}>
+        {children}
+      </article>
+      {customComponents}
+    </>
   );
 }
 
@@ -236,9 +263,9 @@ function ProgressiveMDX({
 
   if (MDXContent) {
     return (
-      <article className={typesetClassName}>
+      <MDXArticle key={source}>
         <MDXContent components={mdxComponents} />
-      </article>
+      </MDXArticle>
     );
   }
   return <StaticArticle html={html} />;
