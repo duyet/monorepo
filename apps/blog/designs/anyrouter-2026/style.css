@@ -1022,7 +1022,8 @@
 
 /* Whole commands take turns, so a short name leaves no gap in the line. */
 .post-reader[data-design="anyrouter-2026"] .ar26-swap {
-  display: inline-grid;
+  display: grid;
+  align-items: center; /* a long command wraps on a phone; keep short ones centered */
 }
 
 .post-reader[data-design="anyrouter-2026"] .ar26-swap b {
