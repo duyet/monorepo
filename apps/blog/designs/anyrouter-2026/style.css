@@ -1213,15 +1213,6 @@
   stroke-dasharray: 4 3;
 }
 
-/* Screenshots stand on the page itself, so a thin line marks their edge. */
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  :is(.ar26-shot, .ar26-phones)
-  > img {
-  box-sizing: border-box;
-  border: 1px solid var(--ar-grid);
-}
-
 /* Two wide screenshots side by side, one at a time on a smaller screen. */
 .post-reader[data-design="anyrouter-2026"]
   .typeset
