@@ -1194,7 +1194,7 @@
 /* The line from "Smoke test" back to the issues lies over the whole diagram. */
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26d {
   position: relative;
-  padding-top: 0.75rem;
+  padding-top: 1.5rem;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .ar26d-loop {
@@ -1236,4 +1236,10 @@
     .ar26-phones.is-slider.is-two {
     --show: 1;
   }
+}
+
+/* The two checks after a deploy, one above the other. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-after {
+  display: grid;
+  gap: var(--gap);
 }

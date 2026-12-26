@@ -1,36 +1,44 @@
 import { useEffect, useRef, useState } from "react";
 
-/** How far the line keeps from the edge of the diagram. */
-const OUT = 10;
-
 /**
- * The line in Figure 4 that takes a failed smoke test back to the issues. Its
- * ends move with the layout, so it is drawn from where the two boxes are.
+ * The lines in Figure 4 that lead back to the issues. Their ends move with the
+ * layout, so they are drawn from where the boxes are.
  */
 export default function FlowLoop() {
   const svg = useRef<SVGSVGElement>(null);
-  const [path, setPath] = useState("");
+  const [paths, setPaths] = useState<string[]>([]);
 
   useEffect(() => {
     const diagram = svg.current?.closest<HTMLElement>(".ar26d");
     const issues = diagram?.querySelector<HTMLElement>(".is-issues");
     const smoke = diagram?.querySelector<HTMLElement>(".is-smoke");
-    if (!diagram || !issues || !smoke) return;
+    const runtime = diagram?.querySelector<HTMLElement>(".is-runtime");
+    if (!diagram || !issues || !smoke || !runtime) return;
 
     function draw() {
-      if (!svg.current || !issues || !smoke) return;
+      if (!svg.current || !issues || !smoke || !runtime) return;
       const origin = svg.current.getBoundingClientRect();
-      const to = issues.getBoundingClientRect();
-      const from = smoke.getBoundingClientRect();
       const x = (value: number) => value - origin.left;
       const y = (value: number) => value - origin.top;
-      const stacked = from.top > to.bottom && from.left < to.right;
-      setPath(
+      const to = issues.getBoundingClientRect();
+      const test = smoke.getBoundingClientRect();
+      const tracker = runtime.getBoundingClientRect();
+      const midX = x(to.left + to.width / 2);
+      const midY = y(to.top + to.height / 2);
+      const stacked = test.top > to.bottom && test.left < to.right;
+      // The tracker's line runs outside the smoke test's, so they never cross.
+      setPaths(
         stacked
           ? // Phones: out to the left, up, and back in.
-            `M ${x(from.left)} ${y(from.top + from.height / 2)} H ${-OUT} V ${y(to.top + to.height / 2)} H ${x(to.left)}`
+            [
+              `M ${x(test.left)} ${y(test.top + test.height / 2)} H -5 V ${midY + 8} H ${x(to.left)}`,
+              `M ${x(tracker.left)} ${y(tracker.top + tracker.height / 2)} H -12 V ${midY - 8} H ${x(to.left)}`,
+            ]
           : // Wide: up past the empty column, across the top, and down.
-            `M ${x(from.left + from.width / 2)} ${y(from.top)} V ${-OUT} H ${x(to.left + to.width / 2)} V ${y(to.top)}`
+            [
+              `M ${x(test.left + test.width / 2)} ${y(test.top)} V -8 H ${midX + 16} V ${y(to.top)}`,
+              `M ${x(tracker.right)} ${y(tracker.top + tracker.height / 2)} h 10 V -20 H ${midX - 16} V ${y(to.top)}`,
+            ]
       );
     }
 
@@ -54,7 +62,14 @@ export default function FlowLoop() {
           <path d="M1 1 L7 4 L1 7" fill="none" />
         </marker>
       </defs>
-      {path && <path d={path} fill="none" markerEnd="url(#ar26d-loop-head)" />}
+      {paths.map((path) => (
+        <path
+          key={path}
+          d={path}
+          fill="none"
+          markerEnd="url(#ar26d-loop-head)"
+        />
+      ))}
     </svg>
   );
 }

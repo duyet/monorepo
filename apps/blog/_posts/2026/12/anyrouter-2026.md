@@ -124,7 +124,7 @@ And for my own input, I send an email, or I talk to Hermes agents or Claude Duet
 <div class="ar26d-loop" data-component="flow-loop"></div>
 <div class="ar26d-box is-in"><b>Things coming in</b><div class="ar26d-items"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-email.svg" alt="" width="16" height="16" />support emails</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-spike.svg" alt="" width="16" height="16" />error spikes</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-failed.svg" alt="" width="16" height="16" />failed smoke tests</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-new.svg" alt="" width="16" height="16" />new models</span></div></div>
 <i class="ar26d-arrow is-a1"></i>
-<div class="ar26d-box is-issues"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter</b><div class="ar26d-items"><span>issue tracker</span><span>↓</span></div><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-github.svg" alt="" width="16" height="16" />GitHub issues</b></div>
+<div class="ar26d-box is-issues"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-github.svg" alt="" width="16" height="16" />GitHub issues</b></div>
 <i class="ar26d-arrow is-a2"></i>
 <div class="ar26d-box is-me is-input"><b>My own input</b><div class="ar26d-items"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-email.svg" alt="" width="16" height="16" />an email</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-hermes.svg" alt="" width="16" height="16" />Hermes agents</span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-claude.svg" alt="" width="16" height="16" />Claude Duet</span></div></div>
 <i class="ar26d-arrow is-a3"></i>
@@ -142,11 +142,14 @@ And for my own input, I send an email, or I talk to Hermes agents or Claude Duet
 <i class="ar26d-arrow"></i>
 <div class="ar26d-box is-auto"><b>Deploy</b></div>
 <i class="ar26d-arrow"></i>
+<div class="ar26d-after">
 <div class="ar26d-box is-auto is-smoke"><b>Smoke test</b><div class="ar26d-items"><span>if it fails</span></div></div>
+<div class="ar26d-box is-auto is-runtime"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter</b><div class="ar26d-items"><span>runtime issue tracker</span></div></div>
 </div>
 </div>
 </div>
-<figcaption><b>Figure 4:</b> What comes in goes to the agents, and from there to AnyRouter Posting, AnyRouter MCP or a deploy. A smoke test that fails goes back to GitHub issues.</figcaption>
+</div>
+<figcaption><b>Figure 4:</b> What comes in goes to the agents, and from there to AnyRouter Posting, AnyRouter MCP or a deploy. A failed smoke test, or an error that AnyRouter catches while running, goes back to GitHub issues.</figcaption>
 </figure>
 
 ## Mistakes
