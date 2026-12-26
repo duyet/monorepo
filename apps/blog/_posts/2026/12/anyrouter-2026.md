@@ -23,10 +23,12 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
 <input class="ar26c-in ar26c-in-s" type="radio" name="ar26c" id="ar26c-s" checked />
 <input class="ar26c-in ar26c-in-t" type="radio" name="ar26c" id="ar26c-t" />
 <input class="ar26c-in ar26c-in-m" type="radio" name="ar26c" id="ar26c-m" />
+<input class="ar26c-cum" type="checkbox" id="ar26c-cum" />
 <div class="ar26c-tabs">
 <label for="ar26c-s">Sign-ups</label>
 <label for="ar26c-t">Tokens</label>
 <label for="ar26c-m">Models added</label>
+<label class="ar26c-switch" for="ar26c-cum">Running total<i aria-hidden="true"></i></label>
 </div>
 <div class="ar26c-panels">
 <div class="ar26c-panel">
@@ -46,6 +48,29 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
 <div class="ar26c-col"><span class="ar26c-val ar26c-s">11.4k</span><span class="ar26c-val ar26c-t">54B</span><span class="ar26c-val ar26c-m">116</span><i class="ar26c-bar"></i><span class="ar26c-month">Oct</span></div>
 <div class="ar26c-col"><span class="ar26c-val ar26c-s">3.7k</span><span class="ar26c-val ar26c-t">83B</span><span class="ar26c-val ar26c-m">156</span><i class="ar26c-bar"></i><span class="ar26c-month">Nov</span></div>
 <div class="ar26c-col"><span class="ar26c-val ar26c-s">2.3k</span><span class="ar26c-val ar26c-t">49B</span><span class="ar26c-val ar26c-m">69</span><i class="ar26c-bar"></i><span class="ar26c-month">Dec</span></div>
+</div>
+</div>
+</div>
+<div class="ar26c-panel">
+<p class="ar26c-sub ar26c-s"><b>20,646</b> sign-ups</p>
+<p class="ar26c-sub ar26c-t"><b>185B</b> tokens</p>
+<p class="ar26c-sub ar26c-m"><b>533</b> models</p>
+<div class="ar26c-plot">
+<div class="ar26c-y"><span><span class="ar26c-s">24k</span><span class="ar26c-t">210B</span><span class="ar26c-m">600</span></span></div>
+<div class="ar26c-y"><span><span class="ar26c-s">16k</span><span class="ar26c-t">140B</span><span class="ar26c-m">400</span></span></div>
+<div class="ar26c-y"><span><span class="ar26c-s">8k</span><span class="ar26c-t">70B</span><span class="ar26c-m">200</span></span></div>
+<div class="ar26c-y"><span><span class="ar26c-s">0</span><span class="ar26c-t">0</span><span class="ar26c-m">0</span></span></div>
+<div class="ar26c-area"></div>
+<div class="ar26c-cols">
+<div class="ar26c-col"><i class="ar26c-dot is-early"></i><span class="ar26c-month">Apr</span></div>
+<div class="ar26c-col"><i class="ar26c-dot is-early"></i><span class="ar26c-month">May</span></div>
+<div class="ar26c-col"><i class="ar26c-dot is-early"></i><span class="ar26c-month">Jun</span></div>
+<div class="ar26c-col"><i class="ar26c-dot is-early"></i><span class="ar26c-month">Jul</span></div>
+<div class="ar26c-col"><i class="ar26c-dot is-early"></i><span class="ar26c-month">Aug</span></div>
+<div class="ar26c-col"><i class="ar26c-dot"></i><span class="ar26c-month">Sep</span></div>
+<div class="ar26c-col"><i class="ar26c-dot"></i><span class="ar26c-month">Oct</span></div>
+<div class="ar26c-col"><i class="ar26c-dot"></i><span class="ar26c-month">Nov</span></div>
+<div class="ar26c-col"><i class="ar26c-dot"></i><span class="ar26c-month">Dec</span></div>
 </div>
 </div>
 </div>
@@ -89,8 +114,6 @@ People keep asking me how to build coding agents, or how to use them better. The
 Treat your agent like the software engineer you used to be. Give it a machine of its own, isolated but with full permissions, and every tool it needs: git, your infra like Cloudflare, a browser, email, everything. Then iterate.
 
 When it goes wrong, the problem is usually the prompt. The models are smart, but they can't read your mind, and often you are not sure what you want either. So give the agent a way to verify its work, and write what you expect into a verification skill. [`/pstack:in-your-own-words`](https://github.com/cursor/plugins/tree/main/pstack/skills/in-your-own-words) helps too. The agent tells you back what it understood instead of assuming, so you can correct it before it starts.
-
-Agents do the long-running work: look for what is broken or missing, ship releases, write blog posts and announce them. Now AnyRouter builds itself with the `anyr` CLI and its own model.
 
 Some tips that work for me:
 

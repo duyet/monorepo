@@ -1343,3 +1343,214 @@
   max-width: none;
   margin-inline: calc(50% - var(--post-wide) / 2);
 }
+
+/* Figure 1: the switch from bars to the running total. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-area {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--ar-clay);
+  -webkit-mask: var(--line) 0 0 / 100% 100% no-repeat;
+  mask: var(--line) 0 0 / 100% 100% no-repeat;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-dot {
+  position: absolute;
+  bottom: calc(var(--c) - 4px);
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ar-clay);
+  box-shadow: 0 0 0 2px var(--ar-ground);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-s:checked
+  ~ .ar26c-panels
+  .ar26c-area {
+  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M5.56 99.83L16.67 99.34L27.78 95.71L38.89 91.93L50 88.28L61.11 86.25L72.22 38.94L83.33 23.38L94.44 13.98' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-t:checked
+  ~ .ar26c-panels
+  .ar26c-area {
+  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M61.11 100L72.22 74.11L83.33 34.82L94.44 11.73' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-m:checked
+  ~ .ar26c-panels
+  .ar26c-area {
+  --line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M5.56 94.83L16.67 89.33L27.78 84.83L38.89 79.17L50 75.5L61.11 68L72.22 48.67L83.33 22.67L94.44 11.17' fill='none' stroke='%23000' stroke-width='2.5' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(1) {
+  --sc: 0.17%;
+  --tc: 0.00%;
+  --mc: 5.17%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(2) {
+  --sc: 0.66%;
+  --tc: 0.00%;
+  --mc: 10.67%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(3) {
+  --sc: 4.29%;
+  --tc: 0.00%;
+  --mc: 15.17%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(4) {
+  --sc: 8.07%;
+  --tc: 0.00%;
+  --mc: 20.83%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(5) {
+  --sc: 11.72%;
+  --tc: 0.00%;
+  --mc: 24.50%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(6) {
+  --sc: 13.75%;
+  --tc: 0.00%;
+  --mc: 32.00%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(7) {
+  --sc: 61.06%;
+  --tc: 25.89%;
+  --mc: 51.33%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(8) {
+  --sc: 76.62%;
+  --tc: 65.18%;
+  --mc: 77.33%;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-col:nth-child(9) {
+  --sc: 86.02%;
+  --tc: 88.27%;
+  --mc: 88.83%;
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-s:checked
+  ~ .ar26c-panels
+  .ar26c-col {
+  --c: var(--sc);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-t:checked
+  ~ .ar26c-panels
+  .ar26c-col {
+  --c: var(--tc);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-in-m:checked
+  ~ .ar26c-panels
+  .ar26c-col {
+  --c: var(--mc);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-cum {
+  position: absolute;
+  top: 0;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-tabs {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-tabs
+  label.ar26c-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  padding-inline: 0;
+  background: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-switch i {
+  position: relative;
+  width: 2rem;
+  height: 1.125rem;
+  border-radius: 1rem;
+  background: var(--ar-stone);
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26c-switch i::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(1.125rem - 4px);
+  height: calc(1.125rem - 4px);
+  border-radius: 50%;
+  background: var(--ar-ground);
+  content: "";
+  transition: translate 0.15s;
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-cum:checked
+  ~ .ar26c-tabs
+  .ar26c-switch
+  i {
+  background: var(--ar-clay);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-cum:checked
+  ~ .ar26c-tabs
+  .ar26c-switch
+  i::after {
+  translate: 0.875rem 0;
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-cum:focus-visible
+  ~ .ar26c-tabs
+  .ar26c-switch {
+  outline: 2px solid var(--ar-clay);
+  outline-offset: 2px;
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-cum:checked
+  ~ .ar26c-panels
+  > .ar26c-panel:first-child,
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26c-cum:not(:checked)
+  ~ .ar26c-panels
+  > .ar26c-panel
+  + .ar26c-panel {
+  display: none;
+}
