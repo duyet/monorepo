@@ -646,8 +646,7 @@
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26d {
   display: grid;
   grid-template-columns:
-    minmax(0, 1.2fr) 1.25rem minmax(0, 0.95fr) 1.25rem minmax(0, 2.4fr)
-    1.25rem minmax(0, 1.2fr);
+    minmax(0, 1.2fr) 1.25rem minmax(0, 2.6fr) 1.25rem minmax(0, 1.2fr);
   grid-template-rows: 1fr auto;
   row-gap: 0.75rem;
 }
@@ -1245,5 +1244,85 @@
     > :is(.ar26-shot-light, .ar26-shot-dark) {
     flex-grow: 0.462;
     width: 0;
+  }
+}
+
+/* What comes in is one card, and my own input sits under it. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-box .ar26d-down {
+  color: var(--ar-stone);
+}
+
+/* What the agents can reach, as a row of logos under their cards. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.875rem;
+  padding: 0.25rem 0.5rem 0;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-stack > img {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0 !important;
+  border-radius: 0;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-stack > span {
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 1081px) {
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-issues {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-input {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a2 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a3 {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-agents {
+    grid-column: 3;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a4 {
+    grid-column: 4;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .ar26d-after {
+    grid-column: 5;
+  }
+}
+
+@media (max-width: 1080px) {
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-input {
+    grid-row: 1;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-issues {
+    grid-row: 1;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a2 {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .is-a3 {
+    grid-row: 2;
+    grid-column: 2;
   }
 }
