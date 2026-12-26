@@ -48,7 +48,9 @@ export const CARDS: Card[] = [
     source: "https://x.com/bcherny/status/2135821801209184764",
     prompts: [
       "optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly",
+      "Scan the last 100 CI runs, find which step is the bottleneck, and optimize it. Keep tracking it to make it better.",
     ],
+    note: "The second one is my own version.",
   },
   {
     tab: "Flaky tests",
