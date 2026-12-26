@@ -173,7 +173,7 @@ And for my own input, I email a bot, or I talk to Hermes agents, Claude Duet, Re
 
 AnyRouter is my foundation. I put a free pool of models behind one API, so when I have a new idea, the model part is already there. I build the other things on top of it, and they are also how I find what is broken in AnyRouter itself.
 
-I would say it again: writing code is over, and you can build anything now. Just give it a bunch of ideas. Ship is king.
+I would say it again: writing code is over, and you can build anything now. Just give it a bunch of ideas. Ship is king if you are a solo founder or a small startup, as it always was.
 
 ### AnyRouter for iOS
 
