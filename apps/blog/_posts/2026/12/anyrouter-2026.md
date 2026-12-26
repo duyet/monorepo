@@ -92,7 +92,7 @@ Treat your agent like the software engineer you used to be. Give it a machine of
 
 When it goes wrong, the problem is usually the prompt. The models are smart, but they can't read your mind, and often you are not sure what you want either. So give the agent a way to verify its work, and write what you expect into a verification skill.
 
-`/pstack:in-your-own-words` helps too. The agent tells you back what it understood instead of assuming, so you can correct it before it starts.
+[`/pstack:in-your-own-words`](https://github.com/cursor/plugins/tree/main/pstack/skills/in-your-own-words) helps too. The agent tells you back what it understood instead of assuming, so you can correct it before it starts.
 
 Agents do the long-running work: look for what is broken or missing, ship releases, write blog posts and announce them. Now AnyRouter builds itself with the `anyr` CLI and its own model.
 
@@ -102,7 +102,7 @@ Some tips that work for me:
 - Give the agent a [goal and a loop](/2026/06/goal-and-loop/), not step by step instructions
 - CI was the bottleneck, and I get better results without it. So consider removing your CI and stopping PRs. Give your master agent a dedicated machine that runs the checks and everything else locally, then deploys and smoke tests to verify that it works
 - Check more when the risk is higher. UI changes only need lint and a look, API changes need tests, billing and auth need another agent to review
-- Tell the master agent clearly what you want and how to verify it. A verification skill is a must, so agents can check their own work: write one, or let pstack make it with `/pstack:create-verification-skill`. Give it every check you can think of
+- Tell the master agent clearly what you want and how to verify it. A verification skill is a must, so agents can check their own work: write one, or let pstack make it with [`/pstack:create-verification-skill`](https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill). Give it every check you can think of
 - Ask your agents to learn from mistakes and write notes to a local knowledge base over time
 - Turn repeating jobs into local skills, and ask the agent to review and clean them up every week
 - Drop worktrees. I am still trying to do this one
@@ -158,7 +158,7 @@ optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly
 Use the CI history to find every flaky test, fix the root causes, and do it again every week.
 ```
 
-**Scan history for repeated mistakes** ([poteto](https://x.com/poteto/status/2111133080526495985)):
+**Scan history for repeated mistakes** ([poteto](https://x.com/poteto/status/2111133080526495985)), with [recall](https://github.com/cursor/plugins/tree/main/pstack/skills/recall) and [correct](https://github.com/cursor/plugins/tree/main/pstack/skills/correct):
 
 Send these as two messages, one command each:
 
@@ -171,7 +171,7 @@ Send these as two messages, one command each:
 Only plan, don't edit yet.
 ```
 
-**Remove code comments** ([poteto](https://x.com/poteto/status/2110149626133438732)). By default it only checks your current diff, so name the folders if you want more:
+**Remove code comments** with [no-comments](https://github.com/cursor/plugins/tree/main/pstack/skills/no-comments) ([poteto](https://x.com/poteto/status/2110149626133438732)). By default it only checks your current diff, so name the folders if you want more:
 
 ```prompt
 /pstack:no-comments
