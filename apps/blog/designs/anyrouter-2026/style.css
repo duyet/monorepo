@@ -114,13 +114,20 @@
   white-space: nowrap;
   margin: 0;
   font-family: var(--reader-sans, var(--font-sans, sans-serif));
-  font-size: 5cqw;
+  font-size: 7cqw;
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.04em;
   text-align: center;
   color: #fff;
   text-shadow: 0 0.2cqw 1.6cqw rgb(8 20 32 / 75%);
+}
+
+/* A small picture (a phone, the home page) needs a larger share for the title. */
+@container (max-width: 700px) {
+  :is(.post-reader, :root) .ar26-cover > .ar26-cover-title {
+    font-size: 10cqw;
+  }
 }
 
 /* ----- Text ------------------------------------------------------- */
