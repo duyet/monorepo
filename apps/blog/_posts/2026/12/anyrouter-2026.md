@@ -150,58 +150,7 @@ skills. Keep reviewing them and clean them up every week.
 </div>
 </div>
 
-More prompts, from Boris Cherny, who created Claude Code, and Lauren Tan ([poteto](https://poteto.fyi)), who wrote [pstack](https://github.com/cursor/plugins/tree/main/pstack). These come from their own posts. Only the first one is word for word, the others I reworded or cut down to the command.
-
-**Make CI faster**, if you keep CI ([Boris](https://x.com/bcherny/status/2135821801209184764), his words):
-
-```prompt
-optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly
-```
-
-**Fix flaky tests from CI history** ([Boris](https://x.com/bcherny/status/2135821793848156191)):
-
-```prompt
-Use the CI history to find every flaky test, fix the root causes, and do it again every week.
-```
-
-**Scan history for repeated mistakes** ([poteto](https://x.com/poteto/status/2111133080526495985)), with [recall](https://github.com/cursor/plugins/tree/main/pstack/skills/recall) and [correct](https://github.com/cursor/plugins/tree/main/pstack/skills/correct):
-
-Send these as two messages, one command each:
-
-```prompt
-/pstack:recall how I steer agents in my past sessions
-```
-
-```prompt
-/pstack:correct look at past commits and plan how to stop the common mistakes.
-Only plan, don't edit yet.
-```
-
-**Remove code comments** with [no-comments](https://github.com/cursor/plugins/tree/main/pstack/skills/no-comments) ([poteto](https://x.com/poteto/status/2110149626133438732)). By default it only checks your current diff, so name the folders if you want more:
-
-```prompt
-/pstack:no-comments
-```
-
-**Cut down CLAUDE.md and AGENTS.md** ([poteto](https://x.com/poteto/status/2128595523787431957), the full prompt also asks for a blind test):
-
-```prompt
-Audit every agent doc in this repo. Delete what only repeats the code. Turn what can be checked into lints or tests. Keep the rest only if a test shows it helps.
-```
-
-**Keep CLAUDE.md honest**, after a correction ([Boris](https://x.com/bcherny/status/2017742747067945390)):
-
-```prompt
-Add a rule to CLAUDE.md so you don't repeat this mistake.
-```
-
-He also [suggests deleting your CLAUDE.md, skills and hooks every six months](https://www.youtube.com/watch?v=qyPCVqFUyDo), to see what the model still needs.
-
-**Ask for proof**, on a feature branch ([Boris](https://x.com/bcherny/status/2017742752566632544)):
-
-```prompt
-Prove this works. Compare how main and this branch behave.
-```
+<div data-component="prompt-deck">More prompts from <a href="https://x.com/bcherny">Boris Cherny</a> and <a href="https://x.com/poteto">poteto</a>, shown as cards with JavaScript.</div>
 
 ### Automation around it
 

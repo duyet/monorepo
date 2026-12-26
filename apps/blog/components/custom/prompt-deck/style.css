@@ -1,0 +1,91 @@
+/* The colours come from the post's design. */
+.post-reader .typeset .pd {
+  margin: 1.25rem 0 2rem;
+}
+
+.post-reader .typeset .pd-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0 0 0.625rem;
+}
+
+.post-reader .typeset .pd-tabs button {
+  cursor: pointer;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.post-reader .typeset .pd-tabs button:hover {
+  background: var(--ar-neutral);
+}
+
+.post-reader .typeset .pd-tabs button[aria-selected="true"] {
+  background: var(--ar-ink);
+  color: var(--ar-ground);
+}
+
+.post-reader .typeset .pd button:focus-visible {
+  outline: 2px solid var(--ar-clay);
+  outline-offset: 2px;
+}
+
+.post-reader .typeset .pd-card {
+  border: 1px solid var(--ar-grid);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.post-reader .typeset .pd-card p {
+  margin: 0;
+}
+
+.post-reader .typeset .pd-title {
+  font-weight: 600;
+}
+
+.post-reader .typeset .pd-by,
+.post-reader .typeset .pd-note {
+  color: var(--ar-soft);
+  font-size: 0.875rem;
+}
+
+.post-reader .typeset .pd-note {
+  margin-top: 0.75rem;
+}
+
+.post-reader .typeset .pd-note a {
+  margin-left: 0.5rem;
+}
+
+.post-reader .typeset .pd-prompt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  border-radius: 8px;
+  background: var(--ar-neutral);
+  padding: 0.875rem 1rem;
+}
+
+.post-reader .typeset .pd-prompt code {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.post-reader .typeset .pd-prompt button {
+  cursor: pointer;
+  flex: none;
+  color: var(--ar-soft);
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
