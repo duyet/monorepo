@@ -79,17 +79,11 @@ export const CARDS: Card[] = [
     ],
   },
   {
-    tab: "Add a rule",
-    title: "Keep CLAUDE.md honest, after a correction",
-    source: "https://x.com/bcherny/status/2017742747067945390",
-    prompts: ["Add a rule to CLAUDE.md so you don't repeat this mistake."],
-    note: "He also suggests deleting your CLAUDE.md, skills and hooks every six months, to see what the model still needs.",
-    links: [
-      {
-        label: "the talk",
-        href: "https://www.youtube.com/watch?v=qyPCVqFUyDo",
-      },
-    ],
+    tab: "Deleting your CLAUDE.md",
+    title: "Deleting your CLAUDE.md",
+    source: "https://www.youtube.com/watch?v=qyPCVqFUyDo",
+    prompts: [],
+    note: "Boris Cherny suggests deleting your CLAUDE.md, skills and hooks every six months, to see what the model still needs.",
   },
   {
     tab: "Challenge",
