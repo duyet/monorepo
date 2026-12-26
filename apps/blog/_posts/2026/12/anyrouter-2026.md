@@ -147,8 +147,7 @@ optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly
 **Fix flaky tests from CI history** ([Boris](https://x.com/bcherny/status/2135821793848156191)):
 
 ```prompt
-Use the CI history to find every flaky test, fix the root causes, and do it
-again every week.
+Use the CI history to find every flaky test, fix the root causes, and do it again every week.
 ```
 
 **Scan history for repeated mistakes** ([poteto](https://x.com/poteto/status/2111133080526495985)):
@@ -172,8 +171,7 @@ Send these as two messages, because a pstack command only runs when it starts th
 **Cut down CLAUDE.md and AGENTS.md** ([poteto](https://x.com/poteto/status/2128595523787431957), the full prompt also asks for a blind test):
 
 ```prompt
-Audit every agent doc in this repo. Delete what only repeats the code. Turn what
-can be checked into lints or tests. Keep the rest only if a test shows it helps.
+Audit every agent doc in this repo. Delete what only repeats the code. Turn what can be checked into lints or tests. Keep the rest only if a test shows it helps.
 ```
 
 **Keep CLAUDE.md honest**, after a correction ([Boris](https://x.com/bcherny/status/2017742747067945390)):
