@@ -1193,3 +1193,25 @@
     height: 1.45rem;
   }
 }
+
+/* The line from "Smoke test" back to the issues lies over the whole diagram. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d {
+  position: relative;
+  padding-top: 0.75rem;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d > .ar26d-loop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-loop svg {
+  overflow: visible;
+  stroke: var(--ar-stone);
+  stroke-width: 1;
+}
+
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-loop svg > path {
+  stroke-dasharray: 4 3;
+}

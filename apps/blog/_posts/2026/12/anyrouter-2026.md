@@ -121,6 +121,7 @@ And for my own input, I send an email, or I talk to Hermes agents or Claude Duet
 <figure class="ar26-fig is-wide ar26-flow">
 <div class="ar26c-legend"><span class="is-comes"><i></i>Comes in</span><span><i></i>Runs by itself</span><span class="is-mine"><i></i>Where I step in</span></div>
 <div class="ar26d">
+<div class="ar26d-loop" data-component="flow-loop"></div>
 <div class="ar26d-box is-in"><b>Things coming in</b><div class="ar26d-items"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-email.svg" alt="" width="16" height="16" />support emails</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-spike.svg" alt="" width="16" height="16" />error spikes</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-failed.svg" alt="" width="16" height="16" />failed smoke tests</span><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-new.svg" alt="" width="16" height="16" />new models</span></div></div>
 <i class="ar26d-arrow is-a1"></i>
 <div class="ar26d-box is-issues"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter</b><div class="ar26d-items"><span>issue tracker</span><span>↓</span></div><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-github.svg" alt="" width="16" height="16" />GitHub issues</b></div>
@@ -131,7 +132,7 @@ And for my own input, I send an email, or I talk to Hermes agents or Claude Duet
 <div class="ar26d-outs">
 <div class="ar26d-out">
 <i class="ar26d-arrow"></i>
-<div class="ar26d-box is-auto"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter Posting</b><div class="ar26d-items is-logos"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-x.svg" alt="X" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-facebook.svg" alt="Facebook" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-linkedin.svg" alt="LinkedIn" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-youtube.svg" alt="YouTube" width="16" height="16" /></span></div>
+<div class="ar26d-box is-auto"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter Posting</b><div class="ar26d-items is-logos"><span><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-x.svg" alt="X" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-facebook.svg" alt="Facebook" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-linkedin.svg" alt="LinkedIn" width="16" height="16" /></span><span><img class="ar26d-logo" src="/media/2026/12/anyrouter-2026/logo-youtube.svg" alt="YouTube" width="16" height="16" /></span></div></div>
 </div>
 <div class="ar26d-out">
 <i class="ar26d-arrow"></i>
@@ -141,7 +142,7 @@ And for my own input, I send an email, or I talk to Hermes agents or Claude Duet
 <i class="ar26d-arrow"></i>
 <div class="ar26d-box is-auto"><b>Deploy</b></div>
 <i class="ar26d-arrow"></i>
-<div class="ar26d-box is-auto"><b>Smoke test</b><div class="ar26d-items"><span>fails → <img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-github.svg" alt="" width="16" height="16" />GitHub issues</span></div></div>
+<div class="ar26d-box is-auto is-smoke"><b>Smoke test</b><div class="ar26d-items"><span>if it fails</span></div></div>
 </div>
 </div>
 </div>
