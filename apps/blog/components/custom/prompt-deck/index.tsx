@@ -11,10 +11,15 @@ function Prompt({ text }: { text: string }) {
     setTimeout(() => setCopied(false), 1500);
   }
 
+  const [, command, rest] = text.match(/^(\/\S+)?(.*)$/s) ?? ["", "", text];
+
   return (
     <div className="pd-prompt">
       <pre>
-        <code className="hljs language-prompt">{text}</code>
+        <code>
+          {command && <b>{command}</b>}
+          {rest}
+        </code>
       </pre>
       <button type="button" onClick={copy} aria-live="polite">
         {copied ? "Copied" : "Copy"}
@@ -30,7 +35,9 @@ export default function PromptDeck() {
   const card = CARDS[picked];
 
   function move(event: KeyboardEvent<HTMLDivElement>) {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[
+      event.key
+    ];
     if (!step) return;
     event.preventDefault();
     const next = (picked + step + CARDS.length) % CARDS.length;
@@ -40,56 +47,52 @@ export default function PromptDeck() {
 
   return (
     <div className="pd">
-      <div
-        className="pd-tabs"
-        role="tablist"
-        aria-label="Prompts"
-        onKeyDown={move}
-      >
-        {CARDS.map(({ tab }, index) => (
-          <button
-            key={tab}
-            type="button"
-            role="tab"
-            id={`${id}-tab-${index}`}
-            aria-controls={`${id}-panel`}
-            aria-selected={index === picked}
-            tabIndex={index === picked ? 0 : -1}
-            onClick={() => setPicked(index)}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-      <div
-        className="pd-card"
-        role="tabpanel"
-        id={`${id}-panel`}
-        aria-labelledby={`${id}-tab-${picked}`}
-      >
-        <p className="pd-title">
-          {card.title}
-          {card.source && (
-            <span>
-              {" ("}
-              <a href={card.source}>source</a>
-              {")"}
-            </span>
+      <div className="pd-frame">
+        <div
+          className="pd-tabs"
+          role="tablist"
+          aria-label="Prompts"
+          onKeyDown={move}
+        >
+          {CARDS.map(({ tab }, index) => (
+            <button
+              key={tab}
+              type="button"
+              role="tab"
+              id={`${id}-tab-${index}`}
+              aria-controls={`${id}-panel`}
+              aria-selected={index === picked}
+              tabIndex={index === picked ? 0 : -1}
+              onClick={() => setPicked(index)}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+        <div
+          className="pd-card"
+          role="tabpanel"
+          id={`${id}-panel`}
+          aria-labelledby={`${id}-tab-${picked}`}
+        >
+          <div className="pd-head">
+            <p className="pd-title">{card.title}</p>
+            {card.source && <a href={card.source}>Source ↗</a>}
+          </div>
+          {card.prompts.map((text) => (
+            <Prompt key={text} text={text} />
+          ))}
+          {card.note && (
+            <p className="pd-note">
+              {card.note}
+              {card.links?.map(({ label, href }) => (
+                <a key={href} href={href}>
+                  {label}
+                </a>
+              ))}
+            </p>
           )}
-        </p>
-        {card.prompts.map((text) => (
-          <Prompt key={text} text={text} />
-        ))}
-        {card.note && (
-          <p className="pd-note">
-            {card.note}
-            {card.links?.map(({ label, href }) => (
-              <a key={href} href={href}>
-                {label}
-              </a>
-            ))}
-          </p>
-        )}
+        </div>
       </div>
     </div>
   );
