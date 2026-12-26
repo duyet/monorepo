@@ -1111,21 +1111,6 @@
   stroke-dasharray: 4 3;
 }
 
-/* Two wide screenshots side by side, one at a time on a smaller screen. */
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26-phones.is-slider.is-two {
-  --show: 2;
-  align-items: start;
-}
-
-@media (max-width: 1080px) {
-  .post-reader[data-design="anyrouter-2026"]
-    .typeset
-    .ar26-phones.is-slider.is-two {
-    --show: 1;
-  }
-}
 
 /* The two checks after a deploy, one above the other. */
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-after {
@@ -1202,24 +1187,57 @@
 /* White screens on a white page need an edge. The mockups have their own. */
 .post-reader[data-design="anyrouter-2026"]
   .typeset
-  .ar26-phones:is(.is-two, .is-four)
-  > img {
+  .ar26-phones:is(.is-mixed, .is-four)
+  > img:not(.ar26-shot-light, .ar26-shot-dark) {
   box-sizing: border-box;
   border: 1px solid var(--ar-grid);
 }
 
-/* The mockups are tall, so they are drawn smaller. */
-.post-reader[data-design="anyrouter-2026"]
-  .typeset
-  .ar26-phones.is-slider.is-three {
-  max-width: 34rem;
-  margin-inline: auto;
+/* The website and the iPhone in one row, as wide as the screen. */
+.post-reader[data-design="anyrouter-2026"] .typeset > figure.ar26-fig.is-full {
+  box-sizing: border-box;
+  width: 98vw;
+  max-width: none;
+  margin-inline: calc(50% - 49vw);
 }
 
-@media (max-width: 640px) {
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26-phones.is-slider.is-mixed {
+  display: flex;
+  align-items: center;
+}
+
+/* Smaller screens: one row that scrolls. */
+.post-reader[data-design="anyrouter-2026"] .typeset .ar26-phones.is-mixed > img {
+  flex: none;
+  width: min(100%, 40rem);
+}
+
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26-phones.is-mixed
+  > :is(.ar26-shot-light, .ar26-shot-dark) {
+  width: 13rem;
+}
+
+/* Wide screens: every picture the same height, so each takes room by its own
+ * shape. */
+@media (min-width: 1081px) {
   .post-reader[data-design="anyrouter-2026"]
     .typeset
-    .ar26-phones.is-slider.is-three {
-    max-width: 15rem;
+    .ar26-phones.is-mixed
+    > img {
+    flex: 1.6 1 0;
+    min-width: 0;
+    width: 0;
+  }
+
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26-phones.is-mixed
+    > :is(.ar26-shot-light, .ar26-shot-dark) {
+    flex-grow: 0.462;
+    width: 0;
   }
 }
