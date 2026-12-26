@@ -137,7 +137,7 @@ And for my own input, I email a bot, or I talk to Hermes agents, Claude Duet, Re
 <figcaption><b>Figure 3:</b> What comes in goes to the agents, which post, use AnyRouter MCP and the CLI, and deploy. A failed smoke test, or an error that AnyRouter catches while running, goes back to GitHub issues.</figcaption>
 </figure>
 
-## Mistakes
+## Mistakes and doing bad
 
 - **Cloudflare billing:** I made a lot of mistakes with Cloudflare that cost me money, and the billing kept surprising me ([when I started paying](https://x.com/i/web/status/2119357604401217618), [when I thought about moving away](https://x.com/i/web/status/2120062868003705013), and [with four months of cost](https://x.com/i/web/status/2123139731219419647)). I need to take the time to seriously look at that.
 - **Lost focus:** My ADHD keeps me building too many things at once, and I lose focus on the main thing: API, MCP, dashboard, playground, apps, and all of them need to keep working. My ego hides that AnyRouter is not a good product. I know the secret to a good product is... anyway, here is one more thing, and a new UI, honestly without much taste
