@@ -189,13 +189,10 @@ AI news, ranked and published in English and Vietnamese on [aidr.today](https://
 An open source dashboard and advisor for ClickHouse. It reads the system tables, shows what the cluster is doing and suggests what to change next. Its AI agent runs on AnyRouter models: you ask about your cluster, it reads it with tools and answers with the evidence.
 
 <figure class="ar26-fig">
-<div class="ar26-phones is-slider is-one" role="group" aria-label="The chmonitor agent, screenshots" tabindex="0">
-  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/chmonitor-chat-light.jpg" alt="The chmonitor agent running on anyrouter/agent, with suggested questions" width="1920" height="1134" loading="lazy" />
-  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/chmonitor-chat-dark.jpg" alt="The chmonitor agent running on anyrouter/agent, with suggested questions" width="1920" height="1141" loading="lazy" />
+<div class="ar26-phones is-one" role="group" aria-label="The chmonitor agent">
   <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/chmonitor-answer-light.jpg" alt="The chmonitor agent answering a question about the merge queue" width="1920" height="1129" loading="lazy" />
   <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/chmonitor-answer-dark.jpg" alt="The chmonitor agent answering a question about the merge queue" width="1920" height="1126" loading="lazy" />
 </div>
-<div data-component="slider-nav"></div>
 <figcaption><b>Figure 6:</b> The agent in <a href="https://chmonitor.dev">chmonitor</a>, running on <code>anyrouter/agent</code>: it calls a tool on the cluster and answers about the merge queue.</figcaption>
 </figure>
 
@@ -205,22 +202,13 @@ Open Managed Agents was my open source, self-hosted take on the Claude Managed A
 
 I have stopped working on it. It already looks out of date: a persistent agent, like Grok Bot, Claude Duet or Muse Bot, is a better design.
 
-<figure class="ar26-fig is-full">
-<div class="ar26-phones is-slider is-mixed" role="group" aria-label="The OMA landing page" tabindex="0">
-  <img src="/media/2026/12/anyrouter-2026/oma-models.jpg" alt="OMA: any model, including AnyRouter, and any sandbox" width="1600" height="1245" loading="lazy" />
-  <img src="/media/2026/12/anyrouter-2026/oma-configure.jpg" alt="OMA: configure, compose and run an agent" width="1600" height="1372" loading="lazy" />
-  <img src="/media/2026/12/anyrouter-2026/oma-run-light.jpg" alt="OMA: a support agent from Slack to a reply" width="1600" height="719" loading="lazy" />
+<figure class="ar26-fig">
+<div class="ar26-phones is-slider is-one" role="group" aria-label="The OMA landing page, screenshots" tabindex="0">
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/oma-models-light.jpg" alt="OMA: any model, including AnyRouter, and any sandbox" width="1600" height="1240" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/oma-models-dark.jpg" alt="OMA: any model, including AnyRouter, and any sandbox" width="1600" height="1240" loading="lazy" />
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/oma-configure-light.jpg" alt="OMA: configure, compose and run an agent" width="1600" height="1240" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/oma-configure-dark.jpg" alt="OMA: configure, compose and run an agent" width="1600" height="1240" loading="lazy" />
 </div>
 <div data-component="slider-nav"></div>
-<figcaption><b>Figure 7:</b> <a href="https://oma.duyet.net">oma.duyet.net</a>: any model and any sandbox, how an agent is put together, and one run from Slack.</figcaption>
-</figure>
-
-<figure class="ar26-fig is-full">
-<div class="ar26-phones is-slider is-mixed" role="group" aria-label="The OMA console" tabindex="0">
-  <img src="/media/2026/12/anyrouter-2026/oma-session.jpg" alt="OMA console: starting a new session" width="1400" height="1283" loading="lazy" />
-  <img src="/media/2026/12/anyrouter-2026/oma-github.jpg" alt="OMA console: GitHub integrations" width="1400" height="1250" loading="lazy" />
-  <img src="/media/2026/12/anyrouter-2026/oma-skills.jpg" alt="OMA console: the skills list" width="1400" height="873" loading="lazy" />
-</div>
-<div data-component="slider-nav"></div>
-<figcaption><b>Figure 8:</b> The OMA console: a new session, GitHub integrations and skills.</figcaption>
+<figcaption><b>Figure 7:</b> <a href="https://oma.duyet.net">oma.duyet.net</a>: any model and any sandbox, and how an agent is put together.</figcaption>
 </figure>
