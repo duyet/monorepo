@@ -148,6 +148,8 @@ And for my own input, I email a bot, or I talk to Hermes agents, Claude Duet, Re
 
 AnyRouter is my foundation. I put a free pool of models behind one API, so when I have a new idea, the model part is already there. I build the other things on top of it, and they are also how I find what is broken in AnyRouter itself.
 
+I would say it again: writing code is over, and you can build anything now. Just give it a bunch of ideas. Ship is king.
+
 ### AnyRouter for iOS
 
 A chat app where you can use Apple's on-device model, download open models (GGUF or MLX), or use cloud models with your AnyRouter account, all from the same model picker. It asks you before the first cloud chat.
@@ -180,4 +182,26 @@ AI news, ranked and published in English and Vietnamese on [aidr.today](https://
 </div>
 <div data-component="slider-nav"></div>
 <figcaption><b>Figure 5:</b> <a href="https://aidr.today">aidr.today</a>: the daily brief in English and the ranked list in Vietnamese. Then AI;DR on iPhone: the lock screen with iOS summaries, reading offline, and the AI answers settings (<a href="https://anyrouter.dev/a/uieyDNakQDk6tbMY">some more design</a>).</figcaption>
+</figure>
+
+### chmonitor
+
+An open source dashboard and advisor for ClickHouse. It reads the system tables, shows what the cluster is doing and suggests what to change next. Its AI agent is built around AnyRouter.
+
+<figure class="ar26-fig is-text">
+<div class="ar26-shot">
+  <img src="/media/2026/12/anyrouter-2026/peek-chmonitor.jpg" alt="The chmonitor.dev home page" width="600" height="375" loading="lazy" />
+</div>
+<figcaption><b>Figure 6:</b> <a href="https://chmonitor.dev">chmonitor.dev</a>: the ops dashboard for ClickHouse.</figcaption>
+</figure>
+
+### OMA
+
+Open Managed Agents: an open source, self-hosted take on the Claude Managed Agents API. It runs on Cloudflare Workers or Docker, with any model provider.
+
+<figure class="ar26-fig is-text">
+<div class="ar26-shot">
+  <img src="/media/2026/12/anyrouter-2026/peek-oma.jpg" alt="The oma.duyet.net home page" width="600" height="375" loading="lazy" />
+</div>
+<figcaption><b>Figure 7:</b> <a href="https://oma.duyet.net">oma.duyet.net</a>: an agent with a computer and a durable inbox.</figcaption>
 </figure>
