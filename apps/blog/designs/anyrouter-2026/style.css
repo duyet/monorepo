@@ -152,9 +152,7 @@
   :is(.ar26-shot, .ar26-phones) {
   width: 100%;
   margin: 0;
-  padding: 1.25rem;
-  border-radius: 8px;
-  background: var(--ar-neutral);
+  padding: 0;
 }
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26-shot {
@@ -244,7 +242,6 @@
   gap: var(--gap);
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scroll-padding-inline: 1.25rem;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--ar-stone) transparent;
@@ -1214,4 +1211,29 @@
 
 .post-reader[data-design="anyrouter-2026"] .typeset .ar26d-loop svg > path {
   stroke-dasharray: 4 3;
+}
+
+/* Screenshots stand on the page itself, so a thin line marks their edge. */
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  :is(.ar26-shot, .ar26-phones)
+  > img {
+  box-sizing: border-box;
+  border: 1px solid var(--ar-grid);
+}
+
+/* Two wide screenshots side by side, one at a time on a smaller screen. */
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26-phones.is-slider.is-two {
+  --show: 2;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .post-reader[data-design="anyrouter-2026"]
+    .typeset
+    .ar26-phones.is-slider.is-two {
+    --show: 1;
+  }
 }

@@ -177,11 +177,12 @@ A chat app where you can use Apple's on-device model, download open models (GGUF
 
 AI news, ranked and published in English and Vietnamese on [aidr.today](https://aidr.today). In the last 30 days Cloudflare counted 592K pageviews and 5M requests, bots included. It runs as a pipeline: collect, deduplicate, score, translate and summarize, then a public [ranking algorithm](https://github.com/duyet/aidr/blob/master/apps/web/ALGORITHM.md) orders the day. The LLM steps run on AnyRouter models. The [iPhone app](https://apps.apple.com/us/app/ai-dr-daily-ai-news/id6840882766) is free.
 
-<figure class="ar26-fig is-text">
-<div class="ar26-shot">
+<figure class="ar26-fig is-wide">
+<div class="ar26-phones is-slider is-two" role="group" aria-label="aidr.today, two screenshots" tabindex="0">
   <img src="/media/2026/12/anyrouter-2026/aidr-brief.jpg" alt="The AI;DR daily brief in English, with a lead story and six more" width="2306" height="1400" loading="lazy" />
   <img src="/media/2026/12/anyrouter-2026/aidr-list.jpg" alt="The AI;DR ranked list in Vietnamese, twelve stories" width="2250" height="1440" loading="lazy" />
 </div>
+<div data-component="slider-nav"></div>
 <figcaption><b>Figure 6:</b> <a href="https://aidr.today">aidr.today</a>: the daily brief in English and the ranked list in Vietnamese.</figcaption>
 </figure>
 
