@@ -11,13 +11,13 @@ slug: /2026/12/anyrouter-2026
 thumbnail: /media/2026/12/anyrouter-2026/thumbnail-2026.png
 ogImage: /media/2026/12/anyrouter-2026/og-2026.png
 design: anyrouter-2026
-description: "Eight months after anyrouter.dev opened, there are 20,646 sign-ups, a bigger pool, a few apps around it, and agents still building it."
+description: "Eight months after anyrouter.dev opened, there are 20,646 sign-ups, a few apps around it, and agents still building it."
 changelog:
   - date: "2026-12"
     note: "Original post"
 ---
 
-<p class="ar26-dek">Eight months after anyrouter.dev opened, there are 20,646 sign-ups, a bigger pool, a few apps around it, and agents still building it.</p>
+<p class="ar26-dek">Eight months after anyrouter.dev opened, there are 20,646 sign-ups, a few apps around it, and agents still building it.</p>
 
 Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-ups, $1,600+ revenue. I think this is a small success for trying to make a product that actually runs mostly autonomously and gains some profit. AnyRouter is still my foundation of a free pool of models, to build more things around it, and it is able to build itself and keep improving.
 
@@ -135,6 +135,53 @@ upload to TestFlight and auto fix, wait for feedback, pull it, fix it.
 
 </div>
 </div>
+
+Two people I learn a lot from are Boris Cherny, who created Claude Code, and Lauren Tan ([poteto](https://poteto.fyi)), who wrote [pstack](https://github.com/cursor/plugins/tree/main/pstack). These come from their own posts. Only the first one is word for word, the others I reworded or cut down to the command.
+
+**Make CI faster**, if you keep CI ([Boris](https://x.com/bcherny/status/2135821801209184764), his words):
+
+```prompt
+optimize 90th percentile ci time to be <5 mins, and keep tuning it weekly
+```
+
+**Fix flaky tests from CI history** ([Boris](https://x.com/bcherny/status/2135821793848156191)):
+
+```prompt
+Use the CI history to find every flaky test, fix the root causes, and do it
+again every week.
+```
+
+**Scan history for repeated mistakes** ([poteto](https://x.com/poteto/status/2111133080526495985)):
+
+```prompt
+Use /pstack:recall on my past sessions to learn how I steer agents. Then use
+/pstack:correct on past commits, and plan how to stop the common mistakes.
+```
+
+**Remove code comments** ([poteto](https://x.com/poteto/status/2110149626133438732)). By default it only checks your current diff, so name the folders if you want more:
+
+```prompt
+/pstack:no-comments
+```
+
+**Cut down CLAUDE.md and AGENTS.md** ([poteto](https://x.com/poteto/status/2128595523787431957), the full prompt also asks for a blind test):
+
+```prompt
+Audit every agent doc in this repo. Delete what only repeats the code. Turn what
+can be checked into lints or tests. Keep the rest only if a test shows it helps.
+```
+
+**Keep CLAUDE.md honest** ([Boris](https://x.com/bcherny/status/2017742747067945390)). He also [suggests deleting your CLAUDE.md, skills and hooks every six months](https://www.youtube.com/watch?v=qyPCVqFUyDo), to see what the model still needs. After a correction:
+
+```prompt
+Add a rule to CLAUDE.md so you don't repeat this mistake.
+```
+
+**Ask for proof** ([Boris](https://x.com/bcherny/status/2017742752566632544)):
+
+```prompt
+Prove this works. Compare how main and this branch behave.
+```
 
 ### Automation around it
 
