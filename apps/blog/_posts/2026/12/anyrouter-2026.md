@@ -190,10 +190,10 @@ An open source dashboard and advisor for ClickHouse. It reads the system tables,
 
 <figure class="ar26-fig">
 <div class="ar26-phones is-slider is-one" role="group" aria-label="The chmonitor agent, screenshots" tabindex="0">
-  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/chmonitor-answer-light.jpg" alt="The chmonitor agent, on anyrouter/agent, checking replication status with a tool" width="1600" height="1140" loading="lazy" />
-  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/chmonitor-answer-dark.jpg" alt="The chmonitor agent, on anyrouter/agent, checking replication status with a tool" width="1600" height="1140" loading="lazy" />
-  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/chmonitor-prompt-light.jpg" alt="A chmonitor finding with a prompt to paste into your coding agent" width="1600" height="1140" loading="lazy" />
-  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/chmonitor-prompt-dark.jpg" alt="A chmonitor finding with a prompt to paste into your coding agent" width="1600" height="1140" loading="lazy" />
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/chmonitor-answer-light.jpg" alt="The chmonitor agent, on anyrouter/agent, checking replication status with a tool" width="1600" height="1118" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/chmonitor-answer-dark.jpg" alt="The chmonitor agent, on anyrouter/agent, checking replication status with a tool" width="1600" height="1118" loading="lazy" />
+  <img class="ar26-shot-light" src="/media/2026/12/anyrouter-2026/chmonitor-prompt-light.jpg" alt="A chmonitor finding with a prompt to paste into your coding agent" width="1600" height="1118" loading="lazy" />
+  <img class="ar26-shot-dark" src="/media/2026/12/anyrouter-2026/chmonitor-prompt-dark.jpg" alt="A chmonitor finding with a prompt to paste into your coding agent" width="1600" height="1118" loading="lazy" />
 </div>
 <div data-component="slider-nav"></div>
 <figcaption><b>Figure 6:</b> <a href="https://chmonitor.dev">chmonitor</a>: the agent, running on <code>anyrouter/agent</code>, checks replication with a tool; a finding comes with a prompt for your coding agent.</figcaption>
