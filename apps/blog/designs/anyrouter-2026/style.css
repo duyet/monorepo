@@ -1172,7 +1172,12 @@
 }
 
 /* The networks as a row of logos. */
-.post-reader[data-design="anyrouter-2026"] .typeset .ar26d-items.is-logos {
+.post-reader[data-design="anyrouter-2026"]
+  .typeset
+  .ar26d
+  .ar26d-box
+  > .ar26d-items.is-logos {
+  display: flex;
   flex-direction: row;
   justify-content: center;
   gap: 0.875rem;
