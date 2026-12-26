@@ -9,7 +9,7 @@ tags:
   - Agents
 slug: /2026/12/anyrouter-2026
 thumbnail: /media/2026/12/anyrouter-2026/thumbnail-2026-stem.jpg
-ogImage: /media/2026/12/anyrouter-2026/og-2026-stem.jpg
+ogImage: /media/2026/12/anyrouter-2026/og-2026-stem.png
 design: anyrouter-2026
 quote: /2026/07/anyrouter
 description: "Building anyrouter.dev, the apps around it, and the agents that keep building it."
