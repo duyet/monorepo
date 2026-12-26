@@ -24,11 +24,12 @@
 .post-reader .typeset .pd-tabs button {
   flex: none;
   cursor: pointer;
-  padding: 0.4rem 0.625rem;
-  border-radius: 7px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
   color: var(--ar-soft);
-  font-size: 0.8125rem;
-  line-height: 1.25;
+  font-size: 0.875rem;
+  line-height: 1.35;
   text-align: left;
   white-space: nowrap;
 }
@@ -38,9 +39,11 @@
 }
 
 .post-reader .typeset .pd-tabs button[aria-selected="true"] {
-  background: var(--ar-ink);
-  color: var(--ar-ground);
-  font-weight: 500;
+  border-color: var(--ar-grid);
+  background: var(--rd-bg);
+  color: var(--ar-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--rd-text) 8%, transparent);
 }
 
 .post-reader .typeset .pd button:focus-visible {
@@ -56,7 +59,7 @@
 @container (min-width: 34rem) {
   .post-reader .typeset .pd-frame {
     display: grid;
-    grid-template-columns: 10rem minmax(0, 1fr);
+    grid-template-columns: 16rem minmax(0, 1fr);
   }
 
   .post-reader .typeset .pd-tabs button {
@@ -65,12 +68,13 @@
 
   .post-reader .typeset .pd-tabs {
     flex-direction: column;
+    padding: 0.75rem;
     border-bottom: 0;
     border-right: 1px solid var(--ar-grid);
   }
 
   .post-reader .typeset .pd-card {
-    padding: 1rem 1.25rem;
+    padding: 1.25rem 1.75rem;
   }
 }
 
@@ -84,7 +88,7 @@
 
 .post-reader .typeset .pd-head p {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 1.125rem;
   font-weight: 600;
 }
 
@@ -104,7 +108,7 @@
   flex-direction: column;
   align-items: flex-end;
   margin: 0.5rem 0;
-  padding: 0.75rem 0.875rem 0.625rem;
+  padding: 1rem 1.125rem 0.75rem;
   border-radius: 8px;
   background: color-mix(in srgb, var(--rd-text) 4%, var(--rd-bg));
 }
@@ -124,12 +128,15 @@
   padding: 0;
   background: transparent;
   color: var(--ar-ink);
-  font-size: 0.8125rem;
-  line-height: 1.65;
+  font-family: var(--reader-sans, var(--font-sans, sans-serif));
+  font-size: 0.9375rem;
+  line-height: 1.7;
 }
 
 .post-reader[data-design] .typeset .pd .pd-prompt code b {
   color: var(--ar-clay);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -151,13 +158,13 @@
 .post-reader .typeset .pd-card .pd-note {
   margin: 0.25rem 0 0;
   color: var(--ar-soft);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
 .post-reader .typeset .pd-card .pd-links {
   margin: 0.375rem 0 0;
   padding-left: 1.125rem;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
 .post-reader .typeset .pd-card .pd-links li {
