@@ -60,7 +60,7 @@ Five months since [I was building anyrouter.dev](/2026/07/anyrouter/), 20K sign-
 - <a class="ar26-peek" href="https://anyrouter.dev/artifacts">AnyRouter Artifacts<img src="/media/2026/12/anyrouter-2026/peek-artifacts.jpg" alt="" width="600" height="375" loading="lazy" /></a> work with every coding agent, without the lock-in of Claude Artifacts
 - The <a class="ar26-peek" href="https://anyr.dev/cli"><code>anyr</code> CLI<span class="ar26-term" aria-hidden="true"><span>$ anyr claude --model anyrouter/free</span><span>$ anyr pi --model openai/gpt-oss-20b</span><span>$ anyr fx --model z-ai/glm-5.4</span></span></a> wraps coding agents, so they run on AnyRouter models and reach all the tools of the platform <code class="ar26-cmd"><span class="ar26-swap"><i>$ anyr <b>claude</b> --model <b>anyrouter/free</b></i><i>$ anyr <b>codex</b> --model <b>anyrouter/auto</b></i><i>$ anyr <b>pi</b> --model <b>z-ai/glm-5.4</b></i><i>$ anyr <b>fx</b> --model <b>moonshotai/kimi-k3.2-flash</b></i></span></code>
 - <a class="ar26-peek is-wide" href="https://anyrouter.dev/ios">AnyRouter for iOS<img src="/media/2026/12/anyrouter-2026/peek-ios.jpg" alt="" width="1368" height="1004" loading="lazy" /></a>
-- Built on top of and around this: <a class="ar26-peek" href="https://aidr.today">AI;DR<img src="/media/2026/12/anyrouter-2026/peek-aidr.jpg" alt="" width="600" height="375" loading="lazy" /></a>, <a class="ar26-peek" href="https://apps.apple.com/us/app/ai-dr-daily-ai-news/id6840882766">AI;DR for iOS<img src="/media/2026/12/anyrouter-2026/peek-aidr-ios.jpg" alt="" width="600" height="375" loading="lazy" /></a>, <a class="ar26-peek is-end" href="https://chmonitor.dev">chmonitor.dev<img src="/media/2026/12/anyrouter-2026/peek-chmonitor.jpg" alt="" width="600" height="375" loading="lazy" /></a> agent, <a class="ar26-peek is-end" href="https://oma.duyet.net">OMA<img src="/media/2026/12/anyrouter-2026/peek-oma.jpg" alt="" width="600" height="375" loading="lazy" /></a> (discontinued) and more
+- Built on top of and around this: <a class="ar26-peek" href="https://aidr.today">AI;DR<img src="/media/2026/12/anyrouter-2026/peek-aidr.jpg" alt="" width="600" height="375" loading="lazy" /></a>, <a class="ar26-peek" href="https://apps.apple.com/us/app/ai-dr-daily-ai-news/id6840882766">AI;DR for iOS<img src="/media/2026/12/anyrouter-2026/peek-aidr-ios.jpg" alt="" width="600" height="375" loading="lazy" /></a>, <a class="ar26-peek is-end" href="https://chmonitor.dev">chmonitor.dev<img src="/media/2026/12/anyrouter-2026/peek-chmonitor.jpg" alt="" width="600" height="375" loading="lazy" /></a> agent, <a class="ar26-peek is-end" href="https://oma.duyet.net">OMA<img src="/media/2026/12/anyrouter-2026/peek-oma.jpg" alt="" width="600" height="375" loading="lazy" /></a> and more
 - Autonomous official accounts on [X](https://x.com/AnyRouterHQ), [LinkedIn](https://www.linkedin.com/company/anyrouter/) and Facebook, etc
 
 <figure class="ar26-fig">
@@ -199,7 +199,7 @@ An open source dashboard and advisor for ClickHouse. It reads the system tables,
 <figcaption><b>Figure 6:</b> The agent in <a href="https://chmonitor.dev">chmonitor</a>, running on <code>anyrouter/agent</code>: it calls a tool on the cluster and answers about the merge queue.</figcaption>
 </figure>
 
-### OMA (discontinued)
+### OMA
 
 Open Managed Agents was my open source, self-hosted take on the Claude Managed Agents API: agents with skills, MCP servers, vaults and a sandbox, on Cloudflare Workers or Docker. The idea was that any model goes through AnyRouter.
 
