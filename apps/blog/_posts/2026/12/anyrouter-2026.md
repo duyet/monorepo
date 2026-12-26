@@ -144,7 +144,7 @@ And for my own input, I send an email, or I talk to Hermes agents or Claude Duet
 <i class="ar26d-arrow"></i>
 <div class="ar26d-after">
 <div class="ar26d-box is-auto is-smoke"><b>Smoke test</b><div class="ar26d-items"><span>if it fails</span></div></div>
-<div class="ar26d-box is-auto is-runtime"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />AnyRouter</b><div class="ar26d-items"><span>runtime issue tracker</span></div></div>
+<div class="ar26d-box is-auto is-runtime"><b><img class="ar26d-logo is-mono" src="/media/2026/12/anyrouter-2026/logo-anyrouter.svg" alt="" width="16" height="16" />Runtime issue tracker</b><div class="ar26d-items"><span>error spikes</span></div></div>
 </div>
 </div>
 </div>
