@@ -95,7 +95,7 @@ Agents do the long-running work: look for what is broken or missing, ship releas
 Some tips that work for me:
 
 - **One master agent.** Talk to it and let child agents do the work ([how I use Herdr](/2026/10/herdr/), now Rex and Claude Duet and Projects). Give it bigger tasks and a [goal](/2026/06/goal-and-loop/), not step by step instructions. Tell it to "fix the crash" and it will only fix that crash. If you want a crash-free app, tell it that, and give it access to your crash tracker (Sentry, Bugsink, etc).
-- **Describe your outcome.** Write down what you want, the constraints, how you know you've achieved it, and how to verify it. [`/pstack:create-verification-skill`](https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill) can make a verification skill, or create one as a native Claude Code skill.
+- **Describe your outcome.** Write down what you want, the constraints, how you know you've achieved it, and how to verify it. [`/pstack:create-verification-skill`](https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill) can make a verification skill, or create one as a native Claude Code skill. For example, "I want API latency down 50%": just say that, and how to measure the 50%. Claude analyzes it, finds the bottlenecks and optimizes them for you.
 - **Skip the ceremony.** I get better results without CI. Let the agent run the checks on its own machine, deploy, then smoke test. Consider dropping PRs too.
 - **Make it remember.** Mistakes go into a local knowledge base.
 - **Put your principles in `./docs`.** Product principles, design principles and threat models, so your team and Claude work from the same ones.
