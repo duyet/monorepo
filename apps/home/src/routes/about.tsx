@@ -122,10 +122,7 @@ function AboutPage() {
                 </h1>
                 <p className="m-0">
                   Those years are how I tell an agent to build something that
-                  works and stays efficient. I know how to build the agent too,
-                  and how to leave it running on its own.
-                </p>
-                <p className="m-0">
+                  works, then leave it running.{" "}
                   <PreviewLink
                     href={addUtmParams(
                       "https://blog.duyet.net/2026/09/i-dont-read-code-anymore/",
@@ -137,10 +134,7 @@ function AboutPage() {
                   >
                     I no longer read code
                   </PreviewLink>
-                  . I still ship a lot of useful things.
-                </p>
-                <p className="m-0">
-                  I started with{" "}
+                  . I still ship, mostly through{" "}
                   <PreviewLink
                     href="/about-duyetbot"
                     internal
@@ -156,7 +150,7 @@ function AboutPage() {
                   >
                     duyetbot
                   </PreviewLink>
-                  . It helps me build, and it automates most of the work.
+                  .
                 </p>
                 <p className="m-0">
                   Related work includes{" "}

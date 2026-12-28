@@ -21,7 +21,7 @@ import { tw } from "../lib/tw";
 
 /** The homepage sets its own description; its title is inherited from the root. */
 const HOME_DESCRIPTION =
-  "Duyet — Senior Data & AI Engineer. Multi-terabyte ClickHouse clusters at Cartrack, and the AI agents and Dashboard AI on top.";
+  "I'm Duyet. 8+ years across data platforms, the warehouse, and observability. I tell an agent how to build it, then leave it running.";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
