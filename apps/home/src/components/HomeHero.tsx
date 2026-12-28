@@ -12,8 +12,8 @@ export function HomeHero() {
     <section className={`${tw.wrap} pt-12`}>
       <h1 className={tw.display}>AI/Data Engineer</h1>
       <p className={`${tw.leadBare} mt-1 mb-3.5`}>
-        I&apos;m Duyet. 8+ years across data platforms, the warehouse, and
-        observability.
+        I&apos;m Duyet. Years on data platforms and the warehouse, then AI
+        agents on top of that data.
       </p>
       <HeroStory />
       <nav className="mt-3.5 flex flex-wrap gap-x-4" aria-label="Social">

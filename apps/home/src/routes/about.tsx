@@ -20,7 +20,8 @@ import { tw } from "../lib/tw";
 const contentLastModified = "2026-12-24";
 
 const ABOUT_TITLE = "About Duyet | Senior Data & AI Engineer";
-const ABOUT_DESCRIPTION = `Senior Data & AI Engineer with ${experienceYears} of experience building data platforms, data warehouses, observability, and AI agent workflows.`;
+const ABOUT_DESCRIPTION =
+  "I'm Duyet. Years on data platforms and the warehouse, then AI agents on top of that data. I no longer read code. I still ship almost every day.";
 
 const profilePageJsonLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -117,12 +118,10 @@ function AboutPage() {
             <div className="min-w-0">
               <div className={tw.story}>
                 <h1 className="m-0 font-normal text-[length:inherit] leading-[inherit] tracking-normal">
-                  I&apos;m Duyet. {experienceYears} across data platforms, the
-                  warehouse, and observability.
+                  I&apos;m Duyet. Years on data platforms and the warehouse,
+                  then AI agents on top of that data.
                 </h1>
                 <p className="m-0">
-                  Those years are how I tell an agent to build something that
-                  works, then leave it running.{" "}
                   <PreviewLink
                     href={addUtmParams(
                       "https://blog.duyet.net/2026/09/i-dont-read-code-anymore/",
@@ -134,23 +133,25 @@ function AboutPage() {
                   >
                     I no longer read code
                   </PreviewLink>
-                  . I still ship, mostly through{" "}
-                  <PreviewLink
-                    href="/about-duyetbot"
-                    internal
-                    picture={
-                      <AtelierMark
-                        variant="astrolabe"
-                        palette="Slate"
-                        seed={5}
-                        className="h-28"
-                      />
-                    }
-                    caption="The agent that builds with me."
+                  . I still ship almost every day. I&apos;ve been{" "}
+                  <a
+                    href={addUtmParams(
+                      "https://blog.duyet.net",
+                      "about_page",
+                      "writing"
+                    )}
+                    className="underline decoration-[var(--rd-text-4)] underline-offset-[3px] hover:decoration-[var(--rd-text)]"
+                    target="_blank"
+                    rel="noreferrer"
                   >
-                    duyetbot
-                  </PreviewLink>
-                  .
+                    writing for almost 11 years
+                  </a>
+                  , mostly the work as I did it.
+                </p>
+                <p className="m-0">
+                  New tech shows up and I have to try it. I learn it fast, and
+                  I&apos;ll learn from you. I&apos;m an introvert. I stay away
+                  from people.
                 </p>
                 <p className="m-0">
                   Related work includes{" "}
@@ -227,11 +228,7 @@ function AboutPage() {
                     OMA
                   </PreviewLink>{" "}
                   for self-hosted managed agents. Agents run them and keep
-                  developing them, with very little of my time.
-                </p>
-                <p className="m-0">
-                  The rest is small, sharp tools with clean interfaces. They
-                  stay narrow so each one is easy to use.
+                  building them. Very little of my time.
                 </p>
               </div>
               <div className="mt-6 flex flex-wrap items-center gap-3">
