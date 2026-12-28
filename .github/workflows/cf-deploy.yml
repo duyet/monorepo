@@ -101,6 +101,8 @@ jobs:
         with:
           # apps/kb/kb content submodule must be present for the kb build
           submodules: recursive
+          # apps/home dates its sitemap <lastmod> from git history
+          fetch-depth: ${{ matrix.app == 'home' && '0' || '1' }}
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:

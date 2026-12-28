@@ -1,7 +1,8 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { PAGE_SOURCES, withLastmod } from "../scripts/generate-sitemap";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const routesDir = join(here, "../src/routes");
@@ -33,32 +34,44 @@ describe("home sitemap.xml", () => {
     }
   });
 
-  it("lists product pages and stamps new entries with a lastmod date", () => {
+  it("lists product pages", () => {
     for (const slug of ["anyrouter", "chm", "stamp"]) {
       expect(sitemap, `missing /p/${slug}`).toContain(
         `<loc>https://duyet.net/p/${slug}</loc>`
       );
     }
+  });
 
-    const newPaths = [
-      "/developers",
-      "/contact",
-      "/privacy",
-      "/p/anyrouter",
-      "/p/chm",
-      "/p/stamp",
-    ];
-    const brandEntry = sitemap.split("<url>").find((block) =>
-      block.includes("<loc>https://duyet.net/brand</loc>")
-    );
-    expect(brandEntry).toBeTruthy();
-    expect(brandEntry).toContain("<lastmod>2026-09-11</lastmod>");
-    for (const path of newPaths) {
-      const entry = sitemap.split("<url>").find((block) =>
-        block.includes(`<loc>https://duyet.net${path}</loc>`)
-      );
-      expect(entry, `no <url> block for ${path}`).toBeTruthy();
-      expect(entry).toContain("<lastmod>2026-08-22</lastmod>");
+  it("gives every URL a lastmod and existing content sources", () => {
+    const blocks = sitemap.match(/<url>[\s\S]*?<\/url>/g) ?? [];
+    expect(blocks.length).toBeGreaterThan(0);
+
+    for (const block of blocks) {
+      expect(block).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+      const loc = block.match(/<loc>([^<]+)<\/loc>/)?.[1] ?? "";
+      const sources = PAGE_SOURCES[new URL(loc).pathname];
+      expect(sources, `no PAGE_SOURCES entry for ${loc}`).toBeTruthy();
+      // A renamed source would silently freeze that page's lastmod.
+      for (const source of sources) {
+        expect(existsSync(join(here, "..", source)), source).toBe(true);
+      }
     }
+  });
+
+  it("replaces and inserts lastmod per URL", () => {
+    const xml = [
+      "<url>\n    <loc>https://duyet.net/a</loc>\n  </url>",
+      "<url>\n    <loc>https://duyet.net/b</loc>\n    <lastmod>2000-01-01</lastmod>\n  </url>",
+    ].join("\n");
+    const dates: Record<string, string> = {
+      "/a": "2026-01-02",
+      "/b": "2026-03-04",
+    };
+
+    const out = withLastmod(xml, (path) => dates[path]);
+
+    expect(out).toContain("/a</loc>\n    <lastmod>2026-01-02</lastmod>");
+    expect(out).toContain("<lastmod>2026-03-04</lastmod>");
+    expect(out).not.toContain("2000-01-01");
   });
 });
