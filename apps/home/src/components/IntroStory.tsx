@@ -53,8 +53,8 @@ export function IntroStory({
       </p>
       <p className="m-0">
         I&apos;m a FOMO person. I learn fast, I look for the faster way, and
-        I&apos;ll learn from you. I&apos;m an introvert. I stay away from
-        people.
+        I&apos;m willing to learn from you. I&apos;m an introvert, and I stay
+        away from crowds.
       </p>
       <p className="m-0">
         Related work includes{" "}
