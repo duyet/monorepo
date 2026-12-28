@@ -52,9 +52,9 @@ export function IntroStory({
         , across most of that work.
       </p>
       <p className="m-0">
-        New tech shows up and I have to try it. I learn it fast, I look for the
-        faster way, and I&apos;ll learn from you. I&apos;m an introvert. I stay
-        away from people.
+        I&apos;m a FOMO person. I learn fast, I look for the faster way, and
+        I&apos;ll learn from you. I&apos;m an introvert. I stay away from
+        people.
       </p>
       <p className="m-0">
         Related work includes{" "}
