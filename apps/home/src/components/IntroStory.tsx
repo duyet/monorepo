@@ -65,7 +65,7 @@ export function IntroStory({
         >
           chmonitor.dev
         </PreviewLink>
-        , built for data engineering. A small company I run keeps{" "}
+        , built for data engineering. I also have a small company. It keeps{" "}
         <PreviewLink
           href={href("https://anyrouter.dev", "anyrouter")}
           picture={<ProductPreview name="AnyRouter" size="panel" />}
