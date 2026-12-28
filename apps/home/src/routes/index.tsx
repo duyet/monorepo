@@ -7,6 +7,7 @@ import rawNotes from "../../../blog/public/notes-data.json";
 import rawBlogPosts from "../../../blog/public/posts-data.json";
 import { BlogTeaser } from "../components/BlogTeaser";
 import { HomeHero } from "../components/HomeHero";
+import { INTRO_DESCRIPTION } from "../components/IntroStory";
 import { KeyboardFeatures } from "../components/KeyboardFeatures";
 import { SelectedWorkShowcase } from "../components/SelectedWorkShowcase";
 import { apps } from "../data/projects";
@@ -20,8 +21,7 @@ import {
 import { tw } from "../lib/tw";
 
 /** The homepage sets its own description; its title is inherited from the root. */
-const HOME_DESCRIPTION =
-  "I'm Duyet. Years on data platforms and the warehouse, then AI agents on top of that data. I no longer read code. I still ship almost every day.";
+const HOME_DESCRIPTION = INTRO_DESCRIPTION;
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -78,24 +78,37 @@ const FEATURED: {
   tag: string;
   label: string;
   line: string;
+  post?: { href: string; title: string };
 }[] = [
   {
     name: "AnyRouter",
     tag: "AI Infra",
     label: "anyrouter.dev",
     line: "One API for every AI model",
+    post: {
+      href: "https://blog.duyet.net/2026/12/anyrouter-2026/",
+      title: "AnyRouter 2026",
+    },
   },
   {
     name: "ClickHouse Monitoring",
     tag: "Data",
     label: "chmonitor.dev",
     line: "ClickHouse monitoring with AI agent support",
+    post: {
+      href: "https://blog.duyet.net/2024/03/clickhouse-monitoring/",
+      title: "Monitoring ClickHouse on Kubernetes",
+    },
   },
   {
     name: "Templatebot",
     tag: "Marketplace",
     label: "templatebot",
     line: "Marketplace for Grok Bot templates",
+    post: {
+      href: "https://blog.duyet.net/2026/08/grok-bot/",
+      title: "Grok Bot",
+    },
   },
   {
     name: "AI;DR",
@@ -108,6 +121,10 @@ const FEATURED: {
     tag: "AI",
     label: "OMA",
     line: "Self-hosted control plane for managed agents",
+    post: {
+      href: "https://blog.duyet.net/2026/07/open-managed-agents/",
+      title: "Open Managed Agents",
+    },
   },
   {
     name: "Summa",
@@ -132,12 +149,20 @@ const FEATURED: {
     tag: "Rust",
     label: "rust-tieng-viet",
     line: "Rust documentation in Vietnamese",
+    post: {
+      href: "https://blog.duyet.net/tag/rust-tiếng-việt/",
+      title: "Rust Tiếng Việt",
+    },
   },
   {
     name: "npx skills add duyet/build-agent",
     tag: "AI Skill",
     label: "duyet/build-agent",
     line: "A skill to build, run and scale agents",
+    post: {
+      href: "https://blog.duyet.net/2026/01/coding-agent/",
+      title: "Coding Agents",
+    },
   },
 ];
 

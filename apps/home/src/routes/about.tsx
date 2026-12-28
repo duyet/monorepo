@@ -1,7 +1,6 @@
 import { Reveal } from "@duyet/components";
 import { ogMeta } from "@duyet/config/og";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { addUtmParams } from "../../app/lib/utm";
 import { AtelierMark } from "../components/about/AtelierMark";
 import {
   elsewhere,
@@ -13,15 +12,14 @@ import {
 } from "../components/about/about-data";
 import { ElsewhereCards } from "../components/about/ElsewhereCards";
 import { ExpertiseGrid } from "../components/about/ExpertiseGrid";
-import { PreviewLink, ProductPreview } from "../components/about/PreviewLink";
+import { INTRO_DESCRIPTION, IntroStory } from "../components/IntroStory";
 import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
 import { tw } from "../lib/tw";
 
 const contentLastModified = "2026-12-24";
 
 const ABOUT_TITLE = "About Duyet | Senior Data & AI Engineer";
-const ABOUT_DESCRIPTION =
-  "I'm Duyet. Years on data platforms and the warehouse, then AI agents on top of that data. I no longer read code. I still ship almost every day.";
+const ABOUT_DESCRIPTION = INTRO_DESCRIPTION;
 
 const profilePageJsonLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -116,121 +114,7 @@ function AboutPage() {
         <div className="mx-auto grid w-full max-w-[56rem] items-stretch gap-8 px-[var(--rd-pad)] pt-12 md:grid-cols-[minmax(0,1fr)_20rem]">
           <Reveal>
             <div className="min-w-0">
-              <div className={tw.story}>
-                <h1 className="m-0 font-normal text-[length:inherit] leading-[inherit] tracking-normal">
-                  I&apos;m Duyet. Years on data platforms and the warehouse,
-                  then AI agents on top of that data.
-                </h1>
-                <p className="m-0">
-                  <PreviewLink
-                    href={addUtmParams(
-                      "https://blog.duyet.net/2026/09/i-dont-read-code-anymore/",
-                      "about_page",
-                      "dont_read_code"
-                    )}
-                    image="https://blog.duyet.net/og/2026-09-i-dont-read-code-anymore.png"
-                    caption="The post."
-                  >
-                    I no longer read code
-                  </PreviewLink>
-                  . I still ship almost every day. I&apos;ve been{" "}
-                  <a
-                    href={addUtmParams(
-                      "https://blog.duyet.net",
-                      "about_page",
-                      "writing"
-                    )}
-                    className="underline decoration-[var(--rd-text-4)] underline-offset-[3px] hover:decoration-[var(--rd-text)]"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    writing for almost 11 years
-                  </a>
-                  , mostly the work as I did it.
-                </p>
-                <p className="m-0">
-                  New tech shows up and I have to try it. I learn it fast, and
-                  I&apos;ll learn from you. I&apos;m an introvert. I stay away
-                  from people.
-                </p>
-                <p className="m-0">
-                  Related work includes{" "}
-                  <PreviewLink
-                    href={addUtmParams(
-                      "https://chmonitor.dev",
-                      "about_page",
-                      "chmonitor"
-                    )}
-                    image="/screenshots/ch-monitor-hero.webp"
-                    caption="ClickHouse monitoring, built for data engineering."
-                  >
-                    chmonitor.dev
-                  </PreviewLink>
-                  , built for data engineering. And a small company I run
-                  maintains{" "}
-                  <PreviewLink
-                    href={addUtmParams(
-                      "https://anyrouter.dev",
-                      "about_page",
-                      "anyrouter"
-                    )}
-                    picture={<ProductPreview name="AnyRouter" size="panel" />}
-                    caption="An LLM gateway. Agents run it."
-                  >
-                    anyrouter.dev
-                  </PreviewLink>
-                  , an LLM gateway with real revenue,{" "}
-                  <PreviewLink
-                    href={addUtmParams(
-                      "https://aidr.today",
-                      "about_page",
-                      "aidr"
-                    )}
-                    picture={<ProductPreview name="AI;DR" />}
-                    caption="The day's AI stories."
-                  >
-                    AI;DR
-                  </PreviewLink>{" "}
-                  (with an{" "}
-                  <PreviewLink
-                    href={addUtmParams(
-                      "https://aidr.today/ios",
-                      "about_page",
-                      "aidr_ios"
-                    )}
-                    picture={<ProductPreview name="AI;DR" />}
-                    caption="AI;DR on iPhone."
-                  >
-                    iOS app
-                  </PreviewLink>
-                  ),{" "}
-                  <PreviewLink
-                    href={addUtmParams(
-                      "https://templatebot.lol",
-                      "about_page",
-                      "templatebot"
-                    )}
-                    picture={<ProductPreview name="Templatebot" />}
-                    caption="A marketplace for bot templates."
-                  >
-                    Templatebot
-                  </PreviewLink>
-                  , and{" "}
-                  <PreviewLink
-                    href={addUtmParams(
-                      "https://oma.duyet.net",
-                      "about_page",
-                      "oma"
-                    )}
-                    picture={<ProductPreview name="OMA" />}
-                    caption="A self-hosted control plane for managed agents."
-                  >
-                    OMA
-                  </PreviewLink>{" "}
-                  for self-hosted managed agents. Agents run them and keep
-                  building them. Very little of my time.
-                </p>
-              </div>
+              <IntroStory source="about_page" titleAs="h1" />
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href="https://cv.duyet.net"

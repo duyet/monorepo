@@ -8,8 +8,37 @@ import { stillUrl } from "../lib/stills";
 import { tw } from "../lib/tw";
 
 interface SelectedWorkShowcaseProps {
-  featured: { item: AppItem; tag: string; label: string; line: string }[];
+  featured: {
+    item: AppItem;
+    tag: string;
+    label: string;
+    line: string;
+    post?: { href: string; title: string };
+  }[];
   more: AppItem[];
+}
+
+/** A small post hanging off the row, on a short stem. */
+function PostStem({ href, title }: { href: string; title: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="-mt-1 mb-1.5 ml-[5.375rem] flex items-stretch gap-2 no-underline"
+    >
+      <span
+        aria-hidden="true"
+        className="flex w-3 shrink-0 flex-col items-center text-[var(--rd-text-4)]"
+      >
+        <span className="size-[11px] rounded-[3px] border border-current" />
+        <span className="min-h-2 w-px flex-1 bg-current" />
+      </span>
+      <span className="min-w-0 pt-px text-[0.75rem] leading-[1.35] text-[var(--rd-text-3)] underline decoration-[var(--rd-text-4)] underline-offset-[3px] hover:text-[var(--rd-text)]">
+        {title}
+      </span>
+    </a>
+  );
 }
 
 /** One moving picture for the first project, then a row for each. */
@@ -53,21 +82,32 @@ export function SelectedWorkShowcase({
         </ArtCanvas>
       </a>
 
-      {featured.map(({ item, tag, label, line }) => (
-        <a
-          key={item.href}
-          href={hrefOf(item, "selected")}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${tw.row} grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 py-1.5`}
-        >
-          <ProjectThumb item={item} small className="h-12 w-[4.5rem]" />
-          <Row
-            title={<span className="font-medium">{label}</span>}
-            desc={line}
-            meta={tag}
-          />
-        </a>
+      {featured.map(({ item, tag, label, line, post }) => (
+        <div key={item.href}>
+          <a
+            href={hrefOf(item, "selected")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${tw.row} grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 py-1.5`}
+          >
+            <ProjectThumb item={item} small className="h-12 w-[4.5rem]" />
+            <Row
+              title={<span className="font-medium">{label}</span>}
+              desc={line}
+              meta={tag}
+            />
+          </a>
+          {post ? (
+            <PostStem
+              href={addUtmParams(
+                post.href,
+                "homepage",
+                `${item.utmContent}_post`
+              )}
+              title={post.title}
+            />
+          ) : null}
+        </div>
       ))}
 
       <p className="m-0 mt-3 text-[0.8125rem] leading-[1.7] text-[var(--rd-text-3)] max-sm:leading-[2.2]">
