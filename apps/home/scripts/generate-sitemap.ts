@@ -58,7 +58,10 @@ export const PAGE_SOURCES: Record<string, string[]> = {
   "/developers": ["src/routes/developers.tsx"],
   "/contact": ["src/routes/contact.tsx"],
   "/privacy": ["src/routes/privacy.tsx"],
-  "/brand": ["src/routes/brand.tsx"],
+  "/brand": [
+    "src/routes/brand.tsx",
+    "../../packages/components/brand/duyet-logo.ts",
+  ],
   "/p/anyrouter": PRODUCT_PAGE,
   "/p/chm": PRODUCT_PAGE,
   "/p/stamp": PRODUCT_PAGE,
