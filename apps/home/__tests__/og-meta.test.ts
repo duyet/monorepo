@@ -27,7 +27,7 @@ const findMeta = (key: "property" | "name", value: string) =>
 describe("home Open Graph tags", () => {
   it("emits og and twitter card tags from the root head", () => {
     expect(findMeta("property", "og:image")?.content).toBe(
-      "https://duyet.net/og.png"
+      "https://duyet.net/og.png?v=2"
     );
     expect(findMeta("property", "og:title")?.content).toBe(
       "Duyet — building AI agents and data platforms"

@@ -13,7 +13,7 @@ export const SITE_URL = "https://kb.duyet.net";
  * the URL referenced by `og:image` resolves on the CDN immediately after
  * deploy instead of depending on a build step succeeding.
  */
-export const SITE_OG_IMAGE = `${SITE_URL}/og.png`;
+export const SITE_OG_IMAGE = `${SITE_URL}/og.png?v=2`;
 
 /**
  * Absolute canonical URL for a KB path. Slugs and categories in this repo are

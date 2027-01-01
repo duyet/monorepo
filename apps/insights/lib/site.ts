@@ -26,4 +26,4 @@ export const SITE_URL = "https://insights.duyet.net";
  * the URL baked into the prerendered HTML resolves on the CDN immediately after
  * deploy instead of depending on a build step. 1200×630 — `ogMeta`'s defaults.
  */
-export const SITE_OG_IMAGE = `${SITE_URL}/og.png`;
+export const SITE_OG_IMAGE = `${SITE_URL}/og.png?v=2`;

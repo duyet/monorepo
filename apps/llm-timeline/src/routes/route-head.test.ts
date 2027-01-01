@@ -71,7 +71,7 @@ describe("static route head()", () => {
   it.each(STATIC)("$path keeps the site card and a large twitter:card", ({ route }) => {
     const result = headOf(route);
     expect(contentOf(result, { property: "og:image" })).toBe(
-      `${SITE_URL}/og/index.png`,
+      `${SITE_URL}/og/index.png?v=2`,
     );
     expect(contentOf(result, { name: "twitter:card" })).toBe(
       "summary_large_image",

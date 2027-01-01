@@ -6,7 +6,7 @@ import { LoadingGrid } from "@/components/LoadingStates";
 import { usePhotos } from "@/hooks/usePhotos";
 
 const SITE_URL = "https://photos.duyet.net";
-const SITE_OG_IMAGE = `${SITE_URL}/og.png`;
+const SITE_OG_IMAGE = `${SITE_URL}/og.png?v=2`;
 
 export const Route = createFileRoute("/$year")({
   beforeLoad: ({ params }) => {

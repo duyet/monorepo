@@ -16,7 +16,7 @@ export const Route = createFileRoute("/pdf")({
         url: PDF_URL,
         title: PDF_TITLE,
         description: PDF_DESCRIPTION,
-        image: "https://cv.duyet.net/og.png",
+        image: "https://cv.duyet.net/og.png?v=2",
         imageAlt: "Duyet Le — Senior Data Engineer résumé",
       }),
     ],

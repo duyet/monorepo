@@ -40,7 +40,7 @@ describe("CV App Configuration", () => {
     // Crawlers resolve og:image against the fetching URL, not the page, so a
     // relative value in a prerendered document is unreliable.
     expect(findMeta("property", "og:image")?.content).toBe(
-      "https://cv.duyet.net/og.png",
+      "https://cv.duyet.net/og.png?v=2",
     );
     expect(findMeta("name", "twitter:card")?.content).toBe(
       "summary_large_image",

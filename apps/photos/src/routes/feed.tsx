@@ -27,7 +27,7 @@ export const Route = createFileRoute("/feed")({
         url: FEED_URL,
         title: FEED_TITLE,
         description: FEED_DESCRIPTION,
-        image: "https://photos.duyet.net/og.png",
+        image: "https://photos.duyet.net/og.png?v=2",
         imageAlt: "Photo Stream — photography by Duyet",
       }),
     ],

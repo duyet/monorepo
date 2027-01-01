@@ -34,9 +34,13 @@ export function ogImagePath(kind: OgKind, slug?: string): string {
   return `${OG_PREFIX}/${kind}/${slug}.png`;
 }
 
+/** Raise it when the front card's picture changes: the edge keeps old files for a month. */
+const INDEX_CARD_VERSION = 2;
+
 /** Absolute `og:image` URL for a generated card. */
 export function ogImageUrl(kind: OgKind, slug?: string): string {
-  return `${SITE_URL}${ogImagePath(kind, slug)}`;
+  const url = `${SITE_URL}${ogImagePath(kind, slug)}`;
+  return kind === "index" ? `${url}?v=${INDEX_CARD_VERSION}` : url;
 }
 
 // ── Page copy shared between the route `head()` and the card ─────────────────

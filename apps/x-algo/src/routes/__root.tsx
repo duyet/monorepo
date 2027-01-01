@@ -31,7 +31,7 @@ function NotFoundComponent() {
   );
 }
 
-const ogImage = `${SITE_URL}/og.png`;
+const ogImage = `${SITE_URL}/og.png?v=2`;
 
 export const Route = createRootRoute({
   head: () => ({

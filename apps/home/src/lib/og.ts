@@ -19,7 +19,7 @@ export const SITE_TITLE = "Duyet — building AI agents and data platforms";
 export const SITE_DESCRIPTION =
   "I build AI agents and the data platforms that keep them honest — end-to-end, obsessing over the small details that make software feel right to use.";
 
-export const SITE_OG_IMAGE = `${SITE_URL}/og.png`;
+export const SITE_OG_IMAGE = `${SITE_URL}/og.png?v=2`;
 
 /** One image across the site, so one alt text describes it on every page. */
 export const SITE_OG_IMAGE_ALT =
