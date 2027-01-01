@@ -23,22 +23,11 @@ export function PostFooter({
 }) {
   // One entry is only the first publish, which the date already says.
   const hasChangelog = (post.changelog?.length ?? 0) > 1;
-  const otherCount =
-    (series ? 1 : 0) + (related.length > 0 ? 1 : 0) + (hasChangelog ? 1 : 0);
   const [subscribed, setSubscribed] = useState(false);
 
   useEffect(() => {
     setSubscribed(readSubscribed());
   }, []);
-
-  const showSubscribe = !subscribed;
-  const count = otherCount + (showSubscribe ? 1 : 0);
-
-  const hasDiscussion = Boolean(post.hackerNews || post.x);
-
-  if (count === 0 && !hasDiscussion) {
-    return null;
-  }
 
   return (
     <div
@@ -231,15 +220,23 @@ export function PostFooter({
           </div>
         )}
 
-        {showSubscribe && (
-          <SubscribeCapture
-            source="blog"
-            variant="inline"
-            onSubscribed={() => setSubscribed(true)}
-          />
+        {!subscribed && (
+          <SubscribeCapture source="blog" variant="inline" />
         )}
       </div>
       <Discussion hackerNews={post.hackerNews} x={post.x} />
+      <p className="mt-8 mb-0 text-[13px] text-[var(--rd-text-3)]">
+        Follow{" "}
+        <a
+          href="https://x.com/_duyet"
+          className="underline underline-offset-[3px]"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          @_duyet
+        </a>{" "}
+        on X for more.
+      </p>
     </div>
   );
 }

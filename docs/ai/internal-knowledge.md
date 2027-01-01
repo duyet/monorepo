@@ -331,7 +331,7 @@ Since 2026-12 every public app shares one look, asked for by the owner: the calm
 - `apps/cv`: the document keeps Computer Modern. Header and footer use `font-sans`.
 - `apps/agent-ui`: keep this a small signed-in chat surface for `agents.duyet.net`; it should call `apps/agent-api` and not duplicate agent logic.
 - `apps/agent-api`: keep this surface API-only for `agents-api.duyet.net`. Preserve `/api/v1/chat`, `/agents/ChatAgent/:sessionId`, Clerk bearer auth, and `AGENT_API_TOKEN` support.
-- `apps/blog`: post lists are rows grouped by year on archive, category and tag pages. Newsletter capture hydrates as a small Subscribe button in the post hero plus an inline `Get updates` block in the post footer (series / related / changelog). It POSTs to `https://aidr.today/api/subscribe` and must not turn the host page into a client-only shell.
+- `apps/blog`: post lists are rows grouped by year on archive, category and tag pages. Newsletter capture hydrates as a small Subscribe button in the post hero plus an inline `Get updates` block in the post footer (series / related / changelog) and on `/about#subscribe`, where the shared footer links. It POSTs to `https://aidr.today/api/subscribe` and must not turn the host page into a client-only shell.
 - `apps/insights`: keep dashboard density. Use compact operational panels rather than a landing-page composition.
 - `apps/insights`: architecture is static HTML frontend plus backend Worker API calls. Do not use TanStack Start server functions for runtime data loading; client-side data refreshes should call `apps/api` Worker endpoints.
 - `apps/photos`: photo-first. Text metadata such as location must truncate or wrap safely.

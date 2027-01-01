@@ -89,7 +89,7 @@ export function IntroStory({
         >
           iOS app
         </PreviewLink>
-        ),{" "}
+        ), and{" "}
         <PreviewLink
           href={href("https://templatebot.lol", "templatebot")}
           picture={<ProductPreview name="Templatebot" />}
@@ -97,16 +97,7 @@ export function IntroStory({
         >
           Templatebot
         </PreviewLink>
-        , and{" "}
-        <PreviewLink
-          href={href("https://oma.duyet.net", "oma")}
-          picture={<ProductPreview name="OMA" />}
-          caption="A self-hosted control plane for managed agents."
-        >
-          OMA
-        </PreviewLink>{" "}
-        for self-hosted managed agents. Agents run them and keep building them.
-        Very little of my time.
+        . Agents run them and keep building them. Very little of my time.
       </p>
     </div>
   );

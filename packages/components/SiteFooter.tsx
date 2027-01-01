@@ -96,7 +96,10 @@ function footerGroups(source: string): FooterGroup[] {
           { label: "Projects", href: "https://duyet.net/projects" },
           { label: "GitHub", href: "https://github.com/duyet" },
           { label: "RSS", href: "https://blog.duyet.net/rss.xml" },
-          { label: "Newsletter", href: "https://aidr.today/subscribe" },
+          {
+            label: "Newsletter",
+            href: "https://blog.duyet.net/about#subscribe",
+          },
         ],
         source,
         "footer-about"
