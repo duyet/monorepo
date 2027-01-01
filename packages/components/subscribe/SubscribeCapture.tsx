@@ -177,21 +177,27 @@ export function SubscribeCapture({
   }
 
   if (variant === "inline") {
-    if (subscribed) return null;
-
     return (
       <div className={`bg-[var(--rd-surface)] p-5 sm:p-6 ${className ?? ""}`}>
         <p className="m-0 mb-1 text-[0.9375rem] font-medium text-[var(--rd-text)]">
           Get updates
         </p>
-        <p className="m-0 mb-3 text-[0.8125rem] leading-[1.6] text-[var(--rd-text-2)]">
-          A note when I publish something worth reading. No dump.
-        </p>
-        <SubscribeForm
-          source={source}
-          endpoint={endpoint}
-          onDone={markSubscribed}
-        />
+        {subscribed ? (
+          <p className="m-0 text-[0.8125rem] leading-[1.6] text-[var(--rd-text-2)]">
+            You&apos;re on the list.
+          </p>
+        ) : (
+          <>
+            <p className="m-0 mb-3 text-[0.8125rem] leading-[1.6] text-[var(--rd-text-2)]">
+              A note when I publish something worth reading. No dump.
+            </p>
+            <SubscribeForm
+              source={source}
+              endpoint={endpoint}
+              onDone={markSubscribed}
+            />
+          </>
+        )}
       </div>
     );
   }
