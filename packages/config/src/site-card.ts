@@ -12,19 +12,22 @@ import { renderCard } from "@duyet/art-engine/node";
 export type SiteCard = {
   /** The domain, as in `PAINTED`: picks the scene and its ground. */
   site: string;
+  /** Another scene of `PAINTED` on the ground of `site`. */
+  scene?: string;
   title: string;
   /** One short line under the title. */
   line?: string;
 };
 
 export async function writeSiteCard(
-  { site, title, line }: SiteCard,
+  { site, scene, title, line }: SiteCard,
   outPath: string
 ): Promise<string> {
   const { logo } = PRESETS.duyet;
   const png = renderCard({
     preset: { site: "duyet", name: site, logo },
     siteArt: site,
+    subject: scene,
     title,
     line,
     maxColors: 256,

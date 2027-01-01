@@ -1478,8 +1478,8 @@ importers:
   packages/art:
     dependencies:
       '@duyet/art-engine':
-        specifier: github:duyet/art-engine#5ebd504a60b529f1b21b9c9af88675477b8cca90
-        version: https://codeload.github.com/duyet/art-engine/tar.gz/5ebd504a60b529f1b21b9c9af88675477b8cca90
+        specifier: github:duyet/art-engine#30bee22966664280a4714c2f5d61498dfa950dce
+        version: https://codeload.github.com/duyet/art-engine/tar.gz/30bee22966664280a4714c2f5d61498dfa950dce
       sharp:
         specifier: '*'
         version: 0.35.6(@types/node@25.9.13)
@@ -1615,8 +1615,8 @@ importers:
         specifier: ^1.12.1
         version: 1.26.0
       '@duyet/art-engine':
-        specifier: github:duyet/art-engine#5ebd504a60b529f1b21b9c9af88675477b8cca90
-        version: https://codeload.github.com/duyet/art-engine/tar.gz/5ebd504a60b529f1b21b9c9af88675477b8cca90
+        specifier: github:duyet/art-engine#30bee22966664280a4714c2f5d61498dfa950dce
+        version: https://codeload.github.com/duyet/art-engine/tar.gz/30bee22966664280a4714c2f5d61498dfa950dce
       '@duyet/dither-kit':
         specifier: '*'
         version: link:../dither-kit
@@ -2564,8 +2564,8 @@ packages:
   '@duckdb/node-bindings@1.5.2-r.2':
     resolution: {integrity: sha512-A17A6pXB7SEBAm93POdmEG+f4vQWMSujUP8/hNUfDWjaqp4C5mUWFnyuBM4XiB4qyXXH3vbjis2TYsnxAN2xEQ==}
 
-  '@duyet/art-engine@https://codeload.github.com/duyet/art-engine/tar.gz/5ebd504a60b529f1b21b9c9af88675477b8cca90':
-    resolution: {gitHosted: true, integrity: sha512-QVw0UPajSIOyfsw9p2ATbkndBUEvFz8cgQS3iaoZjkmtTMs9G+LYpF7Qpn1pTBV13f2CxJcX3ib4vtSrzSbpsw==, tarball: https://codeload.github.com/duyet/art-engine/tar.gz/5ebd504a60b529f1b21b9c9af88675477b8cca90}
+  '@duyet/art-engine@https://codeload.github.com/duyet/art-engine/tar.gz/30bee22966664280a4714c2f5d61498dfa950dce':
+    resolution: {gitHosted: true, integrity: sha512-rCFUX5AS8FkqPZbVfnbO8C35BXGV+KIc6wHW2JbNMfmFz70NV2WZ0LlIa5UqcOEy6hXPuIQanHMYj9f4NYjuUw==, tarball: https://codeload.github.com/duyet/art-engine/tar.gz/30bee22966664280a4714c2f5d61498dfa950dce}
     version: 0.1.0
     engines: {node: '>=22.2'}
     hasBin: true
@@ -10307,7 +10307,7 @@ snapshots:
       '@duckdb/node-bindings-win32-arm64': 1.5.2-r.2
       '@duckdb/node-bindings-win32-x64': 1.5.2-r.2
 
-  '@duyet/art-engine@https://codeload.github.com/duyet/art-engine/tar.gz/5ebd504a60b529f1b21b9c9af88675477b8cca90': {}
+  '@duyet/art-engine@https://codeload.github.com/duyet/art-engine/tar.gz/30bee22966664280a4714c2f5d61498dfa950dce': {}
 
   '@emnapi/runtime@1.11.3':
     dependencies:
