@@ -12,6 +12,7 @@ import { writeSiteCard } from "@duyet/config/site-card";
 const path = await writeSiteCard(
   {
     site: "duyet.net",
+    scene: "canopy",
     title: "Building AI agents and data platforms",
     line: "Small details that make software feel right to use.",
   },
