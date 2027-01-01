@@ -33,7 +33,7 @@ pnpm run cf:deploy:prod   # Production deployment
 - **Content**: MDX posts with `next-mdx-remote-client`
 - **Math**: KaTeX via `rehype-katex` + `remark-math`
 - **Code**: `rehype-highlight` for syntax highlighting
-- **Styling**: Tailwind CSS. `styles/dark.css` is the dark theme, for this app only
+- **Styling**: Tailwind CSS
 - **Package Manager**: pnpm
 
 ### Project Structure

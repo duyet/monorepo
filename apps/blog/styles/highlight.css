@@ -1,14 +1,13 @@
 /* Highlight.js theme with dark mode support for next-themes (.dark class)
  * Light: atom-one-light (vivid colors, white-background friendly)
- * Dark: reds and warm greys, to go with dark.css (via .dark class selector)
+ * Dark: github-dark theme (via .dark class selector)
  */
 
 /* Import light theme as default */
 @import "highlight.js/styles/atom-one-light.min.css";
 
 /* Let post-reader.css control the background; strip atom-one-light's own bg */
-pre code.hljs,
-code.hljs {
+pre code.hljs, code.hljs {
   background: transparent;
 }
 
@@ -16,7 +15,7 @@ code.hljs {
 .dark pre code.hljs,
 .dark code.hljs,
 .dark .hljs {
-  color: var(--rd-text);
+  color: #c9d1d9;
   background: transparent;
 }
 
@@ -27,14 +26,14 @@ code.hljs {
 .dark .hljs-template-variable,
 .dark .hljs-type,
 .dark .hljs-variable.language_ {
-  color: #f2656a;
+  color: #ff7b72;
 }
 
 .dark .hljs-title,
 .dark .hljs-title.class_,
 .dark .hljs-title.class_.inherited__,
 .dark .hljs-title.function_ {
-  color: #ffffff;
+  color: #d2a8ff;
 }
 
 .dark .hljs-attr,
@@ -47,53 +46,53 @@ code.hljs {
 .dark .hljs-selector-class,
 .dark .hljs-selector-id,
 .dark .hljs-variable {
-  color: #e0a08c;
+  color: #79c0ff;
 }
 
 .dark .hljs-meta .hljs-string,
 .dark .hljs-regexp,
 .dark .hljs-string {
-  color: #cbb8a4;
+  color: #a5d6ff;
 }
 
 .dark .hljs-built_in,
 .dark .hljs-symbol {
-  color: #f0987c;
+  color: #ffa657;
 }
 
 .dark .hljs-code,
 .dark .hljs-comment,
 .dark .hljs-formula {
-  color: var(--rd-text-3);
+  color: #8b949e;
 }
 
 .dark .hljs-name,
 .dark .hljs-quote,
 .dark .hljs-selector-pseudo,
 .dark .hljs-selector-tag {
-  color: #f2656a;
+  color: #7ee787;
 }
 
 .dark .hljs-subst {
-  color: var(--rd-text);
+  color: #c9d1d9;
 }
 
 .dark .hljs-section {
-  color: var(--rd-text);
+  color: #1f6feb;
   font-weight: 700;
 }
 
 .dark .hljs-bullet {
-  color: #f2656a;
+  color: #f2cc60;
 }
 
 .dark .hljs-emphasis {
-  color: var(--rd-text);
+  color: #c9d1d9;
   font-style: italic;
 }
 
 .dark .hljs-strong {
-  color: var(--rd-text);
+  color: #c9d1d9;
   font-weight: 700;
 }
 

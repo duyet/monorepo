@@ -1,3 +1,5 @@
+// happy-dom does not load stylesheets. Let the font link of a header pass.
+// @vitest-environment-options {"settings":{"handleDisabledFileLoadingAsSuccess":true}}
 import { join } from "node:path";
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";

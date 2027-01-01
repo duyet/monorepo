@@ -1,7 +1,6 @@
 @import "@duyet/components/styles.css";
 @import "../styles/post-reader.css";
 @import "../styles/highlight.css";
-@import "../styles/dark.css";
 
 /* The blood design is dark in both themes, so `dark:` is on for its page too. */
 @custom-variant dark (

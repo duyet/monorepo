@@ -85,11 +85,6 @@ export const Route = createRootRoute({
     ],
     links: [
       ...duyetFontHeadLinks(),
-      // Titles of the dark theme. Light pages never fetch the font file.
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Anton&display=swap",
-      },
       ...duyetFaviconHeadLinks(),
       // No canonical here on purpose: `links` are concatenated across all
       // matched routes with no dedup, so a root-level canonical would emit a
