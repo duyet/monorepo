@@ -1,4 +1,5 @@
 import { PageHero } from "@duyet/components/editorial/PageHero";
+import { SubscribeCapture } from "@duyet/components/subscribe/SubscribeCapture";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { CSSProperties, ReactElement } from "react";
 import {
@@ -130,6 +131,15 @@ function About(): ReactElement {
               </Link>
             );
           })}
+        </section>
+
+        {/* The footer's Newsletter link on every site points here. */}
+        <section
+          id="subscribe"
+          className="mt-12 max-w-2xl scroll-mt-20"
+          aria-label="Newsletter"
+        >
+          <SubscribeCapture source="blog" variant="inline" />
         </section>
 
         <section className="mt-12 max-w-2xl" aria-label="Skills and stacks">
