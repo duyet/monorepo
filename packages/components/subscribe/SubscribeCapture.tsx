@@ -182,11 +182,13 @@ export function SubscribeCapture({
         <p className="m-0 mb-1 text-[0.9375rem] font-medium text-[var(--rd-text)]">
           Get updates
         </p>
-        {subscribed ? (
-          <p className="m-0 text-[0.8125rem] leading-[1.6] text-[var(--rd-text-2)]">
-            You&apos;re on the list.
-          </p>
-        ) : (
+        <p
+          aria-live="polite"
+          className="m-0 text-[0.8125rem] leading-[1.6] text-[var(--rd-text-2)]"
+        >
+          {subscribed ? "You're on the list." : null}
+        </p>
+        {subscribed ? null : (
           <>
             <p className="m-0 mb-3 text-[0.8125rem] leading-[1.6] text-[var(--rd-text-2)]">
               A note when I publish something worth reading. No dump.

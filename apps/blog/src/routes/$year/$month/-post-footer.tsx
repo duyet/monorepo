@@ -221,11 +221,7 @@ export function PostFooter({
         )}
 
         {!subscribed && (
-          <SubscribeCapture
-            source="blog"
-            variant="inline"
-            onSubscribed={() => setSubscribed(true)}
-          />
+          <SubscribeCapture source="blog" variant="inline" />
         )}
       </div>
       <Discussion hackerNews={post.hackerNews} x={post.x} />
