@@ -1,32 +1,21 @@
 /**
- * Render the tip Open Graph card to `public/og.png`.
+ * Draw the share card of tip.duyet.net to `public/og.png`: its own painted scene,
+ * from `@duyet/config/site-card`.
  *
- * Run with `pnpm run og:card` from `apps/tip`. The output is committed rather
- * than generated during `build`: the card is fully static (no per-page data),
- * and a committed PNG guarantees the URL referenced by the prerendered HTML
- * resolves on the CDN immediately after deploy instead of depending on a build
- * step succeeding.
- *
- * A `meta` line is always supplied — see the note in
- * `apps/homelab/scripts/generate-og.ts`: without one, `cardToSvg`'s accent
- * hairline is drawn on top of the description.
+ * Run with `pnpm run og:card` from `apps/tip`. The output is committed: it
+ * never changes by itself, and the pages link it from the first deploy on.
  */
 
-import { renderOgCard } from "@duyet/config/og-card";
 import { fileURLToPath } from "node:url";
-import { SITE_DESCRIPTION } from "../src/lib/site";
+import { writeSiteCard } from "@duyet/config/site-card";
 
-const outPath = fileURLToPath(new URL("../public/og.png", import.meta.url));
-
-const { path, usedImage } = await renderOgCard(
+const path = await writeSiteCard(
   {
-    eyebrow: "Support",
+    site: "tip.duyet.net",
     title: "Buy me a coffee",
-    description: SITE_DESCRIPTION,
-    meta: "tip.duyet.net",
-    siteName: "duyet.net",
+    line: "A small tip keeps everything up and running.",
   },
-  outPath,
+  fileURLToPath(new URL("../public/og.png", import.meta.url))
 );
 
-console.log(`og card -> ${path} (type-only: ${!usedImage})`);
+console.log(`og card -> ${path}`);

@@ -1,8 +1,16 @@
 /** Picks the plate of every post, so that neighbours in a list differ. */
-import { type Cover, coverFor, hashOf, SUBJECTS } from "@duyet/art-engine";
+import {
+  type Cover,
+  coverFor,
+  hashOf,
+  PAINTED,
+  SUBJECTS,
+} from "@duyet/art-engine";
 
-/** The set of plates in use. A newer one would redraw what readers know. */
-const EDITION = 3;
+/** Engraved plates for the posts readers know, paintings for posts from 2027 on. */
+const PLATES = { edition: 3, subjects: SUBJECTS };
+const PAINTINGS = { edition: 4, subjects: Object.keys(PAINTED) };
+const PAINTED_FROM = "2027";
 
 /** A subject comes back after this many other posts at the earliest. */
 const APART = 8;
@@ -28,14 +36,15 @@ export function platesFor(posts: readonly PlatePost[]): Map<string, Cover> {
     const [x, y] = [`${a.date} ${a.slug}`, `${b.date} ${b.slug}`];
     return x < y ? -1 : x > y ? 1 : 0;
   });
-  for (const { slug, parent = "" } of oldestFirst) {
+  for (const { slug, date, parent = "" } of oldestFirst) {
     const name = nameOf(slug);
-    const cover = coverFor(name, { site: "duyet", edition: EDITION });
+    const { edition, subjects } = date >= PAINTED_FROM ? PAINTINGS : PLATES;
+    const cover = coverFor(name, { site: "duyet", edition });
     const used = lists.get(parent) ?? [];
     lists.set(parent, used);
     const near = used.slice(-APART);
     if (near.includes(cover.variant)) {
-      const free = SUBJECTS.filter((subject) => !near.includes(subject));
+      const free = subjects.filter((subject) => !near.includes(subject));
       cover.variant = free[hashOf(`spread:${name}`) % free.length];
     }
     used.push(cover.variant);

@@ -11,9 +11,9 @@
  * lever on that at this URL count, and they have to be generated — hand-authoring
  * 1,500 PNGs is not an option.
  *
- * The cards are deliberately TEXT-ONLY. This app has no per-org or per-year
- * artwork, so `renderOgCard` gets no `image` and renders a clean type card.
- * Passing a fabricated photo would be worse than no photo.
+ * The root has the painted scene of the site, from `@duyet/config/site-card`.
+ * The other cards are deliberately TEXT-ONLY: a painting takes a second or two,
+ * too long for 1,500 of them, and there is no per-org or per-year artwork.
  *
  * Runs in prebuild, before Vite. No network access: everything it needs is
  * already in `lib/data.ts`.
@@ -37,6 +37,7 @@ import { existsSync } from "node:fs";
 import { mkdir, rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { type CardInput, LIGHT_THEME, renderOgCard } from "@duyet/config/og-card";
+import { writeSiteCard } from "@duyet/config/site-card";
 import { models, organizations, years } from "../lib/data";
 import {
   LICENSE_LABELS,
@@ -257,7 +258,6 @@ function indexJob(): CardJob {
     outPath: ogImagePath("index"),
     input: {
       title: "LLM Timeline",
-      eyebrow: "duyet.net",
       meta: `${plural(models.length, "model")} · ${plural(
         organizations.length,
         "org"
@@ -340,7 +340,10 @@ async function main(): Promise<void> {
         return;
       }
       await mkdir(dirname(outPath), { recursive: true });
-      await renderOgCard(job.input, outPath, CARD_OPTIONS);
+      if (job.kind === "index") {
+        const { siteName: site, title, meta: line } = job.input;
+        await writeSiteCard({ site, title, line }, outPath);
+      } else await renderOgCard(job.input, outPath, CARD_OPTIONS);
       rendered += 1;
     } catch (error) {
       failures.push({

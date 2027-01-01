@@ -1478,8 +1478,8 @@ importers:
   packages/art:
     dependencies:
       '@duyet/art-engine':
-        specifier: github:duyet/art-engine#339fb6ccfc2767f9cebcd148f5fe1dfdefde5009
-        version: git+https://github.com/duyet/art-engine.git#339fb6ccfc2767f9cebcd148f5fe1dfdefde5009
+        specifier: github:duyet/art-engine#5ebd504a60b529f1b21b9c9af88675477b8cca90
+        version: https://codeload.github.com/duyet/art-engine/tar.gz/5ebd504a60b529f1b21b9c9af88675477b8cca90
       sharp:
         specifier: '*'
         version: 0.35.6(@types/node@25.9.13)
@@ -1614,6 +1614,9 @@ importers:
       '@clickhouse/client':
         specifier: ^1.12.1
         version: 1.26.0
+      '@duyet/art-engine':
+        specifier: github:duyet/art-engine#5ebd504a60b529f1b21b9c9af88675477b8cca90
+        version: https://codeload.github.com/duyet/art-engine/tar.gz/5ebd504a60b529f1b21b9c9af88675477b8cca90
       '@duyet/dither-kit':
         specifier: '*'
         version: link:../dither-kit
@@ -2561,8 +2564,8 @@ packages:
   '@duckdb/node-bindings@1.5.2-r.2':
     resolution: {integrity: sha512-A17A6pXB7SEBAm93POdmEG+f4vQWMSujUP8/hNUfDWjaqp4C5mUWFnyuBM4XiB4qyXXH3vbjis2TYsnxAN2xEQ==}
 
-  '@duyet/art-engine@git+https://github.com/duyet/art-engine.git#339fb6ccfc2767f9cebcd148f5fe1dfdefde5009':
-    resolution: {commit: 339fb6ccfc2767f9cebcd148f5fe1dfdefde5009, repo: https://github.com/duyet/art-engine.git, type: git}
+  '@duyet/art-engine@https://codeload.github.com/duyet/art-engine/tar.gz/5ebd504a60b529f1b21b9c9af88675477b8cca90':
+    resolution: {gitHosted: true, integrity: sha512-QVw0UPajSIOyfsw9p2ATbkndBUEvFz8cgQS3iaoZjkmtTMs9G+LYpF7Qpn1pTBV13f2CxJcX3ib4vtSrzSbpsw==, tarball: https://codeload.github.com/duyet/art-engine/tar.gz/5ebd504a60b529f1b21b9c9af88675477b8cca90}
     version: 0.1.0
     engines: {node: '>=22.2'}
     hasBin: true
@@ -10304,7 +10307,7 @@ snapshots:
       '@duckdb/node-bindings-win32-arm64': 1.5.2-r.2
       '@duckdb/node-bindings-win32-x64': 1.5.2-r.2
 
-  '@duyet/art-engine@git+https://github.com/duyet/art-engine.git#339fb6ccfc2767f9cebcd148f5fe1dfdefde5009': {}
+  '@duyet/art-engine@https://codeload.github.com/duyet/art-engine/tar.gz/5ebd504a60b529f1b21b9c9af88675477b8cca90': {}
 
   '@emnapi/runtime@1.11.3':
     dependencies:

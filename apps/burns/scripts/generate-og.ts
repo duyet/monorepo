@@ -1,37 +1,21 @@
 /**
- * Render the burns Open Graph card to `public/og.png`.
+ * Draw the share card of burn.duyet.net to `public/og.png`: its own painted scene,
+ * from `@duyet/config/site-card`.
  *
- * Run with `pnpm run og:card` from `apps/burns`. Output is committed rather
- * than added to the build chain.
- *
- * Why not a `prebuild` step: `build` is
- * `tsx scripts/fetch-burns-data.ts && vite build && ...`, so a generator would
- * slot in as `"prebuild": "tsx scripts/generate-og.ts"` (or inline before
- * `fetch-burns-data.ts`). That was rejected because the card is 100% static —
- * no numbers, no dates, nothing read from `token-data.json` — so regenerating
- * it on every build would add a sharp rasterization pass to CI for a
- * byte-identical result and introduce a new way for `build` to fail. If burns
- * ever grows a per-period card the equation flips and it belongs in `prebuild`.
- *
- * A `meta` line is always supplied so `cardToSvg`'s accent hairline has the
- * 26px band it is positioned for.
+ * Run with `pnpm run og:card` from `apps/burns`. The output is committed: it
+ * never changes by itself, and the pages link it from the first deploy on.
  */
 
-import { renderOgCard } from "@duyet/config/og-card";
 import { fileURLToPath } from "node:url";
+import { writeSiteCard } from "@duyet/config/site-card";
 
-const outPath = fileURLToPath(new URL("../public/og.png", import.meta.url));
-
-const { path, usedImage } = await renderOgCard(
+const path = await writeSiteCard(
   {
-    eyebrow: "Token usage",
+    site: "burn.duyet.net",
     title: "Burns",
-    description:
-      "Total Claude Code token consumption — input, output, cached — visualized.",
-    meta: "burn.duyet.net",
-    siteName: "duyet.net",
+    line: "Claude Code tokens, visualized.",
   },
-  outPath,
+  fileURLToPath(new URL("../public/og.png", import.meta.url))
 );
 
-console.log(`og card -> ${path} (type-only: ${!usedImage})`);
+console.log(`og card -> ${path}`);

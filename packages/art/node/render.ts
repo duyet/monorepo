@@ -51,8 +51,8 @@ async function setLettering(): Promise<boolean> {
   return true;
 }
 
-type Plate = Pick<Cover, "palette" | "seed"> &
-  ({ variant: string } | { ground: keyof PlatePalette });
+type Plate = Pick<Cover, "pattern" | "palette" | "seed"> &
+  ({ variant: string } | { ground: keyof PlatePalette | "ground" });
 
 /** A plate, or with `ground` the bare paper that type stands on. */
 export async function renderPlate(
@@ -63,7 +63,6 @@ export async function renderPlate(
   for (;;) {
     const canvas = new PlateCanvas(w, h, lettering);
     create({
-      pattern: "plate",
       grain: GRAIN,
       ...plate,
       w,
@@ -149,7 +148,11 @@ export async function renderPlateCard(
   cover: Cover
 ): Promise<Buffer> {
   const { width, height, type } = CARD;
-  const { ink } = PATTERNS.plate.palettes[cover.palette] as PlatePalette;
+  const { pattern, palette } = cover;
+  const colors = PATTERNS[pattern].palettes[palette] as PlatePalette;
+  // A painting has its type on its own ground, a plate on paper.
+  const painted = pattern === "gouache";
+  const ink = painted ? colors.chalk : colors.ink;
   const { size, lines } = await setTitle(title);
   const text = lines.map((line, i) => {
     const y = FOOT - (lines.length - 1 - i) * size * TITLE.lead;
@@ -158,7 +161,7 @@ export async function renderPlateCard(
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${type}" height="${height}" font-family="Geist" font-weight="500" fill="${ink}"><svg x="${PAD}" y="56" width="46" height="46" viewBox="10 10 44 44"><path d="${MARK}"/></svg><text x="${PAD + 58}" y="92" font-size="38" letter-spacing="-0.8">duyet.net</text>${text.join("")}</svg>`;
   const [paper, art] = await Promise.all([
     renderPlate(
-      { ground: "paper", palette: cover.palette, seed: 3 },
+      { pattern, palette, ground: painted ? "ground" : "paper", seed: 3 },
       type,
       height
     ),

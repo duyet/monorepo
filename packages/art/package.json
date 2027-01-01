@@ -13,7 +13,7 @@
     "check-types": "tsrs --noEmit"
   },
   "dependencies": {
-    "@duyet/art-engine": "github:duyet/art-engine#339fb6ccfc2767f9cebcd148f5fe1dfdefde5009",
+    "@duyet/art-engine": "github:duyet/art-engine#5ebd504a60b529f1b21b9c9af88675477b8cca90",
     "sharp": "*"
   },
   "devDependencies": {

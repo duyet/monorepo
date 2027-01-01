@@ -12,6 +12,7 @@
     "./clickhouse": "./src/clickhouse.ts",
     "./og": "./src/og.ts",
     "./og-card": "./src/og-card.ts",
+    "./site-card": "./src/site-card.ts",
     "./ui": "./src/ui.config.ts"
   },
   "scripts": {
@@ -25,6 +26,7 @@
   },
   "dependencies": {
     "@clickhouse/client": "^1.12.1",
+    "@duyet/art-engine": "github:duyet/art-engine#5ebd504a60b529f1b21b9c9af88675477b8cca90",
     "@duyet/dither-kit": "*"
   }
 }

@@ -1,6 +1,6 @@
 import type { Post } from "@duyet/interfaces";
 import { render } from "@testing-library/react";
-import { describe, expect, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { postListDate, PostsByYear } from "./PostsByYear";
 
 function post(date: string, title: string): Post {
@@ -31,6 +31,13 @@ describe("postListDate", () => {
 });
 
 describe("PostsByYear dates", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ now: new Date(2026, 11, 24), toFake: ["Date"] });
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   test("shows the year on older rows and not on the current year", () => {
     const { getByText } = render(
       <PostsByYear
