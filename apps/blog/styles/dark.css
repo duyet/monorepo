@@ -1,0 +1,222 @@
+/* The dark theme of the blog: red on near-black, set in mono. Only this app has
+ * it; the shared theme in packages/components keeps its own dark colors.
+ *
+ * It is on in dark mode, and on any page that holds the `blood` post design,
+ * whatever the theme, so the header and footer of that page are dark too.
+ * `:where` keeps these rules as weak as the ones they follow, so the CSS of a
+ * post design still wins. */
+html:is(.dark, :has([data-design="blood"])) {
+  --rd-bg: #0b0b0b;
+  --rd-bg-sub: #101010;
+  --rd-surface: #151413;
+  --rd-surface-2: #201e1d;
+  --rd-border-2: #3a3736;
+  --rd-text: #ededeb;
+  --rd-text-2: #a8a5a2;
+  --rd-text-3: #8a8784;
+  --rd-text-4: #5d5a58;
+  --rd-accent: #e5484d;
+  --rd-accent-ink: #f2656a;
+  --rd-accent-bg: #201e1d;
+  --rd-ok: #57b98a;
+  --rd-warn: #dba83f;
+  --rd-down: #ec6a6a;
+  --rd-ring: rgb(229 72 77 / 0.6);
+
+  --font-sans: var(--font-mono);
+
+  --blood: #e5484d;
+  --blood-link: #f2656a;
+  --blood-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40'%3E%3Cpath fill='%23e5484d' d='M2.5 1L8 2L13 3.9L20.6 0.9L32.2 2.2L40.1 3.2L51.9 2.3L63.1 2.7L75.4 1L83.8 3L95.1 0.2L106.2 2L119.5 3.4L125.7 2.2L139 2.9L152 2L159 2.6L158 8L156.2 18.2L158 32L157.4 39L152 38L144.2 38.8L135.6 39.3L125.9 36.1L114.9 38.6L106.7 39.8L93.5 39.2L84.7 37.9L74.6 38.9L69.1 36.3L57.5 37.7L44.1 38.8L35.3 38.7L28.9 38.6L16.4 38.6L8 38L1 37.6L2 32L2.6 26.6L1.4 16.8L2 8Z'/%3E%3C/svg%3E");
+  --blood-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='6' viewBox='0 0 200 6' preserveAspectRatio='none'%3E%3Cpath fill='%23e5484d' d='M0 2L20.1 1.4L35.3 1.1L56.5 0.9L68 1.3L80.6 0.9L100.9 0.2L110 0.9L119.1 2.2L135.9 0.3L152.2 0.3L172.6 2L193.3 1.7L200 1.5L200 4.5L193.3 4.6L172.6 5.8L152.2 5.8L135.9 4.9L119.1 4.4L110 4.3L100.9 5.6L80.6 5.6L68 4.7L56.5 5.4L35.3 5.4L20.1 5.3L0 4.9Z'/%3E%3C/svg%3E");
+
+  /* next-themes writes the color scheme on <html> itself. */
+  color-scheme: dark !important;
+}
+
+:where(html:is(.dark, :has([data-design="blood"]))) {
+  & ::selection {
+    background: var(--blood);
+    color: #0b0b0b;
+  }
+
+  /* ----- Lists and page heads ------------------------------------- */
+
+  /* A post design draws its own title. */
+  & main header h1:not([data-design] *) {
+    font-family: Anton, Impact, "Arial Narrow", sans-serif;
+    font-size: clamp(2.5rem, 9vw, 4rem);
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+    line-height: 1.16;
+    letter-spacing: 0;
+    text-align: left;
+    color: var(--blood);
+  }
+
+  & .post-reader:not([data-design]) > header > * {
+    justify-content: flex-start;
+  }
+
+  & .sec-title,
+  & .post-reader:is(:not([data-design]), [data-design="blood"]) .typeset h2 {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  & .sec-title {
+    margin-bottom: 1.4rem;
+  }
+
+  & .sec-title::after,
+  &
+    .post-reader:is(:not([data-design]), [data-design="blood"])
+    .typeset
+    h2::after {
+    content: "";
+    position: absolute;
+    right: 0.12em;
+    bottom: -0.6rem;
+    left: 0;
+    height: 5px;
+    background: var(--blood-line) center / 100% 100% no-repeat;
+  }
+
+  & .more-link {
+    color: var(--blood-link);
+  }
+
+  & .more-link:hover,
+  & header a[aria-current="page"] {
+    color: var(--blood);
+  }
+
+  /* Blocks set their color inline, from the art. Here they are dark cards with
+   * a red drawing, and every fifth one is red. */
+  & [data-slot="block"][style*="--rd-text-2"] {
+    --rd-text: #ededeb !important;
+    --rd-text-2: #a8a5a2 !important;
+    --rd-text-3: #8a8784 !important;
+    --rd-text-4: #5d5a58 !important;
+    background-color: var(--rd-surface) !important;
+    color: var(--rd-text) !important;
+
+    & svg {
+      color: var(--blood);
+    }
+
+    &:hover {
+      background-color: var(--rd-surface-2) !important;
+    }
+
+    &:nth-child(5n + 1) {
+      --rd-text: #0b0b0b !important;
+      --rd-text-2: #0b0b0b !important;
+      --rd-text-3: #0b0b0b !important;
+      --rd-text-4: #0b0b0b !important;
+      background-color: var(--blood) !important;
+
+      & svg {
+        color: inherit;
+      }
+
+      &:hover {
+        background-color: var(--blood-link) !important;
+      }
+    }
+  }
+
+  /* The chosen category sits in the rough box. */
+  & .cat-chip[aria-pressed="true"] {
+    padding-inline: 0.5rem;
+    background: var(--blood-box) center / 100% 1.6rem no-repeat;
+    color: #0b0b0b;
+  }
+
+  & .cat-chip[aria-pressed="true"] > span {
+    color: inherit;
+  }
+
+  /* ----- Posts ---------------------------------------------------- */
+
+  & .post-reader {
+    --reader-sans: var(--font-mono);
+    --reader-serif: var(--font-mono);
+  }
+
+  /* The reading bar at the top of the window. */
+  & .post-reader > [aria-hidden="true"] {
+    background: var(--rd-surface-2);
+  }
+
+  & .post-reader > [aria-hidden="true"] > div {
+    background: var(--blood);
+  }
+
+  & .post-reader:is(:not([data-design]), [data-design="blood"]) .typeset {
+    font-size: 0.9375rem;
+
+    & > p {
+      margin-bottom: 1.15em;
+      line-height: 1.8;
+    }
+
+    & a:not(.heading-link) {
+      color: var(--blood-link);
+      text-decoration-color: color-mix(in srgb, var(--blood) 45%, transparent);
+    }
+
+    & a:not(.heading-link):hover {
+      text-decoration-color: currentColor;
+    }
+
+    & li::marker {
+      color: var(--blood);
+    }
+
+    /* The torn box is a border image, so each line of a long phrase gets its
+     * own whole box. */
+    & mark {
+      padding: 0 0.2em;
+      border: 0.3em solid transparent;
+      border-width: 0.1em 0.3em;
+      border-image: var(--blood-box) 8 fill / 0.32em / 0.04em round;
+      background: none;
+      font-size: 0.9em;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #0b0b0b;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    /* Section names look like the open tab of a small tool. */
+    & h2 {
+      justify-self: start;
+      margin: 4.5rem 0 2rem;
+    }
+  }
+
+  & button[aria-label="Toggle Table of Contents"] {
+    background: var(--blood);
+  }
+
+  /* ----- Footer --------------------------------------------------- */
+
+  /* The shared art is blue. Turn it red and keep its light and shade. */
+  & footer [data-slot="art"] canvas {
+    filter: grayscale(1) brightness(0.5) sepia(1) hue-rotate(-50deg) saturate(5);
+  }
+
+  & footer a:hover {
+    color: var(--blood-link);
+  }
+}

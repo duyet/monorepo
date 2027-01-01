@@ -1,13 +1,14 @@
 /* Highlight.js theme with dark mode support for next-themes (.dark class)
  * Light: atom-one-light (vivid colors, white-background friendly)
- * Dark: github-dark theme (via .dark class selector)
+ * Dark: reds and warm greys, to go with dark.css (via .dark class selector)
  */
 
 /* Import light theme as default */
 @import "highlight.js/styles/atom-one-light.min.css";
 
 /* Let post-reader.css control the background; strip atom-one-light's own bg */
-pre code.hljs, code.hljs {
+pre code.hljs,
+code.hljs {
   background: transparent;
 }
 
@@ -15,7 +16,7 @@ pre code.hljs, code.hljs {
 .dark pre code.hljs,
 .dark code.hljs,
 .dark .hljs {
-  color: #c9d1d9;
+  color: var(--rd-text);
   background: transparent;
 }
 
@@ -26,14 +27,14 @@ pre code.hljs, code.hljs {
 .dark .hljs-template-variable,
 .dark .hljs-type,
 .dark .hljs-variable.language_ {
-  color: #ff7b72;
+  color: #f2656a;
 }
 
 .dark .hljs-title,
 .dark .hljs-title.class_,
 .dark .hljs-title.class_.inherited__,
 .dark .hljs-title.function_ {
-  color: #d2a8ff;
+  color: #ffffff;
 }
 
 .dark .hljs-attr,
@@ -46,53 +47,53 @@ pre code.hljs, code.hljs {
 .dark .hljs-selector-class,
 .dark .hljs-selector-id,
 .dark .hljs-variable {
-  color: #79c0ff;
+  color: #e0a08c;
 }
 
 .dark .hljs-meta .hljs-string,
 .dark .hljs-regexp,
 .dark .hljs-string {
-  color: #a5d6ff;
+  color: #cbb8a4;
 }
 
 .dark .hljs-built_in,
 .dark .hljs-symbol {
-  color: #ffa657;
+  color: #f0987c;
 }
 
 .dark .hljs-code,
 .dark .hljs-comment,
 .dark .hljs-formula {
-  color: #8b949e;
+  color: var(--rd-text-3);
 }
 
 .dark .hljs-name,
 .dark .hljs-quote,
 .dark .hljs-selector-pseudo,
 .dark .hljs-selector-tag {
-  color: #7ee787;
+  color: #f2656a;
 }
 
 .dark .hljs-subst {
-  color: #c9d1d9;
+  color: var(--rd-text);
 }
 
 .dark .hljs-section {
-  color: #1f6feb;
+  color: var(--rd-text);
   font-weight: 700;
 }
 
 .dark .hljs-bullet {
-  color: #f2cc60;
+  color: #f2656a;
 }
 
 .dark .hljs-emphasis {
-  color: #c9d1d9;
+  color: var(--rd-text);
   font-style: italic;
 }
 
 .dark .hljs-strong {
-  color: #c9d1d9;
+  color: var(--rd-text);
   font-weight: 700;
 }
 

@@ -42,6 +42,19 @@ describe("post designs", () => {
     expect(postDesign(undefined)).toBeUndefined();
   });
 
+  it("opens blood with the title as text and no picture", () => {
+    const Header = postDesign("blood")?.Header;
+    if (!Header) throw new Error("the design has no Header");
+    const { container } = render(
+      <Header post={{ ...post, design: "blood" }} />
+    );
+
+    const titles = container.querySelectorAll("h1");
+    expect(titles).toHaveLength(1);
+    expect(titles[0].textContent).toBe(post.title);
+    expect(container.querySelector("img")).toBeNull();
+  });
+
   it("lets the build tell a real design from an unknown one", () => {
     expect(hasPostFolder(import.meta.dirname, "anyrouter-2026")).toBe(true);
     expect(hasPostFolder(import.meta.dirname, "no-such-design")).toBe(false);

@@ -285,6 +285,7 @@ Since 2026-12 every public app shares one look, asked for by the owner: the calm
 ### Design Tokens
 
 - All tokens live in `packages/components/styles.css`: page `#ffffff`, ink `#0a0a0a`, fills `#f5f5f5` and `#ebebeb` (dark: page `#0a0a0a`, fills `#171717` and `#242424`). `.dark` is the only override. An app may add its own data colors (burns series, insights charts) but not page colors.
+- One exception, asked for by the owner in 2027-01: the blog has its own dark theme, red on near-black in Geist Mono with Anton titles. It is only in `apps/blog/styles/dark.css`. Light mode and every other app keep the shared tokens. A post with `design: blood` turns it on for its whole page in both themes, header and footer included.
 - Use `--rd-*` or the shadcn names (`bg-card`, `text-muted-foreground`, `border-border`). No hex, `neutral-*`, `gray-*` or `zinc-*` in TSX, except on dark overlays above photos.
 - `accent` and `muted` are the shadcn **surface** colors. `--rd-accent` is the ink itself, so never put white text on it: use `var(--rd-bg)`.
 - `--rd-border` and `--rd-line` are transparent. Separate with space, then with `--rd-surface`. A form field on the page background uses `--rd-border-2` (`border-input`), or it is invisible.

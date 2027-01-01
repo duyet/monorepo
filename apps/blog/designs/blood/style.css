@@ -1,0 +1,252 @@
+/* Blood. Every rule starts with this design's root, so nothing here reaches
+ * another post. Colors, type, links, marks and section names are the blog's
+ * dark theme (styles/dark.css), which covers this page in both themes. */
+.post-reader[data-design="blood"] {
+  padding-bottom: 4rem;
+}
+
+/* ----- Header ----------------------------------------------------- */
+
+.post-reader[data-design="blood"] .blood-header {
+  padding-top: clamp(2.5rem, 8vw, 5rem);
+}
+
+.post-reader[data-design="blood"] .blood-title {
+  margin: 0 0 0 -0.03em;
+  font-family: Anton, Impact, "Arial Narrow", sans-serif;
+  font-size: clamp(6.5rem, 30vw, 12rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  color: var(--blood);
+}
+
+/* A text cursor after the word: something is still typing. */
+.post-reader[data-design="blood"] .blood-cursor {
+  display: inline-block;
+  width: 0.3em;
+  height: 0.1em;
+  margin-left: 0.07em;
+  background: var(--blood-box) center / 100% 100% no-repeat;
+  animation: blood-blink 1.2s steps(1) 6;
+}
+
+@keyframes blood-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-reader[data-design="blood"] .blood-cursor {
+    animation: none;
+  }
+}
+
+/* ----- Text ------------------------------------------------------- */
+
+/* What Blood is, as a small note under the opening. */
+.post-reader[data-design="blood"] .typeset aside {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--rd-text-3);
+}
+
+/* ----- Prompt ----------------------------------------------------- */
+
+.post-reader[data-design="blood"] .typeset > pre {
+  margin: 1.5rem 0;
+  padding: 1.5rem !important;
+  border: 0 !important;
+  border-radius: 0;
+  font-size: 0.875rem;
+}
+
+.post-reader[data-design="blood"] .typeset > h2 + pre {
+  margin-top: 0;
+}
+
+.post-reader[data-design="blood"] .typeset > pre code {
+  font-family: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--rd-text);
+}
+
+/* ----- Wall of projects ------------------------------------------- */
+
+.post-reader[data-design="blood"] .typeset .blood-wall {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem 1.25rem;
+  justify-self: center;
+  width: var(--post-wide);
+  margin: 1.5rem 0 2.5rem;
+}
+
+.post-reader[data-design="blood"] .typeset .blood-wall a:nth-child(n) {
+  display: block;
+  min-width: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-decoration: none;
+  color: var(--rd-text-3);
+}
+
+.post-reader[data-design="blood"] .typeset .blood-wall a:focus-visible {
+  outline: 2px solid var(--blood);
+  outline-offset: 4px;
+}
+
+/* Stills come in many shapes. Each one fills the same frame. */
+.post-reader[data-design="blood"] .typeset .blood-wall img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: 0 0 0.7rem !important;
+  border-radius: 0;
+  background: var(--rd-surface);
+  outline: 1px solid var(--rd-surface-2);
+  outline-offset: -1px;
+}
+
+.post-reader[data-design="blood"]
+  .typeset
+  .blood-wall
+  a:is(:hover, :focus-visible)
+  img {
+  outline: 2px solid var(--blood);
+}
+
+.post-reader[data-design="blood"] .typeset .blood-wall :is(strong, span) {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.post-reader[data-design="blood"] .typeset .blood-wall strong {
+  font-weight: 500;
+  color: var(--rd-text);
+}
+
+.post-reader[data-design="blood"] .typeset .blood-wall a:hover strong {
+  color: var(--blood-link);
+}
+
+.post-reader[data-design="blood"] .typeset .blood-dim {
+  font-size: 0.8125rem;
+  color: var(--rd-text-3);
+}
+
+@media (max-width: 1000px) {
+  .post-reader[data-design="blood"] .typeset .blood-wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .post-reader[data-design="blood"] .typeset .blood-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 0.875rem;
+  }
+
+  .post-reader[data-design="blood"] .typeset .blood-wall a:nth-child(n) {
+    font-size: 0.75rem;
+  }
+}
+
+/* ----- Benchmark table -------------------------------------------- */
+
+.post-reader[data-design="blood"]
+  .typeset
+  > .post-table:nth-child(n):nth-child(n) {
+  /* room on the right for the edge of the box round the best figure */
+  justify-self: start;
+  width: calc(100% + 0.6rem);
+  min-width: 0;
+  max-width: none;
+  margin: 1.5rem 0 2rem;
+  padding-right: 0.6rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.post-reader[data-design="blood"] .typeset .post-table table {
+  font-size: 0.875rem;
+}
+
+.post-reader[data-design="blood"] .typeset .post-table tr:nth-child(n) {
+  background: none;
+}
+
+.post-reader[data-design="blood"]
+  .typeset
+  .post-table
+  :is(th, td):nth-child(n) {
+  min-width: 0;
+  padding: 0.85rem 0 0.85rem 1.5rem;
+  border-bottom: 1px solid var(--rd-surface-2);
+  background: none;
+  font-weight: 400;
+  text-align: right;
+  vertical-align: baseline;
+  white-space: nowrap;
+  color: var(--rd-text-3);
+}
+
+.post-reader[data-design="blood"] .typeset .post-table thead th:nth-child(n) {
+  padding-top: 0;
+  border-bottom-color: var(--rd-border-2);
+}
+
+.post-reader[data-design="blood"] .typeset .post-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.post-reader[data-design="blood"] .typeset .post-table :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+  white-space: normal;
+}
+
+.post-reader[data-design="blood"] .typeset .post-table tbody td:first-child {
+  color: var(--rd-text);
+}
+
+.post-reader[data-design="blood"] .typeset .post-table tbody td:nth-child(2) {
+  font-weight: 500;
+  color: #fff;
+}
+
+.post-reader[data-design="blood"] .typeset .post-table thead th:nth-child(2),
+.post-reader[data-design="blood"]
+  .typeset
+  .post-table
+  :is(th, td):nth-child(4) {
+  color: var(--blood-link);
+}
+
+.post-reader[data-design="blood"] .typeset .post-table td mark {
+  /* the figure lines up with the ones below it */
+  margin-right: -0.5em;
+  font-size: 1em;
+}
+
+@media (max-width: 640px) {
+  .post-reader[data-design="blood"] .typeset .post-table table {
+    font-size: 0.75rem;
+  }
+
+  .post-reader[data-design="blood"]
+    .typeset
+    .post-table
+    :is(th, td):nth-child(n + 2) {
+    padding-left: 0.75rem;
+  }
+
+  .post-reader[data-design="blood"] .typeset > pre {
+    padding: 1.25rem !important;
+  }
+}

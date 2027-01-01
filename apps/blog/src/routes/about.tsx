@@ -143,7 +143,7 @@ function About(): ReactElement {
         </section>
 
         <section className="mt-12 max-w-2xl" aria-label="Skills and stacks">
-          <h2 className="mb-4 text-[0.9375rem] font-medium text-[color:var(--rd-text)]">
+          <h2 className="sec-title mb-4 text-[0.9375rem] font-medium text-[color:var(--rd-text)]">
             Skills &amp; stacks
           </h2>
           <p className="text-sm leading-relaxed text-[color:var(--rd-text-2)]">
