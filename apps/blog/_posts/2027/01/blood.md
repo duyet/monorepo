@@ -3,7 +3,6 @@ title: blood
 date: 2027-01-02
 author: Duyet
 category: AI
-series: AI Harness Engineering
 tags:
   - AI
   - Agents
