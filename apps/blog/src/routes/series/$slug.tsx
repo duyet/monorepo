@@ -10,6 +10,16 @@ import { buildTree } from "@/lib/post-tree";
 import { getAllSeries, getSeries } from "@/lib/posts";
 import { tw } from "@/lib/tw";
 
+/**
+ * Tree connector of a child row: `before` is the rounded elbow, ending at the
+ * middle of the title's first line (tw.row's top padding plus half of
+ * tw.rowTitle's line height); `after` carries the line on to the next child.
+ */
+const CHILD_CONNECTOR = [
+  "relative before:absolute before:top-0 before:left-1 before:h-[0.953rem] before:w-2 before:rounded-bl-[6px] before:border-b before:border-l before:border-[var(--rd-text-4)] max-sm:before:h-[1.266rem]",
+  "after:absolute after:inset-y-0 after:left-1 after:w-px after:bg-[var(--rd-text-4)] last:after:hidden",
+].join(" ");
+
 export const Route = createFileRoute("/series/$slug")({
   head: ({ params }) =>
     buildListHead({
@@ -88,7 +98,7 @@ function SeriesDetailPage(): ReactElement {
                 key={child.slug}
                 to="/$year/$month/$slug/$child"
                 params={childParams(child)}
-                className={`${tw.row} grid-cols-[minmax(0,1fr)_auto] pl-4`}
+                className={`${tw.row} grid-cols-[minmax(0,1fr)_auto] pl-4 ${CHILD_CONNECTOR}`}
               >
                 <Row
                   title={child.title}
