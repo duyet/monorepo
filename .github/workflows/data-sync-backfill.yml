@@ -104,7 +104,7 @@ jobs:
 
       - name: Upload sync logs
         if: always()
-        uses: actions/upload-artifact@75de838dbc9d0a9bac267f5c0d3d45766a7710  # v7.0.0
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7.0.1
         with:
           name: ${{ matrix.source }}-backfill-logs-${{ github.run_id }}
           path: apps/data-sync/logs/
