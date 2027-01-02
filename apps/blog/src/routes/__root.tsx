@@ -14,6 +14,7 @@ import {
   HeadContent,
   Outlet,
   Scripts,
+  useRouterState,
 } from "@tanstack/react-router";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import {
@@ -102,8 +103,20 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
+  // Article loaders say which language they hold. The rest of the site is English.
+  const lang = useRouterState({
+    select: (state) =>
+      state.matches
+        .map(
+          (match) =>
+            (match.loaderData as { contentLang?: "vi" | "en" } | undefined)
+              ?.contentLang
+        )
+        .find(Boolean) ?? "en",
+  });
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={lang} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <HeadContent />

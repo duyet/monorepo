@@ -117,7 +117,6 @@ const robotsTxt = `User-agent: *
 Allow: /
 
 Sitemap: ${SITE_URL}/sitemap.xml
-Sitemap: ${SITE_URL}/sitemap
 
 # LLM and AI agent resources
 # llms.txt: ${SITE_URL}/llms.txt
@@ -365,6 +364,10 @@ const sitemapPosts = (getAllPosts(["slug", "date"], 100000) as Post[]).map(
   (p) => ({ ...p, slug: p.slug.replace(/\.html$/, "") })
 );
 const categories = Object.keys(getAllCategories());
+// Listing pages change when a post does, not on every build.
+const latestPost = isoDate(
+  new Date(Math.max(...sitemapPosts.map((p) => +new Date(p.date))))
+);
 
 const enIndexPath = join(PUBLIC_DIR, "posts-en.json");
 const enSlugs = existsSync(enIndexPath)
@@ -397,41 +400,41 @@ ${categories
   .map(
     (category) => `  <url>
     <loc>${SITE_URL}/category/${getSlug(category)}</loc>
-    <lastmod>${today()}</lastmod>
+    <lastmod>${latestPost}</lastmod>
   </url>`
   )
   .join("\n")}
   <url>
     <loc>${SITE_URL}/</loc>
-    <lastmod>${today()}</lastmod>
+    <lastmod>${latestPost}</lastmod>
   </url>
   <url>
     <loc>${SITE_URL}/feed</loc>
-    <lastmod>${today()}</lastmod>
+    <lastmod>${latestPost}</lastmod>
   </url>
   <url>
     <loc>${SITE_URL}/categories</loc>
-    <lastmod>${today()}</lastmod>
+    <lastmod>${latestPost}</lastmod>
   </url>
   <url>
     <loc>${SITE_URL}/tags</loc>
-    <lastmod>${today()}</lastmod>
+    <lastmod>${latestPost}</lastmod>
   </url>
   <url>
     <loc>${SITE_URL}/archives</loc>
-    <lastmod>${today()}</lastmod>
+    <lastmod>${latestPost}</lastmod>
   </url>
   <url>
     <loc>${SITE_URL}/featured</loc>
-    <lastmod>${today()}</lastmod>
+    <lastmod>${latestPost}</lastmod>
   </url>
   <url>
     <loc>${SITE_URL}/series</loc>
-    <lastmod>${today()}</lastmod>
+    <lastmod>${latestPost}</lastmod>
   </url>
   <url>
     <loc>${SITE_URL}/notes</loc>
-    <lastmod>${notes[0] ? isoDate(notes[0].date) : today()}</lastmod>
+    <lastmod>${notes[0] ? isoDate(notes[0].date) : latestPost}</lastmod>
   </url>
 ${notes
   .map(

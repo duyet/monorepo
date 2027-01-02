@@ -40,6 +40,18 @@ import {
   OG_TWITTER_CREATOR,
 } from "./og";
 
+/** Search results cut a description near this length. */
+const DESCRIPTION_LIMIT = 160;
+
+/** Cut at a word boundary. A note's excerpt is its whole body. */
+export function metaDescription(text: string): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= DESCRIPTION_LIMIT) return clean;
+  const cut = clean.slice(0, DESCRIPTION_LIMIT - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${cut.slice(0, space > 0 ? space : cut.length).replace(/[\s,;:.]+$/, "")}…`;
+}
+
 /** Author block shared by every JSON-LD blob on the site. */
 const AUTHOR = {
   "@type": "Person",
@@ -93,7 +105,6 @@ export type ArticleHead = {
 export function buildArticleHead(input: ArticleHeadInput): ArticleHead {
   const {
     title,
-    description,
     url,
     image,
     titleSuffix = " | Tôi là Duyệt",
@@ -101,6 +112,7 @@ export function buildArticleHead(input: ArticleHeadInput): ArticleHead {
     datePublished,
     scripts = [],
   } = input;
+  const description = metaDescription(input.description);
 
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",

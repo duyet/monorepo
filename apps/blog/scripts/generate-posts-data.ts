@@ -38,6 +38,7 @@ import {
   parseTranslation,
   readingMinutes,
 } from "../lib/translation";
+import { canonicalPostLinks } from "../lib/internal-links";
 import { embedXPosts } from "../lib/x-embed";
 import { hasPostFolder } from "./post-folder";
 
@@ -283,8 +284,8 @@ for (const post of allPostsWithContent) {
   // the static HTML is the hydrate fallback so the post cannot go blank.
   if (processedMarkdown) {
     try {
-      payload.html = fillStaticSlots(
-        embedXPosts(await markdownToHtml(processedMarkdown))
+      payload.html = canonicalPostLinks(
+        fillStaticSlots(embedXPosts(await markdownToHtml(processedMarkdown)))
       );
       if (!payload.html?.trim()) {
         if (!payload.isMDX)
@@ -406,7 +407,9 @@ async function writeEnglishTranslations(
     }
     let html = "";
     try {
-      html = embedXPosts(await markdownToHtml(parsed.body));
+      html = canonicalPostLinks(
+        embedXPosts(await markdownToHtml(parsed.body))
+      );
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       console.error(`  ✗ English HTML failed for ${slug}: ${msg}`);
