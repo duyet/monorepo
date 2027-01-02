@@ -1,11 +1,11 @@
-import type { ClickHouseClient } from "@clickhouse/client";
 import { BaseSyncer } from "../lib/base";
 import type { SyncOptions } from "../lib/base/types";
+import type { DataSink } from "../lib/data-sink";
 import {
   fetchWakaTimeJson,
   WAKA_TIME_INSIGHT_RANGES,
-  type WakaTimeInsightRange,
   WAKA_TIME_INSIGHTS_STYLE,
+  type WakaTimeInsightRange,
   wakaTimeApiUrl,
 } from "../lib/wakatime";
 
@@ -42,12 +42,16 @@ export class WakaTimeInsightsWeekdaySyncer extends BaseSyncer<
   WeekdayWithRange,
   WakaTimeWeekdayRecord
 > {
-  constructor(client: ClickHouseClient) {
-    super(client, "wakatime-insights-weekday");
+  constructor(sink: DataSink) {
+    super(sink, "wakatime-insights-weekday");
   }
 
-  protected getTableName(): string {
-    return "monorepo_wakatime_insights_weekday";
+  protected getDataset(): string {
+    return "wakatime-weekday";
+  }
+
+  protected getKey(record: WakaTimeWeekdayRecord): string {
+    return `${record.range}|${record.weekday}`;
   }
 
   protected async fetchFromApi(

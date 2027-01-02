@@ -1,16 +1,16 @@
-import { afterEach, beforeEach, describe, expect, vi, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { WakaTimeProjectsSyncer } from "../wakatime-projects.syncer";
 import {
-  createMockClickHouseClient,
+  createMockDataSink,
   expectSyncFailsWithoutWriting,
-  type MockClickHouseClient,
+  type MockDataSink,
 } from "./test-fixtures";
 
 describe("WakaTimeProjectsSyncer", () => {
-  let mockClient: MockClickHouseClient;
+  let mockSink: MockDataSink;
 
   beforeEach(() => {
-    mockClient = createMockClickHouseClient();
+    mockSink = createMockDataSink();
   });
 
   afterEach(() => {
@@ -18,26 +18,26 @@ describe("WakaTimeProjectsSyncer", () => {
   });
 
   test("should create syncer instance", () => {
-    const syncer = new WakaTimeProjectsSyncer(mockClient);
+    const syncer = new WakaTimeProjectsSyncer(mockSink);
     expect(syncer).toBeDefined();
   });
 
   test("should be WakaTimeProjectsSyncer instance", () => {
-    const syncer = new WakaTimeProjectsSyncer(mockClient);
+    const syncer = new WakaTimeProjectsSyncer(mockSink);
     expect(syncer).toBeInstanceOf(WakaTimeProjectsSyncer);
   });
 
   test("should fail the sync without writing when WAKATIME_API_KEY is missing", async () => {
     await expectSyncFailsWithoutWriting({
-      syncer: new WakaTimeProjectsSyncer(mockClient),
-      client: mockClient,
+      syncer: new WakaTimeProjectsSyncer(mockSink),
+      sink: mockSink,
       missingEnvVars: ["WAKATIME_API_KEY"],
       errorMentions: "WAKATIME_API_KEY",
     });
   });
 
   test("should transform projects into records correctly", async () => {
-    const syncer = new WakaTimeProjectsSyncer(mockClient);
+    const syncer = new WakaTimeProjectsSyncer(mockSink);
 
     const mockProject = {
       id: "proj-123",
@@ -65,8 +65,8 @@ describe("WakaTimeProjectsSyncer", () => {
     expect(record.name).toBe("monorepo");
     expect(record.repository).toBe("https://github.com/duyet/monorepo");
     expect(record.has_public_url).toBe(1);
-    expect(record.last_heartbeat_at).toBe("2026-05-25 20:30:00");
-    expect(record.created_at).toBe("2023-01-15 00:00:00");
+    expect(record.last_heartbeat_at).toBe("2026-05-25T20:30:00Z");
+    expect(record.created_at).toBe("2023-01-15T00:00:00Z");
     expect(JSON.parse(record.languages as string)).toEqual([
       "TypeScript",
       "Rust",
@@ -74,7 +74,7 @@ describe("WakaTimeProjectsSyncer", () => {
   });
 
   test("should handle project with no repository or languages", async () => {
-    const syncer = new WakaTimeProjectsSyncer(mockClient);
+    const syncer = new WakaTimeProjectsSyncer(mockSink);
 
     const mockProject = {
       id: "proj-minimal",
@@ -96,7 +96,7 @@ describe("WakaTimeProjectsSyncer", () => {
   });
 
   test("should fall back to top-level url fields when urls object is absent", async () => {
-    const syncer = new WakaTimeProjectsSyncer(mockClient);
+    const syncer = new WakaTimeProjectsSyncer(mockSink);
 
     const mockProject = {
       id: "proj-url-fallback",
@@ -119,7 +119,7 @@ describe("WakaTimeProjectsSyncer", () => {
   test("should fetch projects with correct API URL", async () => {
     vi.stubEnv("WAKATIME_API_KEY", "test-key-456");
 
-    const syncer = new WakaTimeProjectsSyncer(mockClient);
+    const syncer = new WakaTimeProjectsSyncer(mockSink);
 
     const mockResponse = {
       data: [

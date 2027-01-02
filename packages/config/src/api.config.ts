@@ -54,7 +54,7 @@ export const githubConfig = {
 
 /**
  * The range values WakaTime accepts on `/users/current/stats/{range}` and on
- * `/users/current/insights/{type}?range=`. Both resources document the same
+ * `/users/current/insights/{type}/{range}`. Both resources document the same
  * list, so a value that is valid for one is valid for the other — which is what
  * makes "one selector, one window" enforceable.
  *
@@ -62,11 +62,7 @@ export const githubConfig = {
  * @see https://wakatime.com/developers#insights
  */
 export type WakaTimeRange =
-  | "last_7_days"
-  | "last_30_days"
-  | "last_6_months"
-  | "last_year"
-  | "all_time";
+  "last_7_days" | "last_30_days" | "last_6_months" | "last_year" | "all_time";
 
 // WakaTime API Configuration
 export const wakatimeConfig = {
@@ -76,11 +72,9 @@ export const wakatimeConfig = {
     stats: (range: string) => `/users/current/stats/${range}`,
     durations: (date: string) => `/users/current/durations?date=${date}`,
     insights: {
-      days: (range: string) => `/users/current/insights/days?range=${range}`,
-      weekday: (range: string) =>
-        `/users/current/insights/weekday?range=${range}`,
-      bestDay: (range: string) =>
-        `/users/current/insights/best_day?range=${range}`,
+      days: (range: string) => `/users/current/insights/days/${range}`,
+      weekday: (range: string) => `/users/current/insights/weekday/${range}`,
+      bestDay: (range: string) => `/users/current/insights/best_day/${range}`,
     },
   },
   ranges: {
@@ -162,7 +156,7 @@ export const clickhouseConfig = {
  * the `range` sent to WakaTime.
  *
  * This is the **only** mapping a user-facing `?range=` may use, so
- * `/users/current/stats/{range}` and `/users/current/insights?range=` can never
+ * `/users/current/stats/{range}` and `/users/current/insights/{type}/{range}` can never
  * describe two different windows for one selection. It used to have three
  * diverged copies alongside it, one of which sent `all_time` here and
  * `last_year` on the same page.

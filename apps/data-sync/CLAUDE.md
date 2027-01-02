@@ -4,14 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with th
 
 ## Application Overview
 
-The **data-sync** app is a CLI tool for syncing data from various external APIs to ClickHouse. It provides scheduled data collection, migrations, and cleanup operations for the monorepo's analytics infrastructure.
+The **data-sync** app is a CLI tool for syncing data from various external APIs to the data store of `apps/api`. It provides scheduled data collection for the monorepo's analytics infrastructure.
 
 ## Architecture & Tech Stack
 
 ### Core Technologies
 
 - **Runtime**: Node.js
-- **Database**: ClickHouse (HTTP protocol)
+- **Storage**: SQLite Durable Object in `apps/api`, written with `POST /api/data/:dataset`
 - **Language**: TypeScript
 - **Pattern**: BaseSyncer abstract class for consistent syncer implementation
 
@@ -22,9 +22,7 @@ apps/data-sync/
 ├── src/
 │   ├── index.ts              # CLI entry point
 │   ├── commands/
-│   │   ├── sync.ts           # Sync command handler
-│   │   ├── migrate.ts        # Migration runner
-│   │   └── cleanup.ts        # Data retention cleanup
+│   │   └── sync.ts           # Sync command handler
 │   ├── syncers/
 │   │   ├── index.ts          # Syncer registry
 │   │   ├── wakatime.syncer.ts
@@ -39,39 +37,37 @@ apps/data-sync/
 │   │   ├── base/
 │   │   │   ├── syncer.ts     # BaseSyncer abstract class
 │   │   │   └── types.ts      # Common types
-│   │   ├── clickhouse/
-│   │   │   ├── client.ts     # ClickHouse client singleton
-│   │   │   ├── migrations.ts # Migration utilities
-│   │   │   └── retention.ts  # Data retention policies
+│   │   ├── data-sink.ts      # HTTP client of the data store
 │   │   └── logger.ts         # Structured logging
 │   └── config/
-│       ├── sources.config.ts # Data source configurations
-│       └── retention.config.ts
-├── migrations/               # ClickHouse SQL migrations
+│       └── sources.config.ts # Data source configurations
 └── package.json
 ```
 
 ## Available Syncers
 
-| Syncer | Command | Description | ClickHouse Table |
-|--------|---------|-------------|------------------|
-| `wakatime` | `pnpm run sync wakatime` | Aggregate coding stats | `monorepo_wakatime` |
-| `wakatime-activity` | `pnpm run sync wakatime-activity` | Daily granular activity with AI breakdown | `monorepo_wakatime_activity` |
-| `wakatime-goals` | `pnpm run sync wakatime-goals` | Daily coding-goal attainment | `monorepo_wakatime_goals` |
-| `wakatime-projects` | `pnpm run sync wakatime-projects` | Per-project time totals | `monorepo_wakatime_projects` |
-| `wakatime-insights-best-day` | `pnpm run sync wakatime-insights-best-day` | Best coding day per range | `monorepo_wakatime_insights_best_day` |
-| `wakatime-insights-weekday` | `pnpm run sync wakatime-insights-weekday` | Weekday distribution per range | `monorepo_wakatime_insights_weekday` |
-| `cloudflare` | `pnpm run sync cloudflare` | Website analytics | `monorepo_cloudflare` |
-| `github` | `pnpm run sync github` | Repository statistics | `monorepo_github` |
-| `posthog` | `pnpm run sync posthog` | Product analytics | `monorepo_posthog` |
-| `unsplash` | `pnpm run sync unsplash` | Photo statistics | `monorepo_unsplash` |
-| `unsplash-photos` | `pnpm run sync unsplash-photos` | Individual photo data | `monorepo_unsplash_photos` |
-| `ai-code-percentage` | `pnpm run sync ai-code-percentage` | AI vs human code metrics | `github_commits_raw` (aggregated by `monorepo_ai_code_percentage_mv`) |
+| Command (`pnpm run sync <name>`) | Dataset | Row key | Kept |
+|---|---|---|---|
+| `wakatime` | `wakatime` | date | 2 years |
+| `wakatime-activity` | `wakatime-activity` | date | 3 years |
+| `wakatime-goals` | `wakatime-goals` | goal | all |
+| `wakatime-projects` | `wakatime-projects` | project | all |
+| `wakatime-insights-best-day` | `wakatime-best-day` | range, date | all |
+| `wakatime-insights-weekday` | `wakatime-weekday` | range, weekday | all |
+| `cloudflare` | `cloudflare` | date | 2 years |
+| `github` | `github` | date, user | 1 year |
+| `posthog` | `posthog` | date, path | 2 years |
+| `unsplash` | `unsplash` | date, photo | 90 days |
+| `unsplash-photos` | `unsplash-photos` | photo | all |
+| `ai-code-percentage` | `ai-percentage` | date, owner (daily totals) | 3 years |
 
-The `ai-code-percentage` row is the one to read carefully: it writes **raw commit
-rows** to `github_commits_raw`, not to a table named after itself. Everything is
-derived from the materialized view, so a query against
-`monorepo_ai_code_percentage` reads a view, never the insert target.
+## Storage and the free tier
+
+The store runs on the Workers Free plan: 100,000 rows written and 5 million rows
+read a day, 5 GB in total. A write that changes nothing writes no row. Keep it
+that way: do not put a sync time or a raw API payload in a record, and store
+totals per day rather than single events. `GET /api/data/stats` (bearer token)
+lists the rows of each dataset.
 
 ## Development Commands
 
@@ -84,12 +80,6 @@ pnpm run sync wakatime-activity --start-date 2025-01-01 --end-date 2025-01-31
 
 # Run all syncers
 pnpm run sync all
-
-# Run migrations
-pnpm run migrate
-
-# Cleanup old data (retention policies)
-pnpm run cleanup
 ```
 
 ## Creating a New Syncer
@@ -105,16 +95,20 @@ interface ApiResponse {
 }
 
 interface DbRecord {
-  // Your ClickHouse record type
+  // Your record type
 }
 
 export class MySyncer extends BaseSyncer<ApiResponse, DbRecord> {
-  constructor(client: ClickHouseClient) {
-    super(client, "my-syncer");
+  constructor(sink: DataSink) {
+    super(sink, "my-syncer");
   }
 
-  protected getTableName(): string {
-    return "monorepo_my_table";
+  protected getDataset(): string {
+    return "my-dataset"; // add it to DATASETS in apps/api/src/routes/data.ts
+  }
+
+  protected getKey(record: DbRecord): string {
+    return record.date;
   }
 
   protected async fetchFromApi(options: SyncOptions): Promise<ApiResponse[]> {
@@ -122,7 +116,7 @@ export class MySyncer extends BaseSyncer<ApiResponse, DbRecord> {
   }
 
   protected async transform(data: ApiResponse[]): Promise<DbRecord[]> {
-    // Transform API data to ClickHouse records
+    // Transform API data to records
   }
 }
 ```
@@ -140,75 +134,12 @@ export const syncerMap: Record<string, SyncerConstructor> = {
 };
 ```
 
-### 3. Create Migration
-
-Every sync target table must declare `sync_version`, `is_deleted` and
-`synced_at` — `BaseSyncer.insert` stamps all three on every record, and
-ClickHouse's `input_format_skip_unknown_fields` defaults to 1, so a table missing
-them drops those columns **silently** and, without
-`ReplacingMergeTree(sync_version, is_deleted)`, re-running the sync appends a
-duplicate copy of every row. `src/lib/__tests__/sync-schema.test.ts` replays the
-migration files and fails if a syncer writes a column its table does not declare,
-so run it after adding a migration.
-
-In `migrations/NNN_my_table.sql`:
-
-```sql
-CREATE TABLE IF NOT EXISTS monorepo_my_table (
-    id String,
-    data String,
-    sync_version UInt32,
-    is_deleted UInt8 DEFAULT 0,
-    synced_at DateTime DEFAULT now()
-)
-ENGINE = ReplacingMergeTree(sync_version, is_deleted)
-ORDER BY id
-PARTITION BY toYYYYMM(synced_at);
-```
-
-### Migration versioning
-
-The runner applies pending migrations in **ascending `@version:` order**, and
-`-- @version:` is the number, not the filename prefix. Two consequences worth
-knowing before adding one:
-
-- A `011_*.sql` file runs **before** `20250109_*.sql`, because 11 < 20250109.
-  If your change depends on a later migration's shape, its version number has to
-  be higher than that migration's.
-- Editing an already-applied migration file is detected by `pnpm run
-  migrate:verify` (the recorded `checksum` covers **both** the UP and the DOWN
-  sections). Add a new migration instead.
-
 ## WakaTime Activity Syncer
 
 The `wakatime-activity` syncer implements a hybrid storage strategy:
 
-### Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    apps/insights (reads)                     │
-│  • hybrid-fetch.ts merges ClickHouse + fresh API data       │
-│  • Historical (>7 days) from ClickHouse                     │
-│  • Recent (≤7 days) always from WakaTime API                │
-└─────────────────────────────────────────────────────────────┘
-                              ▲
-                              │ reads
-┌─────────────────────────────┴───────────────────────────────┐
-│               ClickHouse (monorepo_wakatime_activity)        │
-│  • date, total_seconds, human_seconds, ai_seconds           │
-│  • has_ai_breakdown flag for data quality                   │
-│  • ReplacingMergeTree for deduplication                     │
-└─────────────────────────────┬───────────────────────────────┘
-                              │ writes
-                              ▼
-┌─────────────────────────────────────────────────────────────┐
-│           apps/data-sync (WakaTimeActivitySyncer)            │
-│  • Fetches from insights/days endpoint (daily totals)       │
-│  • Attempts durations endpoint for AI breakdown (premium)   │
-│  • Falls back to 80/20 estimate when no AI data             │
-└─────────────────────────────────────────────────────────────┘
-```
+`apps/insights` reads days older than a week from
+`GET /api/data/wakatime-activity?days=N` and recent days from the WakaTime API.
 
 ### Key Features
 
@@ -233,12 +164,9 @@ pnpm run sync wakatime-activity --start-date 2020-01-01
 ## Environment Variables
 
 ```bash
-# ClickHouse
-CLICKHOUSE_HOST=your-host
-CLICKHOUSE_PORT=8123
-CLICKHOUSE_USER=username
-CLICKHOUSE_PASSWORD=password
-CLICKHOUSE_DATABASE=analytics
+# Data store (not needed for --dry-run)
+DATA_SYNC_TOKEN=xxxxxxxx
+DATA_API_URL=https://api.duyet.net
 
 # WakaTime
 WAKATIME_API_KEY=waka_xxxxxxxx
@@ -267,16 +195,15 @@ The `BaseSyncer` abstract class provides:
 - **Rate limiting**: Configurable delays between API calls
 - **Structured logging**: Consistent log format with context
 - **Error handling**: Graceful failure with detailed error reporting
-- **Batch processing**: Chunked inserts for large datasets
+- **Batch processing**: Writes in chunks of 500 rows
 
 ## Best Practices
 
 1. **Always use `withRetry`** for external API calls
 2. **Implement proper rate limiting** to avoid API throttling
-3. **Use `ReplacingMergeTree`** with `sync_version` for idempotent syncs
-4. **Add `is_deleted` column** for soft deletes (required by ReplacingMergeTree)
-5. **Log meaningful context** for debugging sync issues
-6. **Handle premium/paid API features gracefully** with fallbacks
+3. **Pick a stable row key**, so a re-run replaces rows
+4. **Log meaningful context** for debugging sync issues
+5. **Handle premium/paid API features gracefully** with fallbacks
 
 ## Testing
 
@@ -294,9 +221,9 @@ pnpm run test cloudflare
 ### Common Issues
 
 1. **API rate limits**: Increase delay between requests or reduce batch size
-2. **ClickHouse connection**: Verify environment variables and network access
+2. **Write rejected (401)**: `DATA_SYNC_TOKEN` differs between GitHub and the `duyet-api` worker
 3. **Missing data**: Check date range parameters and API response format
-4. **Duplicate data**: Ensure `sync_version` is properly incremented
+4. **Duplicate data**: Check `getKey` returns the same key for the same record
 
 ### Debug Logging
 

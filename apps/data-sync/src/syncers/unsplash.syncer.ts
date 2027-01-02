@@ -1,7 +1,7 @@
-import type { ClickHouseClient } from "@clickhouse/client";
 import { BaseSyncer } from "../lib/base";
 import type { SyncOptions } from "../lib/base/types";
-import { isoDateOf } from "../lib/clickhouse/format";
+import type { DataSink } from "../lib/data-sink";
+import { isoDateOf } from "../lib/format";
 
 interface UnsplashPhoto {
   id: string;
@@ -61,13 +61,19 @@ export class UnsplashSyncer extends BaseSyncer<
 > {
   private username: string;
 
-  constructor(client: ClickHouseClient, username?: string) {
-    super(client, "unsplash");
+  constructor(sink: DataSink, username?: string) {
+    super(sink, "unsplash");
     this.username = username || process.env.UNSPLASH_USERNAME || "duyet";
   }
 
-  protected getTableName(): string {
-    return "monorepo_unsplash";
+  protected override readonly retentionDays = 90;
+
+  protected getDataset(): string {
+    return "unsplash";
+  }
+
+  protected getKey(record: UnsplashPhotoRecord): string {
+    return `${record.snapshot_date}|${record.photo_id}`;
   }
 
   protected async fetchFromApi(

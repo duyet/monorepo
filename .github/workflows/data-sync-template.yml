@@ -7,16 +7,6 @@ on:
         description: 'Comma-separated list of sources to sync (github,wakatime,cloudflare,unsplash,posthog)'
         required: true
         type: string
-      run_migrations:
-        description: 'Run migrations before sync'
-        required: false
-        type: boolean
-        default: true
-      run_cleanup:
-        description: 'Run retention cleanup after sync'
-        required: false
-        type: boolean
-        default: false
       dry_run:
         description: 'Dry run mode (preview without writing)'
         required: false
@@ -41,9 +31,7 @@ on:
         required: false
         type: string
     secrets:
-      CLICKHOUSE_HOST:
-        required: true
-      CLICKHOUSE_PASSWORD:
+      DATA_SYNC_TOKEN:
         required: true
       WAKATIME_API_KEY:
         required: false
@@ -57,10 +45,6 @@ on:
         required: false
       UNSPLASH_ACCESS_KEY:
         required: false
-      TS_OAUTH_CLIENT_ID:
-        required: true
-      TS_OAUTH_SECRET:
-        required: true
       GH_TOKEN:
         required: false
       POSTHOG_API_KEY:
@@ -73,12 +57,8 @@ jobs:
     timeout-minutes: 30
 
     env:
-      # ClickHouse - use CLICKHOUSE_* naming convention
-      CLICKHOUSE_HOST: ${{ secrets.CLICKHOUSE_HOST }}
-      CLICKHOUSE_USER: ${{ vars.CLICKHOUSE_USER }}
-      CLICKHOUSE_PASSWORD: ${{ secrets.CLICKHOUSE_PASSWORD }}
-      CLICKHOUSE_PORT: ${{ vars.CLICKHOUSE_PORT }}
-      CLICKHOUSE_DATABASE: ${{ vars.CLICKHOUSE_DATABASE }}
+      # Data store of apps/api (api.duyet.net)
+      DATA_SYNC_TOKEN: ${{ secrets.DATA_SYNC_TOKEN }}
       # GitHub
       GITHUB_USERNAME: duyetbot
       GITHUB_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
@@ -95,9 +75,6 @@ jobs:
       # PostHog
       POSTHOG_API_KEY: ${{ secrets.POSTHOG_API_KEY }}
       POSTHOG_PROJECT_ID: ${{ vars.POSTHOG_PROJECT_ID }}
-      # Tailscale
-      TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-      TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}
       # Control flags
       DRY_RUN: ${{ inputs.dry_run }}
       SYNC_SOURCES: ${{ inputs.sources }}
@@ -110,33 +87,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-
-      - name: Tailscale
-        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
-        with:
-          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
-          tags: tag:ci
-
-      - name: Test ClickHouse connectivity
-        run: |
-          # ICMP is not reliable over Tailscale (ACLs commonly deny it), so probe
-          # the TCP port ClickHouse actually serves on instead of pinging.
-          port="${CLICKHOUSE_PORT:-443}"
-          echo "Testing TCP connectivity to ClickHouse at $CLICKHOUSE_HOST:$port..."
-          if timeout 15 bash -c "exec 3<>/dev/tcp/$CLICKHOUSE_HOST/$port"; then
-            echo "✓ Reached ClickHouse at $CLICKHOUSE_HOST:$port via Tailscale"
-          else
-            echo "✗ Failed to reach ClickHouse at $CLICKHOUSE_HOST:$port"
-            echo "Available Tailscale IPs:"
-            tailscale status --json | jq -r '.Peer[].TailscaleIPs[]' 2>/dev/null || echo "Could not retrieve Tailscale peers"
-            exit 1
-          fi
-
-      - name: Run migrations
-        if: inputs.run_migrations
-        working-directory: apps/data-sync
-        run: pnpm run migrate:up
 
       - name: Sync sources
         working-directory: apps/data-sync
@@ -179,72 +129,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ${{ inputs.log_artifact_name }}-logs-${{ github.run_id }}
-          path: apps/data-sync/logs/
-          retention-days: 7
-          if-no-files-found: ignore
-
-  cleanup:
-    name: Retention Cleanup
-    runs-on: ubuntu-latest
-    needs: sync
-    if: inputs.run_cleanup
-    timeout-minutes: 15
-
-    env:
-      CLICKHOUSE_HOST: ${{ secrets.CLICKHOUSE_HOST }}
-      CLICKHOUSE_USER: ${{ vars.CLICKHOUSE_USER }}
-      CLICKHOUSE_PASSWORD: ${{ secrets.CLICKHOUSE_PASSWORD }}
-      CLICKHOUSE_PORT: ${{ vars.CLICKHOUSE_PORT }}
-      CLICKHOUSE_DATABASE: ${{ vars.CLICKHOUSE_DATABASE }}
-      TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-      TS_OAUTH_SECRET: ${{ secrets.TS_OAUTH_SECRET }}
-      DRY_RUN: ${{ inputs.dry_run }}
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7  # v3  # v1  # v6.0.2
-
-      - uses: pnpm/action-setup@v4
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Tailscale
-        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
-        with:
-          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
-          tags: tag:ci
-
-      - name: Test ClickHouse connectivity
-        run: |
-          # ICMP is not reliable over Tailscale (ACLs commonly deny it), so probe
-          # the TCP port ClickHouse actually serves on instead of pinging.
-          port="${CLICKHOUSE_PORT:-443}"
-          echo "Testing TCP connectivity to ClickHouse at $CLICKHOUSE_HOST:$port..."
-          if timeout 15 bash -c "exec 3<>/dev/tcp/$CLICKHOUSE_HOST/$port"; then
-            echo "✓ Reached ClickHouse at $CLICKHOUSE_HOST:$port via Tailscale"
-          else
-            echo "✗ Failed to reach ClickHouse at $CLICKHOUSE_HOST:$port"
-            echo "Available Tailscale IPs:"
-            tailscale status --json | jq -r '.Peer[].TailscaleIPs[]' 2>/dev/null || echo "Could not retrieve Tailscale peers"
-            exit 1
-          fi
-
-      - name: Run retention cleanup
-        working-directory: apps/data-sync
-        run: |
-          if [ "$DRY_RUN" = "true" ]; then
-            pnpm run cleanup --dry-run
-          else
-            pnpm run cleanup
-          fi
-
-      - name: Upload cleanup logs
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: cleanup-logs-${{ github.run_id }}
           path: apps/data-sync/logs/
           retention-days: 7
           if-no-files-found: ignore

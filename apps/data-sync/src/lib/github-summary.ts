@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import type { ClickHouseClient } from "@clickhouse/client";
+import type { DatasetStats } from "./data-sink";
 
 interface SyncSummary {
   source: string;
@@ -9,75 +9,12 @@ interface SyncSummary {
   error?: string;
 }
 
-interface TableStatus {
-  table: string;
-  totalRecords: number;
-  lastSync?: string;
-}
-
-/**
- * Get record counts for all tables
- */
-export async function getTableStatus(
-  client: ClickHouseClient
-): Promise<TableStatus[]> {
-  const tables = [
-    // Raw tables
-    "monorepo_github",
-    "monorepo_wakatime",
-    "monorepo_cloudflare",
-    "monorepo_unsplash",
-    "monorepo_posthog",
-    // Aggregated materialized views
-    "monorepo_github_daily",
-    "monorepo_wakatime_daily",
-    "monorepo_cloudflare_daily",
-    "monorepo_posthog_daily",
-  ];
-
-  const statuses: TableStatus[] = [];
-
-  for (const table of tables) {
-    try {
-      const result = await client.query({
-        query: `
-          SELECT
-            count() as total_records,
-            max(synced_at) as last_sync
-          FROM ${table}
-          WHERE is_deleted = 0
-        `,
-        format: "JSONEachRow",
-      });
-
-      const data = await result.json();
-      if (Array.isArray(data) && data.length > 0) {
-        const row = data[0] as { total_records: number; last_sync: string };
-        statuses.push({
-          table: table.replace("monorepo_", ""),
-          totalRecords: row.total_records ?? 0,
-          lastSync: row.last_sync,
-        });
-      }
-    } catch (_error) {
-      // Table might not exist yet, skip
-      statuses.push({
-        table: table.replace("monorepo_", ""),
-        totalRecords: 0,
-        lastSync: undefined,
-      });
-    }
-  }
-
-  return statuses;
-}
-
 /**
  * Write GitHub Actions job summary
  */
 export async function writeJobSummary(
   summaries: SyncSummary[],
-  tableStatuses: TableStatus[]
+  datasets: DatasetStats[]
 ): Promise<void> {
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
 
@@ -123,17 +60,13 @@ export async function writeJobSummary(
   }
   markdown += "\n";
 
-  // Table status
-  markdown += "## Table Status\n\n";
-  markdown += "| Table | Total Records | Last Sync |\n";
-  markdown += "|-------|---------------|----------|\n";
+  // Stored rows
+  markdown += "## Stored Data\n\n";
+  markdown += "| Dataset | Rows | Last Change |\n";
+  markdown += "|---------|------|-------------|\n";
 
-  for (const status of tableStatuses) {
-    const total = status.totalRecords.toLocaleString();
-    const lastSync = status.lastSync
-      ? new Date(status.lastSync).toISOString()
-      : "Never";
-    markdown += `| ${status.table} | ${total} | ${lastSync} |\n`;
+  for (const { dataset, rows, lastChange } of datasets) {
+    markdown += `| ${dataset} | ${rows.toLocaleString()} | ${lastChange} |\n`;
   }
   markdown += "\n";
 

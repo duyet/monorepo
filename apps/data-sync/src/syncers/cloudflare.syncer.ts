@@ -1,8 +1,8 @@
-import type { ClickHouseClient } from "@clickhouse/client";
 import { request } from "graphql-request";
 import { BaseSyncer } from "../lib/base";
 import type { SyncOptions } from "../lib/base/types";
-import { daysBefore, isoDateOf } from "../lib/clickhouse/format";
+import type { DataSink } from "../lib/data-sink";
+import { daysBefore, isoDateOf } from "../lib/format";
 
 interface CloudflareHttpRequest {
   date: {
@@ -35,19 +35,24 @@ interface CloudflareDailyRecord {
   cached_bytes: number;
   total_bytes: number;
   cache_ratio: number;
-  raw_response: string;
 }
 
 export class CloudflareSyncer extends BaseSyncer<
   CloudflareAnalyticsResponse,
   CloudflareDailyRecord
 > {
-  constructor(client: ClickHouseClient) {
-    super(client, "cloudflare");
+  constructor(sink: DataSink) {
+    super(sink, "cloudflare");
   }
 
-  protected getTableName(): string {
-    return "monorepo_cloudflare";
+  protected override readonly retentionDays = 730;
+
+  protected getDataset(): string {
+    return "cloudflare";
+  }
+
+  protected getKey(record: CloudflareDailyRecord): string {
+    return record.date;
   }
 
   protected async fetchFromApi(
@@ -152,6 +157,10 @@ export class CloudflareSyncer extends BaseSyncer<
       }
     }
 
+    if (allResponses.length === 0 && chunks.length > 0) {
+      throw new Error("Every Cloudflare analytics request failed");
+    }
+
     this.logger.info(
       `Successfully fetched ${allResponses.length} of ${chunks.length} chunks`
     );
@@ -184,7 +193,6 @@ export class CloudflareSyncer extends BaseSyncer<
           cached_bytes: cachedBytes,
           total_bytes: totalBytes,
           cache_ratio: Math.round(cacheRatio * 100) / 100,
-          raw_response: JSON.stringify(httpRequest),
         });
       }
     }

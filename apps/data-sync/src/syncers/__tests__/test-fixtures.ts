@@ -1,6 +1,6 @@
-import type { ClickHouseClient } from "@clickhouse/client";
 import { expect, vi } from "vitest";
 import type { SyncOptions, SyncResult } from "../../lib/base/types";
+import type { DataSink } from "../../lib/data-sink";
 
 /**
  * Shared fixtures for the syncer suites in this directory.
@@ -13,29 +13,18 @@ import type { SyncOptions, SyncResult } from "../../lib/base/types";
 /** A `vi.fn()` that accepts any arguments and resolves. */
 export type MockFn = ReturnType<typeof vi.fn>;
 
-/** A `ClickHouseClient` whose three methods are mocks. */
-export type MockClickHouseClient = ClickHouseClient & {
-  insert: MockFn;
-  query: MockFn;
-  close: MockFn;
-};
+/** A `DataSink` whose methods are mocks. */
+export type MockDataSink = DataSink & { write: MockFn; stats: MockFn };
 
 /**
- * A ClickHouse client whose `insert`/`query`/`close` all resolve and which
- * records the arguments it was handed, so tests can assert on them.
- *
- * Build a fresh one per test: the call history is part of what the suites check.
- * Pass `insert` to keep a handle on a specific mock — a suite that needs to
- * assert on inserted rows while other tests assert the opposite.
+ * A sink that accepts every write and records it. Build a fresh one per test:
+ * the call history is part of what the suites check.
  */
-export function createMockClickHouseClient(overrides: {
-  insert?: MockFn;
-} = {}): MockClickHouseClient {
+export function createMockDataSink(): MockDataSink {
   return {
-    insert: overrides.insert ?? vi.fn(() => Promise.resolve()),
-    query: vi.fn(() => Promise.resolve()),
-    close: vi.fn(() => Promise.resolve()),
-  } as unknown as MockClickHouseClient;
+    stats: vi.fn(() => Promise.resolve([])),
+    write: vi.fn(() => Promise.resolve({ pruned: 0, written: 0 })),
+  } as MockDataSink;
 }
 
 /** The part of a syncer `expectSyncFailsWithoutWriting` needs. */
@@ -46,8 +35,8 @@ export interface Syncable {
 export interface FailWithoutWritingOptions {
   /** The syncer under test. */
   syncer: Syncable;
-  /** The client the syncer writes through, used to prove nothing was written. */
-  client: ClickHouseClient;
+  /** The sink the syncer writes through, used to prove nothing was written. */
+  sink: DataSink;
   /** Env vars to clear to reproduce the unconfigured case. */
   missingEnvVars: string[];
   /** Substring the reported error has to mention, e.g. the missing service. */
@@ -65,7 +54,7 @@ export interface FailWithoutWritingOptions {
  */
 export async function expectSyncFailsWithoutWriting({
   syncer,
-  client,
+  sink,
   missingEnvVars,
   errorMentions,
 }: FailWithoutWritingOptions): Promise<void> {
@@ -78,5 +67,5 @@ export async function expectSyncFailsWithoutWriting({
   expect(result.success).toBe(false);
   expect(result.errors[0]?.message).toContain(errorMentions);
   expect(result.recordsInserted).toBe(0);
-  expect(client.insert).not.toHaveBeenCalled();
+  expect(sink.write).not.toHaveBeenCalled();
 }

@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { CloudflareSyncer } from "../cloudflare.syncer";
 import {
-  createMockClickHouseClient,
+  createMockDataSink,
   expectSyncFailsWithoutWriting,
-  type MockClickHouseClient,
+  type MockDataSink,
 } from "./test-fixtures";
 
 describe("CloudflareSyncer", () => {
-  let mockClient: MockClickHouseClient;
+  let mockSink: MockDataSink;
 
   beforeEach(() => {
-    mockClient = createMockClickHouseClient();
+    mockSink = createMockDataSink();
   });
 
   afterEach(() => {
@@ -18,19 +18,19 @@ describe("CloudflareSyncer", () => {
   });
 
   test("should create syncer instance", () => {
-    const syncer = new CloudflareSyncer(mockClient);
+    const syncer = new CloudflareSyncer(mockSink);
     expect(syncer).toBeDefined();
   });
 
   test("should be CloudflareSyncer instance", () => {
-    const syncer = new CloudflareSyncer(mockClient);
+    const syncer = new CloudflareSyncer(mockSink);
     expect(syncer).toBeInstanceOf(CloudflareSyncer);
   });
 
   test("should fail the sync without writing when CLOUDFLARE credentials are missing", async () => {
     await expectSyncFailsWithoutWriting({
-      syncer: new CloudflareSyncer(mockClient),
-      client: mockClient,
+      syncer: new CloudflareSyncer(mockSink),
+      sink: mockSink,
       missingEnvVars: [
         "CLOUDFLARE_ZONE_ID",
         "CLOUDFLARE_API_KEY",

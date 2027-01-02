@@ -15,9 +15,8 @@
 
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-vi.mock("../clickhouse", () => ({
-  hasActivityData: async () => false,
-  getClickHouseActivity: async () => [],
+vi.mock("../history", () => ({
+  getStoredActivity: async () => [],
 }));
 
 /** A hung WakaTime: never answers, rejects when its signal aborts. */
@@ -76,7 +75,7 @@ describe("hybrid fetch transport", () => {
     expect(fetchSpy).toHaveBeenCalledTimes(1);
     const [url, init] = fetchSpy.mock.calls[0] as [string, RequestInit];
     expect(url).toContain(
-      "https://wakatime.com/api/v1/users/current/insights/days?range="
+      "https://wakatime.com/api/v1/users/current/insights/days/"
     );
     const headers = init.headers as Record<string, string>;
     expect(atob(headers.Authorization.slice("Basic ".length))).toBe(

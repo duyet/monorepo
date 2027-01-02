@@ -12,18 +12,10 @@
     "sync:cloudflare": "tsx src/commands/sync.ts cloudflare",
     "sync:github": "tsx src/commands/sync.ts github",
     "sync:unsplash": "tsx src/commands/sync.ts unsplash",
-    "migrate": "tsx src/commands/migrate.ts",
-    "migrate:up": "tsx src/commands/migrate.ts up",
-    "migrate:down": "tsx src/commands/migrate.ts down",
-    "migrate:status": "tsx src/commands/migrate.ts status",
-    "migrate:verify": "tsx src/commands/migrate.ts verify",
-    "cleanup": "tsx src/commands/cleanup.ts",
-    "cleanup:dry-run": "tsx src/commands/cleanup.ts --dry-run",
     "test": "vitest run",
     "check-types": "tsrs --noEmit"
   },
   "dependencies": {
-    "@clickhouse/client": "^1.12.1",
     "@duyet/config": "*",
     "graphql-request": "^6.1.0"
   },

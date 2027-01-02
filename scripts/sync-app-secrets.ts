@@ -63,6 +63,7 @@ export const appConfig: Record<
       "CLICKHOUSE_PASSWORD",
       "CLICKHOUSE_DATABASE",
       "CLICKHOUSE_PROTOCOL",
+      "DATA_SYNC_TOKEN",
     ],
     buildVars: [],
   },

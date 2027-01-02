@@ -1,11 +1,6 @@
-import type { ClickHouseClient } from "@clickhouse/client";
 import { BaseSyncer } from "../lib/base";
 import type { SyncOptions } from "../lib/base/types";
-import { clickHouseDateTime } from "../lib/clickhouse/format";
-import {
-  getClickHouseConfig,
-  insertJsonEachRow,
-} from "../lib/clickhouse/client";
+import type { DataSink } from "../lib/data-sink";
 
 /**
  * Full Unsplash API response types (complete photo metadata)
@@ -75,7 +70,7 @@ interface UnsplashApiPhoto {
 }
 
 /**
- * ClickHouse record type (flattened schema)
+ * Stored record (flattened, without the raw API payload)
  */
 interface UnsplashPhotoRecord {
   photo_id: string;
@@ -119,7 +114,6 @@ interface UnsplashPhotoRecord {
   user_profile_image_medium: string | null;
   user_profile_image_large: string | null;
   user_link_html: string | null;
-  raw_data: string;
 }
 
 const UNSPLASH_API_URL = "https://api.unsplash.com";
@@ -134,13 +128,17 @@ export class UnsplashPhotosSyncer extends BaseSyncer<
 > {
   private username: string;
 
-  constructor(client: ClickHouseClient, username?: string) {
-    super(client, "unsplash-photos");
+  constructor(sink: DataSink, username?: string) {
+    super(sink, "unsplash-photos");
     this.username = username || process.env.UNSPLASH_USERNAME || "_duyet";
   }
 
-  protected getTableName(): string {
-    return "monorepo_unsplash_photos";
+  protected getDataset(): string {
+    return "unsplash-photos";
+  }
+
+  protected getKey(record: UnsplashPhotoRecord): string {
+    return record.photo_id;
   }
 
   protected async fetchFromApi(
@@ -295,22 +293,12 @@ export class UnsplashPhotosSyncer extends BaseSyncer<
   protected async transform(
     data: UnsplashApiPhoto[]
   ): Promise<UnsplashPhotoRecord[]> {
-    // Helper to convert ISO timestamp to ClickHouse DateTime format
-    const formatTimestamp = (iso: string | null): string | null => {
-      if (!iso) return null;
-      // Convert "2025-11-30T17:07:21Z" to "2025-11-30 17:07:21"
-      return iso
-        .replace("T", " ")
-        .replace("Z", "")
-        .replace(/\.\d{3}Z$/, "");
-    };
-
     return data.map((photo) => ({
       photo_id: photo.id,
       provider: "unsplash",
-      created_at: formatTimestamp(photo.created_at) || "",
-      updated_at: formatTimestamp(photo.updated_at) || "",
-      promoted_at: formatTimestamp(photo.promoted_at),
+      created_at: photo.created_at,
+      updated_at: photo.updated_at,
+      promoted_at: photo.promoted_at,
       width: photo.width,
       height: photo.height,
       color: photo.color || "",
@@ -347,119 +335,6 @@ export class UnsplashPhotosSyncer extends BaseSyncer<
       user_profile_image_medium: photo.user.profile_image?.medium || null,
       user_profile_image_large: photo.user.profile_image?.large || null,
       user_link_html: photo.user.links?.html || null,
-      raw_data: "",
     }));
-  }
-
-  /**
-   * Override insert to use HTTP API directly for proper JSON escaping
-   */
-  protected async insert(records: UnsplashPhotoRecord[]): Promise<number> {
-    const tableName = this.getTableName();
-    const batchSize = 100;
-    let totalInserted = 0;
-
-    // Add sync metadata
-    const now = new Date();
-    const currentTimestamp = clickHouseDateTime(now.toISOString());
-    const syncVersion = Math.floor(now.getTime() / 1000);
-
-    // ClickHouse connectivity is resolved by the shared client rather than
-    // read from `process.env` here. This block used to build its own URL, pick
-    // its own protocol from a three-port list, and send Basic auth — which
-    // meant **this was a second, divergent write path into the same database**:
-    // no timeout, no retry, no `query_id`, a different HTTPS port list than the
-    // rest of data-sync, and a different credential behaviour.
-    //
-    // The credential change is real and deliberate: this path authenticated as
-    // `CLICKHOUSE_USER || "default"`, while every other data-sync insert sends
-    // no credentials at all and the server accepts that (see `credentials` in
-    // `lib/clickhouse/client.ts`). Consolidating means rows from this syncer
-    // are now attributed the same way as every other insert. If `CH_USER` is
-    // set in production *and* per-user permissions differ from `default`, this
-    // is the commit that would surface it — it needs a live check, not a
-    // refactor.
-    const clickhouse = getClickHouseConfig();
-    if (!clickhouse) {
-      throw new Error("Missing ClickHouse configuration");
-    }
-
-    for (let i = 0; i < records.length; i += batchSize) {
-      const batch = records.slice(i, i + batchSize);
-
-      this.logger.debug(`Inserting batch ${Math.floor(i / batchSize) + 1}`, {
-        batchSize: batch.length,
-      });
-
-      // Build JSONEachRow data - include all fields with proper sanitization
-      const jsonRows = batch
-        .map((record) => {
-          const r = {
-            photo_id: record.photo_id,
-            provider: record.provider,
-            created_at: record.created_at,
-            updated_at: record.updated_at,
-            promoted_at: record.promoted_at,
-            width: record.width,
-            height: record.height,
-            color: record.color || "",
-            blur_hash: record.blur_hash || "",
-            description: record.description || "",
-            alt_description: record.alt_description || "",
-            url_raw: record.url_raw,
-            url_full: record.url_full,
-            url_regular: record.url_regular,
-            url_small: record.url_small,
-            url_thumb: record.url_thumb,
-            link_self: record.link_self,
-            link_html: record.link_html,
-            link_download: record.link_download,
-            link_download_location: record.link_download_location,
-            likes: record.likes,
-            downloads: record.downloads,
-            views: record.views,
-            location_name: record.location_name || null,
-            location_city: record.location_city || null,
-            location_country: record.location_country || null,
-            location_latitude: record.location_latitude,
-            location_longitude: record.location_longitude,
-            exif_make: record.exif_make || null,
-            exif_model: record.exif_model || null,
-            exif_exposure_time: record.exif_exposure_time || null,
-            exif_aperture: record.exif_aperture || null,
-            exif_focal_length: record.exif_focal_length || null,
-            exif_iso: record.exif_iso || null,
-            user_id: record.user_id,
-            user_username: record.user_username,
-            user_name: record.user_name,
-            user_profile_image_small: record.user_profile_image_small,
-            user_profile_image_medium: record.user_profile_image_medium,
-            user_profile_image_large: record.user_profile_image_large,
-            user_link_html: record.user_link_html,
-            raw_data: record.raw_data,
-            sync_version: syncVersion,
-            is_deleted: 0,
-            synced_at: currentTimestamp,
-          };
-          return JSON.stringify(r);
-        });
-
-      const result = await insertJsonEachRow(tableName, jsonRows);
-      if (!result.success) {
-        // The preview used to be logged here. The shared client already logs
-        // the statement it attempted (truncated), and duplicating that would
-        // risk putting row contents in the log twice.
-        this.logger.error(
-          `ClickHouse insert failed: ${result.error ?? "unknown error"}`
-        );
-        throw new Error(
-          `ClickHouse insert failed: ${result.error ?? "unknown error"}`
-        );
-      }
-
-      totalInserted += batch.length;
-    }
-
-    return totalInserted;
   }
 }

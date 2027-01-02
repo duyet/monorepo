@@ -1,6 +1,6 @@
-import type { ClickHouseClient } from "@clickhouse/client";
 import { BaseSyncer } from "../lib/base";
 import type { SyncOptions } from "../lib/base/types";
+import type { DataSink } from "../lib/data-sink";
 
 interface GitHubContributionDay {
   contributionCount: number;
@@ -57,13 +57,19 @@ export class GitHubSyncer extends BaseSyncer<
 > {
   private username: string;
 
-  constructor(client: ClickHouseClient, username?: string) {
-    super(client, "github");
+  constructor(sink: DataSink, username?: string) {
+    super(sink, "github");
     this.username = username || process.env.GITHUB_USERNAME || "duyet";
   }
 
-  protected getTableName(): string {
-    return "monorepo_github";
+  protected override readonly retentionDays = 365;
+
+  protected getDataset(): string {
+    return "github";
+  }
+
+  protected getKey(record: GitHubContributionRecord): string {
+    return `${record.date}|${record.username}`;
   }
 
   protected async fetchFromApi(

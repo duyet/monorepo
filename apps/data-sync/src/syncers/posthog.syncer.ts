@@ -1,7 +1,7 @@
-import type { ClickHouseClient } from "@clickhouse/client";
 import { BaseSyncer } from "../lib/base";
 import type { SyncOptions } from "../lib/base/types";
-import { daysBefore, daysBetween, isoDate } from "../lib/clickhouse/format";
+import type { DataSink } from "../lib/data-sink";
+import { daysBefore, daysBetween, isoDate, isoDateOf } from "../lib/format";
 
 interface PostHogEvent {
   uuid: string;
@@ -39,8 +39,8 @@ export class PostHogSyncer extends BaseSyncer<
   private apiKey: string;
   private projectId: string;
 
-  constructor(client: ClickHouseClient) {
-    super(client, "posthog");
+  constructor(sink: DataSink) {
+    super(sink, "posthog");
     this.apiKey = process.env.POSTHOG_API_KEY || "";
     this.projectId = process.env.POSTHOG_PROJECT_ID || "";
 
@@ -51,8 +51,14 @@ export class PostHogSyncer extends BaseSyncer<
     }
   }
 
-  protected getTableName(): string {
-    return "monorepo_posthog";
+  protected override readonly retentionDays = 730;
+
+  protected getDataset(): string {
+    return "posthog";
+  }
+
+  protected getKey(record: PostHogPathRecord): string {
+    return `${record.date}|${record.path}`;
   }
 
   protected async fetchFromApi(
@@ -255,7 +261,9 @@ export class PostHogSyncer extends BaseSyncer<
 
     // Convert to ISO format for Events API (needs full timestamp)
     return {
-      startDate: actualStartDate.toISOString(),
+      // Whole days: a window starting mid-day would overwrite that day's
+      // stored totals with half of them.
+      startDate: `${isoDateOf(actualStartDate)}T00:00:00.000Z`,
       endDate: endDate.toISOString(),
     };
   }

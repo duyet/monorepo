@@ -1,7 +1,7 @@
-import type { ClickHouseClient } from "@clickhouse/client";
 import { BaseSyncer } from "../lib/base";
 import type { SyncOptions } from "../lib/base/types";
-import { isoDateOf } from "../lib/clickhouse/format";
+import type { DataSink } from "../lib/data-sink";
+import { isoDateOf } from "../lib/format";
 
 interface GitHubCommit {
   repo: string;
@@ -35,35 +35,38 @@ interface GitHubCommit {
   pushed_date: string | null;
 }
 
-interface RawCommitRecord {
+/** One day of one owner's commits. */
+interface DailyRecord {
   date: string;
-  repo: string;
-  repo_owner: string;
-  repo_url: string;
-  sha: string;
-  short_sha: string;
-  commit_url: string;
-  web_url: string;
-  author_name: string;
+  owner: string;
+  total_commits: number;
+  human_commits: number;
+  ai_commits: number;
+  total_lines_added: number;
+  human_lines_added: number;
+  ai_lines_added: number;
+  repo_count: number;
+}
+
+const AI_MESSAGE_MARKERS = [
+  "[bot]",
+  "[auto]",
+  "[ci]",
+  "dependabot",
+  "renovate",
+];
+
+export function isAiCommit(commit: {
+  co_authors: unknown[];
   author_email: string;
-  author_date: string;
-  committer_name: string;
-  committer_email: string;
-  committer_date: string;
   message: string;
-  message_headline: string;
-  message_body: string;
-  additions: number;
-  deletions: number;
-  changed_files: number;
-  parents: string[];
-  co_authors: string[]; // Stored as array of "name <email>" strings
-  signature_exists: number;
-  signature_valid: number;
-  signature_method: string;
-  committed_at: string;
-  authored_at: string;
-  pushed_date: string | null;
+}): boolean {
+  const message = commit.message.toLowerCase();
+  return (
+    commit.co_authors.length > 0 ||
+    commit.author_email.endsWith("@users.noreply.github.com") ||
+    AI_MESSAGE_MARKERS.some((marker) => message.includes(marker))
+  );
 }
 
 const GITHUB_GRAPHQL_URL = "https://api.github.com/graphql";
@@ -145,12 +148,12 @@ const REPO_COMMIT_QUERY = `
 
 export class AICodePercentageSyncer extends BaseSyncer<
   FetchedCommit,
-  RawCommitRecord
+  DailyRecord
 > {
   private owners: string[];
 
-  constructor(client: ClickHouseClient, owner?: string | string[]) {
-    super(client, "ai-code-percentage");
+  constructor(sink: DataSink, owner?: string | string[]) {
+    super(sink, "ai-code-percentage");
 
     if (owner) {
       this.owners = Array.isArray(owner) ? owner : [owner];
@@ -162,8 +165,14 @@ export class AICodePercentageSyncer extends BaseSyncer<
     }
   }
 
-  protected getTableName(): string {
-    return "github_commits_raw";
+  protected override readonly retentionDays = 1095;
+
+  protected getDataset(): string {
+    return "ai-percentage";
+  }
+
+  protected getKey(record: DailyRecord): string {
+    return `${record.date}|${record.owner}`;
   }
 
   protected async fetchFromApi(options: SyncOptions): Promise<FetchedCommit[]> {
@@ -174,9 +183,10 @@ export class AICodePercentageSyncer extends BaseSyncer<
       );
     }
 
-    // Calculate since date if startDate is provided
+    // From the start of that day: totals replace the stored day, so a partial
+    // day would shrink it.
     const since = options.startDate
-      ? options.startDate.toISOString()
+      ? `${isoDateOf(options.startDate)}T00:00:00Z`
       : undefined;
 
     this.logger.info(
@@ -414,53 +424,43 @@ export class AICodePercentageSyncer extends BaseSyncer<
     return commits;
   }
 
-  protected async transform(data: FetchedCommit[]): Promise<RawCommitRecord[]> {
-    if (!data || data.length === 0) {
-      return [];
-    }
-
-    const records: RawCommitRecord[] = [];
+  protected async transform(data: FetchedCommit[]): Promise<DailyRecord[]> {
+    const days = new Map<string, DailyRecord & { repos: Set<string> }>();
 
     for (const commit of data) {
-      // co_authors are stored as "name <email>" strings
-      const coAuthorsFormatted = commit.co_authors.map(
-        (author) => `${author.name} <${author.email}>`
-      );
+      const date = isoDateOf(new Date(commit.committed_date));
+      const id = `${date}|${commit.repo_owner}`;
+      let day = days.get(id);
+      if (!day) {
+        day = {
+          ai_commits: 0,
+          ai_lines_added: 0,
+          date,
+          human_commits: 0,
+          human_lines_added: 0,
+          owner: commit.repo_owner,
+          repo_count: 0,
+          repos: new Set<string>(),
+          total_commits: 0,
+          total_lines_added: 0,
+        };
+        days.set(id, day);
+      }
 
-      records.push({
-        date: isoDateOf(new Date(commit.committed_date)),
-        repo: commit.repo,
-        repo_owner: commit.repo_owner,
-        repo_url: commit.repo_url,
-        sha: commit.sha,
-        short_sha: commit.short_sha,
-        commit_url: commit.commit_url,
-        web_url: commit.web_url,
-        author_name: commit.author_name,
-        author_email: commit.author_email,
-        author_date: commit.author_date,
-        committer_name: commit.committer_name,
-        committer_email: commit.committer_email,
-        committer_date: commit.committer_date,
-        message: commit.message,
-        message_headline: commit.message_headline,
-        message_body: commit.message_body || "",
-        additions: commit.additions,
-        deletions: commit.deletions,
-        changed_files: commit.changed_files,
-        parents: commit.parents,
-        co_authors: coAuthorsFormatted,
-        signature_exists: commit.signature_exists ? 1 : 0,
-        signature_valid: commit.signature_valid ? 1 : 0,
-        signature_method: commit.signature_method || "",
-        committed_at: commit.committed_date,
-        authored_at: commit.authored_date,
-        pushed_date: commit.pushed_date || null,
-      });
+      const kind = isAiCommit(commit) ? "ai" : "human";
+      day.total_commits += 1;
+      day[`${kind}_commits`] += 1;
+      day.total_lines_added += commit.additions;
+      day[`${kind}_lines_added`] += commit.additions;
+      day.repos.add(commit.repo);
     }
 
-    this.logger.info(`Transformed ${records.length} commit records`);
-
-    return records;
+    this.logger.info(
+      `Aggregated ${data.length} commits into ${days.size} days`
+    );
+    return [...days.values()].map(({ repos, ...day }) => ({
+      ...day,
+      repo_count: repos.size,
+    }));
   }
 }

@@ -18,13 +18,12 @@
 
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-// `getWakaTimeActivityWithAI` reaches the hybrid fetch, which asks ClickHouse
+// `getWakaTimeActivityWithAI` reaches the hybrid fetch, which asks the data store
 // whether it has history. That is a real network client, so it is stubbed out
 // here and the freshness of this file's subject — the WakaTime request — is
 // measured on its own.
-vi.mock("../clickhouse", () => ({
-  hasActivityData: async () => false,
-  getClickHouseActivity: async () => [],
+vi.mock("../history", () => ({
+  getStoredActivity: async () => [],
 }));
 
 /** The endpoint under test; the real paths live in `@duyet/config`. */
@@ -103,7 +102,9 @@ describe("WakaTime transport", () => {
           // What a real fetch does when its signal aborts: reject.
           return new Promise((_resolve, reject) => {
             signal?.addEventListener("abort", () =>
-              reject(new DOMException("The operation was aborted.", "AbortError"))
+              reject(
+                new DOMException("The operation was aborted.", "AbortError")
+              )
             );
           });
         });

@@ -1,7 +1,6 @@
-import type { ClickHouseClient } from "@clickhouse/client";
 import { BaseSyncer } from "../lib/base";
 import type { SyncOptions } from "../lib/base/types";
-import { clickHouseDateTime, clickHouseNow } from "../lib/clickhouse/format";
+import type { DataSink } from "../lib/data-sink";
 import { fetchWakaTimeJson, wakaTimeApiUrl } from "../lib/wakatime";
 
 interface WakaTimeProjectUrls {
@@ -31,23 +30,27 @@ interface WakaTimeProjectRecord {
   project_id: string;
   name: string;
   repository: string;
-  last_heartbeat_at: string;
+  last_heartbeat_at: string | null;
   has_public_url: number;
   urls: string;
   languages: string;
-  created_at: string;
+  created_at: string | null;
 }
 
 export class WakaTimeProjectsSyncer extends BaseSyncer<
   WakaTimeProjectItem,
   WakaTimeProjectRecord
 > {
-  constructor(client: ClickHouseClient) {
-    super(client, "wakatime-projects");
+  constructor(sink: DataSink) {
+    super(sink, "wakatime-projects");
   }
 
-  protected getTableName(): string {
-    return "monorepo_wakatime_projects";
+  protected getDataset(): string {
+    return "wakatime-projects";
+  }
+
+  protected getKey(record: WakaTimeProjectRecord): string {
+    return record.project_id;
   }
 
   protected async fetchFromApi(
@@ -86,8 +89,6 @@ export class WakaTimeProjectsSyncer extends BaseSyncer<
   protected async transform(
     data: WakaTimeProjectItem[]
   ): Promise<WakaTimeProjectRecord[]> {
-    const fallbackTimestamp = clickHouseNow();
-
     return data.map((project) => {
       // Normalise urls: prefer the dedicated urls object, fall back to top-level fields
       const urlsObj: WakaTimeProjectUrls = project.urls ?? {};
@@ -99,15 +100,11 @@ export class WakaTimeProjectsSyncer extends BaseSyncer<
         project_id: project.id,
         name: project.name ?? "",
         repository: project.repository ?? "",
-        last_heartbeat_at: project.last_heartbeat_at
-          ? clickHouseDateTime(project.last_heartbeat_at)
-          : fallbackTimestamp,
+        last_heartbeat_at: project.last_heartbeat_at || null,
         has_public_url: project.has_public_url ? 1 : 0,
         urls: JSON.stringify(urlsObj),
         languages: JSON.stringify(project.languages ?? []),
-        created_at: project.created_at
-          ? clickHouseDateTime(project.created_at)
-          : fallbackTimestamp,
+        created_at: project.created_at || null,
       };
     });
   }

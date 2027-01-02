@@ -42,7 +42,7 @@ const KNOWN_UNREACHABLE: Record<string, string> = {
     "spot as above: a production entry cannot reach a test fixture.",
   "apps/api/src/lib/clickhouse.test-fixtures.ts":
     "Test-only shared fixture (the ClickHouse `Env` block and PASSWORD), " +
-    "imported by clickhouse.test.ts and ai-percentage.test.ts. **Note the " +
+    "imported by clickhouse.test.ts. **Note the " +
     "placement:** it lives under `src/lib/`, so it is nominally production " +
     "source even though nothing in production imports it. That is " +
     "deliberate — apps/api keeps its suites beside their subjects, and the " +
@@ -50,6 +50,10 @@ const KNOWN_UNREACHABLE: Record<string, string> = {
     "The entry doubles as a tripwire: if a production file ever imports it, " +
     "the file becomes reachable, this entry goes stale, and the guard " +
     "surfaces the change.",
+  "apps/api/src/lib/data-store.test-fixtures.ts":
+    "Test-only fixture (an Env backed by a node:sqlite DataStore), imported " +
+    "by data-store.test.ts and ai-percentage.test.ts. Same placement and " +
+    "tripwire as the entry above.",
   "apps/insights/components/overview/fixture.ts":
     "Test-only loader-data fixture for the overview route's golden-render " +
     "test and for `model.test.ts`. Sits in the production component " +

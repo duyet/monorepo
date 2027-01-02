@@ -1,4 +1,4 @@
-import type { ClickHouseClient } from "@clickhouse/client";
+import type { DataSink } from "../lib/data-sink";
 import { AICodePercentageSyncer } from "./ai-code-percentage.syncer";
 import { CloudflareSyncer } from "./cloudflare.syncer";
 import { GitHubSyncer } from "./github.syncer";
@@ -8,12 +8,12 @@ import { UnsplashPhotosSyncer } from "./unsplash-photos.syncer";
 import { WakaTimeSyncer } from "./wakatime.syncer";
 import { WakaTimeActivitySyncer } from "./wakatime-activity.syncer";
 import { WakaTimeGoalsSyncer } from "./wakatime-goals.syncer";
-import { WakaTimeProjectsSyncer } from "./wakatime-projects.syncer";
 import { WakaTimeInsightsBestDaySyncer } from "./wakatime-insights-best-day.syncer";
 import { WakaTimeInsightsWeekdaySyncer } from "./wakatime-insights-weekday.syncer";
+import { WakaTimeProjectsSyncer } from "./wakatime-projects.syncer";
 
 export type SyncerConstructor = new (
-  client: ClickHouseClient
+  sink: DataSink
 ) => {
   sync: (options?: any) => Promise<any>;
 };
