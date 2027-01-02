@@ -34,7 +34,6 @@ function makeCommitNode({
       email: "me@duyet.net",
       date,
     },
-    signature: { exists: false, valid: false, method: null },
     additions: 10,
     deletions: 2,
     changedFiles: 1,
@@ -42,8 +41,11 @@ function makeCommitNode({
     committedDate: date,
     authoredDate: date,
     parents: { edges: [] },
-    coAuthors: {
-      edges: [{ node: { name: "Bot", email: "bot@users.noreply.github.com" } }],
+    authors: {
+      nodes: [
+        { name: "Duyet Le", email: "me@duyet.net" },
+        { name: "Bot", email: "bot@users.noreply.github.com" },
+      ],
     },
   };
 }
@@ -53,7 +55,10 @@ const REPOS_RESPONSE = {
     user: {
       repositories: {
         pageInfo: { hasNextPage: false, endCursor: null },
-        edges: [{ node: { name: REPO, url: REPO_URL } }],
+        edges: [
+          { node: { name: REPO, pushedAt: "2026-01-03T00:00:00Z" } },
+          { node: { name: "stale", pushedAt: "2025-01-01T00:00:00Z" } },
+        ],
       },
     },
   },
@@ -112,7 +117,8 @@ describe("AICodePercentageSyncer", () => {
       abbreviatedOid: "3333333",
       date: "2026-01-02T09:00:00Z",
     });
-    human.coAuthors = { edges: [] };
+    // Only the git author: `authors` always lists them, so they must not count
+    human.authors = { nodes: [{ name: "Duyet Le", email: "me@duyet.net" }] };
     mockGraphql([
       makeCommitNode({
         oid: "11111111",
@@ -127,7 +133,9 @@ describe("AICodePercentageSyncer", () => {
       }),
     ]);
 
-    const result = await new AICodePercentageSyncer(sink, OWNER).sync({});
+    const result = await new AICodePercentageSyncer(sink, OWNER).sync({
+      startDate: new Date("2026-01-02T00:00:00Z"),
+    });
 
     expect(result.success).toBe(true);
     const [dataset, rows] = sink.write.mock.calls[0];
@@ -158,6 +166,8 @@ describe("AICodePercentageSyncer", () => {
       String((init as RequestInit).body)
     );
     expect(bodies.join("\n")).toContain("2026-01-02T00:00:00Z");
+    // A repo not pushed in the window is not asked for commits.
+    expect(bodies.join("\n")).not.toContain('"name":"stale"');
   });
 
   // A partial day would replace the stored total with a smaller one.

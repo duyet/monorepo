@@ -45,6 +45,17 @@ const SCHEMA = `CREATE TABLE IF NOT EXISTS records (
   PRIMARY KEY (dataset, key)
 ) WITHOUT ROWID`;
 
+/**
+ * What a changed row becomes. A measured AI split is never replaced by a later
+ * estimate, but that day's total still moves.
+ */
+const MERGED_DATA = `CASE
+  WHEN coalesce(json_extract(data, '$.has_ai_breakdown'), 0) = 1
+    AND coalesce(json_extract(excluded.data, '$.has_ai_breakdown'), 1) = 0
+  THEN json_set(data, '$.total_seconds', json_extract(excluded.data, '$.total_seconds'))
+  ELSE excluded.data
+END`;
+
 export function upsertRows(
   sql: SqlRunner,
   dataset: string,
@@ -57,11 +68,8 @@ export function upsertRows(
     written += sql.exec(
       `INSERT INTO records (dataset, key, data, updated_at) VALUES (?, ?, ?, ?)
        ON CONFLICT (dataset, key) DO UPDATE
-       SET data = excluded.data, updated_at = excluded.updated_at
-       WHERE data IS NOT excluded.data
-         -- a measured AI split is never replaced by a later estimate
-         AND NOT (coalesce(json_extract(data, '$.has_ai_breakdown'), 0) = 1
-           AND coalesce(json_extract(excluded.data, '$.has_ai_breakdown'), 1) = 0)`,
+       SET data = ${MERGED_DATA}, updated_at = excluded.updated_at
+       WHERE data IS NOT ${MERGED_DATA}`,
       dataset,
       row.key,
       JSON.stringify(row.data),

@@ -108,10 +108,12 @@ describe("data sync storage", () => {
     await read();
     await post(env, "wakatime-activity", row(2, 1));
     const estimate = await post(env, "wakatime-activity", row(2, 0));
-
     expect(await estimate.json()).toEqual({ pruned: 0, written: 0 });
+
+    const larger = await post(env, "wakatime-activity", row(3, 0));
+    expect(await larger.json()).toEqual({ pruned: 0, written: 1 });
     expect(await read()).toEqual({
-      data: [{ date: today, has_ai_breakdown: 1, total_seconds: 2 }],
+      data: [{ date: today, has_ai_breakdown: 1, total_seconds: 3 }],
     });
   });
 });

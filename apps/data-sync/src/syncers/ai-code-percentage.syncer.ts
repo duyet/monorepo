@@ -27,9 +27,6 @@ interface GitHubCommit {
     name: string;
     email: string;
   }>;
-  signature_exists: boolean;
-  signature_valid: boolean;
-  signature_method: string | null;
   committed_date: string;
   authored_date: string;
   pushed_date: string | null;
@@ -94,7 +91,7 @@ const REPO_COMMIT_QUERY = `
               }
               edges {
                 node {
-                  oid: sha
+                  oid
                   abbreviatedOid
                   url
                   message
@@ -110,11 +107,6 @@ const REPO_COMMIT_QUERY = `
                     email
                     date
                   }
-                  signature {
-                    exists
-                    valid
-                    method
-                  }
                   additions
                   deletions
                   changedFiles
@@ -128,12 +120,11 @@ const REPO_COMMIT_QUERY = `
                       }
                     }
                   }
-                  coAuthors(first: 10) {
-                    edges {
-                      node {
-                        name
-                        email
-                      }
+                  # The git author first, then each Co-authored-by trailer
+                  authors(first: 10) {
+                    nodes {
+                      name
+                      email
                     }
                   }
                 }
@@ -199,7 +190,7 @@ export class AICodePercentageSyncer extends BaseSyncer<
     for (const currentOwner of this.owners) {
       this.logger.info(`Fetching repositories for ${currentOwner}...`);
 
-      const repos = await this.fetchAllRepos(token, currentOwner);
+      const repos = await this.fetchAllRepos(token, currentOwner, since);
 
       if (repos.length === 0) {
         this.logger.warn(`No repositories found for ${currentOwner}`);
@@ -220,21 +211,24 @@ export class AICodePercentageSyncer extends BaseSyncer<
           `Fetching commits from batch ${Math.floor(i / batchSize) + 1}/${Math.ceil(repos.length / batchSize)} for ${currentOwner}`
         );
 
-        for (const repo of batch) {
-          const commits = await this.fetchAllCommits(
-            token,
-            repo,
-            since,
-            currentOwner
-          );
-          commitsByRepo.set(repo, commits);
-
-          if (commits.length > 0) {
-            this.logger.debug(
-              `Fetched ${commits.length} commits from ${currentOwner}/${repo}`
+        // One repository at a time does not fit a year into the job timeout
+        await Promise.all(
+          batch.map(async (repo) => {
+            const commits = await this.fetchAllCommits(
+              token,
+              repo,
+              since,
+              currentOwner
             );
-          }
-        }
+            commitsByRepo.set(repo, commits);
+
+            if (commits.length > 0) {
+              this.logger.debug(
+                `Fetched ${commits.length} commits from ${currentOwner}/${repo}`
+              );
+            }
+          })
+        );
 
         // Rate limit delay between batches
         if (i + batchSize < repos.length) {
@@ -259,14 +253,19 @@ export class AICodePercentageSyncer extends BaseSyncer<
     return allCommits;
   }
 
-  private async fetchAllRepos(token: string, owner: string): Promise<string[]> {
+  private async fetchAllRepos(
+    token: string,
+    owner: string,
+    since?: string
+  ): Promise<string[]> {
     const repos: string[] = [];
     let after: string | null = null;
 
     const reposQuery = `
       query($login: String!, $after: String) {
         user(login: $login) {
-          repositories(first: 100, after: $after, ownerAffiliations: OWNER) {
+          # A fork's history is upstream authors' code, not the owner's
+          repositories(first: 100, after: $after, ownerAffiliations: OWNER, isFork: false) {
             pageInfo {
               hasNextPage
               endCursor
@@ -274,7 +273,7 @@ export class AICodePercentageSyncer extends BaseSyncer<
             edges {
               node {
                 name
-                url
+                pushedAt
               }
             }
           }
@@ -291,7 +290,10 @@ export class AICodePercentageSyncer extends BaseSyncer<
         const repoNodes = response.data?.user?.repositories?.edges || [];
 
         for (const edge of repoNodes) {
-          repos.push(edge.node.name);
+          // A repo not pushed since then has no commit in the window
+          if (!since || edge.node.pushedAt >= since) {
+            repos.push(edge.node.name);
+          }
         }
 
         const pageInfo = response.data?.user?.repositories?.pageInfo;
@@ -356,8 +358,6 @@ export class AICodePercentageSyncer extends BaseSyncer<
   ): Promise<GitHubCommit[]> {
     const commits: GitHubCommit[] = [];
     let after: string | null = null;
-    let pageCount = 0;
-    const MAX_PAGES = 100; // Increased for backfill
     const currentOwner = owner || this.owners[0];
 
     do {
@@ -404,13 +404,7 @@ export class AICodePercentageSyncer extends BaseSyncer<
           deletions: node.deletions,
           changed_files: node.changedFiles,
           parents: node.parents.edges.map((e: any) => e.node.oid),
-          co_authors: node.coAuthors.edges.map((e: any) => ({
-            name: e.node.name,
-            email: e.node.email,
-          })),
-          signature_exists: node.signature?.exists || false,
-          signature_valid: node.signature?.valid || false,
-          signature_method: node.signature?.method || null,
+          co_authors: node.authors.nodes.slice(1),
           committed_date: node.committedDate,
           authored_date: node.authoredDate,
           pushed_date: node.pushedDate,
@@ -421,11 +415,10 @@ export class AICodePercentageSyncer extends BaseSyncer<
         response.data?.repository?.defaultBranchRef?.target?.history?.pageInfo;
 
       after = pageInfo?.hasNextPage ? pageInfo.endCursor : null;
-      pageCount++;
 
       // Rate limit delay
       await this.sleep(200);
-    } while (after !== null && pageCount < MAX_PAGES);
+    } while (after !== null);
 
     return commits;
   }

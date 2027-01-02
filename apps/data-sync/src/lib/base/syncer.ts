@@ -199,7 +199,9 @@ export abstract class BaseSyncer<TApiResponse, TRecord> {
       /ETIMEDOUT/i,
       /ENOTFOUND/i,
       /429/,
+      /502/,
       /503/,
+      /504/,
       /rate limit/i,
       /temporarily unavailable/i,
     ];

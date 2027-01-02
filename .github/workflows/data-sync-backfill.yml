@@ -67,6 +67,8 @@ jobs:
     env:
       DATA_SYNC_TOKEN: ${{ secrets.DATA_SYNC_TOKEN }}
       GITHUB_USERNAME: duyetbot
+      # Owners counted by ai-code-percentage; it shows all repositories
+      GITHUB_USERNAMES: duyet,duyetbot
       GITHUB_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
       WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
       CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_API_KEY }}
