@@ -1,5 +1,5 @@
 ---
-title: Linux - Đường dẫn tuyệt đối và đường dẫn tương đối
+title: Đường dẫn tuyệt đối và đường dẫn tương đối trong Linux
 date: '2015-02-15'
 author: Duyet
 category: Linux

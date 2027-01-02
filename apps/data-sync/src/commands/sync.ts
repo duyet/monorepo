@@ -1,9 +1,9 @@
 #!/usr/bin/env tsx
 import { ALL_SOURCES, sourceConfigs } from "../config";
 import { logger } from "../lib";
-import { closeClient, getClient } from "../lib/clickhouse";
-import { daysBefore } from "../lib/clickhouse/format";
-import { getTableStatus, writeJobSummary } from "../lib/github-summary";
+import { createDataSink, type DataSink } from "../lib/data-sink";
+import { daysBefore } from "../lib/format";
+import { writeJobSummary } from "../lib/github-summary";
 import { syncerMap } from "../syncers";
 
 interface SyncSummary {
@@ -78,6 +78,16 @@ async function main() {
 
   logger.info(`Starting sync for sources: ${sourcesToSync.join(", ")}`);
 
+  // A dry run writes nothing, so it needs no token.
+  const sink: DataSink | null = dryRun
+    ? {
+        stats: async () => [],
+        write: async () => {
+          throw new Error("write called during a dry run");
+        },
+      }
+    : createDataSink();
+
   const summaries: SyncSummary[] = [];
   const startTime = Date.now();
 
@@ -104,12 +114,11 @@ async function main() {
         continue;
       }
 
-      const client = await getClient();
-      if (!client) {
-        throw new Error("ClickHouse client not available");
+      if (!sink) {
+        throw new Error("DATA_SYNC_TOKEN environment variable is required");
       }
 
-      const syncer = new SyncerClass(client);
+      const syncer = new SyncerClass(sink);
       const result = await syncer.sync({
         dryRun,
         startDate,
@@ -179,17 +188,13 @@ async function main() {
   console.log(`${"=".repeat(60)}\n`);
 
   // Write GitHub Actions job summary if available
-  const client = await getClient();
-  if (client) {
+  if (sink) {
     try {
-      const tableStatuses = await getTableStatus(client);
-      await writeJobSummary(summaries, tableStatuses);
+      await writeJobSummary(summaries, await sink.stats());
     } catch (error) {
       logger.warn("Failed to write job summary", { error });
     }
   }
-
-  await closeClient();
 
   process.exit(failureCount > 0 ? 1 : 0);
 }

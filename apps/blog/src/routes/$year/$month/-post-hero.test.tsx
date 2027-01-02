@@ -142,7 +142,7 @@ describe("PostHero", () => {
       "true"
     );
     expect(shown.getByText("English").getAttribute("href")).toBe(
-      "/en/2026/08/hero-test/"
+      "/en/2026/08/hero-test"
     );
   });
 });

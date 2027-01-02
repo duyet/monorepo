@@ -816,9 +816,6 @@ importers:
 
   apps/data-sync:
     dependencies:
-      '@clickhouse/client':
-        specifier: ^1.12.1
-        version: 1.26.0
       '@duyet/config':
         specifier: '*'
         version: link:../../packages/config
@@ -13193,7 +13190,7 @@ snapshots:
       obug: 3.0.0
       std-env: 4.3.0
       tinyrainbow: 3.2.0
-      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@25.9.13)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.4(@types/node@25.9.13)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
 
   '@vitest/istanbul-lib-coverage@2.1.1': {}
 

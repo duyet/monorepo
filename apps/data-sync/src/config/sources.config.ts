@@ -12,6 +12,12 @@ export const sourceConfigs: Record<string, SourceConfig> = {
     schedule: "0 0 * * *", // Daily
     description: "WakaTime coding activity stats",
   },
+  "wakatime-activity": {
+    name: "wakatime-activity",
+    enabled: true,
+    schedule: "0 0 * * *", // Daily
+    description: "WakaTime daily activity, read by insights.duyet.net",
+  },
   cloudflare: {
     name: "cloudflare",
     enabled: true,

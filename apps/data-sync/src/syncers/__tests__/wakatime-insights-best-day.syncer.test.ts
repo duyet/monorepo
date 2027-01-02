@@ -1,16 +1,16 @@
-import { afterEach, beforeEach, describe, expect, vi, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { WakaTimeInsightsBestDaySyncer } from "../wakatime-insights-best-day.syncer";
 import {
-  createMockClickHouseClient,
+  createMockDataSink,
   expectSyncFailsWithoutWriting,
-  type MockClickHouseClient,
+  type MockDataSink,
 } from "./test-fixtures";
 
 describe("WakaTimeInsightsBestDaySyncer", () => {
-  let mockClient: MockClickHouseClient;
+  let mockSink: MockDataSink;
 
   beforeEach(() => {
-    mockClient = createMockClickHouseClient();
+    mockSink = createMockDataSink();
   });
 
   afterEach(() => {
@@ -18,26 +18,26 @@ describe("WakaTimeInsightsBestDaySyncer", () => {
   });
 
   test("should create syncer instance", () => {
-    const syncer = new WakaTimeInsightsBestDaySyncer(mockClient);
+    const syncer = new WakaTimeInsightsBestDaySyncer(mockSink);
     expect(syncer).toBeDefined();
   });
 
   test("should be WakaTimeInsightsBestDaySyncer instance", () => {
-    const syncer = new WakaTimeInsightsBestDaySyncer(mockClient);
+    const syncer = new WakaTimeInsightsBestDaySyncer(mockSink);
     expect(syncer).toBeInstanceOf(WakaTimeInsightsBestDaySyncer);
   });
 
   test("should fail the sync without writing when WAKATIME_API_KEY is missing", async () => {
     await expectSyncFailsWithoutWriting({
-      syncer: new WakaTimeInsightsBestDaySyncer(mockClient),
-      client: mockClient,
+      syncer: new WakaTimeInsightsBestDaySyncer(mockSink),
+      sink: mockSink,
       missingEnvVars: ["WAKATIME_API_KEY"],
       errorMentions: "WAKATIME_API_KEY",
     });
   });
 
   test("should transform best day data into records correctly", async () => {
-    const syncer = new WakaTimeInsightsBestDaySyncer(mockClient);
+    const syncer = new WakaTimeInsightsBestDaySyncer(mockSink);
 
     const mockData = [
       {
@@ -74,7 +74,7 @@ describe("WakaTimeInsightsBestDaySyncer", () => {
   test("should fetch all four ranges and produce one record per range", async () => {
     vi.stubEnv("WAKATIME_API_KEY", "test-key-best-day");
 
-    const syncer = new WakaTimeInsightsBestDaySyncer(mockClient);
+    const syncer = new WakaTimeInsightsBestDaySyncer(mockSink);
 
     const makeMockResponse = (date: string, seconds: number) => ({
       ok: true,

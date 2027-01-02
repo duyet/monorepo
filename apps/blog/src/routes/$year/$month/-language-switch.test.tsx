@@ -12,7 +12,7 @@ describe("LanguageSwitch", () => {
     expect(getByText("Tiếng Việt").getAttribute("aria-current")).toBe("true");
     expect(getByText("Tiếng Việt").tagName).toBe("SPAN");
     expect(getByText("English").getAttribute("href")).toBe(
-      "/en/2015/02/github-la-gi/"
+      "/en/2015/02/github-la-gi"
     );
     expect(queryByText("Translated by AI")).toBeNull();
   });
@@ -23,7 +23,7 @@ describe("LanguageSwitch", () => {
     );
     expect(getByText("English").getAttribute("aria-current")).toBe("true");
     expect(getByText("Tiếng Việt").getAttribute("href")).toBe(
-      "/2015/02/github-la-gi/"
+      "/2015/02/github-la-gi"
     );
     expect(getByText("Translated by AI")).not.toBeNull();
     expect(queryByText("Translated by AI")?.getAttribute("title")).toBe(
@@ -36,7 +36,7 @@ describe("LanguageSwitch", () => {
       <LanguageSwitch lang="vi" {...params} child="intro" />
     );
     expect(getByText("English").getAttribute("href")).toBe(
-      "/en/2015/02/github-la-gi/intro/"
+      "/en/2015/02/github-la-gi/intro"
     );
   });
 });

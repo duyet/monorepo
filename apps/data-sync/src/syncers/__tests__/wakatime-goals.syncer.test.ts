@@ -1,16 +1,16 @@
-import { afterEach, beforeEach, describe, expect, vi, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { WakaTimeGoalsSyncer } from "../wakatime-goals.syncer";
 import {
-  createMockClickHouseClient,
+  createMockDataSink,
   expectSyncFailsWithoutWriting,
-  type MockClickHouseClient,
+  type MockDataSink,
 } from "./test-fixtures";
 
 describe("WakaTimeGoalsSyncer", () => {
-  let mockClient: MockClickHouseClient;
+  let mockSink: MockDataSink;
 
   beforeEach(() => {
-    mockClient = createMockClickHouseClient();
+    mockSink = createMockDataSink();
   });
 
   afterEach(() => {
@@ -18,26 +18,26 @@ describe("WakaTimeGoalsSyncer", () => {
   });
 
   test("should create syncer instance", () => {
-    const syncer = new WakaTimeGoalsSyncer(mockClient);
+    const syncer = new WakaTimeGoalsSyncer(mockSink);
     expect(syncer).toBeDefined();
   });
 
   test("should be WakaTimeGoalsSyncer instance", () => {
-    const syncer = new WakaTimeGoalsSyncer(mockClient);
+    const syncer = new WakaTimeGoalsSyncer(mockSink);
     expect(syncer).toBeInstanceOf(WakaTimeGoalsSyncer);
   });
 
   test("should fail the sync without writing when WAKATIME_API_KEY is missing", async () => {
     await expectSyncFailsWithoutWriting({
-      syncer: new WakaTimeGoalsSyncer(mockClient),
-      client: mockClient,
+      syncer: new WakaTimeGoalsSyncer(mockSink),
+      sink: mockSink,
       missingEnvVars: ["WAKATIME_API_KEY"],
       errorMentions: "WAKATIME_API_KEY",
     });
   });
 
   test("should transform goals into records correctly", async () => {
-    const syncer = new WakaTimeGoalsSyncer(mockClient);
+    const syncer = new WakaTimeGoalsSyncer(mockSink);
 
     const mockGoal = {
       id: "goal-abc",
@@ -68,11 +68,11 @@ describe("WakaTimeGoalsSyncer", () => {
     expect(record.seconds).toBe(7200);
     expect(record.status).toBe("success");
     expect(record.snoozed).toBe(0);
-    expect(record.modified_at).toBe("2026-05-01 12:00:00");
+    expect(record.modified_at).toBe("2026-05-01T12:00:00Z");
   });
 
   test("should handle snoozed goal correctly", async () => {
-    const syncer = new WakaTimeGoalsSyncer(mockClient);
+    const syncer = new WakaTimeGoalsSyncer(mockSink);
 
     const mockGoal = {
       id: "goal-snoozed",
@@ -100,7 +100,7 @@ describe("WakaTimeGoalsSyncer", () => {
   test("should fetch goals with correct API URL", async () => {
     vi.stubEnv("WAKATIME_API_KEY", "test-key-123");
 
-    const syncer = new WakaTimeGoalsSyncer(mockClient);
+    const syncer = new WakaTimeGoalsSyncer(mockSink);
 
     const mockResponse = {
       data: [

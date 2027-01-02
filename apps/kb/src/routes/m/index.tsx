@@ -35,6 +35,7 @@ export const Route = createFileRoute("/m/")({
         imageAlt: `${MEMORY_TITLE} | Knowledge Base`,
       }),
     ],
+    links: [{ rel: "canonical", href: siteUrl("/m") }],
   }),
   component: MemoryIndexPage,
 });

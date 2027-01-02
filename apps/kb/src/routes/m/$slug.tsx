@@ -51,6 +51,7 @@ export const Route = createFileRoute("/m/$slug")({
           imageAlt: title,
         }),
       ],
+      links: [{ rel: "canonical", href: siteUrl(`/m/${params.slug}`) }],
     };
   },
   component: MemoryNotePage,

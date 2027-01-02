@@ -213,7 +213,8 @@ const inbox: InboxNote[] = [];
 
 for (const filePath of walkMd(INBOX_DIR)) {
   const slug = basename(filePath, ".md");
-  if (slug.startsWith("_")) continue;
+  // A space marks a sync-conflict copy ("2026-09-14 2.md"); it has no page.
+  if (slug.startsWith("_") || /\s/.test(slug)) continue;
 
   const raw = readFileSync(filePath, "utf-8");
   const { data, content } = matter(raw);

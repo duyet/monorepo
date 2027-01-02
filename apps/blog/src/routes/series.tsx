@@ -110,7 +110,7 @@ function SeriesPage(): ReactElement {
                   label={`${count} ${count === 1 ? "post" : "posts"} · ${span}`}
                   title={
                     <Link
-                      to="/series/$slug/"
+                      to="/series/$slug"
                       params={{ slug: series.slug }}
                       className="text-inherit no-underline decoration-[var(--rd-text-4)] decoration-1 underline-offset-[4px] after:absolute after:inset-0 group-hover:underline focus-visible:outline-2 focus-visible:outline-[var(--rd-ring)]"
                     >

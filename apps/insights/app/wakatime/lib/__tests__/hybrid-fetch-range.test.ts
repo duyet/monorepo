@@ -2,7 +2,7 @@
  * The hybrid fetch deliberately does *not* follow the reader's period.
  *
  * `getHybridDailyActivity` splits the request: everything older than
- * `freshDataDays` comes from ClickHouse, and only that bounded fresh tail is
+ * `freshDataDays` comes from the data store, and only that bounded fresh tail is
  * requested from the WakaTime API. It used to compute that tail's range with a
  * private ternary clamped to `last_30_days`; it now uses the shared elapsed-day
  * mapping, which covers the tail instead of truncating it.
@@ -15,9 +15,8 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { DEFAULT_HYBRID_CONFIG } from "../types";
 
-vi.mock("../clickhouse", () => ({
-  hasActivityData: async () => false,
-  getClickHouseActivity: async () => [],
+vi.mock("../history", () => ({
+  getStoredActivity: async () => [],
 }));
 
 function jsonResponse(body: unknown): Response {
@@ -46,7 +45,7 @@ async function freshRangeFor(
     for (const [input] of fetchSpy.mock.calls) {
       const url = String(input);
       if (url.includes("/insights/days")) {
-        range = new URL(url).searchParams.get("range");
+        range = new URL(url).pathname.split("/").at(-1) ?? null;
       }
     }
   } finally {

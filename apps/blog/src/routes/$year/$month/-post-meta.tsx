@@ -94,7 +94,7 @@ export function PostMeta({
       <span>
         {date} ·{" "}
         <Link
-          to="/category/$category/"
+          to="/category/$category"
           params={{ category: getSlug(post.category) }}
           className="text-inherit no-underline hover:text-[var(--rd-text)]"
         >

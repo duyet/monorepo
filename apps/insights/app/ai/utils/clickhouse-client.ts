@@ -2,9 +2,7 @@
  * insights' binding to the shared ClickHouse client.
  *
  * The implementation lives in `@duyet/config/clickhouse`; this file only pins
- * the options that are genuinely specific to this app. `apps/data-sync` binds
- * the same client with a different set — see
- * `apps/data-sync/src/lib/clickhouse/client.ts`.
+ * the options that are genuinely specific to this app.
  */
 
 import { createClickHouseClient } from "@duyet/config/clickhouse";

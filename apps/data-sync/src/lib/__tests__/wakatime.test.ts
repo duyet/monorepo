@@ -62,9 +62,9 @@ describe("wakaTimeApiUrl", () => {
 
   test("appends with & when the path already carries a query string", () => {
     expect(
-      wakaTimeApiUrl("/users/current/insights/days?range=last_7_days", "k")
+      wakaTimeApiUrl("/users/current/durations?date=2027-01-02", "k")
     ).toBe(
-      `${WAKATIME_BASE_URL}/users/current/insights/days?range=last_7_days&api_key=k`
+      `${WAKATIME_BASE_URL}/users/current/durations?date=2027-01-02&api_key=k`
     );
     expect(
       wakaTimeApiUrl("/users/current/durations?date=2026-05-25", "k")

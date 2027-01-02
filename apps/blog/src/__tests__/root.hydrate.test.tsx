@@ -20,7 +20,11 @@ vi.mock("@tanstack/react-router", () => ({
   Outlet: () => null,
   HeadContent: () => null,
   Scripts: () => null,
+  useRouterState: ({ select }: { select: (state: unknown) => unknown }) =>
+    select({ matches }),
 }));
+
+const matches: Array<{ loaderData?: { contentLang: string } }> = [];
 
 const { Route } = await import("../routes/__root");
 
@@ -44,8 +48,11 @@ describe("blog root hydrate", () => {
     expect(child(root(), "body").suppressHydrationWarning).toBe(true);
   });
 
-  it("still declares the document language", () => {
+  it("declares the language of the article it renders", () => {
     expect(root().lang).toBe("en");
+    matches.push({ loaderData: { contentLang: "vi" } });
+    expect(root().lang).toBe("vi");
+    matches.pop();
   });
 
   it("keeps a head element so the theme boot script runs before paint", () => {

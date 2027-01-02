@@ -49,7 +49,7 @@ export function PostsByYear({
             {posts.map((post) => (
               <Link
                 key={post.slug}
-                to="/$year/$month/$slug/"
+                to="/$year/$month/$slug"
                 params={postParams(post)}
                 className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
               >

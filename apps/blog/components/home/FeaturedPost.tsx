@@ -10,7 +10,7 @@ function FeaturedPost({ post, comments }: { post: Post; comments?: number }) {
   return (
     <Link
       data-slot="featured-post"
-      to="/$year/$month/$slug/"
+      to="/$year/$month/$slug"
       params={postParams(post)}
       className="group block text-inherit no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--rd-ring)]"
     >

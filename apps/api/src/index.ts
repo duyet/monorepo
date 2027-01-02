@@ -15,6 +15,7 @@ import {
 } from "./lib/rate-limit.js";
 import aiPercentageRouter from "./routes/ai-percentage.js";
 import cardDescriptionStreamingRouter from "./routes/card-description-streaming.js";
+import dataRouter from "./routes/data.js";
 import insightsRouter from "./routes/insights.js";
 import submissionsRouter from "./routes/submissions.js";
 
@@ -124,6 +125,11 @@ app.route("/api/ai/percentage", aiPercentageRouter);
  */
 app.route("/api/insights", insightsRouter);
 
+/**
+ * Storage for the data syncs (apps/data-sync)
+ */
+app.route("/api/data", dataRouter);
+
 app.route("/", submissionsRouter);
 
 /**
@@ -144,4 +150,6 @@ app.onError((err, c) => {
 /**
  * Export for Cloudflare Workers
  */
+export { DataStore } from "./lib/data-store.js";
+
 export default app;

@@ -70,7 +70,7 @@ jobs:
             --head "${{ github.sha }}"
 
       # Schedule republishes the last good snapshot even when a collector
-      # could not reach ClickHouse. Name that workflow; never fail the job.
+      # failed. Name that workflow; never fail the job.
       - name: Collector failure summary
         if: github.event_name == 'schedule'
         continue-on-error: true
@@ -149,53 +149,6 @@ jobs:
 
       - name: Build WASM packages (markdown converter)
         run: pnpm run wasm:build:release
-
-      - name: Tailscale
-        continue-on-error: true
-        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c  # v4.4.0
-        with:
-          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
-          tags: tag:ci
-
-      - name: Test connectivity to ClickHouse
-        if: matrix.app == 'photos' || matrix.app == 'insights'
-        continue-on-error: true
-        run: |
-          echo "Testing connectivity to ClickHouse..."
-          echo "  Host: $CLICKHOUSE_HOST"
-          echo "  Port: ${CLICKHOUSE_PORT:-8123}"
-          PORT="${CLICKHOUSE_PORT:-8123}"
-
-          # Test ICMP
-          if ping -c 1 -W 5 "$CLICKHOUSE_HOST" > /dev/null 2>&1; then
-            echo "✓ ICMP ping OK"
-          else
-            echo "::warning::ICMP ping failed - Tailscale may not be connected"
-            tailscale status --json | jq -r '.Peer[].TailscaleIPs[]' 2>/dev/null || true
-            echo "Continuing build (will fall back to other providers)"
-            exit 0
-          fi
-
-          # Test HTTP port
-          if curl -sf --max-time 10 "http://${CLICKHOUSE_HOST}:${PORT}/ping" > /dev/null 2>&1; then
-            echo "✓ ClickHouse HTTP port $PORT OK"
-          else
-            echo "✗ ClickHouse HTTP port $PORT unreachable, trying common ports..."
-            for p in 8123 8443 9000 443; do
-              if curl -sf --max-time 5 "http://${CLICKHOUSE_HOST}:${p}/ping" > /dev/null 2>&1; then
-                echo "  ✓ Found ClickHouse on port $p"
-              elif curl -sf --max-time 5 "https://${CLICKHOUSE_HOST}:${p}/ping" > /dev/null 2>&1; then
-                echo "  ✓ Found ClickHouse on port $p (HTTPS)"
-              else
-                echo "  ✗ Port $p: no response"
-              fi
-            done
-            echo "Continuing build anyway (will fall back to other providers)"
-          fi
-        env:
-          CLICKHOUSE_HOST: ${{ secrets.CLICKHOUSE_HOST }}
-          CLICKHOUSE_PORT: ${{ vars.CLICKHOUSE_PORT }}
 
       # Pull the models at build time, on every deploy of this app. main only
       # takes pull requests, so a job can not push the data. If a source is

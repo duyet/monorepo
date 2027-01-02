@@ -49,7 +49,7 @@ function SeriesDetailPage(): ReactElement {
       <PageHero
         eyebrow={
           <Link
-            to="/series/"
+            to="/series"
             className="text-inherit no-underline hover:text-[var(--rd-text)]"
           >
             Series
@@ -74,7 +74,7 @@ function SeriesDetailPage(): ReactElement {
         {tree.map((node) => (
           <div key={node.post.slug}>
             <Link
-              to="/$year/$month/$slug/"
+              to="/$year/$month/$slug"
               params={postParams(node.post)}
               className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
             >
@@ -86,7 +86,7 @@ function SeriesDetailPage(): ReactElement {
             {node.children.map((child) => (
               <Link
                 key={child.slug}
-                to="/$year/$month/$slug/$child/"
+                to="/$year/$month/$slug/$child"
                 params={childParams(child)}
                 className={`${tw.row} grid-cols-[minmax(0,1fr)_auto] pl-4`}
               >

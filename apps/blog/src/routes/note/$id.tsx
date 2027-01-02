@@ -67,7 +67,7 @@ function NeighborCard({
   const older = direction === "older";
   return (
     <Link
-      to="/note/$id/"
+      to="/note/$id"
       params={{ id: note.id }}
       className={`group flex flex-col gap-1 bg-[var(--rd-surface)] p-4 no-underline transition-colors hover:bg-[var(--rd-surface-2)] ${older ? "sm:items-end sm:text-right" : ""}`}
     >
@@ -88,7 +88,7 @@ function NotePage(): ReactElement {
     <article className="post-reader post-reader--note mx-auto max-w-[var(--rd-maxw)] px-[var(--rd-pad)] pt-12 pb-20">
       <div className="min-w-0">
         <Link
-          to="/notes/"
+          to="/notes"
           className="text-[0.8125rem] text-[var(--rd-text-3)] no-underline hover:text-[var(--rd-text)]"
         >
           ← Quick Notes

@@ -1,16 +1,16 @@
-import { afterEach, beforeEach, describe, expect, vi, test } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { WakaTimeInsightsWeekdaySyncer } from "../wakatime-insights-weekday.syncer";
 import {
-  createMockClickHouseClient,
+  createMockDataSink,
   expectSyncFailsWithoutWriting,
-  type MockClickHouseClient,
+  type MockDataSink,
 } from "./test-fixtures";
 
 describe("WakaTimeInsightsWeekdaySyncer", () => {
-  let mockClient: MockClickHouseClient;
+  let mockSink: MockDataSink;
 
   beforeEach(() => {
-    mockClient = createMockClickHouseClient();
+    mockSink = createMockDataSink();
   });
 
   afterEach(() => {
@@ -18,26 +18,26 @@ describe("WakaTimeInsightsWeekdaySyncer", () => {
   });
 
   test("should create syncer instance", () => {
-    const syncer = new WakaTimeInsightsWeekdaySyncer(mockClient);
+    const syncer = new WakaTimeInsightsWeekdaySyncer(mockSink);
     expect(syncer).toBeDefined();
   });
 
   test("should be WakaTimeInsightsWeekdaySyncer instance", () => {
-    const syncer = new WakaTimeInsightsWeekdaySyncer(mockClient);
+    const syncer = new WakaTimeInsightsWeekdaySyncer(mockSink);
     expect(syncer).toBeInstanceOf(WakaTimeInsightsWeekdaySyncer);
   });
 
   test("should fail the sync without writing when WAKATIME_API_KEY is missing", async () => {
     await expectSyncFailsWithoutWriting({
-      syncer: new WakaTimeInsightsWeekdaySyncer(mockClient),
-      client: mockClient,
+      syncer: new WakaTimeInsightsWeekdaySyncer(mockSink),
+      sink: mockSink,
       missingEnvVars: ["WAKATIME_API_KEY"],
       errorMentions: "WAKATIME_API_KEY",
     });
   });
 
   test("should transform weekday data into records correctly", async () => {
-    const syncer = new WakaTimeInsightsWeekdaySyncer(mockClient);
+    const syncer = new WakaTimeInsightsWeekdaySyncer(mockSink);
 
     const mockData = [
       {
@@ -79,7 +79,7 @@ describe("WakaTimeInsightsWeekdaySyncer", () => {
   test("should fetch all four ranges producing 7 weekday records per range", async () => {
     vi.stubEnv("WAKATIME_API_KEY", "test-key-weekday");
 
-    const syncer = new WakaTimeInsightsWeekdaySyncer(mockClient);
+    const syncer = new WakaTimeInsightsWeekdaySyncer(mockSink);
 
     const WEEKDAY_NAMES = [
       "Sunday",

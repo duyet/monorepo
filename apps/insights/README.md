@@ -12,7 +12,7 @@ Copy values from the root `.env.example` into the root `.env.local` (gitignored)
 - `WAKATIME_API_KEY` — [WakaTime Settings](https://wakatime.com/api-key)
 - `POSTHOG_API_KEY` / `POSTHOG_PROJECT_ID` — PostHog
 - `CLOUDFLARE_API_TOKEN` or `CLOUDFLARE_API_KEY` + `CLOUDFLARE_ZONE_ID` — Cloudflare analytics
-- `CLICKHOUSE_HOST`, `CLICKHOUSE_PORT`, `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD`, `CLICKHOUSE_DATABASE`, `CLICKHOUSE_PROTOCOL` — AI usage / WakaTime history
+- `CLICKHOUSE_HOST`, `CLICKHOUSE_PORT`, `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD`, `CLICKHOUSE_DATABASE`, `CLICKHOUSE_PROTOCOL` — AI usage
 
 ### Client (Vite)
 
@@ -32,7 +32,7 @@ pnpm run cf:deploy:prod
 
 ## AI Usage Data Source
 
-The AI Usage tab uses Claude Code usage imported via `apps/data-sync` (`pnpm run sync ai-code-percentage` / ccusage syncers) into ClickHouse.
+The AI Usage tab reads Claude Code usage (ccusage) from ClickHouse.
 
 ---
 

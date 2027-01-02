@@ -35,7 +35,7 @@ export function Chapters({
           return (
             <Link
               key={child.slug}
-              to="/$year/$month/$slug/$child/"
+              to="/$year/$month/$slug/$child"
               params={{ year, month, slug, child: childSeg }}
               className="rd-row cursor-pointer no-underline text-inherit"
               style={{ gridTemplateColumns: "auto 1fr auto" }}

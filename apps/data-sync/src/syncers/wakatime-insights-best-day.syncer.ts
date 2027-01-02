@@ -1,11 +1,11 @@
-import type { ClickHouseClient } from "@clickhouse/client";
 import { BaseSyncer } from "../lib/base";
 import type { SyncOptions } from "../lib/base/types";
+import type { DataSink } from "../lib/data-sink";
 import {
   fetchWakaTimeJson,
   WAKA_TIME_INSIGHT_RANGES,
-  type WakaTimeInsightRange,
   WAKA_TIME_INSIGHTS_STYLE,
+  type WakaTimeInsightRange,
   wakaTimeApiUrl,
 } from "../lib/wakatime";
 
@@ -35,12 +35,16 @@ export class WakaTimeInsightsBestDaySyncer extends BaseSyncer<
   BestDayWithRange,
   WakaTimeBestDayRecord
 > {
-  constructor(client: ClickHouseClient) {
-    super(client, "wakatime-insights-best-day");
+  constructor(sink: DataSink) {
+    super(sink, "wakatime-insights-best-day");
   }
 
-  protected getTableName(): string {
-    return "monorepo_wakatime_insights_best_day";
+  protected getDataset(): string {
+    return "wakatime-best-day";
+  }
+
+  protected getKey(record: WakaTimeBestDayRecord): string {
+    return `${record.range}|${record.date}`;
   }
 
   protected async fetchFromApi(

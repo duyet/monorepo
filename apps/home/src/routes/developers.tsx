@@ -121,12 +121,7 @@ function DevelopersPage() {
               api.duyet.net
             </a>{" "}
             (same-origin mirror at{" "}
-            <a
-              href="/api"
-              className="text-[var(--rd-accent-ink)] underline decoration-[color-mix(in_srgb,var(--rd-accent)_40%,transparent)] underline-offset-2 hover:decoration-[var(--rd-accent)]"
-            >
-              duyet.net/api
-            </a>
+            <code>duyet.net/api/*</code>
             ), an MCP server, and the files agents use to find the rest of the
             site. GET endpoints need no auth.
           </p>

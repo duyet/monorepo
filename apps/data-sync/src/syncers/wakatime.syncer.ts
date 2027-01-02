@@ -1,11 +1,11 @@
-import type { ClickHouseClient } from "@clickhouse/client";
 import {
   getWakaTimeRangeForElapsedDays,
   wakatimeConfig,
 } from "@duyet/config/api";
 import { BaseSyncer } from "../lib/base";
 import type { SyncOptions } from "../lib/base/types";
-import { daysBefore, daysBetween, isoDate } from "../lib/clickhouse/format";
+import type { DataSink } from "../lib/data-sink";
+import { daysBefore, daysBetween, isoDate } from "../lib/format";
 import { fetchWakaTimeJson, wakaTimeApiUrl } from "../lib/wakatime";
 
 interface WakaTimeCategory {
@@ -88,19 +88,24 @@ interface WakaTimeDailyRecord {
   machines: string;
   best_day_date: string | null;
   best_day_seconds: number | null;
-  raw_response: string;
 }
 
 export class WakaTimeSyncer extends BaseSyncer<
   WakaTimeStatsResponse,
   WakaTimeDailyRecord
 > {
-  constructor(client: ClickHouseClient) {
-    super(client, "wakatime");
+  constructor(sink: DataSink) {
+    super(sink, "wakatime");
   }
 
-  protected getTableName(): string {
-    return "monorepo_wakatime";
+  protected override readonly retentionDays = 730;
+
+  protected getDataset(): string {
+    return "wakatime";
+  }
+
+  protected getKey(record: WakaTimeDailyRecord): string {
+    return record.date;
   }
 
   protected async fetchFromApi(
@@ -145,7 +150,7 @@ export class WakaTimeSyncer extends BaseSyncer<
 
       return {
         date,
-        // Round floats to integers for ClickHouse UInt64 columns
+        // Whole seconds, so an unchanged range is not rewritten
         total_seconds: Math.round(statsData.total_seconds || 0),
         daily_average: Math.round(statsData.daily_average || 0),
         days_active:
@@ -162,7 +167,6 @@ export class WakaTimeSyncer extends BaseSyncer<
         best_day_seconds: statsData.best_day?.total_seconds
           ? Math.round(statsData.best_day.total_seconds)
           : null,
-        raw_response: JSON.stringify(response),
       };
     });
   }

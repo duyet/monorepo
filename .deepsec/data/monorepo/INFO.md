@@ -2,7 +2,7 @@
 
 ## What this codebase does
 
-Personal Bun/Turborepo for duyet.net — multiple public apps (homepage, blog with Auth0, CV, analytics dashboard, photo gallery, LLM timeline, AI chat, AI percentage tracker), a Hono API on Cloudflare Workers, data-sync CLI jobs to ClickHouse, and shared packages. Frontend apps use React 19 + TanStack Start/Router + Tailwind CSS 4, deployed to Cloudflare Pages. Rust crates compile to WASM for performance-critical tasks (markdown rendering, diff, EXIF). AI chat app uses Workers AI + AI SDK with Clerk auth.
+Personal Bun/Turborepo for duyet.net — multiple public apps (homepage, blog with Auth0, CV, analytics dashboard, photo gallery, LLM timeline, AI chat, AI percentage tracker), a Hono API on Cloudflare Workers, data-sync CLI jobs that write to the API, and shared packages. Frontend apps use React 19 + TanStack Start/Router + Tailwind CSS 4, deployed to Cloudflare Pages. Rust crates compile to WASM for performance-critical tasks (markdown rendering, diff, EXIF). AI chat app uses Workers AI + AI SDK with Clerk auth.
 
 ## Auth shape
 

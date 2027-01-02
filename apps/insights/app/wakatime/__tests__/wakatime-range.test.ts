@@ -3,7 +3,7 @@
  *
  * `wakatime-utils.tsx` used to carry two "days -> range" ladders: the shared
  * `getWakaTimeRange` for `/users/current/stats/{range}`, and a private
- * `getInsightsRange` for `/users/current/insights/days?range=`. For the
+ * `getInsightsRange` for `/users/current/insights/days/{range}`. For the
  * `"all"` option they disagreed — the stats request received `last_year` and
  * the insights request `all_time` — so a single period selection produced two
  * different windows on the same page.
@@ -71,7 +71,7 @@ function mockWakaTime(): ReturnType<typeof vi.spyOn> {
 interface Wire {
   /** `/users/current/stats/{range}` path segment. */
   statsRange: string | undefined;
-  /** `/users/current/insights/days?range=` query value. */
+  /** `/users/current/insights/days/{range}` query value. */
   insightsRange: string | null;
 }
 
@@ -101,7 +101,7 @@ async function wireFor(days: number | "all"): Promise<Wire> {
         statsRange = url.slice(url.indexOf("/stats/") + "/stats/".length);
       }
       if (url.includes("/insights/days")) {
-        insightsRange = new URL(url).searchParams.get("range");
+        insightsRange = new URL(url).pathname.split("/").at(-1) ?? null;
       }
     }
   } finally {
@@ -145,7 +145,7 @@ describe("the WakaTime ?range= parameter", () => {
   /**
    * The bug itself. Before the consolidation `"all"` produced
    * `/users/current/stats/last_year` and
-   * `/users/current/insights/days?range=all_time` from one selection.
+   * `/users/current/insights/days/{range}all_time` from one selection.
    */
   test('"all" is the same window on /stats/ and /insights/', async () => {
     const { statsRange, insightsRange } = await wireFor("all");

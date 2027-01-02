@@ -52,6 +52,7 @@ export const Route = createFileRoute("/k/$slug")({
           imageAlt: title,
         }),
       ],
+      links: [{ rel: "canonical", href: siteUrl(`/k/${params.slug}`) }],
     };
   },
   component: ArticlePage,

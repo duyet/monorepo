@@ -18,6 +18,17 @@ binding = "SUBMISSIONS_DB"
 database_name = "duyet-api-submissions"
 migrations_dir = "migrations"
 
+# Storage for the data syncs: SQLite in a Durable Object (Workers Free plan).
+[[durable_objects.bindings]]
+name = "DATA_STORE"
+class_name = "DataStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["DataStore"]
+
+# Secret (wrangler secret put): DATA_SYNC_TOKEN - bearer token of apps/data-sync
+
 [[send_email]]
 name = "NOTIFY_EMAIL"
 destination_address = "me@duyet.net"

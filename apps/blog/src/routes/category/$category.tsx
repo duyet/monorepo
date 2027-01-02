@@ -64,7 +64,7 @@ function PostsByCategory(): ReactElement {
     <div>
       <PageHero
         eyebrow={
-          <Link to="/categories/" className="text-inherit no-underline hover:text-[var(--rd-text)]">
+          <Link to="/categories" className="text-inherit no-underline hover:text-[var(--rd-text)]">
             Category
           </Link>
         }

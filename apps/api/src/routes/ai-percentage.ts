@@ -1,16 +1,13 @@
 /**
  * AI Percentage API Route
- * Provides AI code usage percentage data from ClickHouse
+ * Provides AI code usage percentage data from the data store
  * @module routes/ai-percentage
  */
 
 import { Hono } from "hono";
 import type { Env } from "../env.js";
+import { callDataStore } from "../lib/data-store.js";
 import { edgeCache } from "../lib/edge-cache.js";
-import {
-  executeClickHouseQuery,
-  getClickHouseConfig,
-} from "../lib/clickhouse.js";
 
 const AI_PERCENTAGE_CACHE_CONTROL =
   "public, max-age=3600, stale-while-revalidate=86400";
@@ -32,6 +29,12 @@ const aiPercentageCache = edgeCache({
 const aiPercentageRouter = new Hono<{ Bindings: Env }>();
 const MAX_HISTORY_DAYS = 3650;
 
+// Public daily totals, read by ai-percentage.duyet.net from the browser.
+aiPercentageRouter.use("*", async (c, next) => {
+  await next();
+  c.res.headers.set("Access-Control-Allow-Origin", "*");
+});
+
 export function clampHistoryDays(rawDays: number): number {
   if (!Number.isFinite(rawDays) || rawDays <= 0) {
     return 365;
@@ -39,17 +42,64 @@ export function clampHistoryDays(rawDays: number): number {
   return Math.min(Math.floor(rawDays), MAX_HISTORY_DAYS);
 }
 
-/** Integer-parse the history `days` query param, then clamp for safe SQL interpolation. */
+/** Integer-parse the history `days` query param, then clamp. */
 export function parseHistoryDays(raw: string | undefined): number {
   const parsed = Number.parseInt(raw ?? "365", 10);
   return clampHistoryDays(parsed);
 }
 
-/**
- * Get date condition SQL for filtering by days
- */
-export function getDateCondition(days: number): string {
-  return `WHERE date >= now() - INTERVAL ${days} DAY`;
+interface DayTotals {
+  date: string;
+  total_commits: number;
+  human_commits: number;
+  ai_commits: number;
+  total_lines_added: number;
+  human_lines_added: number;
+  ai_lines_added: number;
+}
+
+const COUNTERS = [
+  "total_commits",
+  "human_commits",
+  "ai_commits",
+  "total_lines_added",
+  "human_lines_added",
+  "ai_lines_added",
+] as const;
+
+/** One total per day: the store keeps a row per (day, owner). */
+async function readDailyTotals(env: Env, from = ""): Promise<DayTotals[]> {
+  const rows = await callDataStore<Record<string, unknown>[]>(env, {
+    dataset: "ai-percentage",
+    from,
+    op: "read",
+  });
+  const days = new Map<string, DayTotals>();
+  for (const row of rows) {
+    const date = String(row.date);
+    const day = days.get(date) ?? {
+      ai_commits: 0,
+      ai_lines_added: 0,
+      date,
+      human_commits: 0,
+      human_lines_added: 0,
+      total_commits: 0,
+      total_lines_added: 0,
+    };
+    for (const counter of COUNTERS) day[counter] += Number(row[counter]) || 0;
+    days.set(date, day);
+  }
+  return [...days.values()];
+}
+
+export function aiPercentage(day: {
+  ai_lines_added: number;
+  total_lines_added: number;
+}): number {
+  if (day.total_lines_added <= 0) return 0;
+  return (
+    Math.round((day.ai_lines_added / day.total_lines_added) * 10_000) / 100
+  );
 }
 
 /**
@@ -66,39 +116,19 @@ export function getDateCondition(days: number): string {
  * }
  */
 aiPercentageRouter.get("/current", aiPercentageCache, async (c) => {
-  if (!getClickHouseConfig(c.env)) {
-    return c.json({ error: "ClickHouse not configured" }, 500);
-  }
-
   try {
-    const query = `
-      SELECT
-        ai_percentage,
-        total_lines_added,
-        human_lines_added,
-        ai_lines_added
-      FROM monorepo_ai_code_percentage_v2
-      ORDER BY date DESC
-      LIMIT 1
-      FORMAT JSONEachRow
-    `;
-
-    const database = c.env.CLICKHOUSE_DATABASE || "default";
-    const data = await executeClickHouseQuery(c.env, query, database);
-
-    if (!Array.isArray(data) || data.length === 0) {
+    const latest = (await readDailyTotals(c.env)).at(-1);
+    if (!latest) {
       return c.json({ error: "No data available" }, 404);
     }
-
-    const row = data[0] as any;
 
     c.header("Cache-Control", AI_PERCENTAGE_CACHE_CONTROL);
 
     return c.json({
-      ai_percentage: Number(row.ai_percentage) || 0,
-      total_lines_added: Number(row.total_lines_added) || 0,
-      human_lines_added: Number(row.human_lines_added) || 0,
-      ai_lines_added: Number(row.ai_lines_added) || 0,
+      ai_percentage: aiPercentage(latest),
+      total_lines_added: latest.total_lines_added,
+      human_lines_added: latest.human_lines_added,
+      ai_lines_added: latest.ai_lines_added,
     });
   } catch (error) {
     console.error("Error fetching current AI percentage:", error);
@@ -132,50 +162,18 @@ aiPercentageRouter.get("/current", aiPercentageCache, async (c) => {
  * }
  */
 aiPercentageRouter.get("/history", aiPercentageCache, async (c) => {
-  if (!getClickHouseConfig(c.env)) {
-    return c.json({ error: "ClickHouse not configured" }, 500);
-  }
-
   const days = parseHistoryDays(c.req.query("days"));
-  const dateCondition = getDateCondition(days);
+  const from = new Date(Date.now() - days * 86_400_000)
+    .toISOString()
+    .slice(0, 10);
 
   try {
-    const query = `
-      SELECT
-        date,
-        ai_percentage,
-        total_lines_added,
-        human_lines_added,
-        ai_lines_added,
-        total_commits,
-        human_commits,
-        ai_commits
-      FROM monorepo_ai_code_percentage_v2
-      ${dateCondition}
-      ORDER BY date ASC
-      FORMAT JSONEachRow
-    `;
-
-    const database = c.env.CLICKHOUSE_DATABASE || "default";
-    const data = await executeClickHouseQuery(c.env, query, database);
-
-    if (!Array.isArray(data)) {
-      return c.json({ data: [] });
-    }
+    const totals = await readDailyTotals(c.env, from);
 
     c.header("Cache-Control", AI_PERCENTAGE_CACHE_CONTROL);
 
     return c.json({
-      data: data.map((row: any) => ({
-        date: String(row.date),
-        ai_percentage: Number(row.ai_percentage) || 0,
-        total_lines_added: Number(row.total_lines_added) || 0,
-        human_lines_added: Number(row.human_lines_added) || 0,
-        ai_lines_added: Number(row.ai_lines_added) || 0,
-        total_commits: Number(row.total_commits) || 0,
-        human_commits: Number(row.human_commits) || 0,
-        ai_commits: Number(row.ai_commits) || 0,
-      })),
+      data: totals.map((day) => ({ ...day, ai_percentage: aiPercentage(day) })),
     });
   } catch (error) {
     console.error("Error fetching AI percentage history:", error);
@@ -194,28 +192,10 @@ aiPercentageRouter.get("/history", aiPercentageCache, async (c) => {
  * }
  */
 aiPercentageRouter.get("/available", aiPercentageCache, async (c) => {
-  if (!getClickHouseConfig(c.env)) {
-    return c.json({ available: false });
-  }
-
   try {
-    const query = `
-      SELECT count() as count
-      FROM monorepo_ai_code_percentage_v2
-      LIMIT 1
-      FORMAT JSONEachRow
-    `;
-
-    const database = c.env.CLICKHOUSE_DATABASE || "default";
-    const data = await executeClickHouseQuery(c.env, query, database);
-
-    if (!Array.isArray(data) || data.length === 0) {
-      return c.json({ available: false });
-    }
-
-    const count = Number((data[0] as any).count) || 0;
+    const totals = await readDailyTotals(c.env);
     c.header("Cache-Control", AI_PERCENTAGE_CACHE_CONTROL);
-    return c.json({ available: count > 0 });
+    return c.json({ available: totals.length > 0 });
   } catch (error) {
     console.error("Error checking AI percentage availability:", error);
     // Failure, not a genuine "no data": must not be cached past the outage.

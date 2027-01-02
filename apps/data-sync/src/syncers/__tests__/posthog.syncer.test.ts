@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import type { ClickHouseClient } from "@clickhouse/client";
 import { PostHogSyncer } from "../posthog.syncer";
+import { createMockDataSink, type MockDataSink } from "./test-fixtures";
 
 interface PageviewEvent {
   uuid: string;
@@ -28,7 +28,7 @@ function pageview(
 }
 
 function transform(events: PageviewEvent[]) {
-  const syncer = new PostHogSyncer(mockClient);
+  const syncer = new PostHogSyncer(mockSink);
   return (
     syncer as unknown as {
       transform: (data: Array<{ results: PageviewEvent[] }>) => Promise<
@@ -44,15 +44,11 @@ function transform(events: PageviewEvent[]) {
   ).transform([{ results: events }]);
 }
 
-let mockClient: ClickHouseClient;
+let mockSink: MockDataSink;
 
 describe("PostHogSyncer", () => {
   beforeEach(() => {
-    mockClient = {
-      insert: vi.fn(() => Promise.resolve()),
-      query: vi.fn(() => Promise.resolve()),
-      close: vi.fn(() => Promise.resolve()),
-    } as unknown as ClickHouseClient;
+    mockSink = createMockDataSink();
 
     vi.stubEnv("POSTHOG_API_KEY", "phc_test");
     vi.stubEnv("POSTHOG_PROJECT_ID", "1234");
@@ -97,9 +93,6 @@ describe("PostHogSyncer", () => {
     ]);
   });
 
-  // The `sessions` column migration 20260930 adds to monorepo_posthog: it was
-  // in every record the syncer emitted and in no table definition, so the
-  // value was dropped on insert.
   test("emits sessions, falling back to distinct_id without a session id", async () => {
     const records = await transform([
       pageview("https://blog.duyet.net/post", "visitor-1", { sessionId: "s1" }),

@@ -1,14 +1,20 @@
 # Category redirects
 /category /categories 301
-/category/ /categories/ 301
+/category/ /categories 301
 /category/data-engineer /category/data-engineering 301
 /category/bigdata /category/data 301
 
 # Post slug renames
-/2026/01/ai /2026/01/coding-agent/ 301
+/2026/01/ai /2026/01/coding-agent 301
 /2026/05/building-ai-agents-cloudflare /2026/05/cloudflare-is-all-you-need 301
-/2026/05/building-ai-agents-cloudflare/ /2026/05/cloudflare-is-all-you-need/ 301
-/2026/01/ai/ /2026/01/coding-agent/ 301
+/2026/05/building-ai-agents-cloudflare/ /2026/05/cloudflare-is-all-you-need 301
+/2026/01/ai/ /2026/01/coding-agent 301
 
 # Redirect .html to clean URLs
-/:year/:month/:slug.html /:year/:month/:slug/ 301
+/:year/:month/:slug.html /:year/:month/:slug 301
+
+# Dead links inside old posts
+/2015/03/bigdata-cai-at-apache-spark-tren-ubuntu /2015/03/bigdata-cai-dat-apache-spark-tren-ubuntu 301
+/2016/09/chay-apache-spark-voi-jupiter-notebook /2016/09/chay-apache-spark-voi-jupyter-notebook 301
+/2015/12/spark-on-docker /2015/12/apache-spark-on-docker 301
+/insights https://insights.duyet.net 302

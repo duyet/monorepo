@@ -1,14 +1,13 @@
 /**
  * WakaTime Hybrid Fetch
  *
- * Combines historical data from ClickHouse with fresh data from WakaTime API.
+ * Combines historical data from the data store with fresh data from WakaTime API.
  * This reduces API calls and improves performance for larger date ranges.
  */
 
 import { getWakaTimeRangeForElapsedDays, wakatimeConfig } from "@duyet/config";
-import { getClickHouseActivity, hasActivityData } from "./clickhouse";
+import { getStoredActivity } from "./history";
 import { WAKA_TIME_HYBRID_STYLE, wakaTimeJson } from "./transport";
-import { toHours } from "./units";
 import {
   DEFAULT_HYBRID_CONFIG,
   type HybridFetchConfig,
@@ -17,6 +16,7 @@ import {
   type WakaTimeActivityForChart,
   type WakaTimeDailyActivity,
 } from "./types";
+import { toHours } from "./units";
 
 /** One row of the `/insights/days` payload. */
 interface DayRow {
@@ -49,7 +49,7 @@ function formatDate(date: Date): string {
  * nothing a 500 already cost.
  *
  * @param days - Size of the *fresh tail*, i.e. `HybridFetchConfig.freshDataDays`
- *   — not the reader's selected period. Everything older comes from ClickHouse,
+ *   — not the reader's selected period. Everything older comes from the data store,
  *   so this window is deliberately bounded rather than following the selector,
  *   and it uses the elapsed-day mapping so the range always covers the tail.
  */
@@ -90,7 +90,7 @@ async function fetchFreshActivityFromAPI(
 }
 
 /**
- * Merge historical ClickHouse data with fresh API data
+ * Merge historical stored data with fresh API data
  * Fresh data takes precedence for overlapping dates
  */
 function mergeActivityData(
@@ -135,7 +135,7 @@ function toChartFormat(
  *
  * Strategy:
  * - Fetch last N days from WakaTime API (fresh data)
- * - Fetch older data from ClickHouse (historical data)
+ * - Fetch older data from the data store (historical data)
  * - Merge with fresh data taking precedence
  *
  * @param days - Total number of days to fetch
@@ -160,31 +160,14 @@ export async function getHybridDailyActivity(
     });
   }
 
-  // Check if ClickHouse has data
-  const hasData = await hasActivityData();
+  const historicalDays = Math.max(0, numDays - cfg.freshDataDays);
 
-  let historical: WakaTimeDailyActivity[] = [];
-  let fresh: WakaTimeDailyActivity[] = [];
-
-  // Fetch in parallel when we have ClickHouse data
-  if (hasData) {
-    const historicalDays = Math.max(0, numDays - cfg.freshDataDays);
-
-    [historical, fresh] = await Promise.all([
-      historicalDays > 0
-        ? getClickHouseActivity(historicalDays, cutoffDate)
-        : Promise.resolve([]),
-      fetchFreshActivityFromAPI(cfg.freshDataDays),
-    ]);
-  } else {
-    // No ClickHouse data - fetch all from API
-    if (cfg.logLevel !== "none") {
-      console.log("[WakaTime Hybrid] No ClickHouse data, using API only");
-    }
-    fresh = await fetchFreshActivityFromAPI(
-      Math.min(numDays, cfg.freshDataDays)
-    );
-  }
+  const [historical, fresh] = await Promise.all([
+    historicalDays > 0
+      ? getStoredActivity(historicalDays, cutoffDate)
+      : Promise.resolve([]),
+    fetchFreshActivityFromAPI(cfg.freshDataDays),
+  ]);
 
   // Merge data
   const merged = mergeActivityData(historical, fresh);
@@ -197,7 +180,7 @@ export async function getHybridDailyActivity(
     data: limited,
     source: {
       api_count: fresh.length,
-      clickhouse_count: historical.length,
+      stored_count: historical.length,
       total_count: limited.length,
     },
     freshness: {
@@ -209,7 +192,7 @@ export async function getHybridDailyActivity(
 
   if (cfg.logLevel !== "none") {
     console.log("[WakaTime Hybrid] Fetch complete:", {
-      fromClickHouse: result.source.clickhouse_count,
+      fromStore: result.source.stored_count,
       fromAPI: result.source.api_count,
       total: result.source.total_count,
     });

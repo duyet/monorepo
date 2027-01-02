@@ -1,11 +1,11 @@
-import type { ClickHouseClient } from "@clickhouse/client";
 import {
   getWakaTimeRangeForElapsedDays,
   wakatimeConfig,
 } from "@duyet/config/api";
 import { BaseSyncer } from "../lib/base";
 import type { SyncOptions } from "../lib/base/types";
-import { daysBefore, daysBetween, isoDateOf } from "../lib/clickhouse/format";
+import type { DataSink } from "../lib/data-sink";
+import { daysBefore, daysBetween, isoDateOf } from "../lib/format";
 import {
   fetchWakaTimeJson,
   WAKA_TIME_ACTIVITY_STYLE,
@@ -19,7 +19,7 @@ import {
  * This complements the WakaTimeSyncer which syncs aggregate stats.
  *
  * Data is stored in monorepo_wakatime_activity table for hybrid fetch:
- * - Historical data (>7 days) is read from ClickHouse
+ * - Historical data (>7 days) is read from the data store
  * - Recent data (last 7 days) is fetched from API
  */
 
@@ -64,13 +64,19 @@ export class WakaTimeActivitySyncer extends BaseSyncer<
 > {
   private apiKey: string | undefined;
 
-  constructor(client: ClickHouseClient) {
-    super(client, "wakatime-activity");
+  constructor(sink: DataSink) {
+    super(sink, "wakatime-activity");
     this.apiKey = process.env.WAKATIME_API_KEY;
   }
 
-  protected getTableName(): string {
-    return "monorepo_wakatime_activity";
+  protected override readonly retentionDays = 1095;
+
+  protected getDataset(): string {
+    return "wakatime-activity";
+  }
+
+  protected getKey(record: WakaTimeActivityRecord): string {
+    return record.date;
   }
 
   /**
@@ -89,7 +95,9 @@ export class WakaTimeActivitySyncer extends BaseSyncer<
 
     // Elapsed-day mapping, not the reader-facing selector mapping: the input is
     // an arbitrary backfill window, so the range has to round *up* to cover it.
-    const range = getWakaTimeRangeForElapsedDays(daysBetween(startDate, endDate));
+    const range = getWakaTimeRangeForElapsedDays(
+      daysBetween(startDate, endDate)
+    );
     this.logger.info(`Fetching WakaTime activity for range: ${range}`);
 
     const url = wakaTimeApiUrl(

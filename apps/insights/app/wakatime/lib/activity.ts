@@ -1,10 +1,10 @@
 import { getWakaTimeRange, wakatimeConfig } from "@duyet/config";
 import {
+  WAKA_TIME_STATS_STYLE,
   type WakaTimeErrorStyle,
   wakaTimeApiKey,
   wakaTimeFetch,
   wakaTimeJson,
-  WAKA_TIME_STATS_STYLE,
 } from "./transport";
 import { toHours } from "./units";
 
@@ -143,7 +143,8 @@ async function getActivityFromDurations(
 
           // If we have activity data, allocate duration based on ratio
           if (totalActivity > 0) {
-            const humanRatio = (humanAdditions + humanDeletions) / totalActivity;
+            const humanRatio =
+              (humanAdditions + humanDeletions) / totalActivity;
             const aiRatio = (aiAdditions + aiDeletions) / totalActivity;
 
             dayHumanSeconds += duration.duration * humanRatio;
@@ -194,7 +195,7 @@ async function getActivityFromInsights(
   days: number | "all"
 ): Promise<Array<{ date: string; "Total Hours": number }>> {
   // The same mapping the stats path uses, deliberately: the reader picked one
-  // option in the period switcher, so `/stats/` and `/insights/days?range=` must
+  // option in the period switcher, so `/stats/` and `/insights/days/{range}` must
   // describe the same window. This used to be a second ladder that sent
   // `all_time` here while `/stats/` received `last_year` for the same selection.
   const range = getWakaTimeRange(days);
@@ -249,7 +250,7 @@ export async function getWakaTimeActivityWithAI(
 ): Promise<ActivityWithAI | ActivityTotalOnly> {
   const numDays = typeof days === "number" ? days : 9999;
 
-  // Try hybrid fetch first (ClickHouse + API)
+  // Try hybrid fetch first (stored history + API)
   try {
     const { getHybridActivityForChart } = await import("./hybrid-fetch");
     const hybridData = await getHybridActivityForChart(days);
@@ -308,4 +309,3 @@ export interface InsightsResponse {
     is_up_to_date?: boolean;
   };
 }
-

@@ -44,7 +44,7 @@ function Categories() {
             <Link
               key={name}
               {...block({ span: i < 3 ? 6 : 3, className: "gap-0 p-0 sm:p-0" })}
-              to="/category/$category/"
+              to="/category/$category"
               params={{ category: getSlug(name) }}
             >
               <ArtCanvas

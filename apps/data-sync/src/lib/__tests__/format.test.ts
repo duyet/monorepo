@@ -1,36 +1,12 @@
 import { describe, expect, test } from "vitest";
-import {
-  clickHouseDateTime,
-  clickHouseNow,
-  daysBefore,
-  daysBetween,
-  isoDate,
-  isoDateOf,
-} from "../clickhouse/format";
+import { daysBefore, daysBetween, isoDate, isoDateOf } from "../format";
 
 /**
  * These helpers replaced inline expressions spread across the syncers. Each
  * test pins the helper to the exact expression it replaced so a future edit
- * cannot silently change a value written to ClickHouse.
+ * cannot silently change a stored value.
  */
-describe("clickhouse/format", () => {
-  test("clickHouseDateTime matches the inline slice(0, 19).replace('T', ' ')", () => {
-    const iso = "2026-05-25T20:30:45.123Z";
-    expect(clickHouseDateTime(iso)).toBe(iso.slice(0, 19).replace("T", " "));
-    expect(clickHouseDateTime(iso)).toBe("2026-05-25 20:30:45");
-  });
-
-  test("clickHouseDateTime truncates sub-second precision for DateTime64(3)", () => {
-    expect(clickHouseDateTime("2025-11-30T17:07:21.999Z")).toBe(
-      "2025-11-30 17:07:21"
-    );
-  });
-
-  test("clickHouseNow matches new Date().toISOString().slice(0, 19).replace('T', ' ')", () => {
-    const expected = new Date().toISOString().slice(0, 19).replace("T", " ");
-    expect(clickHouseNow()).toBe(expected);
-  });
-
+describe("format", () => {
   test("isoDate matches the inline split('T')[0]", () => {
     const iso = "2026-05-25T20:30:45Z";
     expect(isoDate(iso)).toBe(iso.split("T")[0]);

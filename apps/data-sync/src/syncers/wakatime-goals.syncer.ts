@@ -1,7 +1,6 @@
-import type { ClickHouseClient } from "@clickhouse/client";
 import { BaseSyncer } from "../lib/base";
 import type { SyncOptions } from "../lib/base/types";
-import { clickHouseDateTime, clickHouseNow } from "../lib/clickhouse/format";
+import type { DataSink } from "../lib/data-sink";
 import { fetchWakaTimeJson, wakaTimeApiUrl } from "../lib/wakatime";
 
 interface WakaTimeGoal {
@@ -31,19 +30,23 @@ interface WakaTimeGoalRecord {
   average_status: string;
   range_text: string;
   snoozed: number;
-  modified_at: string;
+  modified_at: string | null;
 }
 
 export class WakaTimeGoalsSyncer extends BaseSyncer<
   WakaTimeGoal,
   WakaTimeGoalRecord
 > {
-  constructor(client: ClickHouseClient) {
-    super(client, "wakatime-goals");
+  constructor(sink: DataSink) {
+    super(sink, "wakatime-goals");
   }
 
-  protected getTableName(): string {
-    return "monorepo_wakatime_goals";
+  protected getDataset(): string {
+    return "wakatime-goals";
+  }
+
+  protected getKey(record: WakaTimeGoalRecord): string {
+    return record.goal_id;
   }
 
   protected async fetchFromApi(_options: SyncOptions): Promise<WakaTimeGoal[]> {
@@ -88,9 +91,7 @@ export class WakaTimeGoalsSyncer extends BaseSyncer<
       average_status: goal.average_status ?? "",
       range_text: goal.range_text ?? "",
       snoozed: goal.snoozed ? 1 : 0,
-      modified_at: goal.modified_at
-        ? clickHouseDateTime(goal.modified_at)
-        : clickHouseNow(),
+      modified_at: goal.modified_at || null,
     }));
   }
 }

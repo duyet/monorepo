@@ -66,6 +66,7 @@ const ALL_VARS = [
 
   // ===== API APP =====
   { name: "OPENROUTER_API_KEY", public: false, sensitive: true },
+  { name: "DATA_SYNC_TOKEN", public: false, sensitive: true },
 ];
 
 const ISSUES = ALL_VARS.filter((v) => v.public && v.sensitive);

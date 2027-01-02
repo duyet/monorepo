@@ -49,7 +49,7 @@ function Featured(): ReactElement {
               everything
             </Link>{" "}
             or{" "}
-            <Link to="/tags/" className={tw.ulink}>
+            <Link to="/tags" className={tw.ulink}>
               by topic
             </Link>
             .

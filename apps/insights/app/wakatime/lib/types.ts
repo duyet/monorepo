@@ -2,11 +2,11 @@
  * WakaTime Hybrid Storage Types
  *
  * TypeScript interfaces for the hybrid WakaTime data storage system
- * that combines ClickHouse historical data with fresh API data.
+ * that combines stored historical data with fresh API data.
  */
 
 /**
- * Daily activity record stored in ClickHouse (monorepo_wakatime_activity)
+ * Daily activity record stored by apps/data-sync
  */
 export interface WakaTimeDailyActivity {
   date: string;
@@ -38,8 +38,7 @@ export interface WakaTimeActivityTotalOnly {
  * Union type for activity data formats
  */
 export type WakaTimeActivityData =
-  | WakaTimeActivityForChart
-  | WakaTimeActivityTotalOnly;
+  WakaTimeActivityForChart | WakaTimeActivityTotalOnly;
 
 /**
  * Result from hybrid fetch operation with source metadata
@@ -48,7 +47,7 @@ export interface HybridFetchResult<T> {
   data: T[];
   source: {
     api_count: number;
-    clickhouse_count: number;
+    stored_count: number;
     total_count: number;
   };
   freshness: {
@@ -64,7 +63,7 @@ export interface HybridFetchResult<T> {
 export interface HybridFetchConfig {
   /** Number of days to fetch from API (fresh data) */
   freshDataDays: number;
-  /** Whether to fall back to API-only if ClickHouse fails */
+  /** Whether to fall back to API-only if the data store fails */
   fallbackToApiOnly: boolean;
   /** Log level for debugging */
   logLevel: "none" | "info" | "debug";
@@ -78,17 +77,3 @@ export const DEFAULT_HYBRID_CONFIG: HybridFetchConfig = {
   fallbackToApiOnly: true,
   logLevel: "none",
 };
-
-/**
- * ClickHouse record format (raw from query)
- */
-export interface ClickHouseActivityRecord {
-  date: string;
-  total_seconds: string | number;
-  human_seconds: string | number;
-  ai_seconds: string | number;
-  has_ai_breakdown: number;
-  source?: string;
-  sync_version?: number;
-  synced_at?: string;
-}

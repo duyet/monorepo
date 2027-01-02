@@ -1,20 +1,19 @@
 /**
- * Post-build: creates short-form tag alias pages.
+ * Post-build: redirects short-form tag URLs to the full tag page.
  *
- * For compound slugs like "apache-airflow", creates an alias at "airflow"
- * by copying the prerendered HTML and replacing the tag name.
+ * For compound slugs like "apache-airflow", `/tag/airflow` answers with a 301
+ * to `/tag/apache-airflow`, so the list exists at one URL only.
  */
 import {
+  appendFileSync,
   existsSync,
-  mkdirSync,
   readdirSync,
   readFileSync,
-  writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
-import { slugToDisplay } from "../lib/slug-display";
 
-const DIST_TAG_DIR = join(import.meta.dirname!, "..", "dist", "client", "tag");
+const DIST_DIR = join(import.meta.dirname!, "..", "dist", "client");
+const DIST_TAG_DIR = join(DIST_DIR, "tag");
 const PUBLIC_DATA = join(import.meta.dirname!, "..", "public", "posts-data.json");
 
 if (!existsSync(DIST_TAG_DIR)) {
@@ -25,38 +24,32 @@ if (!existsSync(DIST_TAG_DIR)) {
 const posts = JSON.parse(readFileSync(PUBLIC_DATA, "utf-8")) as Array<{
   tags_slug?: string[];
 }>;
-const existingDirs = new Set(readdirSync(DIST_TAG_DIR));
+const existingTags = new Set(
+  readdirSync(DIST_TAG_DIR).map((file) => file.replace(/\.html$/, ""))
+);
 
 // Build alias map: lastSegment → fullSlug (only if alias doesn't already exist)
 const aliases = new Map<string, string>();
 for (const post of posts) {
   for (const slug of post.tags_slug ?? []) {
     const last = slug.split("-").pop()!;
-    if (last !== slug && !existingDirs.has(last) && !aliases.has(last)) {
+    if (
+      last !== slug &&
+      existingTags.has(slug) &&
+      !existingTags.has(last) &&
+      !aliases.has(last)
+    ) {
       aliases.set(last, slug);
     }
   }
 }
 
-let created = 0;
-for (const [shortSlug, fullSlug] of aliases) {
-  const sourceFile = join(DIST_TAG_DIR, fullSlug, "index.html");
-  if (!existsSync(sourceFile)) continue;
+const rules = [...aliases].map(
+  ([short, full]) => encodeURI(`/tag/${short} /tag/${full} 301`).replaceAll("%20", " ")
+);
+appendFileSync(
+  join(DIST_DIR, "_redirects"),
+  `\n# Short tag aliases\n${rules.join("\n")}\n`
+);
 
-  mkdirSync(join(DIST_TAG_DIR, shortSlug), { recursive: true });
-
-  let html = readFileSync(sourceFile, "utf-8");
-
-  // Both names come from the same function the `/tag/$tag` page titles itself
-  // with, so the substituted heading always matches the alias URL.
-  const fullName = slugToDisplay(fullSlug);
-  const shortName = slugToDisplay(shortSlug);
-
-  html = html.replaceAll(fullName, shortName);
-  html = html.replaceAll(`/${fullSlug}`, `/${shortSlug}`);
-
-  writeFileSync(join(DIST_TAG_DIR, shortSlug, "index.html"), html, "utf-8");
-  created++;
-}
-
-console.log(`  ✓ tag aliases (${created})`);
+console.log(`  ✓ tag aliases (${rules.length})`);

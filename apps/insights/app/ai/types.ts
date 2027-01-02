@@ -84,7 +84,7 @@ export interface ModelChartData extends ChartDataPoint {
   percent: number;
 }
 // `ClickHouseConfig` and `QueryResult` used to live here and are now defined
-// once in `@duyet/config/clickhouse`, which both insights and data-sync bind to.
+// once in `@duyet/config/clickhouse`.
 // Re-exported so existing `@/app/ai/types` importers keep resolving.
 export type {
   ClickHouseConfig,

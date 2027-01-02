@@ -28,6 +28,7 @@ export const Route = createFileRoute("/d/")({
         imageAlt: `${DAILY_TITLE} | Knowledge Base`,
       }),
     ],
+    links: [{ rel: "canonical", href: siteUrl("/d") }],
   }),
   component: DailyIndexPage,
 });

@@ -44,6 +44,7 @@ export const Route = createFileRoute("/d/$date")({
           imageAlt: title,
         }),
       ],
+      links: [{ rel: "canonical", href: siteUrl(`/d/${params.date}`) }],
     };
   },
   component: DailyNotePage,

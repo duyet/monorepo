@@ -1,15 +1,19 @@
-import type { ClickHouseClient } from "@clickhouse/client";
-import { clickHouseDateTime } from "../clickhouse/format";
+import type { DataRow, DataSink } from "../data-sink";
+import { daysBefore, isoDateOf } from "../format";
 import { createLogger } from "../logger";
 import type { SyncError, SyncOptions, SyncResult } from "./types";
 
+const ROWS_PER_REQUEST = 500;
+
 export abstract class BaseSyncer<TApiResponse, TRecord> {
   protected readonly sourceName: string;
-  protected client: ClickHouseClient;
+  protected sink: DataSink;
+  /** Rows older than this are deleted on write. Keys must start with the date. */
+  protected readonly retentionDays?: number;
   protected readonly logger: ReturnType<typeof createLogger>;
 
-  constructor(client: ClickHouseClient, sourceName: string) {
-    this.client = client;
+  constructor(sink: DataSink, sourceName: string) {
+    this.sink = sink;
     this.sourceName = sourceName;
     this.logger = createLogger(sourceName);
   }
@@ -108,56 +112,47 @@ export abstract class BaseSyncer<TApiResponse, TRecord> {
   ): Promise<TApiResponse[]>;
 
   /**
-   * Transform API response to ClickHouse records - implemented by subclass
+   * Transform API response to records - implemented by subclass
    */
   protected abstract transform(data: TApiResponse[]): Promise<TRecord[]>;
 
   /**
-   * Get the target table name
+   * Get the target dataset name
    */
-  protected abstract getTableName(): string;
+  protected abstract getDataset(): string;
 
   /**
-   * Insert records with sync metadata
+   * Unique key of a record inside the dataset
+   */
+  protected abstract getKey(record: TRecord): string;
+
+  /**
+   * Upsert records, then drop what fell out of retention
    */
   protected async insert(records: TRecord[]): Promise<number> {
-    const tableName = this.getTableName();
-    const batchSize = 1000;
-    let totalInserted = 0;
-
-    // Add sync metadata to all records
-    // Use ClickHouse-compatible DateTime format: YYYY-MM-DD HH:MM:SS.
-    // Derived from the same `now` as sync_version so the two can never straddle
-    // a second boundary.
-    const now = new Date();
-    const currentTimestamp = clickHouseDateTime(now.toISOString());
-    // sync_version as simple incrementing value (seconds since epoch fits in UInt32 until 2106)
-    const syncVersion = Math.floor(now.getTime() / 1000);
-    const recordsWithMetadata = records.map((record) => ({
-      ...record,
-      sync_version: syncVersion,
-      is_deleted: 0,
-      synced_at: currentTimestamp,
+    const rows: DataRow[] = records.map((record) => ({
+      data: record as Record<string, unknown>,
+      key: this.getKey(record),
     }));
+    const cutoff = this.retentionDays
+      ? isoDateOf(daysBefore(new Date(), this.retentionDays))
+      : undefined;
+    let written = 0;
+    let pruned = 0;
 
-    // Batch insert
-    for (let i = 0; i < recordsWithMetadata.length; i += batchSize) {
-      const batch = recordsWithMetadata.slice(i, i + batchSize);
-
-      this.logger.debug(`Inserting batch ${i / batchSize + 1}`, {
-        batchSize: batch.length,
-      });
-
-      await this.client.insert({
-        table: tableName,
-        values: batch,
-        format: "JSONEachRow",
-      });
-
-      totalInserted += batch.length;
+    for (let i = 0; i < rows.length; i += ROWS_PER_REQUEST) {
+      const isLast = i + ROWS_PER_REQUEST >= rows.length;
+      const result = await this.sink.write(
+        this.getDataset(),
+        rows.slice(i, i + ROWS_PER_REQUEST),
+        isLast ? cutoff : undefined
+      );
+      written += result.written;
+      pruned += result.pruned;
     }
 
-    return totalInserted;
+    this.logger.info("Stored records", { pruned, written });
+    return records.length;
   }
 
   /**
@@ -204,7 +199,9 @@ export abstract class BaseSyncer<TApiResponse, TRecord> {
       /ETIMEDOUT/i,
       /ENOTFOUND/i,
       /429/,
+      /502/,
       /503/,
+      /504/,
       /rate limit/i,
       /temporarily unavailable/i,
     ];

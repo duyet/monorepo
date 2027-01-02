@@ -9,25 +9,22 @@ import {
 import { urls } from "../../app/config/urls";
 import UrlsList from "../components/UrlsList";
 import { tw } from "../lib/tw";
-import {
-  SITE_DESCRIPTION,
-  SITE_OG_IMAGE,
-  SITE_OG_IMAGE_ALT,
-  SITE_TITLE,
-  SITE_URL,
-} from "../lib/og";
+import { SITE_OG_IMAGE, SITE_OG_IMAGE_ALT, SITE_URL } from "../lib/og";
+
+const LS_TITLE = "Short links – duyet.net";
+const LS_DESCRIPTION =
+  "Every short link on duyet.net: social profiles, projects, tools and apps by Duyet Le.";
 
 export const Route = createFileRoute("/ls")({
   component: ListPage,
   head: () => ({
-    // /ls sets no title or description of its own, so both are inherited from
-    // the root route. Repeating them here lets this page carry its own
-    // `og:url` without changing what it renders.
     meta: [
+      { title: LS_TITLE },
+      { name: "description", content: LS_DESCRIPTION },
       ...ogMeta({
         url: `${SITE_URL}/ls`,
-        title: SITE_TITLE,
-        description: SITE_DESCRIPTION,
+        title: LS_TITLE,
+        description: LS_DESCRIPTION,
         image: SITE_OG_IMAGE,
         imageAlt: SITE_OG_IMAGE_ALT,
       }),
