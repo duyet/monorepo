@@ -38,6 +38,8 @@
 # Raw markdown endpoints
 /*.md
   Content-Type: text/plain; charset=utf-8
+  # The HTML page is the one to index; agents still read the markdown.
+  X-Robots-Tag: noindex
   Cache-Control: public, max-age=300, must-revalidate
 
 /llms.txt

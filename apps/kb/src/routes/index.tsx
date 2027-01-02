@@ -24,6 +24,7 @@ export const Route = createFileRoute("/")({
         imageAlt: `${INDEX_TITLE} — duyet.net`,
       }),
     ],
+    links: [{ rel: "canonical", href: SITE_URL }],
   }),
   component: IndexPage,
 });

@@ -46,6 +46,7 @@ export const Route = createFileRoute("/search")({
         imageAlt: `${SEARCH_TITLE} | Knowledge Base`,
       }),
     ],
+    links: [{ rel: "canonical", href: siteUrl("/search") }],
   }),
   component: SearchPage,
 });

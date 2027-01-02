@@ -33,6 +33,7 @@ export const Route = createFileRoute("/c/")({
         imageAlt: `${CATEGORIES_TITLE} | Knowledge Base`,
       }),
     ],
+    links: [{ rel: "canonical", href: siteUrl("/c") }],
   }),
   component: CategoriesPage,
 });

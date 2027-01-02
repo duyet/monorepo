@@ -29,6 +29,7 @@ export const Route = createFileRoute("/dream")({
         imageAlt: `${DREAM_TITLE} — Knowledge Base`,
       }),
     ],
+    links: [{ rel: "canonical", href: siteUrl("/dream") }],
   }),
   component: DreamPage,
 });

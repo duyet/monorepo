@@ -26,6 +26,7 @@ export const Route = createFileRoute("/about")({
         imageAlt: `${ABOUT_TITLE} — Knowledge Base`,
       }),
     ],
+    links: [{ rel: "canonical", href: siteUrl("/about") }],
   }),
   component: AboutPage,
 });
