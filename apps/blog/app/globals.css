@@ -2,7 +2,10 @@
 @import "../styles/post-reader.css";
 @import "../styles/highlight.css";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* The blood design is dark in both themes, so `dark:` is on for its page too. */
+@custom-variant dark (
+  &:where(.dark, .dark *, html:has([data-design="blood"]) *)
+);
 
 @source "../src/**/*.{ts,tsx}";
 @source "../components/**/*.{ts,tsx}";
