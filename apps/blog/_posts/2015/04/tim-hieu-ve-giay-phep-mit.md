@@ -1,5 +1,5 @@
 ---
-title: Open Source - Tìm hiểu về giấy phép MIT
+title: Giấy phép MIT (MIT License) là gì?
 date: '2015-04-11'
 author: Duyet
 tags:
