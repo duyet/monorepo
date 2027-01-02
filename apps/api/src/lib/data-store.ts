@@ -58,7 +58,10 @@ export function upsertRows(
       `INSERT INTO records (dataset, key, data, updated_at) VALUES (?, ?, ?, ?)
        ON CONFLICT (dataset, key) DO UPDATE
        SET data = excluded.data, updated_at = excluded.updated_at
-       WHERE data IS NOT excluded.data`,
+       WHERE data IS NOT excluded.data
+         -- a measured AI split is never replaced by a later estimate
+         AND NOT (coalesce(json_extract(data, '$.has_ai_breakdown'), 0) = 1
+           AND coalesce(json_extract(excluded.data, '$.has_ai_breakdown'), 1) = 0)`,
       dataset,
       row.key,
       JSON.stringify(row.data),
@@ -77,20 +80,18 @@ export function upsertRows(
   return { pruned, written };
 }
 
-/** Rows of a dataset in key order, optionally from a key (or date) onwards. */
-export function readRows(
-  sql: SqlRunner,
-  dataset: string,
-  from = ""
-): Record<string, unknown>[] {
+/** Every row of a dataset, in key order. */
+export function readRows(sql: SqlRunner, dataset: string): DataRow[] {
   return sql
     .exec(
-      "SELECT data FROM records WHERE dataset = ? AND key >= ? ORDER BY key",
-      dataset,
-      from
+      "SELECT key, data FROM records WHERE dataset = ? ORDER BY key",
+      dataset
     )
     .toArray()
-    .map((row) => JSON.parse(String(row.data)) as Record<string, unknown>);
+    .map((row) => ({
+      data: JSON.parse(String(row.data)) as Record<string, unknown>,
+      key: String(row.key),
+    }));
 }
 
 export function datasetStats(sql: SqlRunner): DatasetStats[] {
@@ -116,6 +117,11 @@ export type StoreRequest =
 
 export class DataStore {
   private readonly state: DurableState;
+  /**
+   * Datasets read since the last write. The read routes are public, and this
+   * keeps repeated requests from spending the daily free rows-read quota.
+   */
+  private readonly cache = new Map<string, DataRow[]>();
 
   constructor(state: DurableState) {
     this.state = state;
@@ -127,6 +133,7 @@ export class DataStore {
     const { sql } = this.state.storage;
 
     if (body.op === "upsert") {
+      this.cache.delete(body.dataset);
       return Response.json(
         this.state.storage.transactionSync(() =>
           upsertRows(sql, body.dataset, body.rows, body.pruneBefore)
@@ -134,7 +141,12 @@ export class DataStore {
       );
     }
     if (body.op === "read") {
-      return Response.json(readRows(sql, body.dataset, body.from));
+      const rows = this.cache.get(body.dataset) ?? readRows(sql, body.dataset);
+      this.cache.set(body.dataset, rows);
+      const from = body.from ?? "";
+      return Response.json(
+        rows.filter((row) => row.key >= from).map((row) => row.data)
+      );
     }
     return Response.json(datasetStats(sql));
   }

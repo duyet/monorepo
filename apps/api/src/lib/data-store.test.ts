@@ -90,4 +90,28 @@ describe("data sync storage", () => {
       data: [{ ...counts, ai_percentage: 25 }],
     });
   });
+
+  it("keeps a measured AI split, and reads see later writes", async () => {
+    const env = createEnv();
+    const today = new Date().toISOString().slice(0, 10);
+    const row = (total_seconds: number, has_ai_breakdown: number) => ({
+      rows: [
+        { data: { date: today, has_ai_breakdown, total_seconds }, key: today },
+      ],
+    });
+    const read = async () =>
+      (
+        await app.request("/api/data/wakatime-activity?days=30", {}, env)
+      ).json();
+
+    await post(env, "wakatime-activity", row(1, 0));
+    await read();
+    await post(env, "wakatime-activity", row(2, 1));
+    const estimate = await post(env, "wakatime-activity", row(2, 0));
+
+    expect(await estimate.json()).toEqual({ pruned: 0, written: 0 });
+    expect(await read()).toEqual({
+      data: [{ date: today, has_ai_breakdown: 1, total_seconds: 2 }],
+    });
+  });
 });

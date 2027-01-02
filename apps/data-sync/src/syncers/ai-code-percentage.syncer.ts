@@ -304,7 +304,9 @@ export class AICodePercentageSyncer extends BaseSyncer<
 
       this.logger.info(`Found ${repos.length} repositories for ${owner}`);
     } catch (error) {
+      // A partial list would replace stored days with smaller totals.
       this.logger.error("Failed to fetch repositories", error);
+      throw error;
     }
 
     return repos;
@@ -339,7 +341,11 @@ export class AICodePercentageSyncer extends BaseSyncer<
       throw new Error(`GitHub API error: ${res.status} ${res.statusText}`);
     }
 
-    return res.json();
+    const body = (await res.json()) as { errors?: { message: string }[] };
+    if (body.errors?.length) {
+      throw new Error(`GitHub API error: ${body.errors[0].message}`);
+    }
+    return body;
   }
 
   private async fetchAllCommits(

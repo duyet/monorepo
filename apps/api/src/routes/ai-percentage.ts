@@ -29,6 +29,12 @@ const aiPercentageCache = edgeCache({
 const aiPercentageRouter = new Hono<{ Bindings: Env }>();
 const MAX_HISTORY_DAYS = 3650;
 
+// Public daily totals, read by ai-percentage.duyet.net from the browser.
+aiPercentageRouter.use("*", async (c, next) => {
+  await next();
+  c.res.headers.set("Access-Control-Allow-Origin", "*");
+});
+
 export function clampHistoryDays(rawDays: number): number {
   if (!Number.isFinite(rawDays) || rawDays <= 0) {
     return 365;

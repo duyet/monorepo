@@ -160,6 +160,22 @@ describe("AICodePercentageSyncer", () => {
     expect(bodies.join("\n")).toContain("2026-01-02T00:00:00Z");
   });
 
+  // A partial day would replace the stored total with a smaller one.
+  test("fails without writing when GitHub answers with an error", async () => {
+    vi.spyOn(global, "fetch").mockImplementation(async () =>
+      Response.json({ errors: [{ message: "rate limited" }] })
+    );
+    vi.spyOn(
+      AICodePercentageSyncer.prototype as unknown as { sleep: () => unknown },
+      "sleep"
+    ).mockResolvedValue(undefined);
+
+    const result = await new AICodePercentageSyncer(sink, OWNER).sync({});
+
+    expect(result.success).toBe(false);
+    expect(sink.write).not.toHaveBeenCalled();
+  });
+
   test("fails the sync without writing when no GitHub token is set", async () => {
     vi.stubEnv("GITHUB_TOKEN", undefined);
     vi.stubEnv("GH_TOKEN", undefined);
