@@ -56,7 +56,7 @@ function PostsByTag(): ReactElement {
     <div>
       <PageHero
         eyebrow={
-          <Link to="/tags/" className="text-inherit no-underline hover:text-[var(--rd-text)]">
+          <Link to="/tags" className="text-inherit no-underline hover:text-[var(--rd-text)]">
             Tag
           </Link>
         }

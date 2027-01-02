@@ -38,7 +38,7 @@ function Parts({ parts }: { parts: Post[] }) {
   const row = (part: Post, index: number) => (
     <Link
       key={part.slug}
-      to="/$year/$month/$slug/$child/"
+      to="/$year/$month/$slug/$child"
       params={childParams(part)}
       className={SUB_ROW}
     >
@@ -115,7 +115,7 @@ function PostList({
               <div className={`${tw.secHead} ${index === 0 ? "" : "mt-10"}`}>
                 <h2 className={tw.secTitle}>{year}</h2>
                 {first && allCategory ? (
-                  <Link to="/archives/" className={tw.link}>
+                  <Link to="/archives" className={tw.link}>
                     All {totalPosts} posts <span aria-hidden="true">→</span>
                   </Link>
                 ) : null}
@@ -125,7 +125,7 @@ function PostList({
               <FeaturedPost post={post} comments={commentCounts[post.slug]} />
             ) : (
               <Link
-                to="/$year/$month/$slug/"
+                to="/$year/$month/$slug"
                 params={postParams(post)}
                 className={`${tw.row} grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3.5 py-1.5`}
               >
@@ -155,12 +155,12 @@ function PostList({
       })}
 
       {allCategory ? (
-        <Link to="/archives/" className={`${tw.link} mt-6`}>
+        <Link to="/archives" className={`${tw.link} mt-6`}>
           All {totalPosts} posts <span aria-hidden="true">→</span>
         </Link>
       ) : (
         <Link
-          to="/category/$category/"
+          to="/category/$category"
           params={{ category: getSlug(activeCategory) }}
           className={`${tw.link} mt-6`}
         >

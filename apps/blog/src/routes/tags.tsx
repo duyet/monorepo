@@ -58,7 +58,7 @@ function Tags(): ReactElement {
                 <Link
                   key={tag}
                   {...block({ tone: toneAt(i), span })}
-                  to="/tag/$tag/"
+                  to="/tag/$tag"
                   params={{ tag: getSlug(tag) }}
                 >
                   <span className="flex items-start justify-between gap-4">
@@ -88,7 +88,7 @@ function Tags(): ReactElement {
             {rest.map(([tag, count]) => (
               <Link
                 key={tag}
-                to="/tag/$tag/"
+                to="/tag/$tag"
                 params={{ tag: getSlug(tag) }}
                 className="group inline-flex items-baseline gap-1 leading-[1.2] tracking-[-0.025em] text-[var(--rd-text)] no-underline focus-visible:outline-2 focus-visible:outline-[var(--rd-ring)] max-sm:py-1"
                 style={{

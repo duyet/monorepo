@@ -69,7 +69,7 @@ function HtmlSitemapPage(): ReactElement {
             {categories.map((category) => (
               <li key={category}>
                 <a
-                  href={`/category/${getSlug(category)}/`}
+                  href={`/category/${getSlug(category)}`}
                   className={linkClass}
                 >
                   {category}
@@ -98,27 +98,27 @@ function HtmlSitemapPage(): ReactElement {
               </a>
             </li>
             <li>
-              <a href="/archives/" className={linkClass}>
+              <a href="/archives" className={linkClass}>
                 Archives
               </a>
             </li>
             <li>
-              <a href="/featured/" className={linkClass}>
+              <a href="/featured" className={linkClass}>
                 Featured
               </a>
             </li>
             <li>
-              <a href="/categories/" className={linkClass}>
+              <a href="/categories" className={linkClass}>
                 Categories
               </a>
             </li>
             <li>
-              <a href="/tags/" className={linkClass}>
+              <a href="/tags" className={linkClass}>
                 Tags
               </a>
             </li>
             <li>
-              <a href="/series/" className={linkClass}>
+              <a href="/series" className={linkClass}>
                 Series
               </a>
             </li>

@@ -30,7 +30,7 @@ export function LanguageSwitch({
       </span>
     ) : child ? (
       <Link
-        to="/$year/$month/$slug/$child/"
+        to="/$year/$month/$slug/$child"
         params={{ year, month, slug, child }}
         hrefLang="vi"
         lang="vi"
@@ -40,7 +40,7 @@ export function LanguageSwitch({
       </Link>
     ) : (
       <Link
-        to="/$year/$month/$slug/"
+        to="/$year/$month/$slug"
         params={{ year, month, slug }}
         hrefLang="vi"
         lang="vi"
@@ -57,7 +57,7 @@ export function LanguageSwitch({
       </span>
     ) : child ? (
       <Link
-        to="/en/$year/$month/$slug/$child/"
+        to="/en/$year/$month/$slug/$child"
         params={{ year, month, slug, child }}
         hrefLang="en"
         lang="en"
@@ -67,7 +67,7 @@ export function LanguageSwitch({
       </Link>
     ) : (
       <Link
-        to="/en/$year/$month/$slug/"
+        to="/en/$year/$month/$slug"
         params={{ year, month, slug }}
         hrefLang="en"
         lang="en"

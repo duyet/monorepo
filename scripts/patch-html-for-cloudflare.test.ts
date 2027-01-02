@@ -1,4 +1,12 @@
-import { readFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -8,7 +16,12 @@ import {
   rewriteHydrationRetryHtml,
   SAME_URL_FIRST_RETRY_IMPORT,
 } from "../apps/home/functions/_middleware";
-import { patchHtml, preferStaticFirstPaint } from "./patch-html-for-cloudflare";
+import {
+  flattenIndexPages,
+  patchHtml,
+  preferStaticFirstPaint,
+  unservedSitemapUrls,
+} from "./patch-html-for-cloudflare";
 
 const LIVE_RETRY = `(function(){var K="cf_stale_chunk_reload",W=3e4;function shouldReload(m){if(!m)return!1;m=String(m);return/Failed to fetch dynamically imported module/i.test(m)}function boot(n){var s=document.querySelector('script[type="module"][src*="/assets/index-"]');if(!s||!s.src)return;import(s.src+(s.src.indexOf("?")>=0?"&":"?")+"cf_retry="+n).catch(function(e){if(shouldReload(e&&e.message))location.reload();else if(n<4)setTimeout(function(){boot(n+1)},250*n)})}window.addEventListener("load",function(){setTimeout(function(){if(window.__CF_ENTRY_RAN__)return;boot(1)},800)})})();`;
 
@@ -131,5 +144,44 @@ describe("preferStaticFirstPaint", () => {
       out.indexOf('rel="icon"'),
     );
     expect(out).toContain('import("/assets/main-abc.js")');
+  });
+});
+
+describe("flattenIndexPages", () => {
+  it("serves each page at the URL without a trailing slash", () => {
+    const dir = mkdtempSync(join(tmpdir(), "flat-"));
+    mkdirSync(join(dir, "notes", "ax"), { recursive: true });
+    writeFileSync(join(dir, "index.html"), "home");
+    writeFileSync(join(dir, "notes", "index.html"), "list");
+    writeFileSync(join(dir, "notes", "ax", "index.html"), "slash");
+    writeFileSync(join(dir, "notes", "ax.html"), "clean");
+
+    flattenIndexPages(dir);
+
+    expect(readFileSync(join(dir, "index.html"), "utf8")).toBe("home");
+    expect(readFileSync(join(dir, "notes.html"), "utf8")).toBe("list");
+    expect(readFileSync(join(dir, "notes", "ax.html"), "utf8")).toBe("clean");
+    expect(existsSync(join(dir, "notes", "index.html"))).toBe(false);
+    expect(existsSync(join(dir, "notes", "ax"))).toBe(false);
+    rmSync(dir, { recursive: true });
+  });
+});
+
+describe("unservedSitemapUrls", () => {
+  it("reports slash URLs and pages that were not built", () => {
+    const dir = mkdtempSync(join(tmpdir(), "sitemap-"));
+    const at = (path: string) => `<loc>https://duyet.net${path}</loc>`;
+    writeFileSync(join(dir, "index.html"), "home");
+    writeFileSync(join(dir, "about.html"), "about");
+    writeFileSync(
+      join(dir, "sitemap.xml"),
+      ["/", "/about", "/about/", "/gone"].map(at).join("")
+    );
+
+    expect(unservedSitemapUrls(dir)).toEqual([
+      "https://duyet.net/about/",
+      "https://duyet.net/gone",
+    ]);
+    rmSync(dir, { recursive: true });
   });
 });

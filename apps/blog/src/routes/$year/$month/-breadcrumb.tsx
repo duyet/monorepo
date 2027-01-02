@@ -23,7 +23,7 @@ export function ChildBreadcrumb({
       <nav className="mx-auto max-w-[68ch] flex items-center gap-1.5 text-[13px] font-mono text-[var(--rd-text-3)] flex-wrap">
         {hasValidParent ? (
           <Link
-            to="/$year/$month/$slug/"
+            to="/$year/$month/$slug"
             params={{ year, month, slug }}
             className="hover:text-[var(--rd-text)] transition-colors no-underline"
           >
@@ -104,7 +104,7 @@ function SiblingDropdown({
             return (
               <Link
                 key={s.child}
-                to="/$year/$month/$slug/$child/"
+                to="/$year/$month/$slug/$child"
                 params={{
                   year: s.year,
                   month: s.month,

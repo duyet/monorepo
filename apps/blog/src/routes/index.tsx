@@ -17,12 +17,12 @@ const BLOG_INTRO =
   "Notes on data engineering, distributed systems, Rust, and — lately — AI agents. I've been writing here since 2015; some posts are reference docs I keep coming back to, others are thinking out loud.";
 
 const BLOG_LINKS = [
-  { to: "/notes/", label: "Notes" },
-  { to: "/series/", label: "Series" },
-  { to: "/tags/", label: "Tags" },
-  { to: "/categories/", label: "Categories" },
-  { to: "/archives/", label: "Archives" },
-  { to: "/search/", label: "Search" },
+  { to: "/notes", label: "Notes" },
+  { to: "/series", label: "Series" },
+  { to: "/tags", label: "Tags" },
+  { to: "/categories", label: "Categories" },
+  { to: "/archives", label: "Archives" },
+  { to: "/search", label: "Search" },
 ] as const;
 
 // ---------------------------------------------------------------------------
@@ -183,14 +183,14 @@ function HomePage(): ReactElement {
           <section aria-label="Notes" className={tw.section}>
             <div className={tw.secHead}>
               <h2 className={tw.secTitle}>Notes</h2>
-              <Link to="/notes/" className={tw.link}>
+              <Link to="/notes" className={tw.link}>
                 All notes <span aria-hidden="true">→</span>
               </Link>
             </div>
             {shortforms.map((note) => (
               <Link
                 key={note.id}
-                to="/note/$id/"
+                to="/note/$id"
                 params={{ id: note.id }}
                 className={`${tw.row} grid-cols-[minmax(0,1fr)_auto]`}
               >

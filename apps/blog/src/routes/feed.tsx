@@ -39,7 +39,7 @@ function FeedPage() {
           return (
             <Link
               key={post.slug}
-              to="/$year/$month/$slug/"
+              to="/$year/$month/$slug"
               params={{ year, month, slug }}
               className="block py-5 transition-colors hover:bg-muted"
             >
@@ -65,7 +65,7 @@ function FeedPage() {
 
       <div className="mt-10 border-t border-border pt-5">
         <Link
-          to="/archives/"
+          to="/archives"
           className="text-sm font-medium text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground"
         >
           See more posts

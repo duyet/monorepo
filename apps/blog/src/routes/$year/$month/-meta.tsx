@@ -37,7 +37,7 @@ export default function Meta({ post, className }: ContentProps) {
         )}
 
         <Link
-          to="/category/$category/"
+          to="/category/$category"
           params={{ category: post.category_slug || getSlug(post.category) }}
           className="flex items-center gap-1.5 transition-colors hover:text-foreground"
         >
@@ -51,7 +51,7 @@ export default function Meta({ post, className }: ContentProps) {
             <div className="flex flex-wrap gap-1.5">
               {post.tags.slice(0, 5).map((tag) => (
                 <Link
-                  to="/tag/$tag/"
+                  to="/tag/$tag"
                   params={{ tag: getSlug(tag) }}
                   key={tag}
                   className="transition-colors hover:text-foreground"

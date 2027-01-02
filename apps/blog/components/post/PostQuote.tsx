@@ -74,7 +74,7 @@ export function PostQuote({
   return (
     <Link
       data-slot="post-quote"
-      to="/$year/$month/$slug/"
+      to="/$year/$month/$slug"
       params={postParams(post)}
       className={cn(
         CARD,
@@ -131,7 +131,7 @@ export function PostFollowUp({
   return (
     <Link
       data-slot="post-follow-up"
-      to="/$year/$month/$slug/"
+      to="/$year/$month/$slug"
       params={postParams(post)}
       className={cn(CARD, "sm:grid sm:grid-cols-[2fr_3fr]", className)}
     >

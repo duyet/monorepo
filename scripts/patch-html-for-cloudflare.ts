@@ -18,7 +18,16 @@
  * (operates on `<cwd>/dist/client`). See apps/kb cloudflare-rocket-loader note.
  */
 
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  rmdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 
 const distDir = join(process.cwd(), "dist", "client");
@@ -104,6 +113,41 @@ export function patchHtml(original: string): {
   return { html: updated, scriptTags: count, addedRetry };
 }
 
+/**
+ * Turn every `x/index.html` into `x.html`. Pages then serves `/x` with 200 and
+ * redirects `/x/` to it, the form canonicals and sitemaps use. Done on the
+ * output because prerender writes both shapes (static index routes are
+ * discovered as `/x/`). An existing `x.html` wins.
+ */
+export function flattenIndexPages(dir: string, isRoot = true) {
+  for (const entry of readdirSync(dir)) {
+    const path = join(dir, entry);
+    if (statSync(path).isDirectory()) flattenIndexPages(path, false);
+  }
+  const index = join(dir, "index.html");
+  if (isRoot || !existsSync(index)) return;
+  if (existsSync(`${dir}.html`)) rmSync(index);
+  else renameSync(index, `${dir}.html`);
+  if (readdirSync(dir).length === 0) rmdirSync(dir);
+}
+
+/**
+ * Sitemap URLs that the output would not answer with 200 as written: a
+ * trailing slash redirects, and a missing file is a 404.
+ */
+export function unservedSitemapUrls(dir: string): string[] {
+  const sitemap = join(dir, "sitemap.xml");
+  if (!existsSync(sitemap)) return [];
+  const locs = readFileSync(sitemap, "utf8").matchAll(/<loc>(.*?)<\/loc>/g);
+  return [...locs]
+    .map((match) => match[1])
+    .filter((url) => {
+      const path = decodeURI(new URL(url).pathname);
+      if (path === "/") return !existsSync(join(dir, "index.html"));
+      return path.endsWith("/") || !existsSync(join(dir, `${path}.html`));
+    });
+}
+
 function patchHtmlFiles(dir: string) {
   for (const entry of readdirSync(dir)) {
     const filePath = join(dir, entry);
@@ -130,6 +174,15 @@ if (
   launched.endsWith("patch-html-for-cloudflare.ts") ||
   launched.endsWith("patch-html-for-cloudflare.js")
 ) {
+  if (process.argv.includes("--flat-urls")) {
+    flattenIndexPages(distDir);
+    const unserved = unservedSitemapUrls(distDir);
+    if (unserved.length > 0) {
+      throw new Error(
+        `${unserved.length} sitemap URLs do not answer 200: ${unserved.slice(0, 10).join(" ")}`
+      );
+    }
+  }
   patchHtmlFiles(distDir);
   console.log(
     `Rocket Loader opt-out: tagged ${tags} <script> tags across ${files} HTML files; hydration retry on ${retries} files.`,

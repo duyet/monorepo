@@ -98,7 +98,7 @@ export function PostFooter({
               <div>
                 <p className={`${tw.secTitle} mb-2`}>
                   <Link
-                    to="/series/$slug/"
+                    to="/series/$slug"
                     params={{ slug: series.slug }}
                     className="text-inherit no-underline decoration-[var(--rd-text-4)] underline-offset-[3px] hover:underline"
                   >
@@ -118,7 +118,7 @@ export function PostFooter({
                       <li key={node.post.slug}>
                         <div className="flex items-center">
                           <Link
-                            to="/$year/$month/$slug/"
+                            to="/$year/$month/$slug"
                             params={postParams(node.post)}
                             className={cn(
                               "no-underline text-inherit -ml-1.5 flex items-center gap-2 px-1.5 py-1 transition-colors flex-1",
@@ -164,7 +164,7 @@ export function PostFooter({
                               return (
                                 <li key={child.slug} className="relative">
                                   <Link
-                                    to="/$year/$month/$slug/$child/"
+                                    to="/$year/$month/$slug/$child"
                                     params={childParams(child)}
                                     className={cn(
                                       "no-underline text-inherit -ml-1.5 flex items-center gap-2 px-1.5 py-0.5 transition-colors",
@@ -201,7 +201,7 @@ export function PostFooter({
                 return (
                   <Link
                     key={relPost.slug}
-                    to="/$year/$month/$slug/"
+                    to="/$year/$month/$slug"
                     params={{ year, month, slug }}
                     className="rd-row cursor-pointer no-underline text-inherit px-2"
                     style={{ gridTemplateColumns: "auto 1fr auto" }}

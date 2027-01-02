@@ -23,7 +23,7 @@ export function NoteBlock({
   return (
     <Link
       {...block({ tone: toneAt(index), span })}
-      to="/note/$id/"
+      to="/note/$id"
       params={{ id: note.id }}
     >
       <span className="flex items-start justify-between gap-4">
