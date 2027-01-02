@@ -3,7 +3,6 @@ title: I don't read code anymore
 date: 2026-09-26
 author: Duyet
 category: AI
-series: AI Harness Engineering
 tags:
   - AI
   - Agents

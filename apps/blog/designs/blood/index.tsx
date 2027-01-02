@@ -3,11 +3,13 @@ import {
   PostMeta,
 } from "@/src/routes/$year/$month/-post-meta";
 import "./style.css";
+import { useBloodVideos } from "./videos";
 
 const TITLE_FONT =
   "https://fonts.googleapis.com/css2?family=Anton&display=swap";
 
 export function Header({ post, lang, hasEnglish }: PostHeaderProps) {
+  useBloodVideos();
   return (
     <header className="blood-header">
       {/* `precedence` puts it in <head>. A plain link breaks hydration. */}

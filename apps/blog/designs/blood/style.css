@@ -225,63 +225,160 @@ html:has([data-design="blood"]) footer a:hover {
   color: var(--rd-text);
 }
 
-/* ----- Wall of projects ------------------------------------------- */
+/* ----- Top projects ----------------------------------------------- */
 
-.post-reader[data-design="blood"] .typeset .blood-wall {
+.post-reader[data-design="blood"] .typeset .blood-top {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 2rem 1.25rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.5rem 2.5rem;
   justify-self: center;
   width: var(--post-wide);
   margin: 1.5rem 0 2.5rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: blood-rank;
 }
 
-.post-reader[data-design="blood"] .typeset .blood-wall a:nth-child(n) {
-  display: block;
+.post-reader[data-design="blood"] .typeset .blood-top li {
   min-width: 0;
+  margin: 0;
   font-size: 0.8125rem;
-  line-height: 1.5;
-  text-decoration: none;
+  line-height: 1.6;
   color: var(--rd-text-3);
+  counter-increment: blood-rank;
 }
 
-.post-reader[data-design="blood"] .typeset .blood-wall a:focus-visible {
+.post-reader[data-design="blood"] .typeset .blood-video {
+  position: relative;
+  background: var(--rd-surface);
+}
+
+.post-reader[data-design="blood"] .typeset .blood-video a {
+  display: block;
+}
+
+.post-reader[data-design="blood"] .typeset .blood-video a:focus-visible {
   outline: 2px solid var(--blood);
   outline-offset: 4px;
 }
 
-/* Stills come in many shapes. Each one fills the same frame. */
-.post-reader[data-design="blood"] .typeset .blood-wall img {
+.post-reader[data-design="blood"] .typeset .blood-video img {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  margin: 0 0 0.7rem !important;
+  height: auto;
+  margin: 0 !important;
   border-radius: 0;
-  background: var(--rd-surface);
-  outline: 1px solid var(--rd-surface-2);
-  outline-offset: -1px;
+}
+
+/* A play mark, where X's player has its own. It blinks while the player loads. */
+.post-reader[data-design="blood"] .typeset .blood-video a::after {
+  content: "\25B6\FE0E";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 4.5rem;
+  background: var(--blood);
+  font-size: 1.5rem;
+  line-height: 4.5rem;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  color: #0b0b0b;
+}
+
+.post-reader[data-design="blood"] .typeset .blood-video a:hover::after {
+  background: var(--blood-link);
+}
+
+.post-reader[data-design="blood"] .typeset .blood-video[data-wait] a::after {
+  content: "Loading";
+  padding: 0 1rem;
+  font-size: 0.8125rem;
+  animation: blood-blink 1.2s steps(1) infinite;
+}
+
+/* X's player is see-through until it paints, so the still stays in view. That
+ * needs the light color scheme the player has. */
+.post-reader[data-design="blood"] .typeset .blood-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  color-scheme: light;
 }
 
 .post-reader[data-design="blood"]
   .typeset
-  .blood-wall
-  a:is(:hover, :focus-visible)
-  img {
-  outline: 2px solid var(--blood);
+  .blood-video:not([data-ready])
+  iframe {
+  pointer-events: none;
 }
 
-.post-reader[data-design="blood"] .typeset .blood-wall :is(strong, span) {
-  display: block;
-  overflow-wrap: anywhere;
+.post-reader[data-design="blood"] .typeset .blood-name {
+  margin-top: 1rem;
 }
 
-.post-reader[data-design="blood"] .typeset .blood-wall strong {
+.post-reader[data-design="blood"] .typeset .blood-name::before {
+  content: counter(blood-rank) " ";
+  color: var(--blood-link);
+}
+
+.post-reader[data-design="blood"] .typeset .blood-name strong {
   font-weight: 500;
   color: var(--rd-text);
 }
 
-.post-reader[data-design="blood"] .typeset .blood-wall a:hover strong {
-  color: var(--blood-link);
+.post-reader[data-design="blood"] .typeset .blood-figure {
+  margin: 0.35rem 0 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--rd-text);
+}
+
+.post-reader[data-design="blood"] .typeset .blood-figure strong {
+  margin-right: 0.15em;
+  font-family: Anton, Impact, "Arial Narrow", sans-serif;
+  font-size: 3.25rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--blood);
+}
+
+/* The old tool and the new one. The track has a line at zero, so a bar too
+ * short to see still reads as one. */
+.post-reader[data-design="blood"] .typeset .blood-bars {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.3rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.post-reader[data-design="blood"] .typeset .blood-bars > div {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+}
+
+.post-reader[data-design="blood"] .typeset .blood-bars > div :last-child {
+  text-align: right;
+}
+
+.post-reader[data-design="blood"] .typeset .blood-bars > div:last-child {
+  color: var(--rd-text);
+}
+
+.post-reader[data-design="blood"] .typeset .blood-track {
+  border-left: 1px solid var(--rd-text-4);
+}
+
+.post-reader[data-design="blood"] .typeset .blood-track svg {
+  display: block;
+  max-width: none;
+  background: var(--rd-text-4);
+}
+
+.post-reader[data-design="blood"] .typeset .blood-bars > div:last-child svg {
+  background: var(--blood);
 }
 
 .post-reader[data-design="blood"] .typeset .blood-dim {
@@ -289,20 +386,35 @@ html:has([data-design="blood"]) footer a:hover {
   color: var(--rd-text-3);
 }
 
-@media (max-width: 1000px) {
-  .post-reader[data-design="blood"] .typeset .blood-wall {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.post-reader[data-design="blood"] .typeset .blood-rest:nth-child(n) {
+  justify-self: start;
+  margin: 0.75rem 0 1.5rem;
+  padding: 0.7rem 1.2rem;
+  background: var(--blood);
+  font-weight: 500;
+  text-decoration: none;
+  color: #0b0b0b;
+}
+
+.post-reader[data-design="blood"] .typeset .blood-rest:nth-child(n):hover {
+  background: var(--blood-link);
+}
+
+.post-reader[data-design="blood"] .typeset .blood-rest:focus-visible {
+  outline: 2px solid var(--rd-text);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-reader[data-design="blood"] .typeset .blood-video[data-wait] a::after {
+    animation: none;
   }
 }
 
-@media (max-width: 640px) {
-  .post-reader[data-design="blood"] .typeset .blood-wall {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 0.875rem;
-  }
-
-  .post-reader[data-design="blood"] .typeset .blood-wall a:nth-child(n) {
-    font-size: 0.75rem;
+@media (max-width: 760px) {
+  .post-reader[data-design="blood"] .typeset .blood-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
   }
 }
 

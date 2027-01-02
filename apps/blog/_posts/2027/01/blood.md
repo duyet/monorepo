@@ -3,7 +3,6 @@ title: blood
 date: 2027-01-02
 author: Duyet
 category: AI
-series: AI Harness Engineering
 tags:
   - AI
   - Agents
@@ -35,84 +34,206 @@ I believe <mark>all the best applications in history will be rewritten</mark>.
 
 It already started. I keep an unofficial directory, [Blood Bank](https://bloodbank.duyet.net). On January 1 it had 370 projects: 117 rewrites and 253 built from scratch.
 
-Here are 72 of them, the way people show them off on X.
+Here are the 20 most impressive, each next to the tool it replaces. Press a picture to load its video, then press play.
 
-<div class="blood-wall">
-<a href="https://x.com/mynameisyahia/status/2136600291478798415"><img src="/media/2027/01/blood/blood-browser.jpg" alt="Still from the Blood Browser post on X" width="556" height="308" loading="lazy"><strong>Blood Browser</strong> <span>instead of headless Chromium</span></a>
-<a href="https://x.com/alecharmon/status/2138082357391638889"><img src="/media/2027/01/blood/smear.jpg" alt="Still from the smear post on X" width="556" height="308" loading="lazy"><strong>smear</strong> <span>instead of FFmpeg</span></a>
-<a href="https://x.com/_skris/status/2137915490198814955"><img src="/media/2027/01/blood/transfuse.jpg" alt="Still from the Transfuse post on X" width="556" height="308" loading="lazy"><strong>Transfuse</strong> <span>instead of Postman</span></a>
-<a href="https://x.com/kitlangton/status/2137776063476601055"><img src="/media/2027/01/blood/switchblade.jpg" alt="Still from the switchblade post on X" width="556" height="308" loading="lazy"><strong>switchblade</strong> <span>instead of other app launchers</span></a>
-<a href="https://x.com/heman10x/status/2136434933052908026"><img src="/media/2027/01/blood/llama-blood.jpg" alt="Still from the llama.blood post on X" width="556" height="308" loading="lazy"><strong>llama.blood</strong> <span>instead of llama.cpp</span></a>
-<a href="https://x.com/firecrawl/status/2138316467187667209"><img src="/media/2027/01/blood/firecrawl-local-in-blood.jpg" alt="Still from the Firecrawl Local post on X" width="556" height="308" loading="lazy"><strong>Firecrawl Local</strong> <span>instead of its Rust version</span></a>
-<a href="https://x.com/mahimaica/status/2138309753105424440"><img src="/media/2027/01/blood/tinyasr-in-blood.jpg" alt="Still from the TinyASR post on X" width="556" height="266" loading="lazy"><strong>TinyASR</strong> <span>instead of the original TinyASR</span></a>
-<a href="https://x.com/ashnwor/status/2137454326553379095"><img src="/media/2027/01/blood/bloodpdf.jpg" alt="Still from the bloodpdf post on X" width="556" height="308" loading="lazy"><strong>bloodpdf</strong> <span>instead of headless Chrome PDF export</span></a>
-<a href="https://x.com/rohit3a/status/2135514191792574940"><img src="/media/2027/01/blood/last-drop.jpg" alt="Still from the Last Drop post on X" width="506" height="281" loading="lazy"><strong>Last Drop</strong> <span>a 3D arena game</span></a>
-<a href="https://x.com/bentsignal/status/2135846994471964710"><img src="/media/2027/01/blood/blood-borne.jpg" alt="Still from the blood-borne post on X" width="506" height="281" loading="lazy"><strong>blood-borne</strong> <span>instead of the Bloodborne PC port layer</span></a>
-<a href="https://x.com/rs545837/status/2135626832636743782"><img src="/media/2027/01/blood/land.jpg" alt="Still from the land post on X" width="506" height="394" loading="lazy"><strong>land</strong> <span>instead of its Rust version</span></a>
-<a href="https://x.com/daradoescode/status/2135882976227643559"><img src="/media/2027/01/blood/diorama.jpg" alt="Still from the Diorama post on X" width="506" height="281" loading="lazy"><strong>Diorama</strong> <span>instead of its Java and Fabric version</span></a>
-<a href="https://x.com/charliermarsh/status/2135731709739978932"><img src="/media/2027/01/blood/python-parser.jpg" alt="Still from the Python parser post on X" width="506" height="249" loading="lazy"><strong>Python parser</strong> <span>instead of Astral's Python parser</span></a>
-<a href="https://x.com/dafenxz/status/2138302575577559334"><img src="/media/2027/01/blood/blooddesk.jpg" alt="Still from the BloodDesk post on X" width="556" height="308" loading="lazy"><strong>BloodDesk</strong> <span>instead of AnyDesk, RustDesk, TeamViewer</span></a>
-<a href="https://x.com/nichtleoo/status/2138575888253939914"><img src="/media/2027/01/blood/hermes-agent-in-blood.jpg" alt="Still from the Hermes Agent post on X" width="556" height="308" loading="lazy"><strong>Hermes Agent</strong> <span>instead of its Python version</span></a>
-<a href="https://x.com/rammcodes/status/2138643459548332153"><img src="/media/2027/01/blood/bleed.jpg" alt="Still from the Bleed post on X" width="396" height="301" loading="lazy"><strong>Bleed</strong> <span>instead of Figma or Photoshop</span></a>
-<a href="https://x.com/erkamyaman_ng/status/2135994546345374146"><img src="/media/2027/01/blood/blood-native.jpg" alt="Still from the Blood Native post on X" width="556" height="308" loading="lazy"><strong>Blood Native</strong> <span>instead of JavaScript in React Native</span></a>
-<a href="https://x.com/elie2222/status/2137190515451867314"><img src="/media/2027/01/blood/blood-bot.jpg" alt="Still from the Blood Bot post on X" width="556" height="364" loading="lazy"><strong>Blood Bot</strong> <span>instead of Rakazo's Electron client</span></a>
-<a href="https://x.com/serg_vecher/status/2136878452850769931"><img src="/media/2027/01/blood/pora-ui-launched-as-bloodheroui.jpg" alt="Still from the Pora.UI post on X" width="556" height="308" loading="lazy"><strong>Pora.UI</strong> <span>instead of HeroUI</span></a>
-<a href="https://x.com/sahrahub/status/2138650927338787006"><img src="/media/2027/01/blood/bloodana.jpg" alt="Still from the Bloodana post on X" width="556" height="308" loading="lazy"><strong>Bloodana</strong> <span>instead of Grafana</span></a>
-<a href="https://x.com/tonychang430/status/2137564300919161005"><img src="/media/2027/01/blood/bloodbox.jpg" alt="Still from the bloodbox post on X" width="556" height="556" loading="lazy"><strong>bloodbox</strong> <span>instead of cloud sandbox providers</span></a>
-<a href="https://x.com/prasad_pilla/status/2135737606780686593"><img src="/media/2027/01/blood/bpip.jpg" alt="Still from the bpip post on X" width="506" height="281" loading="lazy"><strong>bpip</strong> <span>instead of pip</span></a>
-<a href="https://x.com/yan_xbt/status/2137939207154814989"><img src="/media/2027/01/blood/blood-trail.jpg" alt="Still from the Blood Trail post on X" width="556" height="308" loading="lazy"><strong>Blood Trail</strong> <span>instead of CCleaner</span></a>
-<a href="https://x.com/NathanFlurry/status/2135704633276330088"><img src="/media/2027/01/blood/rivet-actors-for-blood.jpg" alt="Still from the Rivet actors for Blood post on X" width="506" height="335" loading="lazy"><strong>Rivet actors for Blood</strong> <span>an actor framework</span></a>
-<a href="https://x.com/clickhousedb/status/2138337648649367703"><img src="/media/2027/01/blood/bloodhouse.jpg" alt="Still from the BloodHouse post on X" width="556" height="286" loading="lazy"><strong>BloodHouse</strong> <span>instead of ClickHouse</span></a>
-<a href="https://x.com/yan_xbt/status/2138971856711344514"><img src="/media/2027/01/blood/bloodscreen.jpg" alt="Still from the Bloodscreen post on X" width="821" height="458" loading="lazy"><strong>Bloodscreen</strong> <span>instead of OpenScreen</span></a>
-<a href="https://x.com/afomera/status/2136174113765183744"><img src="/media/2027/01/blood/fullbleed.jpg" alt="Still from the FullBleed post on X" width="506" height="282" loading="lazy"><strong>FullBleed</strong> <span>a Markdown editor for Mac</span></a>
-<a href="https://x.com/tpateeq/status/2137535740179595636"><img src="/media/2027/01/blood/bloodstone.jpg" alt="Still from the Bloodstone post on X" width="556" height="308" loading="lazy"><strong>Bloodstone</strong> <span>instead of Obsidian's desktop app</span></a>
-<a href="https://x.com/advany/status/2138957316334489958"><img src="/media/2027/01/blood/blood-seo.jpg" alt="Still from the Blood SEO post on X" width="556" height="308" loading="lazy"><strong>Blood SEO</strong> <span>instead of OpenSEO</span></a>
-<a href="https://x.com/MameliFilippo/status/2135517000004784316"><img src="/media/2027/01/blood/mu.jpg" alt="Still from the mu post on X" width="506" height="281" loading="lazy"><strong>mu</strong> <span>instead of its Rust version</span></a>
-<a href="https://x.com/p5ina21/status/2136521522843975759"><img src="/media/2027/01/blood/systole.jpg" alt="Still from the systole post on X" width="506" height="281" loading="lazy"><strong>systole</strong> <span>a game engine for coding agents</span></a>
-<a href="https://x.com/chloevalesquez/status/2137796551795933358"><img src="/media/2027/01/blood/bloodcast-launcher.jpg" alt="Still from the Bloodcast Launcher post on X" width="821" height="564" loading="lazy"><strong>Bloodcast Launcher</strong> <span>instead of Raycast</span></a>
-<a href="https://x.com/baronunread/status/2136420709869990100"><img src="/media/2027/01/blood/blood-oath.jpg" alt="Still from the Blood Oath post on X" width="506" height="281" loading="lazy"><strong>Blood Oath</strong> <span>instead of Better Auth</span></a>
-<a href="https://x.com/Yunn260414/status/2135731841785372692"><img src="/media/2027/01/blood/smoo.jpg" alt="Still from the Smoo post on X" width="506" height="281" loading="lazy"><strong>Smoo</strong> <span>instead of its Electron version</span></a>
-<a href="https://x.com/erkamyaman_ng/status/2137469050657882319"><img src="/media/2027/01/blood/blood-native-plasma.jpg" alt="Still from the Blood Native Plasma post on X" width="556" height="308" loading="lazy"><strong>Blood Native Plasma</strong> <span>instead of Expo and React Native</span></a>
-<a href="https://x.com/code_kartik/status/2138295876594675831"><img src="/media/2027/01/blood/hemo.jpg" alt="Still from the hemo post on X" width="556" height="308" loading="lazy"><strong>hemo</strong> <span>instead of ngrok</span></a>
-<a href="https://x.com/ryanvogel/status/2135532155027763220"><img src="/media/2027/01/blood/bloom-doom-in-blood.jpg" alt="Still from the Bloom post on X" width="466" height="470" loading="lazy"><strong>Bloom</strong> <span>instead of Doom in C</span></a>
-<a href="https://x.com/warresnaet/status/2135893047757967811"><img src="/media/2027/01/blood/pulse.jpg" alt="Still from the Pulse post on X" width="506" height="261" loading="lazy"><strong>Pulse</strong> <span>instead of Redis</span></a>
-<a href="https://x.com/maracodev/status/2138845454230069273"><img src="/media/2027/01/blood/bloodsocket.jpg" alt="Still from the BloodSocket post on X" width="556" height="308" loading="lazy"><strong>BloodSocket</strong> <span>instead of Pusher-compatible servers</span></a>
-<a href="https://x.com/Droppyformac/status/2135858161835733401"><img src="/media/2027/01/blood/red-macos-browser.jpg" alt="Still from the Red post on X" width="506" height="281" loading="lazy"><strong>Red</strong> <span>a macOS browser on WebKit</span></a>
-<a href="https://x.com/hieussr/status/2138192538435821878"><img src="/media/2027/01/blood/mailflare-for-macos.jpg" alt="Still from the Mailflare post on X" width="556" height="308" loading="lazy"><strong>Mailflare</strong> <span>instead of its Swift version</span></a>
-<a href="https://x.com/deepam02/status/2138665714143854635"><img src="/media/2027/01/blood/bloodvm.jpg" alt="Still from the BloodVM post on X" width="556" height="308" loading="lazy"><strong>BloodVM</strong> <span>instead of Firecracker</span></a>
-<a href="https://x.com/eridots/status/2135869581029736474"><img src="/media/2027/01/blood/crow-flock-simulation.jpg" alt="Still from the Crow flock simulation post on X" width="506" height="281" loading="lazy"><strong>Crow flock simulation</strong> <span>crows in WebAssembly</span></a>
-<a href="https://x.com/Den1zzDL/status/2135832501989855653"><img src="/media/2027/01/blood/bliggity.jpg" alt="Still from the bliggity post on X" width="506" height="281" loading="lazy"><strong>bliggity</strong> <span>instead of ziggity</span></a>
-<a href="https://x.com/robertcourson/status/2135824194164150637"><img src="/media/2027/01/blood/formula-blood.jpg" alt="Still from the Formula Blood post on X" width="506" height="281" loading="lazy"><strong>Formula Blood</strong> <span>a racing game</span></a>
-<a href="https://x.com/robertcourson/status/2135607754471391407"><img src="/media/2027/01/blood/blood-computer-use.jpg" alt="Still from the blood-computer-use post on X" width="506" height="281" loading="lazy"><strong>blood-computer-use</strong> <span>computer use for macOS</span></a>
-<a href="https://x.com/jeffbarg/status/2136614624246014245"><img src="/media/2027/01/blood/west-village-simulation.jpg" alt="Still from the West Village Simulation post on X" width="506" height="281" loading="lazy"><strong>West Village Simulation</strong> <span>instead of its earlier core</span></a>
-<a href="https://x.com/jc__gr/status/2136526674686616051"><img src="/media/2027/01/blood/khartoum.jpg" alt="Still from the Khartoum post on X" width="506" height="506" loading="lazy"><strong>Khartoum</strong> <span>a spreadsheet engine</span></a>
-<a href="https://x.com/0xNeroOne/status/2135958566020477226"><img src="/media/2027/01/blood/16-bit-cpu-and-assembler.jpg" alt="Still from the 16-bit CPU and assembler post on X" width="506" height="299" loading="lazy"><strong>16-bit CPU and assembler</strong> <span>in WebAssembly, shown in 3D</span></a>
-<a href="https://x.com/nparadise0001/status/2138766659670188338"><img src="/media/2027/01/blood/blood-docs-rubric.jpg" alt="Still from the Blood Docs post on X" width="556" height="308" loading="lazy"><strong>Blood Docs</strong> <span>a rich text editor</span></a>
-<a href="https://x.com/sbalujaish/status/2138968517362037016"><img src="/media/2027/01/blood/visceral.jpg" alt="Still from the Visceral post on X" width="556" height="308" loading="lazy"><strong>Visceral</strong> <span>PDF to text, locally</span></a>
-<a href="https://x.com/jhsu/status/2135574266858885122"><img src="/media/2027/01/blood/sewing-pattern-maker.jpg" alt="Still from the Sewing pattern maker post on X" width="506" height="313" loading="lazy"><strong>Sewing pattern maker</strong> <span>instead of its earlier version</span></a>
-<a href="https://x.com/farilyaz/status/2135832865787326742"><img src="/media/2027/01/blood/chess-engine.jpg" alt="Still from the Chess engine post on X" width="506" height="506" loading="lazy"><strong>Chess engine</strong> <span>instead of its Rust version</span></a>
-<a href="https://x.com/iamyouneskh/status/2138664021171548258"><img src="/media/2027/01/blood/bloodboxer.jpg" alt="Still from the bloodboxer post on X" width="556" height="308" loading="lazy"><strong>bloodboxer</strong> <span>a sandbox for AI</span></a>
-<a href="https://x.com/vincent_koc/status/2135678873220375004"><img src="/media/2027/01/blood/blood-anything.jpg" alt="Still from the blood-anything post on X" width="506" height="261" loading="lazy"><strong>blood-anything</strong> <span>a skill that ports functions</span></a>
-<a href="https://x.com/explise12/status/2138967547156607284"><img src="/media/2027/01/blood/hemium.jpg" alt="Still from the Hemium post on X" width="556" height="308" loading="lazy"><strong>Hemium</strong> <span>instead of Appium</span></a>
-<a href="https://x.com/IzakFilmalter/status/2135838367346487397"><img src="/media/2027/01/blood/theos-study-bible.jpg" alt="Still from the Theos Study Bible post on X" width="506" height="249" loading="lazy"><strong>Theos Study Bible</strong> <span>instead of its Swift app</span></a>
-<a href="https://x.com/nitesh_btc/status/2135780016721985839"><img src="/media/2027/01/blood/bloody-tsc-typescript-compiler-v7-1-2.jpg" alt="Still from the bloody-tsc post on X" width="506" height="281" loading="lazy"><strong>bloody-tsc</strong> <span>instead of the Go TypeScript compiler</span></a>
-<a href="https://x.com/FarhanSoftware/status/2135966639791230986"><img src="/media/2027/01/blood/vice-86.jpg" alt="Still from the VICE-86 post on X" width="506" height="378" loading="lazy"><strong>VICE-86</strong> <span>a browser synth</span></a>
-<a href="https://x.com/0x453565/status/2138322221190037685"><img src="/media/2027/01/blood/bloodwings.jpg" alt="Still from the Bloodwings post on X" width="506" height="281" loading="lazy"><strong>Bloodwings</strong> <span>a 3D browser game</span></a>
-<a href="https://x.com/treyorr20/status/2136225161909064152"><img src="/media/2027/01/blood/platelet.jpg" alt="Still from the Platelet post on X" width="506" height="281" loading="lazy"><strong>Platelet</strong> <span>instead of Polars</span></a>
-<a href="https://x.com/brandon_stephen/status/2135637992010285420"><img src="/media/2027/01/blood/sanguine.jpg" alt="Still from the Sanguine post on X" width="506" height="340" loading="lazy"><strong>Sanguine</strong> <span>a terminal coding agent</span></a>
-<a href="https://x.com/dsebban/status/2135791268634763267"><img src="/media/2027/01/blood/bloodcharts.jpg" alt="Still from the bloodcharts post on X" width="506" height="261" loading="lazy"><strong>bloodcharts</strong> <span>instead of Lightweight Charts</span></a>
-<a href="https://x.com/GotATag/status/2135815722786013447"><img src="/media/2027/01/blood/diffglass.jpg" alt="Still from the Diffglass post on X" width="506" height="281" loading="lazy"><strong>Diffglass</strong> <span>a code diff viewer</span></a>
-<a href="https://x.com/adagradschool/status/2138337472262385886"><img src="/media/2027/01/blood/clot-durable-workflows.jpg" alt="Still from the clot post on X" width="506" height="281" loading="lazy"><strong>clot</strong> <span>jobs that survive a crash</span></a>
-<a href="https://x.com/wojteksacewicz/status/2135666557724618997"><img src="/media/2027/01/blood/bloodflow.jpg" alt="Still from the bloodflow post on X" width="506" height="281" loading="lazy"><strong>bloodflow</strong> <span>instead of the Google Flow CLI</span></a>
-<a href="https://x.com/haider700k/status/2135555682481197322"><img src="/media/2027/01/blood/native-wayland-game.jpg" alt="Still from the Native Wayland game post on X" width="506" height="281" loading="lazy"><strong>Native Wayland game</strong> <span>with its own Vulkan engine</span></a>
-<a href="https://x.com/shakirbuilds/status/2136042082339012870"><img src="/media/2027/01/blood/bloodmesh.jpg" alt="Still from the BloodMesh post on X" width="506" height="506" loading="lazy"><strong>BloodMesh</strong> <span>rebuilds a photo from shapes</span></a>
-<a href="https://x.com/MagiMetal/status/2135886672386805895"><img src="/media/2027/01/blood/magi-tokenizer.jpg" alt="Still from the magi-tokenizer post on X" width="506" height="261" loading="lazy"><strong>magi-tokenizer</strong> <span>instead of tiktoken-rs</span></a>
-<a href="https://x.com/mutatrum/status/2137712298961854493"><img src="/media/2027/01/blood/bloodmoney.jpg" alt="Still from the bloodmoney post on X" width="506" height="249" loading="lazy"><strong>bloodmoney</strong> <span>a full Bitcoin node</span></a>
-<a href="https://x.com/whoami_vim/status/2137394280154960257"><img src="/media/2027/01/blood/blood-spark.jpg" alt="Still from the blood-spark post on X" width="506" height="261" loading="lazy"><strong>blood-spark</strong> <span>a Spark Connect client</span></a>
-<a href="https://x.com/JamesWard/status/2137425104820666578"><img src="/media/2027/01/blood/blood-in-blood.jpg" alt="Still from the blood-in-blood post on X" width="506" height="261" loading="lazy"><strong>blood-in-blood</strong> <span>runs code you don't trust</span></a>
+<ol class="blood-top">
+<li>
+<div class="blood-video"><a href="https://x.com/mynameisyahia/status/2136600291478798415"><img src="/media/2027/01/blood/blood-browser.jpg" alt="Play the Blood Browser video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>Blood Browser</strong> instead of headless Chromium</div>
+<div class="blood-figure"><strong>34×</strong> less memory</div>
+<div class="blood-bars">
+<div><span>Chromium</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>1,011 MB</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="2.87%" height="10" aria-hidden="true"></svg></span><span>29 MB</span></div>
 </div>
+<div class="blood-note">Crawling 933 pages, also 3.8× faster. The gap is smaller on heavy sites, and Chrome wins some. <a href="https://github.com/context-dot-dev/blood-browser">Repo</a>, <a href="https://x.com/mynameisyahia/status/2136600291478798415">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/alecharmon/status/2138082357391638889"><img src="/media/2027/01/blood/smear.jpg" alt="Play the smear video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>smear</strong> instead of FFmpeg</div>
+<div class="blood-figure"><strong>14.3×</strong> faster, WebM to MP4</div>
+<div class="blood-note">On Linux. MOV to MKV is 13.4×, MP4 to VP9 is 6.4×. What smear can’t do yet, it hands to FFmpeg. <a href="https://github.com/alecharmon/smear">Repo</a>, <a href="https://x.com/alecharmon/status/2138082357391638889">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/firecrawl/status/2138316467187667209"><img src="/media/2027/01/blood/firecrawl-local-in-blood.jpg" alt="Play the Firecrawl Local video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>Firecrawl Local</strong> instead of its Rust version</div>
+<div class="blood-figure"><strong>11.2×</strong> more pages per second</div>
+<div class="blood-bars">
+<div><span>Rust</span><span class="blood-track"><svg width="8.91%" height="10" aria-hidden="true"></svg></span><span>980 pages/s</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>10,993 pages/s</span></div>
+</div>
+<div class="blood-note">1,478 saved pages on an M5 Max, no internet in the test. On live docs the two are less than a second apart. <a href="https://github.com/firecrawl/firecrawl-blood">Repo</a>, <a href="https://x.com/firecrawl/status/2138316467187667209">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/ashnwor/status/2137454326553379095"><img src="/media/2027/01/blood/bloodpdf.jpg" alt="Play the bloodpdf video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>bloodpdf</strong> instead of headless Chrome</div>
+<div class="blood-figure"><strong>25.9×</strong> faster PDF</div>
+<div class="blood-bars">
+<div><span>Chrome</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>1,817 ms</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="3.86%" height="10" aria-hidden="true"></svg></span><span>70.1 ms</span></div>
+</div>
+<div class="blood-note">A 100-page table on an M3 Pro, against a Chrome that is already running. <a href="https://github.com/ilyasakin/bloodpdf">Repo</a>, <a href="https://x.com/ashnwor/status/2137454326553379095">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/sahrahub/status/2138650927338787006"><img src="/media/2027/01/blood/bloodana.jpg" alt="Play the Bloodana video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>Bloodana</strong> instead of Grafana</div>
+<div class="blood-figure"><strong>68 MB</strong> of memory, not 2,356 MB</div>
+<div class="blood-bars">
+<div><span>Grafana</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>2,356 MB</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="2.89%" height="10" aria-hidden="true"></svg></span><span>68 MB</span></div>
+</div>
+<div class="blood-note">500 people watching. On a 1 GB server Grafana runs out of memory in 7 seconds. Grafana also does far more. <a href="https://github.com/grotadmorv/bloodana">Repo</a>, <a href="https://x.com/sahrahub/status/2138650927338787006">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/prasad_pilla/status/2135737606780686593"><img src="/media/2027/01/blood/bpip.jpg" alt="Play the bpip video" width="506" height="281" loading="lazy"></a></div>
+<div class="blood-name"><strong>bpip</strong> instead of pip</div>
+<div class="blood-figure"><strong>84.1×</strong> faster install</div>
+<div class="blood-bars">
+<div><span>pip</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>616.4 ms</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="1.18%" height="10" aria-hidden="true"></svg></span><span>7.3 ms</span></div>
+</div>
+<div class="blood-note"><code>requests</code>, already in the cache, on an M1 Pro against pip 26.1.2. <a href="https://github.com/tryalan-ai/bpip">Repo</a>, <a href="https://x.com/prasad_pilla/status/2135737606780686593">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/nparadise0001/status/2138766659670188338"><img src="/media/2027/01/blood/blood-docs-rubric.jpg" alt="Play the Paragore video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>Paragore</strong> instead of Tiptap</div>
+<div class="blood-figure"><strong>9.5 ms</strong> to make War and Peace bold</div>
+<div class="blood-bars">
+<div><span>Tiptap</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>8.6 s</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="0.11%" height="10" aria-hidden="true"></svg></span><span>9.5 ms</span></div>
+</div>
+<div class="blood-note">The whole book, 562,490 words, in Chromium against Tiptap 3.35.4. The video calls it Rubric. <a href="https://github.com/Vajbratya/blooddocs">Repo</a>, <a href="https://x.com/nparadise0001/status/2138766659670188338">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/_skris/status/2137915490198814955"><img src="/media/2027/01/blood/transfuse.jpg" alt="Play the Transfuse video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>Transfuse</strong> instead of Postman</div>
+<div class="blood-figure"><strong>2.39 MB</strong> app, not 502 MB</div>
+<div class="blood-bars">
+<div><span>Postman</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>502 MB</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="0.48%" height="10" aria-hidden="true"></svg></span><span>2.39 MB</span></div>
+</div>
+<div class="blood-note">Memory when idle is about 52 MB, against about 400 MB. <a href="https://github.com/s-kris/transfuse">Repo</a>, <a href="https://x.com/_skris/status/2137915490198814955">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/nichtleoo/status/2138575888253939914"><img src="/media/2027/01/blood/hermes-agent-in-blood.jpg" alt="Play the Hermes Agent video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>Hermes Agent</strong> instead of its Python version</div>
+<div class="blood-figure"><strong>60 ms</strong> to the first answer</div>
+<div class="blood-bars">
+<div><span>Python</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>553 ms</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="10.85%" height="10" aria-hidden="true"></svg></span><span>60 ms</span></div>
+</div>
+<div class="blood-note">v0.1.0 with a local test server, on a Ryzen 9 7950X3D. Install size went from 630 MB to 64.6 MB. Unofficial port. <a href="https://github.com/duozokker/hermes-agent-blood">Repo</a>, <a href="https://x.com/nichtleoo/status/2138575888253939914">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/erkamyaman_ng/status/2135994546345374146"><img src="/media/2027/01/blood/blood-native.jpg" alt="Play the Blood Native video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>Blood Native</strong> instead of JavaScript in React Native</div>
+<div class="blood-figure"><strong>7.2 ms</strong> per letter in a search</div>
+<div class="blood-bars">
+<div><span>React Native</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>93.7 ms</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="7.68%" height="10" aria-hidden="true"></svg></span><span>7.2 ms</span></div>
+</div>
+<div class="blood-note">50,000 names on an iPhone 18 Pro simulator, React Native 0.88.2 with <code>memo</code>. Creating a list takes the same time in both. <a href="https://github.com/erkamyaman/blood-native">Repo</a>, <a href="https://x.com/erkamyaman_ng/status/2135994546345374146">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/elie2222/status/2137190515451867314"><img src="/media/2027/01/blood/blood-bot.jpg" alt="Play the Blood Bot video" width="556" height="364" loading="lazy"></a></div>
+<div class="blood-name"><strong>Blood Bot</strong> instead of Rakazo’s Electron client</div>
+<div class="blood-figure"><strong>17 MiB</strong> app, not 635 MiB</div>
+<div class="blood-bars">
+<div><span>Electron</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>635 MiB</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="2.68%" height="10" aria-hidden="true"></svg></span><span>17 MiB</span></div>
+</div>
+<div class="blood-note">On macOS. Idle memory is 70 MiB, against 306 MiB. An early comparison, and the features differ. <a href="https://github.com/rakazobot/bloodbot">Repo</a>, <a href="https://x.com/elie2222/status/2137190515451867314">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/treyorr20/status/2136225161909064152"><img src="/media/2027/01/blood/platelet.jpg" alt="Play the Platelet video" width="506" height="281" loading="lazy"></a></div>
+<div class="blood-name"><strong>Platelet</strong> instead of Polars</div>
+<div class="blood-figure"><strong>10×</strong> less memory</div>
+<div class="blood-bars">
+<div><span>Polars</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>844 MiB</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="9.24%" height="10" aria-hidden="true"></svg></span><span>78 MiB</span></div>
+</div>
+<div class="blood-note">Joining a 60-million-row Parquet file with a small one, on an M4. For data already in memory, the two use about the same. <a href="https://github.com/treyorr/platelet">Repo</a>, <a href="https://x.com/treyorr20/status/2136225161909064152">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/deepam02/status/2138665714143854635"><img src="/media/2027/01/blood/bloodvm.jpg" alt="Play the BloodVM video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>BloodVM</strong> instead of Firecracker</div>
+<div class="blood-figure"><strong>14×</strong> shorter snapshot pause</div>
+<div class="blood-bars">
+<div><span>Firecracker</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>213–233 ms</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="7.04%" height="10" aria-hidden="true"></svg></span><span>13–15 ms</span></div>
+</div>
+<div class="blood-note">The first snapshot of a busy VM, copied ahead, on an AMD EPYC against Firecracker 1.19.0. BloodVM itself uses more memory. <a href="https://github.com/Deepam02/bloodvm">Repo</a>, <a href="https://x.com/deepam02/status/2138665714143854635">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/maracodev/status/2138845454230069273"><img src="/media/2027/01/blood/bloodsocket.jpg" alt="Play the BloodSocket video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>BloodSocket</strong> instead of Laravel Reverb</div>
+<div class="blood-figure"><strong>8.7×</strong> less memory</div>
+<div class="blood-bars">
+<div><span>Reverb</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>7,556 MiB</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="11.45%" height="10" aria-hidden="true"></svg></span><span>865 MiB</span></div>
+</div>
+<div class="blood-note">100,000 people connected to one server, with kernel TLS. Without it BloodSocket takes 2,535 MiB. <a href="https://github.com/Maraco91/BloodSocket">Repo</a>, <a href="https://x.com/maracodev/status/2138845454230069273">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/explise12/status/2138967547156607284"><img src="/media/2027/01/blood/hemium.jpg" alt="Play the Hemium video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>Hemium</strong> instead of Appium</div>
+<div class="blood-figure"><strong>22.4×</strong> faster start</div>
+<div class="blood-bars">
+<div><span>Appium</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>1,265 ms</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="4.43%" height="10" aria-hidden="true"></svg></span><span>56 ms</span></div>
+</div>
+<div class="blood-note">The server, with an Android 17 emulator, against Appium 4.2.0. On iOS it is 3.3×. The tests themselves take about the same time. <a href="https://github.com/explise/hemium">Repo</a>, <a href="https://x.com/explise12/status/2138967547156607284">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/advany/status/2138957316334489958"><img src="/media/2027/01/blood/blood-seo.jpg" alt="Play the Blood SEO video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>Blood SEO</strong> instead of OpenSEO</div>
+<div class="blood-figure"><strong>6 MB</strong> of memory when idle, not 830 MB</div>
+<div class="blood-bars">
+<div><span>OpenSEO</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>830 MB</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="0.72%" height="10" aria-hidden="true"></svg></span><span>6 MB</span></div>
+</div>
+<div class="blood-note">Against OpenSEO 0.1.38 in Docker on the same Mac. OpenSEO also does things that Blood SEO doesn’t. <a href="https://github.com/ogentoai/bloodseo">Repo</a>, <a href="https://x.com/advany/status/2138957316334489958">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/heman10x/status/2136434933052908026"><img src="/media/2027/01/blood/llama-blood.jpg" alt="Play the llama.blood video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>llama.blood</strong> instead of llama.cpp</div>
+<div class="blood-figure"><strong>1.74×</strong> more tokens per second</div>
+<div class="blood-bars">
+<div><span>llama.cpp</span><span class="blood-track"><svg width="57.41%" height="10" aria-hidden="true"></svg></span><span>175.0 tok/s</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>304.8 tok/s</span></div>
+</div>
+<div class="blood-note">16 agents on one shared prompt, Llama 3.2 3B on an M4 MacBook Air, one round, against the faster llama.cpp setting. For one user llama.cpp is about as fast, or faster. <a href="https://github.com/Heman10x-NGU/llama.blood">Repo</a>, <a href="https://x.com/heman10x/status/2136434933052908026">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/code_kartik/status/2138295876594675831"><img src="/media/2027/01/blood/hemo.jpg" alt="Play the hemo video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>hemo</strong> instead of ngrok</div>
+<div class="blood-figure"><strong>17×</strong> less memory than frp</div>
+<div class="blood-bars">
+<div><span>frp</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>55.5 MB</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="5.77%" height="10" aria-hidden="true"></svg></span><span>3.2 MB</span></div>
+</div>
+<div class="blood-note">Relay and client on a 2-CPU Linux machine. It is measured against frp, not ngrok. frp encrypts its link, hemo does not yet. <a href="https://github.com/KartikLabhshetwar/hemo">Repo</a>, <a href="https://x.com/code_kartik/status/2138295876594675831">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/hieussr/status/2138192538435821878"><img src="/media/2027/01/blood/mailflare-for-macos.jpg" alt="Play the Mailflare video" width="556" height="308" loading="lazy"></a></div>
+<div class="blood-name"><strong>Mailflare</strong> instead of its Swift version</div>
+<div class="blood-figure"><strong>700×</strong> faster at finding today’s mail</div>
+<div class="blood-note">Search in tables is 17× faster. A port in progress: the app still uses SwiftUI and a Rust mail engine. <a href="https://github.com/coworkinc/mailflare-blood">Repo</a>, <a href="https://x.com/hieussr/status/2138192538435821878">post</a></div>
+</li>
+<li>
+<div class="blood-video"><a href="https://x.com/MameliFilippo/status/2135517000004784316"><img src="/media/2027/01/blood/mu.jpg" alt="Play the mu video" width="506" height="281" loading="lazy"></a></div>
+<div class="blood-name"><strong>mu</strong> instead of its Rust version</div>
+<div class="blood-figure"><strong>32%</strong> smaller program</div>
+<div class="blood-bars">
+<div><span>Rust</span><span class="blood-track"><svg width="100%" height="10" aria-hidden="true"></svg></span><span>3.79 MiB</span></div>
+<div><span>Blood</span><span class="blood-track"><svg width="68.34%" height="10" aria-hidden="true"></svg></span><span>2.59 MiB</span></div>
+</div>
+<div class="blood-note">On Apple silicon. Cold start went from 3.77 ms to 3.05 ms. The port took about 10 minutes. <a href="https://x.com/MameliFilippo/status/2135517000004784316">Post</a></div>
+</li>
+</ol>
 
-<p class="blood-dim">Names and stills come from posts on X, mostly by the makers. I haven't tested them.</p>
+<p class="blood-dim">Videos and numbers come from the makers, on X and in their repos. I haven't tested them. Where the repo is newer than the video, I use the repo's number. Bars are drawn to scale.</p>
+
+<a class="blood-rest" href="https://bloodbank.duyet.net">See the rest in Blood Bank</a>
 
 ## Really fast
 
